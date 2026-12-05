@@ -7,6 +7,14 @@
      * YouTube selectors, root markers or utility internals directly.
      */
 
+    const YOUTUBE_EXTRAS_STORAGE_KEY = "streamShellYoutubeExtrasEnabled";
+    let youtubeExtrasBaseEnabled = true;
+    let youtubeExtrasScopedEnabled;
+
+    function isYouTubeExtrasEnabled() {
+        return youtubeExtrasScopedEnabled ?? youtubeExtrasBaseEnabled;
+    }
+
     let youtubeNowPlayingStaticCache =
         null;
 
@@ -22,7 +30,7 @@
         const configuredEnabled = entries
             .filter(([key]) => youtubeUtilitySettings[key] === true)
             .map(([key]) => key.replace(/^streamShellYoutubeCleanup/, ""));
-        const safeMode = isProviderSafeModeEnabled("youtube");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube");
         const enabled = safeMode ? [] : configuredEnabled;
 
         const activeMarkers = entries.filter(([, attribute]) =>
@@ -42,9 +50,9 @@
     function getYouTubeAdapterExtensionState() {
         const root = document.documentElement;
         const player = getYouTubePlayer();
-        const video = getPrimaryVideo();
-        const videoId = getYouTubeVideoId();
-        const rydRatio = getYouTubeRydLikeRatio();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
+        const videoId = (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
+        const rydRatio = (0, ssPlayerPorts.nowPlaying.getYouTubeRydLikeRatio)();
         const uploadDatePresent = Boolean(
             document.querySelector("[data-stream-shell-upload-date]")
         );
@@ -57,7 +65,7 @@
         const themeMarker = readYouTubeAdapterMarker(
             "data-stream-shell-youtube-theme"
         );
-        const safeMode = isProviderSafeModeEnabled("youtube");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube");
 
         return {
             safeMode,
@@ -68,12 +76,12 @@
             },
             windowedPlayer: {
                 active: windowedMarker === "youtube",
-                watchContext: isWindowedPlayerWatchContext("youtube"),
-                theater: Boolean(getYouTubeWatchContainer()?.hasAttribute("theater"))
+                watchContext: (0, ssPlayerPorts.windowed.isWindowedPlayerWatchContext)("youtube"),
+                theater: Boolean((0, ssPlayerPorts.windowed.getYouTubeWatchContainer)()?.hasAttribute("theater"))
             },
             extras: {
-                enabled: !safeMode && youtubeExtrasEnabled !== false,
-                configuredEnabled: youtubeExtrasEnabled !== false,
+                enabled: !safeMode && isYouTubeExtrasEnabled(),
+                configuredEnabled: isYouTubeExtrasEnabled(),
                 active: extrasMarker === "true"
             },
             ryd: {
@@ -124,56 +132,56 @@
         const state = getYouTubeAdapterExtensionState();
 
         return {
-            rydRatio: makeCapability(
+            rydRatio: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.ryd.available,
                 state.ryd.available ? `${state.ryd.ratio}%` : "missing"
             ),
-            windowedPlayer: makeCapability(
+            windowedPlayer: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext,
                 state.windowedPlayer.active ? "on" : "off"
             ),
-            extras: makeCapability(
+            extras: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext,
                 state.extras.active ? "on" : (state.extras.enabled ? "ready" : "disabled")
             ),
-            theme: makeCapability(
+            theme: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.rootReady,
                 state.theme.marker ? "on" : (state.theme.enabled ? "marker-missing" : "off")
             ),
-            uploadDate: makeCapability(
+            uploadDate: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.uploadDate.present,
                 state.uploadDate.enabled
                     ? (state.uploadDate.present ? "present" : "not-present")
                     : "disabled"
             ),
-            qualityControl: makeCapability(
+            qualityControl: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.quality.playerPresent,
                 state.quality.enabled
                     ? (state.quality.playerPresent ? `ready · ${state.quality.preferred}` : "player-missing")
                     : "disabled"
             ),
-            autoLike: makeCapability(
+            autoLike: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext && Boolean(video),
                 state.autoLike.enabled ? "armed" : "disabled"
             ),
-            keepPlaying: makeCapability(
+            keepPlaying: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext,
                 state.keepPlaying.enabled ? "armed" : "disabled"
             ),
-            loop: makeCapability(
+            loop: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext && Boolean(video),
                 state.loop.overrideEnabled ? "override" : "native"
             ),
-            cleanup: makeCapability(
+            cleanup: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.rootReady,
                 `${state.cleanup.enabledCount}/${state.cleanup.configuredCount} active`
@@ -182,24 +190,24 @@
     }
 
     function syncYouTubeAdapterWindowedPlayer(enabled) {
-        const active = !isProviderSafeModeEnabled("youtube") &&
+        const active = !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube") &&
             Boolean(enabled) &&
-            isWindowedPlayerWatchContext("youtube");
+            (0, ssPlayerPorts.windowed.isWindowedPlayerWatchContext)("youtube");
 
-        setWindowedPlayerRootMarker("youtube", active);
-        bindYouTubeTopUiPointer(active);
-        scheduleYouTubeWindowedLayoutRefresh();
+        (0, ssPlayerPorts.windowed.setWindowedPlayerRootMarker)("youtube", active);
+        (0, ssPlayerPorts.windowed.bindYouTubeTopUiPointer)(active);
+        (0, ssPlayerPorts.windowed.scheduleYouTubeWindowedLayoutRefresh)();
 
         if (active) {
-            scheduleYouTubeTheaterMode();
+            (0, ssPlayerPorts.windowed.scheduleYouTubeTheaterMode)();
         } else {
-            restoreYouTubeTheaterModeIfNeeded();
-            clearYouTubeTopUiTimer();
-            setYouTubeTopUiVisible(false);
+            (0, ssPlayerPorts.windowed.restoreYouTubeTheaterModeIfNeeded)();
+            (0, ssPlayerPorts.windowed.clearYouTubeTopUiTimer)();
+            (0, ssPlayerPorts.windowed.setYouTubeTopUiVisible)(false);
         }
 
-        syncYouTubeExtrasMode(active && youtubeExtrasEnabled);
-        providerApiNotifyExtensionChange("windowedPlayer", {
+        (0, ssPlayerPorts.windowed.syncYouTubeExtrasMode)(active && isYouTubeExtrasEnabled());
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("windowedPlayer", {
             active
         });
 
@@ -207,66 +215,30 @@
     }
 
     function createYouTubeProviderAdapter(baseAdapter) {
+        const scopedExtrasKey = (0, ssPlayerPorts.bootstrap.displayScopedStorageKey)(YOUTUBE_EXTRAS_STORAGE_KEY);
         const extensions = {
             ryd: {
-                getRatio: () => getYouTubeRydLikeRatio()
+                getRatio: () => (0, ssPlayerPorts.nowPlaying.getYouTubeRydLikeRatio)()
             },
             windowedPlayer: {
-                storageKeys: [
-                    YOUTUBE_EXTRAS_STORAGE_KEY,
-                    displayScopedStorageKey(YOUTUBE_EXTRAS_STORAGE_KEY)
-                ],
+                storageKeys: [YOUTUBE_EXTRAS_STORAGE_KEY, scopedExtrasKey],
                 hydrate(stored) {
-                    youtubeExtrasEnabled = readDisplayScopedSetting(
-                        stored,
-                        YOUTUBE_EXTRAS_STORAGE_KEY,
-                        true
-                    ) !== false;
+                    youtubeExtrasBaseEnabled = stored[YOUTUBE_EXTRAS_STORAGE_KEY] !== false;
+                    youtubeExtrasScopedEnabled = Object.prototype.hasOwnProperty.call(stored, scopedExtrasKey)
+                        ? stored[scopedExtrasKey] !== false
+                        : undefined;
                 },
                 handleStorageChanges(changes) {
-                    const scopedKey = displayScopedStorageKey(
-                        YOUTUBE_EXTRAS_STORAGE_KEY
-                    );
-
-                    if (Object.prototype.hasOwnProperty.call(changes || {}, scopedKey)) {
-                        if (changes[scopedKey]?.newValue === undefined) {
-                            chrome.storage.local.get(YOUTUBE_EXTRAS_STORAGE_KEY)
-                                .then(stored => {
-                                    youtubeExtrasEnabled = stored[YOUTUBE_EXTRAS_STORAGE_KEY] !== false;
-                                    syncYouTubeAdapterWindowedPlayer(
-                                        document.documentElement?.getAttribute(
-                                            "data-stream-shell-windowed-player"
-                                        ) === "youtube"
-                                    );
-                                })
-                                .catch(() => {});
-                        } else {
-                            youtubeExtrasEnabled = changes[scopedKey]?.newValue !== false;
-                        }
-                        return true;
+                    const base = changes?.[YOUTUBE_EXTRAS_STORAGE_KEY];
+                    const scoped = changes?.[scopedExtrasKey];
+                    if (base) youtubeExtrasBaseEnabled = base.newValue !== false;
+                    if (scoped) {
+                        youtubeExtrasScopedEnabled = scoped.newValue === undefined
+                            ? undefined
+                            : scoped.newValue !== false;
                     }
-
-                    if (!Object.prototype.hasOwnProperty.call(
-                        changes || {},
-                        YOUTUBE_EXTRAS_STORAGE_KEY
-                    )) {
-                        return false;
-                    }
-
-                    chrome.storage.local.get(scopedKey)
-                        .then(stored => {
-                            if (!Object.prototype.hasOwnProperty.call(stored, scopedKey)) {
-                                youtubeExtrasEnabled = changes[YOUTUBE_EXTRAS_STORAGE_KEY]
-                                    ?.newValue !== false;
-                                syncYouTubeAdapterWindowedPlayer(
-                                    document.documentElement?.getAttribute(
-                                        "data-stream-shell-windowed-player"
-                                    ) === "youtube"
-                                );
-                            }
-                        })
-                        .catch(() => {});
-                    return false;
+                    // Report either change so an in-flight recovery cannot replace the cached fallback.
+                    return Boolean(base || scoped);
                 },
                 sync: syncYouTubeAdapterWindowedPlayer,
                 start(sync) {
@@ -284,7 +256,7 @@
             },
             extras: {
                 getState: () => getYouTubeAdapterExtensionState().extras,
-                sync: enabled => syncYouTubeExtrasMode(Boolean(enabled))
+                sync: enabled => (0, ssPlayerPorts.windowed.syncYouTubeExtrasMode)(Boolean(enabled))
             },
             theme: {
                 getState: () => getYouTubeAdapterExtensionState().theme,
@@ -358,13 +330,13 @@
             async getMediaSnapshot() {
                 const identity =
                     adapter.getIdentity?.() ||
-                    getProviderMediaIdentity(
+                    (0, ssPlayerPorts.shared.getProviderMediaIdentity)(
                         "youtube",
                         window.location.href
                     );
 
                 const videoId =
-                    getYouTubeVideoId();
+                    (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
 
                 const staticKey =
                     videoId ||
@@ -394,15 +366,15 @@
                             youtubeNowPlayingStaticCache.identity,
 
                         likeRatio:
-                            getYouTubeRydLikeRatio(),
+                            (0, ssPlayerPorts.nowPlaying.getYouTubeRydLikeRatio)(),
 
-                        ...getPlaybackSnapshot()
+                        ...(0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)()
                     };
                 }
 
 
                 const media =
-                    await getProviderMediaSnapshot(
+                    await (0, ssPlayerPorts.providerApi.getProviderMediaSnapshot)(
                         "youtube",
                         adapter
                     );
@@ -434,7 +406,7 @@
 
 
                 media.likeRatio =
-                    getYouTubeRydLikeRatio();
+                    (0, ssPlayerPorts.nowPlaying.getYouTubeRydLikeRatio)();
 
 
                 return media;
@@ -447,7 +419,7 @@
         return adapter;
     }
 
-    registerProviderAdapter(
+    (0, ssPlayerPorts.providerApi.registerProviderAdapter)(
         "youtube",
         createYouTubeProviderAdapter
     );

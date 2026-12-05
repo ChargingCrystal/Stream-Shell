@@ -1,4 +1,154 @@
 (() => {
+/* Generated internal ports. Edit tools/architecture/contracts.json, not this output. */
+const ssPlayerPorts = Object.freeze({
+"bootstrap": Object.freeze(Object.defineProperties(Object.create(null), {
+"readPlayerProviderLabel": {get: () => readPlayerProviderLabel},
+"resolvePlayerProviderForHostname": {get: () => resolvePlayerProviderForHostname},
+"delay": {get: () => delay},
+"recordProviderFlightEvent": {get: () => recordProviderFlightEvent},
+"displayScopedStorageKey": {get: () => displayScopedStorageKey},
+"readDisplayScopedSetting": {get: () => readDisplayScopedSetting},
+"startManagedMarkerGuard": {get: () => startManagedMarkerGuard},
+"waitForDocumentElement": {get: () => waitForDocumentElement},
+"waitUntilManaged": {get: () => waitUntilManaged},
+"initializeManagedLayoutProfile": {get: () => initializeManagedLayoutProfile}
+})),
+"startup": Object.freeze(Object.defineProperties(Object.create(null), {
+
+})),
+"shared": Object.freeze(Object.defineProperties(Object.create(null), {
+"normalizeProviderResumeUrl": {get: () => normalizeProviderResumeUrl},
+"getProviderMediaIdentity": {get: () => getProviderMediaIdentity},
+"isProviderOwnedMediaUrl": {get: () => isProviderOwnedMediaUrl},
+"getResolvableProviderIdentity": {get: () => getResolvableProviderIdentity},
+"resolveProviderMediaLink": {get: () => resolveProviderMediaLink},
+"normalizeContinueWatchingCompletePercent": {get: () => normalizeContinueWatchingCompletePercent},
+"getContinueWatchingMinimumPercent": {get: () => getContinueWatchingMinimumPercent},
+"clampProviderSeekTarget": {get: () => clampProviderSeekTarget}
+})),
+"nowPlaying": Object.freeze(Object.defineProperties(Object.create(null), {
+"getCurrentProvider": {get: () => getCurrentProvider},
+"getMetaContent": {get: () => getMetaContent},
+"getTextFromSelectors": {get: () => getTextFromSelectors},
+"cleanProviderTitle": {get: () => cleanProviderTitle},
+"getNetflixDomProviderTitle": {get: () => getNetflixDomProviderTitle},
+"getNetflixProviderTitle": {get: () => getNetflixProviderTitle},
+"getActiveYouTubeShortsRenderer": {get: () => getActiveYouTubeShortsRenderer},
+"getPrimaryVideo": {get: () => getPrimaryVideo},
+"getPlaybackSnapshot": {get: () => getPlaybackSnapshot},
+"isWatchContext": {get: () => isWatchContext},
+"getPrimeProviderTitle": {get: () => getPrimeProviderTitle},
+"getCrunchyrollProviderTitle": {get: () => getCrunchyrollProviderTitle},
+"getProviderTitle": {get: () => getProviderTitle},
+"getYouTubeRydLikeRatio": {get: () => getYouTubeRydLikeRatio},
+"getProviderArtwork": {get: () => getProviderArtwork},
+"getYouTubeVideoId": {get: () => getYouTubeVideoId}
+})),
+"providerApi": Object.freeze(Object.defineProperties(Object.create(null), {
+"initializeContinueWatchingCompletePercent": {get: () => initializeContinueWatchingCompletePercent},
+"providerApiOn": {get: () => providerApiOn},
+"registerProviderAdapter": {get: () => registerProviderAdapter},
+"providerApiNotifyExtensionChange": {get: () => providerApiNotifyExtensionChange},
+"makeCapability": {get: () => makeCapability},
+"getProviderMediaSnapshot": {get: () => getProviderMediaSnapshot},
+"getProviderAdapter": {get: () => getProviderAdapter},
+"startProviderFeatureOnce": {get: () => startProviderFeatureOnce},
+"getProviderResourceGovernorState": {get: () => getProviderResourceGovernorState},
+"onProviderResourceGovernorChange": {get: () => onProviderResourceGovernorChange},
+"shouldProviderResourceObserveDom": {get: () => shouldProviderResourceObserveDom},
+"shouldProviderResourceRunVisualWork": {get: () => shouldProviderResourceRunVisualWork},
+"createProviderResourceLoop": {get: () => createProviderResourceLoop},
+"startProviderResourceGovernor": {get: () => startProviderResourceGovernor},
+"getProviderApiSelfTest": {get: () => getProviderApiSelfTest},
+"publishProviderApiSelfTest": {get: () => publishProviderApiSelfTest},
+"updateContinueWatching": {get: () => updateContinueWatching},
+"cancelPendingProviderResume": {get: () => cancelPendingProviderResume},
+"startProviderApi": {get: () => startProviderApi},
+"isContinueWatchingComplete": {get: () => isContinueWatchingComplete},
+"rebuildProviderAdapterForRepair": {get: () => rebuildProviderAdapterForRepair},
+"shouldProviderResourceRunDvdAnarchy": {get: () => shouldProviderResourceRunDvdAnarchy}
+})),
+"windowed": Object.freeze(Object.defineProperties(Object.create(null), {
+"supportsWindowedPlayer": {get: () => supportsWindowedPlayer},
+"isWindowedPlayerWatchContext": {get: () => isWindowedPlayerWatchContext},
+"setWindowedPlayerRootMarker": {get: () => setWindowedPlayerRootMarker},
+"setYouTubeTopUiVisible": {get: () => setYouTubeTopUiVisible},
+"syncYouTubeExtrasMode": {get: () => syncYouTubeExtrasMode},
+"clearYouTubeTopUiTimer": {get: () => clearYouTubeTopUiTimer},
+"bindYouTubeTopUiPointer": {get: () => bindYouTubeTopUiPointer},
+"getYouTubeWatchContainer": {get: () => getYouTubeWatchContainer},
+"scheduleYouTubeWindowedLayoutRefresh": {get: () => scheduleYouTubeWindowedLayoutRefresh},
+"scheduleYouTubeTheaterMode": {get: () => scheduleYouTubeTheaterMode},
+"restoreYouTubeTheaterModeIfNeeded": {get: () => restoreYouTubeTheaterModeIfNeeded},
+"syncWindowedPlayerMode": {get: () => syncWindowedPlayerMode},
+"startWindowedPlayer": {get: () => startWindowedPlayer},
+"restoreWindowedPlayerSettings": {get: () => restoreWindowedPlayerSettings},
+"toggleWindowedPlayerSetting": {get: () => toggleWindowedPlayerSetting}
+})),
+"playback": Object.freeze(Object.defineProperties(Object.create(null), {
+"getSubtitleFontStack": {get: () => getSubtitleFontStack},
+"normalizeSubtitleScale": {get: () => normalizeSubtitleScale},
+"normalizeSubtitleColor": {get: () => normalizeSubtitleColor},
+"subtitleAnarchyEnabled": {get: () => subtitleAnarchyEnabled},
+"syncPlaybackUtilities": {get: () => syncPlaybackUtilities},
+"startPlaybackUtilities": {get: () => startPlaybackUtilities},
+"reloadPlaybackUtilitySettings": {get: () => reloadPlaybackUtilitySettings},
+"getPlaybackSubtitlePreferences": {get: () => getPlaybackSubtitlePreferences},
+"clearPlaybackSubtitlePresentation": {get: () => clearPlaybackSubtitlePresentation}
+})),
+"disney": Object.freeze(Object.defineProperties(Object.create(null), {
+
+})),
+"netflix": Object.freeze(Object.defineProperties(Object.create(null), {
+"runNetflixEnhancements": {get: () => runNetflixEnhancements},
+"startNetflixEnhancements": {get: () => startNetflixEnhancements},
+"netflixPlayerBridgeLastError": {get: () => netflixPlayerBridgeLastError},
+"probeNetflixPlayerBridge": {get: () => probeNetflixPlayerBridge},
+"reloadNetflixEnhancementSettings": {get: () => reloadNetflixEnhancementSettings},
+"suspendNetflixFeaturesForSafeMode": {get: () => suspendNetflixFeaturesForSafeMode},
+"restoreNetflixFeaturesAfterSafeMode": {get: () => restoreNetflixFeaturesAfterSafeMode}
+})),
+"crunchyroll": Object.freeze(Object.defineProperties(Object.create(null), {
+"startCrunchyrollEnhancements": {get: () => startCrunchyrollEnhancements},
+"reloadCrunchyrollEnhancementSettings": {get: () => reloadCrunchyrollEnhancementSettings},
+"suspendCrunchyrollFeaturesForSafeMode": {get: () => suspendCrunchyrollFeaturesForSafeMode}
+})),
+"prime": Object.freeze(Object.defineProperties(Object.create(null), {
+"syncPrimeEnhancementMarkers": {get: () => syncPrimeEnhancementMarkers},
+"syncPrimeAutoSkipObserver": {get: () => syncPrimeAutoSkipObserver},
+"startPrimeEnhancements": {get: () => startPrimeEnhancements},
+"reloadPrimeSettings": {get: () => reloadPrimeSettings},
+"suspendPrimeFeaturesForSafeMode": {get: () => suspendPrimeFeaturesForSafeMode},
+"syncPrimeSafeModeFeatures": {get: () => syncPrimeSafeModeFeatures}
+})),
+"youtube": Object.freeze(Object.defineProperties(Object.create(null), {
+"setYouTubeThemeMarker": {get: () => setYouTubeThemeMarker},
+"syncYouTubeCleanupMarkers": {get: () => syncYouTubeCleanupMarkers},
+"handleYouTubeUtilityNavigation": {get: () => handleYouTubeUtilityNavigation},
+"getYouTubeRuntimeDiagnosticState": {get: () => getYouTubeRuntimeDiagnosticState},
+"startYouTubeUtilities": {get: () => startYouTubeUtilities},
+"reloadYouTubeUtilitySettings": {get: () => reloadYouTubeUtilitySettings},
+"suspendYouTubeFeaturesForSafeMode": {get: () => suspendYouTubeFeaturesForSafeMode},
+"restoreYouTubeFeaturesAfterSafeMode": {get: () => restoreYouTubeFeaturesAfterSafeMode}
+})),
+"health": Object.freeze(Object.defineProperties(Object.create(null), {
+
+})),
+"tracking": Object.freeze(Object.defineProperties(Object.create(null), {
+"startNowPlayingTracking": {get: () => startNowPlayingTracking}
+})),
+"safeModeState": Object.freeze(Object.defineProperties(Object.create(null), {
+"getProviderSafeModeState": {get: () => getProviderSafeModeState},
+"getProviderSafeModeStorageKey": {get: () => getProviderSafeModeStorageKey},
+"isProviderSafeModeEnabled": {get: () => isProviderSafeModeEnabled},
+"commitProviderSafeMode": {get: () => commitProviderSafeMode},
+"isProviderSafeModeRevisionCurrent": {get: () => isProviderSafeModeRevisionCurrent}
+})),
+"safeMode": Object.freeze(Object.defineProperties(Object.create(null), {
+"initializeProviderSafeMode": {get: () => initializeProviderSafeMode}
+}))
+});
+
     /*
      * ============================================================
      * PROVIDERS
@@ -53,6 +203,20 @@
         }
     };
 
+
+    function readPlayerProviderLabel(provider) {
+        return Object.hasOwn(PROVIDERS, provider) ? PROVIDERS[provider].label : null;
+    }
+
+    function resolvePlayerProviderForHostname(hostname) {
+        const name = String(hostname || "").toLowerCase();
+        for (const [provider, config] of Object.entries(PROVIDERS)) {
+            if (config.hosts.some(host => name === host || name.endsWith(`.${host}`))) {
+                return provider;
+            }
+        }
+        return null;
+    }
 
     /*
      * ============================================================
@@ -124,7 +288,7 @@
             provider = null
         } = {}
     ) {
-        const resolvedProvider = provider || getCurrentProvider?.() || null;
+        const resolvedProvider = provider || resolvePlayerProviderForHostname(window.location.hostname) || null;
         if (!resolvedProvider) return;
 
         try {
@@ -517,6 +681,78 @@ function resolveProviderMediaLink(
     };
 }
 
+/* Shared progress bounds for provider writes and the Continue Watching view. */
+function normalizeContinueWatchingCompletePercent(value, fallback = 95) {
+    const numeric = Number(value);
+    if (!Number.isFinite(numeric)) return fallback;
+    return Math.max(1, Math.min(100, Math.round(numeric)));
+}
+
+function getContinueWatchingMinimumPercent(value, completePercent) {
+    const minimum = Number.isFinite(value) ? value : 5;
+    return Math.max(0, Math.min(completePercent - 1, minimum));
+}
+
+const CONTINUE_WATCHING_LIST_LIMIT = 50;
+const CONTINUE_WATCHING_PROVIDERS = new Set(["youtube", "netflix", "prime", "disney", "crunchyroll"]);
+
+function normalizeContinueWatchingEntry(item) {
+    const provider = String(item?.provider || "").trim();
+    const title = String(item?.title || "").trim();
+    const url = String(item?.url || "").trim();
+    const currentTime = Number(item?.currentTime);
+    const duration = Number(item?.duration);
+    const storedProgress = Number(item?.progressPercent);
+    const progressPercent = Number.isFinite(duration) && duration > 0 && Number.isFinite(currentTime)
+        ? Math.max(0, Math.min(100, currentTime / duration * 100))
+        : (Number.isFinite(storedProgress) ? Math.max(0, Math.min(100, storedProgress)) : null);
+
+    return {
+        id: String(item?.id || `${provider}:${url}`).trim(),
+        provider,
+        title,
+        image: String(item?.image || "").trim(),
+        url,
+        currentTime: Number.isFinite(currentTime) ? Math.max(0, currentTime) : 0,
+        duration: Number.isFinite(duration) && duration > 0 ? duration : null,
+        progressPercent,
+        updatedAt: Number(item?.updatedAt) || Date.now()
+    };
+}
+
+function isValidContinueWatchingEntry(item) {
+    return Boolean(
+        item &&
+        CONTINUE_WATCHING_PROVIDERS.has(String(item.provider || "")) &&
+        String(item.id || "").trim() &&
+        String(item.title || "").trim() &&
+        /^https?:\/\//i.test(String(item.url || "")) &&
+        Number(item.currentTime) >= 1 &&
+        Number(item.duration) > 0
+    );
+}
+
+function sanitizeContinueWatchingEntries(rawItems, threshold) {
+    const result = [];
+    const seen = new Set();
+
+    for (const raw of Array.isArray(rawItems) ? rawItems : []) {
+        const item = normalizeContinueWatchingEntry(raw);
+        if (!isValidContinueWatchingEntry(item) || Number(item.progressPercent) >= threshold || seen.has(item.id)) continue;
+        seen.add(item.id);
+        result.push(item);
+    }
+
+    return result
+        .sort((left, right) => right.updatedAt - left.updatedAt)
+        .slice(0, CONTINUE_WATCHING_LIST_LIMIT);
+}
+    function clampProviderSeekTarget(seconds, duration) {
+        if (!Number.isFinite(duration) || duration <= 0) return Math.max(0, seconds);
+
+        // Leave an end margin when a finite media duration is known.
+        return Math.max(0, Math.min(seconds, duration - 0.25));
+    }
     /*
      * ============================================================
      * NOW PLAYING TRACKER
@@ -527,39 +763,11 @@ function resolveProviderMediaLink(
      * from the already-open provider page itself.
      */
 
-    const NOW_PLAYING_KEY_PREFIX =
-        "streamShellNowPlaying_";
+
 
 
     function getCurrentProvider() {
-        const hostname =
-            String(
-                window.location.hostname ||
-                ""
-            ).toLowerCase();
-
-
-        for (
-            const [provider, config]
-            of Object.entries(
-                PROVIDERS
-            )
-        ) {
-            if (
-                config.hosts.some(
-                    host =>
-                        hostname === host ||
-                        hostname.endsWith(
-                            `.${host}`
-                        )
-                )
-            ) {
-                return provider;
-            }
-        }
-
-
-        return null;
+        return (0, ssPlayerPorts.bootstrap.resolvePlayerProviderForHostname)(window.location.hostname);
     }
 
 
@@ -783,6 +991,47 @@ function resolveProviderMediaLink(
 
 
         return title;
+    }
+
+
+
+    function getYouTubeVideoId() {
+        try {
+            const url =
+                new URL(
+                    location.href
+                );
+
+
+            if (
+                url.pathname ===
+                    "/watch"
+            ) {
+                return String(
+                    url.searchParams.get(
+                        "v"
+                    ) ||
+                    ""
+                );
+            }
+
+
+            if (
+                url.pathname.startsWith(
+                    "/shorts/"
+                )
+            ) {
+                return url.pathname
+                    .split("/")
+                    .filter(Boolean)[1] ||
+                    "";
+            }
+
+        } catch {
+        }
+
+
+        return "";
     }
 
 
@@ -2241,10 +2490,8 @@ function resolveProviderMediaLink(
      */
 
     const STREAM_SHELL_PROVIDER_API_VERSION = 1;
-    const CONTINUE_WATCHING_STORAGE_KEY = "streamShellContinueWatching";
     const CONTINUE_WATCHING_COMPLETE_PERCENT_STORAGE_KEY = "streamShellContinueWatchingCompletePercent";
     const CONTINUE_WATCHING_DEFAULT_COMPLETE_PERCENT = 95;
-    const CONTINUE_WATCHING_MAX_ITEMS = 50;
     let continueWatchingCompletePercent = CONTINUE_WATCHING_DEFAULT_COMPLETE_PERCENT;
     const PENDING_RESUME_KEY_PREFIX = "streamShellPendingResume_";
 
@@ -2259,17 +2506,12 @@ function resolveProviderMediaLink(
     let providerApiLastResumeFlightKey = "";
     let providerApiResumeGeneration = 0;
 
-    function normalizeContinueWatchingCompletePercent(
-        value,
-        fallback = CONTINUE_WATCHING_DEFAULT_COMPLETE_PERCENT
-    ) {
-        const numeric = Number(value);
-        if (!Number.isFinite(numeric)) return fallback;
-        return Math.max(1, Math.min(100, Math.round(numeric)));
+    function isContinueWatchingComplete(progressPercent) {
+        return progressPercent >= continueWatchingCompletePercent;
     }
 
     function setContinueWatchingCompletePercent(value) {
-        continueWatchingCompletePercent = normalizeContinueWatchingCompletePercent(
+        continueWatchingCompletePercent = (0, ssPlayerPorts.shared.normalizeContinueWatchingCompletePercent)(
             value,
             CONTINUE_WATCHING_DEFAULT_COMPLETE_PERCENT
         );
@@ -2311,7 +2553,7 @@ function resolveProviderMediaLink(
     }
 
     function registerProviderAdapter(provider, factory) {
-        if (!provider || !PROVIDERS[provider] || typeof factory !== "function") {
+        if (!provider || !(0, ssPlayerPorts.bootstrap.readPlayerProviderLabel)(provider) || typeof factory !== "function") {
             return false;
         }
 
@@ -2321,7 +2563,7 @@ function resolveProviderMediaLink(
     }
 
     function providerApiNotifyExtensionChange(name, detail = {}) {
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         if (!provider) return;
 
         providerApiEmit("extensionchange", {
@@ -2345,9 +2587,9 @@ function resolveProviderMediaLink(
 
 
     function getProviderCapabilities(provider, adapter = null) {
-        const video = getPrimaryVideo();
-        const playback = getPlaybackSnapshot();
-        const watchContext = Boolean(provider && isWatchContext(provider));
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
+        const playback = (0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)();
+        const watchContext = Boolean(provider && (0, ssPlayerPorts.nowPlaying.isWatchContext)(provider));
         const hasDuration = Number.isFinite(playback.duration) && playback.duration > 0;
 
         return {
@@ -2382,7 +2624,7 @@ function resolveProviderMediaLink(
     }
 
     async function getProviderMediaSnapshot(
-        provider = getCurrentProvider(),
+        provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)(),
         adapter = null
     ) {
         const resolvedAdapter = adapter || getProviderAdapter(provider);
@@ -2392,64 +2634,63 @@ function resolveProviderMediaLink(
         const title = await (
             typeof resolvedAdapter?.getTitle === "function"
                 ? resolvedAdapter.getTitle()
-                : getProviderTitle(provider)
+                : (0, ssPlayerPorts.nowPlaying.getProviderTitle)(provider)
         );
         if (!title) return null;
 
         const image = await (
             typeof resolvedAdapter?.getArtwork === "function"
                 ? resolvedAdapter.getArtwork()
-                : getProviderArtwork(provider)
+                : (0, ssPlayerPorts.nowPlaying.getProviderArtwork)(provider)
         );
         const playback = typeof resolvedAdapter?.getPlayback === "function"
             ? resolvedAdapter.getPlayback()
-            : getPlaybackSnapshot();
+            : (0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)();
 
         const resumeUrl = typeof resolvedAdapter?.getResumeUrl === "function"
             ? resolvedAdapter.getResumeUrl()
-            : normalizeProviderResumeUrl(provider, window.location.href);
+            : (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(provider, window.location.href);
 
         return {
             provider,
             title,
             image,
-            url: resumeUrl || normalizeProviderResumeUrl(provider, window.location.href),
-            identity: resolvedAdapter?.getIdentity?.() || getProviderMediaIdentity(provider, window.location.href),
+            url: resumeUrl || (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(provider, window.location.href),
+            identity: resolvedAdapter?.getIdentity?.() || (0, ssPlayerPorts.shared.getProviderMediaIdentity)(provider, window.location.href),
             likeRatio: null,
             ...playback
         };
     }
 
     async function providerApiPlay() {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video) return false;
         await video.play();
         return true;
     }
 
     function providerApiPause() {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video) return false;
         video.pause();
         return true;
     }
 
     function providerApiSeekTo(seconds) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const value = Number(seconds);
         if (!video || !Number.isFinite(value)) return false;
-        const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : null;
-        video.currentTime = Math.max(0, duration ? Math.min(value, Math.max(0, duration - .25)) : value);
+        video.currentTime = (0, ssPlayerPorts.shared.clampProviderSeekTarget)(value, video.duration);
         return true;
     }
 
     function providerApiSeekBy(seconds) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         return video ? providerApiSeekTo(video.currentTime + Number(seconds || 0)) : false;
     }
 
     function providerApiSetVolume(value) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const numeric = Number(value);
         if (!video || !Number.isFinite(numeric)) return false;
         video.volume = Math.max(0, Math.min(1, numeric));
@@ -2457,14 +2698,14 @@ function resolveProviderMediaLink(
     }
 
     function providerApiToggleMute() {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video) return false;
         video.muted = !video.muted;
         return video.muted;
     }
 
     function providerApiSetPlaybackRate(value) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const numeric = Number(value);
         if (!video || !Number.isFinite(numeric) || numeric <= 0) return false;
 
@@ -2478,27 +2719,27 @@ function resolveProviderMediaLink(
         return true;
     }
 
-    function createBaseProviderAdapter(provider) {
+    function createBaseProviderAdapter(provider, label) {
         const adapter = {
             id: provider,
-            label: PROVIDERS[provider].label,
+            label,
             apiVersion: STREAM_SHELL_PROVIDER_API_VERSION,
             adapterKind: "generic",
             getUrl: () => window.location.href,
-            getResumeUrl: () => normalizeProviderResumeUrl(provider, window.location.href),
-            getIdentity: () => getProviderMediaIdentity(provider, window.location.href),
+            getResumeUrl: () => (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(provider, window.location.href),
+            getIdentity: () => (0, ssPlayerPorts.shared.getProviderMediaIdentity)(provider, window.location.href),
             linkResolverStrategy: "identity + canonical fallback",
             resolveMediaUrl: (identity, fallbackUrl = "") =>
-                resolveProviderMediaLink(
+                (0, ssPlayerPorts.shared.resolveProviderMediaLink)(
                     provider,
                     identity,
                     fallbackUrl,
                     window.location.origin
                 ),
-            isWatchContext: () => isWatchContext(provider),
-            getTitle: () => getProviderTitle(provider),
-            getArtwork: () => getProviderArtwork(provider),
-            getPlayback: () => getPlaybackSnapshot(),
+            isWatchContext: () => (0, ssPlayerPorts.nowPlaying.isWatchContext)(provider),
+            getTitle: () => (0, ssPlayerPorts.nowPlaying.getProviderTitle)(provider),
+            getArtwork: () => (0, ssPlayerPorts.nowPlaying.getProviderArtwork)(provider),
+            getPlayback: () => (0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)(),
             getMediaSnapshot: () => getProviderMediaSnapshot(provider),
             play: providerApiPlay,
             pause: providerApiPause,
@@ -2515,14 +2756,21 @@ function resolveProviderMediaLink(
         return adapter;
     }
 
-    function getProviderAdapter(provider = getCurrentProvider()) {
-        if (!provider || !PROVIDERS[provider]) return null;
+    function rebuildProviderAdapterForRepair(provider) {
+        providerAdapterInstances.delete(provider);
+        const adapter = getProviderAdapter(provider);
+        return adapter?.adapterKind === provider ? adapter : null;
+    }
+
+    function getProviderAdapter(provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)()) {
+        const label = (0, ssPlayerPorts.bootstrap.readPlayerProviderLabel)(provider);
+        if (!label) return null;
 
         if (providerAdapterInstances.has(provider)) {
             return providerAdapterInstances.get(provider);
         }
 
-        const baseAdapter = createBaseProviderAdapter(provider);
+        const baseAdapter = createBaseProviderAdapter(provider, label);
         const factory = providerAdapterFactories.get(provider);
         let adapter = baseAdapter;
 
@@ -2535,7 +2783,7 @@ function resolveProviderMediaLink(
         }
 
         adapter.id = provider;
-        adapter.label = adapter.label || PROVIDERS[provider].label;
+        adapter.label = adapter.label || label;
         adapter.apiVersion = STREAM_SHELL_PROVIDER_API_VERSION;
         adapter.adapterKind = String(adapter.adapterKind || "generic");
         // Rebind the inherited generic getter to the *resolved* adapter.
@@ -2548,10 +2796,17 @@ function resolveProviderMediaLink(
             adapter.getCapabilities = () => getProviderCapabilities(provider, adapter);
         }
         adapter.extensions = adapter.extensions || {};
+        for (const extension of Object.values(adapter.extensions)) {
+            if (Array.isArray(extension?.storageKeys)) Object.freeze(extension.storageKeys);
+            Object.freeze(extension);
+        }
+        Object.freeze(adapter.extensions);
+        if (adapter.resumeConfirmation) Object.freeze(adapter.resumeConfirmation);
+        Object.freeze(adapter);
 
         providerAdapterInstances.set(provider, adapter);
 
-        recordProviderFlightEvent("initialized", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("initialized", {
             category: "adapter",
             provider,
             detail: {
@@ -2578,14 +2833,14 @@ function resolveProviderMediaLink(
     let providerSafeModeProvider = null;
     let providerSafeModeEnabled = false;
     let providerSafeModeInitialized = false;
-    let providerSafeModeStorageBound = false;
     let providerSafeModeChangedAt = null;
+    let providerSafeModeRevision = 0;
 
     function getProviderSafeModeStorageKey(provider) {
         return `${PROVIDER_SAFE_MODE_KEY_PREFIX}${provider}`;
     }
 
-    function isProviderSafeModeEnabled(provider = getCurrentProvider()) {
+    function isProviderSafeModeEnabled(provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)()) {
         return Boolean(
             provider &&
             providerSafeModeInitialized &&
@@ -2594,9 +2849,9 @@ function resolveProviderMediaLink(
         );
     }
 
-    function getProviderSafeModeState(provider = getCurrentProvider()) {
+    function getProviderSafeModeState(provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)()) {
         return {
-            supported: Boolean(provider && PROVIDERS[provider]),
+            supported: Boolean(provider && (0, ssPlayerPorts.bootstrap.readPlayerProviderLabel)(provider)),
             provider: provider || null,
             enabled: isProviderSafeModeEnabled(provider),
             initialized: providerSafeModeInitialized,
@@ -2616,143 +2871,7 @@ function resolveProviderMediaLink(
         }
     }
 
-    function clearGenericSubtitleSafeModeState() {
-        const root = document.documentElement;
-        if (!root) return;
-
-        root.removeAttribute("data-stream-shell-subtitle-override");
-        root.removeAttribute("data-stream-shell-subtitle-font-override");
-        root.removeAttribute("data-stream-shell-subtitle-provider");
-        root.style.removeProperty("--stream-shell-subtitle-scale");
-        root.style.removeProperty("--stream-shell-subtitle-color");
-        root.style.removeProperty("--stream-shell-subtitle-font");
-    }
-
-    function clearPrimeSafeModeState() {
-        const root = document.documentElement;
-        if (!root) return;
-
-        for (const attribute of [
-            "data-stream-shell-prime-ui-fix",
-            "data-stream-shell-prime-hide-xray",
-            "data-stream-shell-prime-hide-overlay",
-            "data-stream-shell-prime-subtitles"
-        ]) {
-            root.removeAttribute(attribute);
-        }
-
-        root.style.removeProperty("--stream-shell-prime-subtitle-scale");
-        root.style.removeProperty("--stream-shell-prime-subtitle-color");
-        root.style.removeProperty("--stream-shell-prime-subtitle-font");
-    }
-
-    function clearYouTubeSafeModeState() {
-        const root = document.documentElement;
-        if (!root) return;
-
-        root.removeAttribute("data-stream-shell-youtube-theme");
-        root.removeAttribute("data-stream-shell-youtube-extras");
-        root.removeAttribute("data-stream-shell-youtube-top-ui");
-
-        if (typeof YOUTUBE_CLEANUP_SETTINGS === "object") {
-            for (const attribute of Object.values(YOUTUBE_CLEANUP_SETTINGS)) {
-                root.removeAttribute(attribute);
-            }
-        }
-
-        try { clearYouTubeTopUiTimer(); } catch {}
-        try { restoreYouTubeTheaterModeIfNeeded(); } catch {}
-        try { clearYouTubeTextCleanupTargets(); } catch {}
-        try { restoreYouTubeUploadDate(); } catch {}
-        try { clearYouTubeShortsLikeIcons(); } catch {}
-
-        const video = getPrimaryVideo();
-        if (video) {
-            try {
-                video.loop = location.pathname.startsWith("/shorts/");
-            } catch {
-            }
-        }
-    }
-
-    function clearProviderInvasiveState(provider) {
-        try { syncWindowedPlayerMode(provider, false); } catch {}
-        clearGenericSubtitleSafeModeState();
-        try { syncPlaybackUtilities(provider); } catch {}
-
-        if (provider === "youtube") {
-            clearYouTubeSafeModeState();
-            try { disconnectYouTubeRuntimeObservers(); } catch {}
-            try { clearYouTubeUtilityDomTimer(); } catch {}
-            try { cancelYouTubeUtilitySettlePasses(); } catch {}
-            return;
-        }
-
-        if (provider === "netflix") {
-            document.documentElement?.removeAttribute(
-                "data-stream-shell-netflix-wallpaper"
-            );
-            try { syncNetflixEnhancementObserver(); } catch {}
-            return;
-        }
-
-        if (provider === "prime") {
-            clearPrimeSafeModeState();
-            try { syncPrimeEnhancementMarkers(); } catch {}
-            try { syncPrimeAutoSkipObserver(); } catch {}
-            return;
-        }
-
-        if (provider === "crunchyroll") {
-            const root = document.documentElement;
-            root?.removeAttribute(
-                "data-stream-shell-crunchyroll-blur-thumbnails"
-            );
-        }
-    }
-
-    async function restoreProviderInvasiveState(provider) {
-        try {
-            if (WINDOWED_PLAYER_PROVIDERS.has(provider)) {
-                const storageKey = getWindowedPlayerStorageKey(provider);
-                const stored = await chrome.storage.local.get(storageKey);
-                syncWindowedPlayerMode(provider, stored[storageKey] === true);
-            }
-        } catch {
-        }
-
-        try { syncPlaybackUtilities(provider); } catch {}
-
-        if (provider === "youtube") {
-            try { setYouTubeThemeMarker(); } catch {}
-            try { syncYouTubeCleanupMarkers(); } catch {}
-            try { syncYouTubeRuntimeObservers(); } catch {}
-            try { handleYouTubeUtilityNavigation(); } catch {}
-        } else if (provider === "netflix") {
-            try { syncNetflixEnhancementObserver(); } catch {}
-            try { runNetflixEnhancements(); } catch {}
-        } else if (provider === "prime") {
-            try { syncPrimeEnhancementMarkers(); } catch {}
-            try { syncPrimeAutoSkipObserver(); } catch {}
-        } else if (provider === "crunchyroll") {
-            try {
-                const adapter = getProviderAdapter("crunchyroll");
-                adapter?.extensions?.enhancements?.syncSettings?.();
-                await adapter?.extensions?.skipEvents?.load?.(true);
-            } catch {
-            }
-        } else if (provider === "disney") {
-            try {
-                getProviderAdapter("disney")
-                    ?.extensions
-                    ?.subtitleStyling
-                    ?.sync?.(playbackUtilitySettings);
-            } catch {
-            }
-        }
-    }
-
-    async function applyProviderSafeModeState(provider, enabled, reason = "runtime") {
+    function commitProviderSafeMode(provider, enabled) {
         const next = enabled === true;
         const wasInitialized = providerSafeModeInitialized;
         const changed = providerSafeModeProvider !== provider ||
@@ -2762,25 +2881,98 @@ function resolveProviderMediaLink(
         providerSafeModeProvider = provider;
         providerSafeModeEnabled = next;
         providerSafeModeInitialized = true;
-        if (changed) providerSafeModeChangedAt = Date.now();
+        if (changed) {
+            providerSafeModeChangedAt = Date.now();
+            providerSafeModeRevision++;
+        }
+        const revision = providerSafeModeRevision;
 
         setProviderSafeModeMarker(provider, next);
+        return { next, changed, wasInitialized, revision };
+    }
+
+    function isProviderSafeModeRevisionCurrent(revision) {
+        return revision === providerSafeModeRevision;
+    }
+
+    let providerSafeModeStorageBound = false;
+
+    function clearProviderInvasiveState(provider) {
+        try { (0, ssPlayerPorts.windowed.syncWindowedPlayerMode)(provider, false); } catch {}
+        (0, ssPlayerPorts.playback.clearPlaybackSubtitlePresentation)();
+        try { (0, ssPlayerPorts.playback.syncPlaybackUtilities)(provider); } catch {}
+
+        switch (provider) {
+            case "youtube":
+                (0, ssPlayerPorts.youtube.suspendYouTubeFeaturesForSafeMode)();
+                break;
+            case "netflix":
+                (0, ssPlayerPorts.netflix.suspendNetflixFeaturesForSafeMode)();
+                break;
+            case "prime":
+                (0, ssPlayerPorts.prime.suspendPrimeFeaturesForSafeMode)();
+                break;
+            case "crunchyroll":
+                (0, ssPlayerPorts.crunchyroll.suspendCrunchyrollFeaturesForSafeMode)();
+                break;
+        }
+    }
+
+    async function restoreProviderInvasiveState(provider, revision) {
+        try {
+            await (0, ssPlayerPorts.windowed.restoreWindowedPlayerSettings)(provider);
+        } catch {
+        }
+
+        // A newer Safe Mode transition owns provider restoration now.
+        if (!(0, ssPlayerPorts.safeModeState.isProviderSafeModeRevisionCurrent)(revision)) return;
+
+        try { (0, ssPlayerPorts.playback.syncPlaybackUtilities)(provider); } catch {}
+
+        if (provider === "youtube") {
+            (0, ssPlayerPorts.youtube.restoreYouTubeFeaturesAfterSafeMode)();
+        } else if (provider === "netflix") {
+            (0, ssPlayerPorts.netflix.restoreNetflixFeaturesAfterSafeMode)();
+        } else if (provider === "prime") {
+            (0, ssPlayerPorts.prime.syncPrimeSafeModeFeatures)();
+        } else if (provider === "crunchyroll") {
+            try {
+                const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)("crunchyroll");
+                adapter?.extensions?.enhancements?.syncSettings?.();
+                await adapter?.extensions?.skipEvents?.load?.(true);
+            } catch {
+            }
+        } else if (provider === "disney") {
+            try {
+                (0, ssPlayerPorts.providerApi.getProviderAdapter)("disney")
+                    ?.extensions
+                    ?.subtitleStyling
+                    ?.sync?.();
+            } catch {
+            }
+        }
+    }
+
+    async function applyProviderSafeModeState(provider, enabled, reason = "runtime") {
+        const { next, changed, wasInitialized, revision } =
+            (0, ssPlayerPorts.safeModeState.commitProviderSafeMode)(provider, enabled);
+
 
         if (next) {
             clearProviderInvasiveState(provider);
         } else if (changed && wasInitialized) {
-            await restoreProviderInvasiveState(provider);
+            await restoreProviderInvasiveState(provider, revision);
         }
 
-        if (changed && (wasInitialized || next)) {
-            recordProviderFlightEvent(next ? "enabled" : "disabled", {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeRevisionCurrent)(revision) && changed && (wasInitialized || next)) {
+            (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)(next ? "enabled" : "disabled", {
                 category: "safe-mode",
                 provider,
                 detail: { reason }
             });
 
             try {
-                providerApiNotifyExtensionChange("safeMode", {
+                (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("safeMode", {
                     enabled: next,
                     reason
                 });
@@ -2788,14 +2980,14 @@ function resolveProviderMediaLink(
             }
         }
 
-        return getProviderSafeModeState(provider);
+        return (0, ssPlayerPorts.safeModeState.getProviderSafeModeState)(provider);
     }
 
     async function initializeProviderSafeMode() {
-        const provider = getCurrentProvider();
-        if (!provider) return getProviderSafeModeState(null);
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
+        if (!provider) return (0, ssPlayerPorts.safeModeState.getProviderSafeModeState)(null);
 
-        const storageKey = getProviderSafeModeStorageKey(provider);
+        const storageKey = (0, ssPlayerPorts.safeModeState.getProviderSafeModeStorageKey)(provider);
         let enabled = false;
 
         try {
@@ -2824,7 +3016,7 @@ function resolveProviderMediaLink(
             });
         }
 
-        return getProviderSafeModeState(provider);
+        return (0, ssPlayerPorts.safeModeState.getProviderSafeModeState)(provider);
     }
     /*
      * ============================================================
@@ -2955,11 +3147,11 @@ function resolveProviderMediaLink(
     function computeProviderResourceGovernorState(
         reason = "state"
     ) {
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         const adapter = provider
             ? getProviderAdapter(provider)
             : null;
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const watchContext = adapter?.isWatchContext?.() === true;
         const playing = Boolean(
             video &&
@@ -3064,7 +3256,7 @@ function resolveProviderMediaLink(
             flightSignature !== providerResourceGovernorLastFlightSignature
         ) {
             providerResourceGovernorLastFlightSignature = flightSignature;
-            recordProviderFlightEvent("state-changed", {
+            (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("state-changed", {
                 category: "resource-governor",
                 provider: next.provider,
                 detail: {
@@ -3123,6 +3315,12 @@ function resolveProviderMediaLink(
          * drop broad DOM observers entirely until state changes again.
          */
         return state.domObserversAllowed === true;
+    }
+
+    function shouldProviderResourceRunDvdAnarchy(provider) {
+        const state = providerResourceGovernorState ||
+            computeProviderResourceGovernorState("dvd-anarchy");
+        return state.visible === true && state.leftMode === provider && state.minimized !== true;
     }
 
     function shouldProviderResourceRunVisualWork() {
@@ -3294,7 +3492,7 @@ function resolveProviderMediaLink(
 
     function startProviderResourceGovernor() {
         if (providerResourceGovernorStarted) return;
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         if (!provider) return;
 
         providerResourceGovernorStarted = true;
@@ -3381,7 +3579,7 @@ function resolveProviderMediaLink(
         return flattened;
     }
 
-    function getProviderApiSelfTest(provider = getCurrentProvider()) {
+    function getProviderApiSelfTest(provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)()) {
         const adapter = getProviderAdapter(provider);
         const capabilities = adapter?.getCapabilities?.() || { common: {}, extensions: {} };
         const common = capabilities.common || {};
@@ -3436,7 +3634,7 @@ function resolveProviderMediaLink(
             adapterKind: adapter?.adapterKind || null,
             managed,
             watchContext: adapter?.isWatchContext?.() === true,
-            videoPresent: Boolean(getPrimaryVideo()),
+            videoPresent: Boolean((0, ssPlayerPorts.nowPlaying.getPrimaryVideo)()),
             failures,
             capabilities: flattenCapabilities(capabilities),
             extensionState: adapter?.getExtensionState?.() || null,
@@ -3445,7 +3643,7 @@ function resolveProviderMediaLink(
     }
 
     async function publishProviderApiSelfTest(reason = "runtime") {
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         if (!provider) return;
         try {
             await chrome.runtime.sendMessage({
@@ -3466,69 +3664,23 @@ function resolveProviderMediaLink(
         }, delayMs);
     }
     /* Continue Watching persistence and provider resume orchestration. */
-    function normalizeContinueWatchingItem(item) {
-        const provider = String(item?.provider || "");
-        const url = String(item?.url || "");
-        const currentTime = Number(item?.currentTime);
-        const duration = Number(item?.duration);
-        const progressPercent = duration > 0 && Number.isFinite(currentTime)
-            ? Math.max(0, Math.min(100, currentTime / duration * 100))
-            : Number(item?.progressPercent);
-        return {
-            id: String(item?.id || getProviderMediaIdentity(provider, url)),
-            provider,
-            title: String(item?.title || "").trim(),
-            image: String(item?.image || "").trim(),
-            url,
-            currentTime: Number.isFinite(currentTime) ? Math.max(0, currentTime) : 0,
-            duration: Number.isFinite(duration) && duration > 0 ? duration : null,
-            progressPercent: Number.isFinite(progressPercent) ? Math.max(0, Math.min(100, progressPercent)) : null,
-            updatedAt: Number(item?.updatedAt) || Date.now()
-        };
-    }
-
     async function updateContinueWatching(media) {
         if (!media?.provider || !media?.title || !media?.url) return;
         const currentTime = Number(media.currentTime);
         const duration = Number(media.duration);
         if (!Number.isFinite(currentTime) || currentTime < 1 || !Number.isFinite(duration) || duration <= 0) return;
 
-        const id = media.identity || getProviderMediaIdentity(media.provider, media.url);
-        const progressPercent = Math.max(0, Math.min(100, currentTime / duration * 100));
-        const stored = await chrome.storage.local.get([CONTINUE_WATCHING_STORAGE_KEY, "streamShellContinueWatchingPolicy"]);
-        const policy = stored.streamShellContinueWatchingPolicy || {};
-        if (Array.isArray(policy.disabledProviders) && policy.disabledProviders.includes(media.provider)) return;
-        const minPercent = Number.isFinite(policy.minPercent) ? Math.max(0, Math.min(continueWatchingCompletePercent - 1, policy.minPercent)) : Math.min(5, continueWatchingCompletePercent - 1);
-        if (progressPercent < minPercent) return;
-        const items = Array.isArray(stored[CONTINUE_WATCHING_STORAGE_KEY])
-            ? stored[CONTINUE_WATCHING_STORAGE_KEY].map(normalizeContinueWatchingItem)
-            : [];
-        const remaining = items.filter(item => {
-            if (item.id === id) return false;
-            return getProviderMediaIdentity(item.provider, item.url) !== id;
+        const response = await chrome.runtime.sendMessage({
+            type: "continue-watching-write",
+            action: "progress",
+            payload: { provider: media.provider, title: media.title, image: media.image, url: media.url,
+                currentTime, duration, id: media.identity }
         });
-
-        if (progressPercent < continueWatchingCompletePercent) {
-            remaining.unshift(normalizeContinueWatchingItem({
-                id,
-                provider: media.provider,
-                title: media.title,
-                image: media.image,
-                url: media.url,
-                currentTime,
-                duration,
-                progressPercent,
-                updatedAt: Date.now()
-            }));
-        }
-
-        await chrome.storage.local.set({
-            [CONTINUE_WATCHING_STORAGE_KEY]: remaining.slice(0, CONTINUE_WATCHING_MAX_ITEMS)
-        });
+        if (!response?.ok) throw new Error(response?.error || "Unable to save playback progress.");
     }
 
     async function cancelPendingProviderResume(
-        provider = getCurrentProvider(),
+        provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)(),
         reason = "manual-repair"
     ) {
         if (!provider) return false;
@@ -3544,7 +3696,7 @@ function resolveProviderMediaLink(
             return false;
         }
 
-        recordProviderFlightEvent("cleared", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("cleared", {
             category: "resume",
             provider,
             detail: { reason }
@@ -3554,7 +3706,7 @@ function resolveProviderMediaLink(
         return true;
     }
 
-    async function tryApplyPendingResume(provider = getCurrentProvider()) {
+    async function tryApplyPendingResume(provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)()) {
         if (!provider || providerApiResumeRunning) return false;
         providerApiResumeRunning = true;
         const key = `${PENDING_RESUME_KEY_PREFIX}${provider}`;
@@ -3570,7 +3722,7 @@ function resolveProviderMediaLink(
             const resumeFlightKey = `${provider}:${requestedAt}:${Number(pending.currentTime) || 0}`;
             if (resumeFlightKey !== providerApiLastResumeFlightKey) {
                 providerApiLastResumeFlightKey = resumeFlightKey;
-                recordProviderFlightEvent("bootstrap", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("bootstrap", {
                     category: "resume",
                     provider,
                     detail: {
@@ -3581,7 +3733,7 @@ function resolveProviderMediaLink(
             }
 
             if (requestedAt && Date.now() - requestedAt > 10 * 60 * 1000) {
-                recordProviderFlightEvent("failed", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("failed", {
                     category: "resume",
                     level: "warn",
                     provider,
@@ -3593,12 +3745,12 @@ function resolveProviderMediaLink(
 
             const adapter = getProviderAdapter(provider);
             const currentIdentity = adapter?.getIdentity?.() ||
-                getProviderMediaIdentity(provider, window.location.href);
+                (0, ssPlayerPorts.shared.getProviderMediaIdentity)(provider, window.location.href);
             if (pending.identity && pending.identity !== currentIdentity) return false;
 
             const target = Number(pending.currentTime);
             if (!Number.isFinite(target) || target < 1) {
-                recordProviderFlightEvent("failed", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("failed", {
                     category: "resume",
                     level: "warn",
                     provider,
@@ -3627,7 +3779,7 @@ function resolveProviderMediaLink(
 
             while (Date.now() < deadline) {
                 if (resumeGeneration !== providerApiResumeGeneration) {
-                    recordProviderFlightEvent("cancelled", {
+                    (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("cancelled", {
                         category: "resume",
                         provider,
                         detail: { reason: "repair-cancelled" }
@@ -3647,7 +3799,7 @@ function resolveProviderMediaLink(
                 } catch {
                 }
 
-                const video = getPrimaryVideo();
+                const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
                 const mediaReady = video && video.readyState >= 1 && (
                     typeof adapter?.isResumeMediaReady !== "function" ||
                     adapter.isResumeMediaReady(video) === true
@@ -3662,7 +3814,7 @@ function resolveProviderMediaLink(
                         : target;
 
                     try {
-                        recordProviderFlightEvent("seek-attempt", {
+                        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("seek-attempt", {
                             category: "resume",
                             provider,
                             detail: {
@@ -3680,12 +3832,12 @@ function resolveProviderMediaLink(
                             let stable = true;
 
                             for (let check = 0; check < confirmationChecks; check += 1) {
-                                await delay(confirmationDelayMs);
+                                await (0, ssPlayerPorts.bootstrap.delay)(confirmationDelayMs);
                                 if (resumeGeneration !== providerApiResumeGeneration) {
                                     return false;
                                 }
 
-                                const playback = adapter?.getPlayback?.() || getPlaybackSnapshot();
+                                const playback = adapter?.getPlayback?.() || (0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)();
                                 const observed = Number(playback?.currentTime);
 
                                 if (
@@ -3704,7 +3856,7 @@ function resolveProviderMediaLink(
                                     currentTime: safeTarget,
                                     strategy: adapter?.resumeStrategy || "pending-seek"
                                 });
-                                recordProviderFlightEvent("confirmed", {
+                                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("confirmed", {
                                     category: "resume",
                                     provider,
                                     detail: {
@@ -3720,10 +3872,10 @@ function resolveProviderMediaLink(
                     }
                 }
 
-                await delay(250);
+                await (0, ssPlayerPorts.bootstrap.delay)(250);
             }
 
-            recordProviderFlightEvent("failed", {
+            (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("failed", {
                 category: "resume",
                 level: "error",
                 provider,
@@ -3731,7 +3883,7 @@ function resolveProviderMediaLink(
             });
             return false;
         } catch (error) {
-            recordProviderFlightEvent("failed", {
+            (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("failed", {
                 category: "resume",
                 level: "error",
                 provider,
@@ -3748,7 +3900,7 @@ function resolveProviderMediaLink(
     /* Provider API runtime event wiring and lazy resume/self-test startup. */
     function startProviderApi() {
         if (providerApiStarted) return;
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         if (!provider) return;
 
         providerApiStarted = true;
@@ -3758,10 +3910,10 @@ function resolveProviderMediaLink(
         const syncFlightState = reason => {
             const adapter = getProviderAdapter(provider);
             const watchContext = adapter?.isWatchContext?.() === true;
-            const videoPresent = Boolean(getPrimaryVideo());
+            const videoPresent = Boolean((0, ssPlayerPorts.nowPlaying.getPrimaryVideo)());
 
             if (lastFlightWatchContext !== watchContext) {
-                recordProviderFlightEvent(
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)(
                     watchContext ? "entered" : "left",
                     {
                         category: "watch-context",
@@ -3773,7 +3925,7 @@ function resolveProviderMediaLink(
             }
 
             if (lastFlightVideoPresent !== videoPresent) {
-                recordProviderFlightEvent(
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)(
                     videoPresent ? "appeared" : "disappeared",
                     {
                         category: "video",
@@ -3789,7 +3941,7 @@ function resolveProviderMediaLink(
             providerApiEmit("statechange", { provider, reason });
 
             if (/(navigate|navigation|popstate|pageshow)/i.test(String(reason || ""))) {
-                recordProviderFlightEvent("navigation", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("navigation", {
                     category: "spa",
                     provider,
                     detail: { reason }
@@ -3823,7 +3975,7 @@ function resolveProviderMediaLink(
         window.addEventListener("pageshow", () => emitState("pageshow"));
 
         const adapter = getProviderAdapter(provider);
-        recordProviderFlightEvent("started", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("started", {
             category: "provider-api",
             provider,
             detail: { adapterKind: adapter?.adapterKind || "missing" }
@@ -3856,7 +4008,7 @@ function resolveProviderMediaLink(
                 .then(result => {
                     if (
                         !result?.url ||
-                        !isProviderOwnedMediaUrl(provider, result.url)
+                        !(0, ssPlayerPorts.shared.isProviderOwnedMediaUrl)(provider, result.url)
                     ) {
                         sendResponse({
                             ok: false,
@@ -3865,7 +4017,7 @@ function resolveProviderMediaLink(
                         return;
                     }
 
-                    recordProviderFlightEvent("resolved", {
+                    (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("resolved", {
                         category: "stale-link",
                         provider,
                         detail: {
@@ -3878,8 +4030,8 @@ function resolveProviderMediaLink(
                         ok: true,
                         result: {
                             provider,
-                            identity: result.identity || getProviderMediaIdentity(provider, result.url),
-                            url: normalizeProviderResumeUrl(provider, result.url),
+                            identity: result.identity || (0, ssPlayerPorts.shared.getProviderMediaIdentity)(provider, result.url),
+                            url: (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(provider, result.url),
                             strategy: result.strategy || adapter?.linkResolverStrategy || "adapter",
                             reconstructed: result.reconstructed === true
                         }
@@ -3935,11 +4087,14 @@ function resolveProviderMediaLink(
         scheduleProviderApiSelfTest("startup", 1200);
         setTimeout(() => tryApplyPendingResume(provider), 150);
     }
+    const NOW_PLAYING_KEY_PREFIX =
+        "streamShellNowPlaying_";
+
     async function extractNowPlaying(
         provider
     ) {
         const adapter =
-            getProviderAdapter(
+            (0, ssPlayerPorts.providerApi.getProviderAdapter)(
                 provider
             );
 
@@ -3957,10 +4112,10 @@ function resolveProviderMediaLink(
 
 
     function startNowPlayingTracking() {
-        if (!getCurrentProvider() || !getProviderAdapter(getCurrentProvider())) return;
-        return startProviderFeatureOnce(`now-playing-tracking:${getCurrentProvider()}`, () => {
+        if (!(0, ssPlayerPorts.nowPlaying.getCurrentProvider)() || !(0, ssPlayerPorts.providerApi.getProviderAdapter)((0, ssPlayerPorts.nowPlaying.getCurrentProvider)())) return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`now-playing-tracking:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, () => {
         const provider =
-            getCurrentProvider();
+            (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
 
 
         if (
@@ -3971,7 +4126,7 @@ function resolveProviderMediaLink(
 
 
         const providerAdapter =
-            getProviderAdapter(
+            (0, ssPlayerPorts.providerApi.getProviderAdapter)(
                 provider
             );
 
@@ -4068,7 +4223,7 @@ function resolveProviderMediaLink(
                 lastStableWatchIdentity ===
                     watchIdentity &&
                 Boolean(
-                    getPrimaryVideo()
+                    (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)()
                 );
 
 
@@ -4078,7 +4233,7 @@ function resolveProviderMediaLink(
                         ...lastStableMedia,
                         url:
                             window.location.href,
-                        ...getPlaybackSnapshot()
+                        ...(0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)()
                     }
                     : eligible
                         ? await extractNowPlaying(
@@ -4131,11 +4286,11 @@ function resolveProviderMediaLink(
                  * state/progress needs to be refreshed.
                  */
                 const playback =
-                    getPlaybackSnapshot();
+                    (0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)();
 
 
                 if (
-                    getPrimaryVideo()
+                    (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)()
                 ) {
                     media = {
                         ...lastStableMedia,
@@ -4209,7 +4364,7 @@ function resolveProviderMediaLink(
 
                 const continueIdentity =
                     media.identity ||
-                    getProviderMediaIdentity(
+                    (0, ssPlayerPorts.shared.getProviderMediaIdentity)(
                         provider,
                         media.url
                     );
@@ -4222,8 +4377,7 @@ function resolveProviderMediaLink(
 
 
                 const completionChanged =
-                    progressPercent >=
-                        continueWatchingCompletePercent &&
+                    (0, ssPlayerPorts.providerApi.isContinueWatchingComplete)(progressPercent) &&
                     continueIdentity !==
                         lastContinueIdentity;
 
@@ -4241,7 +4395,7 @@ function resolveProviderMediaLink(
                         continueIdentity;
 
 
-                    updateContinueWatching(
+                    (0, ssPlayerPorts.providerApi.updateContinueWatching)(
                         media
                     ).catch(
                         () => {}
@@ -4330,7 +4484,7 @@ function resolveProviderMediaLink(
         publish();
 
 
-        createProviderResourceLoop(
+        (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
             `now-playing-${provider}`,
             publish,
             1500,
@@ -4349,7 +4503,7 @@ function resolveProviderMediaLink(
             };
 
 
-        providerApiOn(
+        (0, ssPlayerPorts.providerApi.providerApiOn)(
             "continuethresholdchange",
             () => {
                 forcePublish(true);
@@ -4357,7 +4511,7 @@ function resolveProviderMediaLink(
         );
 
 
-        providerApiOn(
+        (0, ssPlayerPorts.providerApi.providerApiOn)(
             "statechange",
             event => {
                 const reason =
@@ -4390,15 +4544,16 @@ function resolveProviderMediaLink(
         "streamShellWindowedPlayer_";
 
 
-    const YOUTUBE_EXTRAS_STORAGE_KEY =
-        "streamShellYoutubeExtrasEnabled";
-
-
     const WINDOWED_PLAYER_PROVIDERS =
         new Set([
             "youtube",
             "crunchyroll"
         ]);
+
+
+    function supportsWindowedPlayer(provider) {
+        return WINDOWED_PLAYER_PROVIDERS.has(provider);
+    }
 
 
     let youtubeTheaterForcedByStreamShell =
@@ -4407,10 +4562,6 @@ function resolveProviderMediaLink(
 
     let youtubeTopUiHideTimer =
         null;
-
-
-    let youtubeExtrasEnabled =
-        true;
 
 
     let youtubeTopUiPointerBound =
@@ -4566,7 +4717,7 @@ function resolveProviderMediaLink(
         enabled
     ) {
         const active =
-            !isProviderSafeModeEnabled("youtube") &&
+            !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube") &&
             Boolean(
                 enabled
             ) &&
@@ -4942,7 +5093,7 @@ function resolveProviderMediaLink(
          * monkey-patching History or observing Crunchyroll's entire DOM.
          */
         crunchyrollWindowedNavigationTimer =
-            createProviderResourceLoop(
+            (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
                 "crunchyroll-windowed-navigation",
                 () => {
                     const nextPath =
@@ -4977,10 +5128,10 @@ function resolveProviderMediaLink(
         enabled
     ) {
         const effectiveEnabled = Boolean(enabled) &&
-            !isProviderSafeModeEnabled(provider);
+            !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider);
 
         const adapter =
-            getProviderAdapter(
+            (0, ssPlayerPorts.providerApi.getProviderAdapter)(
                 provider
             );
 
@@ -5051,6 +5202,10 @@ function resolveProviderMediaLink(
         Roboto: "Roboto, Arial, sans-serif"
     };
 
+    function getSubtitleFontStack(font) {
+        return SUBTITLE_FONT_STACKS[font];
+    }
+
     const PLAYBACK_UTILITY_GLOBAL_KEYS = new Set([
         "streamShellPlaybackAnarchy",
         "streamShellSubtitleAnarchy",
@@ -5095,6 +5250,28 @@ function resolveProviderMediaLink(
         ...playbackUtilityDefaults
     };
 
+    function clearPlaybackSubtitlePresentation() {
+        const root = document.documentElement;
+        if (!root) return;
+
+        root.removeAttribute("data-stream-shell-subtitle-override");
+        root.removeAttribute("data-stream-shell-subtitle-font-override");
+        root.removeAttribute("data-stream-shell-subtitle-provider");
+        root.style.removeProperty("--stream-shell-subtitle-scale");
+        root.style.removeProperty("--stream-shell-subtitle-color");
+        root.style.removeProperty("--stream-shell-subtitle-font");
+    }
+
+    function getPlaybackSubtitlePreferences(provider) {
+        return {
+            overrideEnabled: playbackUtilitySettings[`streamShellSubtitleOverride_${provider}`] === true,
+            anarchyEnabled: playbackUtilitySettings.streamShellSubtitleAnarchy === true,
+            scale: playbackUtilitySettings[`streamShellSubtitleScale_${provider}`],
+            color: playbackUtilitySettings[`streamShellSubtitleColor_${provider}`],
+            font: playbackUtilitySettings[`streamShellSubtitleFont_${provider}`]
+        };
+    }
+
     function playbackUtilityKeysForProvider(provider) {
         const keys = Object.keys(playbackUtilityDefaults).filter(
             key => PLAYBACK_UTILITY_GLOBAL_KEYS.has(key) ||
@@ -5103,7 +5280,7 @@ function resolveProviderMediaLink(
 
         if (provider === "youtube" || provider === "crunchyroll") {
             keys.push(
-                displayScopedStorageKey(
+                (0, ssPlayerPorts.bootstrap.displayScopedStorageKey)(
                     `streamShellDoubleClickWindowed_${provider}`
                 )
             );
@@ -5112,9 +5289,24 @@ function resolveProviderMediaLink(
         return keys;
     }
 
+    async function reloadPlaybackUtilitySettings(provider) {
+        const keys = playbackUtilityKeysForProvider(provider);
+        if (!keys.length) return;
+
+        try {
+            const stored = await chrome.storage.local.get(keys);
+            for (const key of keys) {
+                playbackUtilitySettings[key] = stored[key] === undefined
+                    ? playbackUtilityDefaults[key]
+                    : stored[key];
+            }
+        } catch {
+        }
+    }
+
     function windowedDoubleClickEnabled(provider) {
         const baseKey = `streamShellDoubleClickWindowed_${provider}`;
-        const scopedKey = displayScopedStorageKey(baseKey);
+        const scopedKey = (0, ssPlayerPorts.bootstrap.displayScopedStorageKey)(baseKey);
 
         if (Object.prototype.hasOwnProperty.call(playbackUtilitySettings, scopedKey)) {
             return playbackUtilitySettings[scopedKey] === true;
@@ -5202,13 +5394,13 @@ function resolveProviderMediaLink(
     }
 
     function playbackAnarchyEnabled(provider) {
-        return !isProviderSafeModeEnabled(provider) &&
+        return !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider) &&
             playbackUtilitySettings.streamShellPlaybackAnarchy === true;
     }
 
     function subtitleAnarchyEnabled(provider) {
-        return !isProviderSafeModeEnabled(provider) &&
-            shouldProviderResourceRunVisualWork() &&
+        return !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider) &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceRunVisualWork)() &&
             SUBTITLE_OVERRIDE_PROVIDERS.has(provider) &&
             playbackUtilitySettings.streamShellSubtitleAnarchy === true;
     }
@@ -5233,7 +5425,7 @@ function resolveProviderMediaLink(
             return;
         }
 
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video) {
             playbackAnarchyState = null;
             return;
@@ -5258,7 +5450,7 @@ function resolveProviderMediaLink(
         if (provider === "netflix") {
             try {
                 Promise.resolve(
-                    getProviderAdapter(provider)?.setPlaybackRate?.(clampedRate)
+                    (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider)?.setPlaybackRate?.(clampedRate)
                 ).catch(() => {});
             } catch {
             }
@@ -5282,7 +5474,7 @@ function resolveProviderMediaLink(
 
     function ensurePlaybackAnarchyTimer(provider) {
         const configured = playbackAnarchyEnabled(provider);
-        const resourceState = getProviderResourceGovernorState();
+        const resourceState = (0, ssPlayerPorts.providerApi.getProviderResourceGovernorState)();
         const enabled = configured && resourceState.playing === true;
 
         if (enabled && !playbackAnarchyTimer) {
@@ -5402,27 +5594,14 @@ function resolveProviderMediaLink(
     }
 
     function dvdAnarchyEnabled(provider) {
-        return !isProviderSafeModeEnabled(provider) &&
+        return !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider) &&
             playbackUtilitySettings.streamShellDvdAnarchy === true;
     }
 
     function dvdAnarchyShouldRun(provider) {
         if (!dvdAnarchyEnabled(provider)) return false;
 
-        /*
-         * This runs from requestAnimationFrame, so use the governor's live
-         * core state directly instead of building the Diagnostics workload
-         * snapshot on every frame. Governor changes still call
-         * syncPlaybackUtilities immediately.
-         */
-        const state = providerResourceGovernorState ||
-            computeProviderResourceGovernorState("dvd-anarchy");
-
-        return Boolean(
-            state.visible === true &&
-            state.leftMode === provider &&
-            state.minimized !== true
-        );
+        return (0, ssPlayerPorts.providerApi.shouldProviderResourceRunDvdAnarchy)(provider);
     }
 
     function destroyDvdAnarchy() {
@@ -5669,8 +5848,8 @@ function resolveProviderMediaLink(
 
     function visualAnarchyReady(provider) {
         if (playbackUtilitySettings.streamShellVisualAnarchy !== true ||
-            isProviderSafeModeEnabled(provider) || document.hidden) return false;
-        const state = getProviderResourceGovernorState();
+            (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider) || document.hidden) return false;
+        const state = (0, ssPlayerPorts.providerApi.getProviderResourceGovernorState)();
         return state?.visible === true && state?.leftMode === provider &&
             state?.minimized !== true && state?.playing === true;
     }
@@ -5742,7 +5921,7 @@ function resolveProviderMediaLink(
 
     function executeVisualAnarchy(provider) {
         if (!visualAnarchyReady(provider)) { stopVisualAnarchy(); return; }
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video || video.paused || !video.isConnected) {
             visualAnarchyTimer = setTimeout(() => { visualAnarchyTimer = null; syncVisualAnarchy(provider); }, 5000);
             return;
@@ -5835,7 +6014,7 @@ function resolveProviderMediaLink(
 
     function syncVisualAnarchy(provider) {
         if (!visualAnarchyReady(provider)) { stopVisualAnarchy(); return; }
-        if (visualAnarchyActive && (visualAnarchyActive.video !== getPrimaryVideo() ||
+        if (visualAnarchyActive && (visualAnarchyActive.video !== (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)() ||
             !visualAnarchyActive.video.isConnected)) stopVisualAnarchy();
         if (visualAnarchyProvider !== null && visualAnarchyProvider !== provider)
             stopVisualAnarchy();
@@ -5851,19 +6030,19 @@ function resolveProviderMediaLink(
             return;
         }
 
-        if (isProviderSafeModeEnabled(provider)) {
-            clearGenericSubtitleSafeModeState();
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider)) {
+            clearPlaybackSubtitlePresentation();
             ensureSubtitleAnarchyTimers(provider);
             return;
         }
 
-        const adapterSync = getProviderAdapter(provider)
+        const adapterSync = (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider)
             ?.extensions
             ?.subtitleStyling
             ?.sync;
 
         if (typeof adapterSync === "function") {
-            adapterSync(playbackUtilitySettings);
+            adapterSync();
             return;
         }
 
@@ -5872,10 +6051,9 @@ function resolveProviderMediaLink(
             return;
         }
 
+        const preferences = getPlaybackSubtitlePreferences(provider);
         const anarchy = subtitleAnarchyEnabled(provider);
-        const enabled = anarchy || playbackUtilitySettings[
-            `streamShellSubtitleOverride_${provider}`
-        ] === true;
+        const enabled = anarchy || preferences.overrideEnabled;
 
         root.toggleAttribute(
             "data-stream-shell-subtitle-override",
@@ -5892,9 +6070,7 @@ function resolveProviderMediaLink(
                 "--stream-shell-subtitle-scale",
                 String(
                     normalizeSubtitleScale(
-                        playbackUtilitySettings[
-                            `streamShellSubtitleScale_${provider}`
-                        ]
+                        preferences.scale
                     )
                 )
             );
@@ -5902,20 +6078,16 @@ function resolveProviderMediaLink(
             root.style.setProperty(
                 "--stream-shell-subtitle-color",
                 normalizeSubtitleColor(
-                    playbackUtilitySettings[
-                        `streamShellSubtitleColor_${provider}`
-                    ]
+                    preferences.color
                 )
             );
         }
 
         const font = String(
-            playbackUtilitySettings[
-                `streamShellSubtitleFont_${provider}`
-            ] || "default"
+            preferences.font || "default"
         );
 
-        const stack = SUBTITLE_FONT_STACKS[font];
+        const stack = getSubtitleFontStack(font);
 
         root.toggleAttribute(
             "data-stream-shell-subtitle-font-override",
@@ -5939,13 +6111,13 @@ function resolveProviderMediaLink(
 
         if (
             playbackAnarchyEnabled(provider) &&
-            getProviderResourceGovernorState().playing === true
+            (0, ssPlayerPorts.providerApi.getProviderResourceGovernorState)().playing === true
         ) {
             return;
         }
 
-        const adapter = getProviderAdapter(provider);
-        const video = getPrimaryVideo();
+        const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider);
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!adapter || !video) {
             return;
         }
@@ -5995,7 +6167,7 @@ function resolveProviderMediaLink(
             return false;
         }
 
-        const adapterTargetCheck = getProviderAdapter(provider)
+        const adapterTargetCheck = (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider)
             ?.extensions
             ?.windowedPlayer
             ?.matchesTarget;
@@ -6017,10 +6189,10 @@ function resolveProviderMediaLink(
 
     async function handleWindowedDoubleClick(provider, event) {
         if (
-            isProviderSafeModeEnabled(provider) ||
-            !WINDOWED_PLAYER_PROVIDERS.has(provider) ||
+            (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider) ||
+            !(0, ssPlayerPorts.windowed.supportsWindowedPlayer)(provider) ||
             !windowedDoubleClickEnabled(provider) ||
-            !isWindowedPlayerWatchContext(provider) ||
+            !(0, ssPlayerPorts.windowed.isWindowedPlayerWatchContext)(provider) ||
             !doubleClickTargetsPlayer(provider, event.target)
         ) {
             return;
@@ -6029,25 +6201,7 @@ function resolveProviderMediaLink(
         event.preventDefault();
         event.stopImmediatePropagation();
 
-        const storageKey = getWindowedPlayerStorageKey(provider);
-        const scopedStorageKey = displayScopedStorageKey(storageKey);
-
-        try {
-            const stored = await chrome.storage.local.get([
-                storageKey,
-                scopedStorageKey
-            ]);
-            const current = readDisplayScopedSetting(
-                stored,
-                storageKey,
-                false
-            ) === true;
-
-            await chrome.storage.local.set({
-                [scopedStorageKey]: !current
-            });
-        } catch {
-        }
+        await (0, ssPlayerPorts.windowed.toggleWindowedPlayerSetting)(provider);
     }
 
     function handleSleepTimerEnded(event) {
@@ -6056,7 +6210,7 @@ function resolveProviderMediaLink(
         const media = event.target;
         if (!(media instanceof HTMLMediaElement)) return;
 
-        const primary = getPrimaryVideo();
+        const primary = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (primary && media !== primary) return;
 
         sleepTimerEndArmed = false;
@@ -6069,7 +6223,7 @@ function resolveProviderMediaLink(
 
     chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         if (message?.type === "stream-shell-playback-pause") {
-            const adapter = getProviderAdapter();
+            const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)();
 
             Promise.resolve()
                 .then(() => adapter?.pause?.())
@@ -6095,7 +6249,7 @@ function resolveProviderMediaLink(
         }
 
         if (message?.type === "stream-shell-sleep-pause") {
-            const adapter = getProviderAdapter();
+            const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)();
             if (adapter) {
                 try { adapter.pause(); } catch {}
             }
@@ -6103,9 +6257,9 @@ function resolveProviderMediaLink(
     });
 
     async function startPlaybackUtilities() {
-        if (!PLAYBACK_UTILITY_PROVIDERS.includes(getCurrentProvider())) return;
-        return startProviderFeatureOnce(`playback-utilities:${getCurrentProvider()}`, async () => {
-        const provider = getCurrentProvider();
+        if (!PLAYBACK_UTILITY_PROVIDERS.includes((0, ssPlayerPorts.nowPlaying.getCurrentProvider)())) return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`playback-utilities:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, async () => {
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
 
         if (!provider || !PLAYBACK_UTILITY_PROVIDERS.includes(provider)) {
             return;
@@ -6132,7 +6286,7 @@ function resolveProviderMediaLink(
 
                 let relevant = false;
 
-                const scopedDoubleClickKey = displayScopedStorageKey(
+                const scopedDoubleClickKey = (0, ssPlayerPorts.bootstrap.displayScopedStorageKey)(
                     `streamShellDoubleClickWindowed_${provider}`
                 );
 
@@ -6166,7 +6320,7 @@ function resolveProviderMediaLink(
             }
         );
 
-        if (WINDOWED_PLAYER_PROVIDERS.has(provider)) {
+        if ((0, ssPlayerPorts.windowed.supportsWindowedPlayer)(provider)) {
             document.addEventListener(
                 "dblclick",
                 event => {
@@ -6201,14 +6355,14 @@ function resolveProviderMediaLink(
             true
         );
 
-        playbackUtilityTimer = createProviderResourceLoop(
+        playbackUtilityTimer = (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
             `playback-utilities-${provider}`,
             () => syncPlaybackUtilities(provider),
             1200,
             "poll"
         );
 
-        onProviderResourceGovernorChange(() => {
+        (0, ssPlayerPorts.providerApi.onProviderResourceGovernorChange)(() => {
             syncPlaybackUtilities(provider);
         });
         });
@@ -6242,13 +6396,13 @@ function resolveProviderMediaLink(
         return (
             path.includes("/video/") ||
             path.includes("/play/")
-        ) && Boolean(getPrimaryVideo());
+        ) && Boolean((0, ssPlayerPorts.nowPlaying.getPrimaryVideo)());
     }
 
     function getDisneyAdapterTitle() {
-        return cleanProviderTitle(
-            getTextFromSelectors(DISNEY_ADAPTER_TITLE_SELECTORS) ||
-            getMetaContent('meta[property="og:title"]') ||
+        return (0, ssPlayerPorts.nowPlaying.cleanProviderTitle)(
+            (0, ssPlayerPorts.nowPlaying.getTextFromSelectors)(DISNEY_ADAPTER_TITLE_SELECTORS) ||
+            (0, ssPlayerPorts.nowPlaying.getMetaContent)('meta[property="og:title"]') ||
             document.title,
             "disney"
         );
@@ -6267,15 +6421,13 @@ function resolveProviderMediaLink(
         return true;
     }
 
-    function syncDisneyAdapterSubtitleStyling(
-        settings = playbackUtilitySettings
-    ) {
+    function syncDisneyAdapterSubtitleStyling() {
         const root = document.documentElement;
         if (!root) return false;
 
-        if (isProviderSafeModeEnabled("disney")) {
-            clearGenericSubtitleSafeModeState();
-            providerApiNotifyExtensionChange("disneySubtitleStyling", {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("disney")) {
+            (0, ssPlayerPorts.playback.clearPlaybackSubtitlePresentation)();
+            (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("disneySubtitleStyling", {
                 enabled: false,
                 anarchy: false,
                 safeMode: true
@@ -6283,10 +6435,9 @@ function resolveProviderMediaLink(
             return true;
         }
 
-        const anarchy = subtitleAnarchyEnabled("disney");
-        const enabled = anarchy || settings[
-            "streamShellSubtitleOverride_disney"
-        ] === true;
+        const anarchy = (0, ssPlayerPorts.playback.subtitleAnarchyEnabled)("disney");
+        const preferences = (0, ssPlayerPorts.playback.getPlaybackSubtitlePreferences)("disney");
+        const enabled = anarchy || preferences.overrideEnabled;
 
         setDisneyAdapterBooleanMarker(
             "data-stream-shell-subtitle-override",
@@ -6300,22 +6451,22 @@ function resolveProviderMediaLink(
         if (!anarchy) {
             root.style.setProperty(
                 "--stream-shell-subtitle-scale",
-                String(normalizeSubtitleScale(
-                    settings["streamShellSubtitleScale_disney"]
+                String((0, ssPlayerPorts.playback.normalizeSubtitleScale)(
+                    preferences.scale
                 ))
             );
             root.style.setProperty(
                 "--stream-shell-subtitle-color",
-                normalizeSubtitleColor(
-                    settings["streamShellSubtitleColor_disney"]
+                (0, ssPlayerPorts.playback.normalizeSubtitleColor)(
+                    preferences.color
                 )
             );
         }
 
         const font = String(
-            settings["streamShellSubtitleFont_disney"] || "default"
+            preferences.font || "default"
         );
-        const stack = SUBTITLE_FONT_STACKS[font];
+        const stack = (0, ssPlayerPorts.playback.getSubtitleFontStack)(font);
 
         setDisneyAdapterBooleanMarker(
             "data-stream-shell-subtitle-font-override",
@@ -6333,7 +6484,7 @@ function resolveProviderMediaLink(
             );
         }
 
-        providerApiNotifyExtensionChange("disneySubtitleStyling", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("disneySubtitleStyling", {
             enabled,
             anarchy
         });
@@ -6344,7 +6495,7 @@ function resolveProviderMediaLink(
     function getDisneyAdapterExtensionState() {
         const root = document.documentElement;
         const title = getDisneyAdapterTitle();
-        const safeMode = isProviderSafeModeEnabled("disney");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("disney");
         const subtitleNodes = document.querySelectorAll(
             DISNEY_ADAPTER_SUBTITLE_SELECTORS.join(",")
         ).length;
@@ -6358,6 +6509,8 @@ function resolveProviderMediaLink(
             "data-stream-shell-subtitle-font-override"
         ) || null;
 
+        const preferences = (0, ssPlayerPorts.playback.getPlaybackSubtitlePreferences)("disney");
+
         return {
             safeMode,
             metadata: {
@@ -6365,36 +6518,22 @@ function resolveProviderMediaLink(
                 source: title ? "player-or-page-dom" : "waiting"
             },
             subtitles: {
-                enabled: !safeMode && playbackUtilitySettings[
-                    "streamShellSubtitleOverride_disney"
-                ] === true,
-                configuredEnabled: playbackUtilitySettings[
-                    "streamShellSubtitleOverride_disney"
-                ] === true,
-                anarchy: !safeMode && playbackUtilitySettings[
-                    "streamShellSubtitleAnarchy"
-                ] === true,
-                configuredAnarchy: playbackUtilitySettings[
-                    "streamShellSubtitleAnarchy"
-                ] === true,
+                enabled: !safeMode && preferences.overrideEnabled,
+                configuredEnabled: preferences.overrideEnabled,
+                anarchy: !safeMode && preferences.anarchyEnabled,
+                configuredAnarchy: preferences.anarchyEnabled,
                 suppressed: safeMode,
                 marker: marker === "true",
                 providerMarker,
                 fontMarker: fontMarker === "true",
                 configuredScale: String(
-                    playbackUtilitySettings[
-                        "streamShellSubtitleScale_disney"
-                    ] ?? "1"
+                    preferences.scale ?? "1"
                 ),
                 configuredColor: String(
-                    playbackUtilitySettings[
-                        "streamShellSubtitleColor_disney"
-                    ] || "#ffffff"
+                    preferences.color || "#ffffff"
                 ),
                 configuredFont: String(
-                    playbackUtilitySettings[
-                        "streamShellSubtitleFont_disney"
-                    ] || "default"
+                    preferences.font || "default"
                 ),
                 appliedScale: root?.style?.getPropertyValue(
                     "--stream-shell-subtitle-scale"
@@ -6415,12 +6554,12 @@ function resolveProviderMediaLink(
             state.subtitles.anarchy;
 
         return {
-            titleMetadata: makeCapability(
+            titleMetadata: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.metadata.titleAvailable,
                 state.metadata.titleAvailable ? "ready" : "waiting"
             ),
-            subtitleStyling: makeCapability(
+            subtitleStyling: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.rootReady,
                 state.subtitles.anarchy
@@ -6432,7 +6571,7 @@ function resolveProviderMediaLink(
                     ? `${state.subtitles.cueNodes} cue node(s)`
                     : "cue DOM not currently visible"
             ),
-            playerRoute: makeCapability(
+            playerRoute: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext,
                 watchContext ? "active" : "inactive"
@@ -6448,7 +6587,7 @@ function resolveProviderMediaLink(
 
         let lastUrl = String(location.href || "");
 
-        disneyAdapterNavigationTimer = createProviderResourceLoop(
+        disneyAdapterNavigationTimer = (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
             "disney-navigation",
             () => {
                 const nextUrl = String(location.href || "");
@@ -6505,7 +6644,7 @@ function resolveProviderMediaLink(
         return adapter;
     }
 
-    registerProviderAdapter(
+    (0, ssPlayerPorts.providerApi.registerProviderAdapter)(
         "disney",
         createDisneyProviderAdapter
     );
@@ -6534,7 +6673,7 @@ function resolveProviderMediaLink(
     let netflixEnhancementScheduleTimer = null;
 
     function runNetflixEnhancements() {
-        const automation = getProviderAdapter("netflix")
+        const automation = (0, ssPlayerPorts.providerApi.getProviderAdapter)("netflix")
             ?.extensions
             ?.automation;
 
@@ -6578,8 +6717,8 @@ function resolveProviderMediaLink(
 
         const shouldObserve =
             automationEnabled &&
-            !isProviderSafeModeEnabled("netflix") &&
-            shouldProviderResourceObserveDom();
+            !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("netflix") &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)();
 
         if (!netflixEnhancementObserver) {
             netflixEnhancementObserver = new MutationObserver(
@@ -6607,22 +6746,30 @@ function resolveProviderMediaLink(
         return netflixEnhancementObserverActive;
     }
 
+    function suspendNetflixFeaturesForSafeMode() {
+        document.documentElement?.removeAttribute("data-stream-shell-netflix-wallpaper");
+        try { syncNetflixEnhancementObserver(); } catch {}
+    }
+
+    function restoreNetflixFeaturesAfterSafeMode() {
+        try { syncNetflixEnhancementObserver(); } catch {}
+        try { runNetflixEnhancements(); } catch {}
+    }
+
+    async function reloadNetflixEnhancementSettings() {
+        const stored = await chrome.storage.local.get(Object.keys(NETFLIX_ENHANCEMENT_DEFAULTS));
+        netflixEnhancementSettings = { ...NETFLIX_ENHANCEMENT_DEFAULTS, ...stored };
+    }
+
     async function startNetflixEnhancements() {
-        if (getCurrentProvider() !== "netflix") return;
-        return startProviderFeatureOnce(`netflix-enhancements:${getCurrentProvider()}`, async () => {
-        if (getCurrentProvider() !== "netflix") {
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "netflix") return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`netflix-enhancements:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, async () => {
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "netflix") {
             return;
         }
 
         try {
-            const stored = await chrome.storage.local.get(
-                Object.keys(NETFLIX_ENHANCEMENT_DEFAULTS)
-            );
-
-            netflixEnhancementSettings = {
-                ...NETFLIX_ENHANCEMENT_DEFAULTS,
-                ...stored
-            };
+            await reloadNetflixEnhancementSettings();
         } catch {
         }
 
@@ -6651,21 +6798,21 @@ function resolveProviderMediaLink(
                 if (relevant) {
                     syncNetflixEnhancementObserver();
                     scheduleNetflixEnhancementRun();
-                    providerApiNotifyExtensionChange("netflixAutomationSettings");
+                    (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("netflixAutomationSettings");
                 }
             }
         );
 
         syncNetflixEnhancementObserver();
 
-        netflixEnhancementTimer = createProviderResourceLoop(
+        netflixEnhancementTimer = (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
             "netflix-enhancements",
             runNetflixEnhancements,
             750,
             "dom"
         );
 
-        onProviderResourceGovernorChange((next, previous) => {
+        (0, ssPlayerPorts.providerApi.onProviderResourceGovernorChange)((next, previous) => {
             // A focus-only or playback-rate state update does not change
             // whether Netflix's DOM observer may run. Avoid rechecking the
             // same full-document DOM on every Opera/window focus event.
@@ -6766,7 +6913,7 @@ function resolveProviderMediaLink(
             netflixPlayerBridgeReady = true;
             netflixPlayerBridgeLastError = null;
             if (!wasReady) {
-                recordProviderFlightEvent("ready", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("ready", {
                     category: "netflix-bridge",
                     provider: "netflix"
                 });
@@ -6783,7 +6930,7 @@ function resolveProviderMediaLink(
         netflixPlayerBridgeReady = true;
         netflixPlayerBridgeLastAckAt = Date.now();
         netflixPlayerBridgeLastError = data.ok === true ? null : String(data.error || "bridge-command-failed");
-        recordProviderFlightEvent(
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)(
             data.ok === true ? "result" : "error",
             {
                 category: "netflix-bridge",
@@ -6808,7 +6955,7 @@ function resolveProviderMediaLink(
         const id = `ss-nf-${Date.now().toString(36)}-${(++netflixPlayerBridgeSequence).toString(36)}`;
         const timeout = Math.max(250, Number(timeoutMs) || 900);
 
-        recordProviderFlightEvent("command", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("command", {
             category: "netflix-bridge",
             provider: "netflix",
             detail: { action: String(action || "") }
@@ -6818,7 +6965,7 @@ function resolveProviderMediaLink(
             const timer = setTimeout(() => {
                 netflixPlayerBridgePending.delete(id);
                 netflixPlayerBridgeLastError = "bridge-timeout";
-                recordProviderFlightEvent("error", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("error", {
                     category: "netflix-bridge",
                     level: "error",
                     provider: "netflix",
@@ -6863,18 +7010,11 @@ function resolveProviderMediaLink(
     }
 
     async function netflixAdapterBridgeSeekTo(seconds) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const value = Number(seconds);
         if (!Number.isFinite(value)) return false;
 
-        const duration = Number.isFinite(video?.duration) && video.duration > 0
-            ? video.duration
-            : null;
-        const safeTarget = Math.max(
-            0,
-            duration ? Math.min(value, Math.max(0, duration - .25)) : value
-        );
-
+        const safeTarget = (0, ssPlayerPorts.shared.clampProviderSeekTarget)(value, video?.duration);
         const response = await sendNetflixPlayerBridgeCommand(
             "seek",
             { milliseconds: Math.round(safeTarget * 1000) },
@@ -6884,7 +7024,7 @@ function resolveProviderMediaLink(
     }
 
     async function netflixAdapterBridgeSeekBy(seconds) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const delta = Number(seconds);
         if (!video || !Number.isFinite(delta)) return false;
         return netflixAdapterBridgeSeekTo(Number(video.currentTime || 0) + delta);
@@ -7016,7 +7156,7 @@ function resolveProviderMediaLink(
     }
 
     function triggerNetflixAdapterAction(actionName) {
-        if (isProviderSafeModeEnabled("netflix")) return false;
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("netflix")) return false;
 
         const element = findNetflixAdapterAction(actionName, true);
         if (!element) return false;
@@ -7024,7 +7164,7 @@ function resolveProviderMediaLink(
         try {
             element.click();
             if (actionName === "skipRecap" || actionName === "skipIntro") {
-                recordProviderFlightEvent("executed", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("executed", {
                     category: "skip",
                     provider: "netflix",
                     detail: { kind: actionName === "skipRecap" ? "recap" : "intro" }
@@ -7056,7 +7196,7 @@ function resolveProviderMediaLink(
     function runNetflixAdapterAutomation(settings = netflixEnhancementSettings) {
         syncNetflixAdapterNavigation();
 
-        if (isProviderSafeModeEnabled("netflix")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("netflix")) {
             return false;
         }
 
@@ -7087,7 +7227,7 @@ function resolveProviderMediaLink(
 
     function getNetflixAdapterActionState(actionName, enabled) {
         const watchContext = /^\/watch\//i.test(String(location.pathname || ""));
-        const safeMode = isProviderSafeModeEnabled("netflix");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("netflix");
         const buttonPresent = watchContext && Boolean(
             findNetflixAdapterAction(actionName, true)
         );
@@ -7107,9 +7247,9 @@ function resolveProviderMediaLink(
             root?.hasAttribute("data-stream-shell-netflix-wallpaper")
         );
         const titleAvailable = Boolean(
-            getNetflixDomProviderTitle()
+            (0, ssPlayerPorts.nowPlaying.getNetflixDomProviderTitle)()
         );
-        const safeMode = isProviderSafeModeEnabled("netflix");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("netflix");
 
         return {
             safeMode,
@@ -7149,7 +7289,7 @@ function resolveProviderMediaLink(
     function getNetflixAdapterExtensionCapabilities({ watchContext }) {
         const state = getNetflixAdapterExtensionState();
 
-        const automationCapability = automationState => makeCapability(
+        const automationCapability = automationState => (0, ssPlayerPorts.providerApi.makeCapability)(
             true,
             watchContext,
             automationState.enabled
@@ -7158,13 +7298,13 @@ function resolveProviderMediaLink(
         );
 
         return {
-            playerBridge: makeCapability(
+            playerBridge: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.playerBridge.ready,
                 state.playerBridge.ready ? "ready" : "waiting",
                 state.playerBridge.lastError || state.playerBridge.commandPath
             ),
-            titleMetadata: makeCapability(
+            titleMetadata: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.metadata.titleAvailable,
                 state.metadata.titleAvailable ? "ready" : "waiting"
@@ -7173,7 +7313,7 @@ function resolveProviderMediaLink(
             skipRecap: automationCapability(state.skipRecap),
             skipIntro: automationCapability(state.skipIntro),
             nextEpisode: automationCapability(state.nextEpisode),
-            wallpaper: makeCapability(
+            wallpaper: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 Boolean(document.documentElement),
                 state.wallpaper.state
@@ -7184,7 +7324,7 @@ function resolveProviderMediaLink(
     function createNetflixProviderAdapter(baseAdapter) {
         const extensions = {
             metadata: {
-                getTitle: getNetflixProviderTitle,
+                getTitle: ssPlayerPorts.nowPlaying.getNetflixProviderTitle,
                 getState: () => getNetflixAdapterExtensionState().metadata
             },
             automation: {
@@ -7223,7 +7363,7 @@ function resolveProviderMediaLink(
                 toleranceSeconds: 5
             },
             extensions,
-            getTitle: getNetflixProviderTitle,
+            getTitle: ssPlayerPorts.nowPlaying.getNetflixProviderTitle,
             getExtensionState: getNetflixAdapterExtensionState,
             play: netflixAdapterBridgePlay,
             pause: netflixAdapterBridgePause,
@@ -7245,7 +7385,7 @@ function resolveProviderMediaLink(
         return adapter;
     }
 
-    registerProviderAdapter(
+    (0, ssPlayerPorts.providerApi.registerProviderAdapter)(
         "netflix",
         createNetflixProviderAdapter
     );
@@ -7269,26 +7409,24 @@ function resolveProviderMediaLink(
         ...CRUNCHYROLL_ENHANCEMENT_DEFAULTS
     };
 
+    async function reloadCrunchyrollEnhancementSettings() {
+        const stored = await chrome.storage.local.get(Object.keys(CRUNCHYROLL_ENHANCEMENT_DEFAULTS));
+        crunchyrollEnhancementSettings = { ...CRUNCHYROLL_ENHANCEMENT_DEFAULTS, ...stored };
+    }
+
     async function startCrunchyrollEnhancements() {
-        if (getCurrentProvider() !== "crunchyroll") return;
-        return startProviderFeatureOnce(`crunchyroll-enhancements:${getCurrentProvider()}`, async () => {
-        if (getCurrentProvider() !== "crunchyroll") {
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "crunchyroll") return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`crunchyroll-enhancements:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, async () => {
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "crunchyroll") {
             return;
         }
 
         try {
-            const stored = await chrome.storage.local.get(
-                Object.keys(CRUNCHYROLL_ENHANCEMENT_DEFAULTS)
-            );
-
-            crunchyrollEnhancementSettings = {
-                ...CRUNCHYROLL_ENHANCEMENT_DEFAULTS,
-                ...stored
-            };
+            await reloadCrunchyrollEnhancementSettings();
         } catch {
         }
 
-        const adapter = getProviderAdapter("crunchyroll");
+        const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)("crunchyroll");
         adapter?.extensions?.enhancements?.start?.();
 
         chrome.storage.onChanged.addListener(
@@ -7358,7 +7496,7 @@ function resolveProviderMediaLink(
         if (crunchyrollAdapterNavigationTimer) return;
 
         crunchyrollAdapterLastUrl = String(location.href || "");
-        crunchyrollAdapterNavigationTimer = createProviderResourceLoop(
+        crunchyrollAdapterNavigationTimer = (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
             "crunchyroll-navigation",
             () => {
                 const nextUrl = String(location.href || "");
@@ -7391,10 +7529,14 @@ function resolveProviderMediaLink(
         return true;
     }
 
+    function suspendCrunchyrollFeaturesForSafeMode() {
+        document.documentElement?.removeAttribute("data-stream-shell-crunchyroll-blur-thumbnails");
+    }
+
     function syncCrunchyrollAdapterPresentation(
         settings = crunchyrollEnhancementSettings
     ) {
-        const enabled = !isProviderSafeModeEnabled("crunchyroll") &&
+        const enabled = !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("crunchyroll") &&
             settings?.streamShellCrunchyrollBlurEpisodeThumbnails === true;
 
         setCrunchyrollAdapterBooleanMarker(
@@ -7402,7 +7544,7 @@ function resolveProviderMediaLink(
             enabled
         );
 
-        providerApiNotifyExtensionChange("crunchyrollPresentation", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("crunchyrollPresentation", {
             blurEpisodeThumbnails: enabled
         });
 
@@ -7420,7 +7562,7 @@ function resolveProviderMediaLink(
             crunchyrollAdapterSkipEvents = null;
             crunchyrollAdapterSkipEventsEpisodeId = "";
             if (changed) {
-                providerApiNotifyExtensionChange("crunchyrollSkipData", {
+                (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("crunchyrollSkipData", {
                     state: "inactive"
                 });
             }
@@ -7450,11 +7592,11 @@ function resolveProviderMediaLink(
             ) {
                 crunchyrollAdapterSkipEvents = response.events;
                 const eventKinds = Object.keys(response.events);
-                providerApiNotifyExtensionChange("crunchyrollSkipData", {
+                (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("crunchyrollSkipData", {
                     state: "loaded",
                     eventKinds
                 });
-                recordProviderFlightEvent("detected", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("detected", {
                     category: "skip",
                     provider: "crunchyroll",
                     detail: { kinds: eventKinds }
@@ -7464,7 +7606,7 @@ function resolveProviderMediaLink(
         } catch {
         }
 
-        providerApiNotifyExtensionChange("crunchyrollSkipData", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("crunchyrollSkipData", {
             state: "unavailable"
         });
         return false;
@@ -7474,7 +7616,7 @@ function resolveProviderMediaLink(
         kind,
         settings = crunchyrollEnhancementSettings
     ) {
-        if (isProviderSafeModeEnabled("crunchyroll")) return false;
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("crunchyroll")) return false;
 
         if (kind === "intro") {
             return settings?.streamShellCrunchyrollAutoSkipIntro === true;
@@ -7507,7 +7649,7 @@ function resolveProviderMediaLink(
     function runCrunchyrollAdapterAutoSkip(
         settings = crunchyrollEnhancementSettings
     ) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video || !crunchyrollAdapterSkipEvents) return false;
 
         const currentTime = Number(video.currentTime);
@@ -7534,11 +7676,11 @@ function resolveProviderMediaLink(
 
                 try {
                     video.currentTime = target;
-                    providerApiNotifyExtensionChange(
+                    (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)(
                         "crunchyrollAutoSkip",
                         { kind, target }
                     );
-                    recordProviderFlightEvent("executed", {
+                    (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("executed", {
                         category: "skip",
                         provider: "crunchyroll",
                         detail: { kind, target }
@@ -7554,16 +7696,16 @@ function resolveProviderMediaLink(
     }
 
     function syncCrunchyrollAdapterWindowedPlayer(enabled) {
-        const active = !isProviderSafeModeEnabled("crunchyroll") &&
+        const active = !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("crunchyroll") &&
             Boolean(enabled) &&
             isCrunchyrollAdapterWatchContext();
 
-        setWindowedPlayerRootMarker(
+        (0, ssPlayerPorts.windowed.setWindowedPlayerRootMarker)(
             "crunchyroll",
             active
         );
 
-        providerApiNotifyExtensionChange("windowedPlayer", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("windowedPlayer", {
             active
         });
         return active;
@@ -7604,10 +7746,10 @@ function resolveProviderMediaLink(
         const blurMarker = root?.getAttribute(
             "data-stream-shell-crunchyroll-blur-thumbnails"
         ) || null;
-        const safeMode = isProviderSafeModeEnabled("crunchyroll");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("crunchyroll");
         const titleAvailable = Boolean(
-            cleanProviderTitle(
-                getCrunchyrollProviderTitle(),
+            (0, ssPlayerPorts.nowPlaying.cleanProviderTitle)(
+                (0, ssPlayerPorts.nowPlaying.getCrunchyrollProviderTitle)(),
                 "crunchyroll"
             )
         );
@@ -7651,7 +7793,7 @@ function resolveProviderMediaLink(
     function getCrunchyrollAdapterExtensionCapabilities({ watchContext }) {
         const state = getCrunchyrollAdapterExtensionState();
 
-        const skipCapability = skipState => makeCapability(
+        const skipCapability = skipState => (0, ssPlayerPorts.providerApi.makeCapability)(
             true,
             watchContext,
             skipState.enabled
@@ -7660,14 +7802,14 @@ function resolveProviderMediaLink(
         );
 
         return {
-            titleMetadata: makeCapability(
+            titleMetadata: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.metadata.titleAvailable,
                 state.metadata.titleAvailable
                     ? "ready"
                     : "waiting"
             ),
-            windowedPlayer: makeCapability(
+            windowedPlayer: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext,
                 state.windowedPlayer.active ? "on" : "off",
@@ -7675,7 +7817,7 @@ function resolveProviderMediaLink(
                     ? "player target present"
                     : "player target not currently present"
             ),
-            skipData: makeCapability(
+            skipData: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.skipData.loaded,
                 state.skipData.loaded
@@ -7685,7 +7827,7 @@ function resolveProviderMediaLink(
             skipIntro: skipCapability(state.skipIntro),
             skipRecap: skipCapability(state.skipRecap),
             skipCredits: skipCapability(state.skipCredits),
-            spoilerProtection: makeCapability(
+            spoilerProtection: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.rootReady,
                 state.spoilerProtection.marker
@@ -7707,7 +7849,7 @@ function resolveProviderMediaLink(
         });
 
         if (!crunchyrollAdapterEnhancementTimer) {
-            crunchyrollAdapterEnhancementTimer = createProviderResourceLoop(
+            crunchyrollAdapterEnhancementTimer = (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
                 "crunchyroll-enhancements",
                 () => {
                     const episodeId = getCrunchyrollAdapterEpisodeId();
@@ -7727,7 +7869,7 @@ function resolveProviderMediaLink(
     function syncCrunchyrollAdapterEnhancementSettings() {
         syncCrunchyrollAdapterPresentation();
         runCrunchyrollAdapterAutoSkip();
-        providerApiNotifyExtensionChange(
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)(
             "crunchyrollEnhancementSettings",
             {
                 autoSkipIntro: crunchyrollEnhancementSettings
@@ -7782,8 +7924,8 @@ function resolveProviderMediaLink(
             },
             extensions,
             isWatchContext: isCrunchyrollAdapterWatchContext,
-            getTitle: async () => cleanProviderTitle(
-                getCrunchyrollProviderTitle(),
+            getTitle: async () => (0, ssPlayerPorts.nowPlaying.cleanProviderTitle)(
+                (0, ssPlayerPorts.nowPlaying.getCrunchyrollProviderTitle)(),
                 "crunchyroll"
             ),
             getExtensionState: getCrunchyrollAdapterExtensionState,
@@ -7804,7 +7946,7 @@ function resolveProviderMediaLink(
         return adapter;
     }
 
-    registerProviderAdapter(
+    (0, ssPlayerPorts.providerApi.registerProviderAdapter)(
         "crunchyroll",
         createCrunchyrollProviderAdapter
     );
@@ -7848,7 +7990,7 @@ function resolveProviderMediaLink(
     let primeSubtitleAnarchyState = null;
 
     function getPrimeEnhancementAdapter() {
-        const adapter = getProviderAdapter("prime");
+        const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)("prime");
         return adapter?.adapterKind === "prime"
             ? adapter
             : null;
@@ -7903,8 +8045,8 @@ function resolveProviderMediaLink(
     }
 
     function primeSubtitleAnarchyEnabled() {
-        return !isProviderSafeModeEnabled("prime") &&
-            shouldProviderResourceRunVisualWork() &&
+        return !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime") &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceRunVisualWork)() &&
             primeSettings.streamShellSubtitleAnarchy === true;
     }
 
@@ -8011,19 +8153,48 @@ function resolveProviderMediaLink(
         adapter?.extensions?.autoSkip?.syncObserver?.(primeSettings);
     }
 
+    function clearPrimeSafeModeState() {
+        const root = document.documentElement;
+        if (!root) return;
+
+        for (const attribute of [
+            "data-stream-shell-prime-ui-fix",
+            "data-stream-shell-prime-hide-xray",
+            "data-stream-shell-prime-hide-overlay",
+            "data-stream-shell-prime-subtitles"
+        ]) {
+            root.removeAttribute(attribute);
+        }
+
+        root.style.removeProperty("--stream-shell-prime-subtitle-scale");
+        root.style.removeProperty("--stream-shell-prime-subtitle-color");
+        root.style.removeProperty("--stream-shell-prime-subtitle-font");
+    }
+
+    function suspendPrimeFeaturesForSafeMode() {
+        clearPrimeSafeModeState();
+        syncPrimeSafeModeFeatures();
+    }
+
+    function syncPrimeSafeModeFeatures() {
+        try { syncPrimeEnhancementMarkers(); } catch {}
+        try { syncPrimeAutoSkipObserver(); } catch {}
+    }
+
+    async function reloadPrimeSettings() {
+        const stored = await chrome.storage.local.get(Object.keys(PRIME_SETTINGS_DEFAULTS));
+        primeSettings = { ...PRIME_SETTINGS_DEFAULTS, ...stored };
+    }
+
     async function startPrimeEnhancements() {
-        if (getCurrentProvider() !== "prime") return;
-        return startProviderFeatureOnce(`prime-enhancements:${getCurrentProvider()}`, async () => {
-        if (getCurrentProvider() !== "prime") return;
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "prime") return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`prime-enhancements:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, async () => {
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "prime") return;
 
         const keys = Object.keys(PRIME_SETTINGS_DEFAULTS);
 
         try {
-            const stored = await chrome.storage.local.get(keys);
-            primeSettings = {
-                ...PRIME_SETTINGS_DEFAULTS,
-                ...stored
-            };
+            await reloadPrimeSettings();
         } catch {
             primeSettings = {
                 ...PRIME_SETTINGS_DEFAULTS
@@ -8033,7 +8204,7 @@ function resolveProviderMediaLink(
         syncPrimeEnhancementMarkers();
         syncPrimeAutoSkipObserver();
 
-        onProviderResourceGovernorChange((next, previous) => {
+        (0, ssPlayerPorts.providerApi.onProviderResourceGovernorChange)((next, previous) => {
             // Prime's presentation markers depend on settings / Safe Mode,
             // not window focus. Anarchy depends on visual eligibility and
             // the auto-skip observer depends on DOM eligibility. Only
@@ -8159,7 +8330,7 @@ function resolveProviderMediaLink(
         const root = document.documentElement;
         if (!root) return false;
 
-        const safeMode = isProviderSafeModeEnabled("prime");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime");
         const uiFixEnabled = !safeMode &&
             settings?.streamShellPrimeUiFixEnabled !== false;
         const hideXrayEnabled = !safeMode &&
@@ -8210,7 +8381,7 @@ function resolveProviderMediaLink(
             );
         }
 
-        providerApiNotifyExtensionChange("primePresentation", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("primePresentation", {
             uiFix: uiFixEnabled,
             hideXray: hideXrayEnabled,
             hideOverlay: hideOverlayEnabled,
@@ -8328,7 +8499,7 @@ function resolveProviderMediaLink(
     }
 
     function primeAdapterSkipKindEnabled(kind, settings = primeSettings) {
-        if (isProviderSafeModeEnabled("prime")) return false;
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime")) return false;
 
         if (kind === "intro") {
             return settings?.streamShellPrimeAutoSkipIntro === true;
@@ -8445,7 +8616,7 @@ function resolveProviderMediaLink(
     }
 
     function preparePrimeAdapterResume() {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (isPrimeAdapterResumeMediaReady(video)) return true;
 
         const now = Date.now();
@@ -8457,10 +8628,10 @@ function resolveProviderMediaLink(
         try {
             button.click();
             primeAdapterLastResumeClickAt = now;
-            providerApiNotifyExtensionChange("primeResumeBootstrap", {
+            (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("primeResumeBootstrap", {
                 clicked: true
             });
-            recordProviderFlightEvent("resume-control-clicked", {
+            (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("resume-control-clicked", {
                 category: "resume",
                 provider: "prime"
             });
@@ -8471,7 +8642,7 @@ function resolveProviderMediaLink(
     }
 
     function getPrimeAdapterResumeBootstrapState() {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const playerPresent = isPrimeAdapterResumeMediaReady(video);
         const buttonPresent = !playerPresent && Boolean(findPrimeAdapterResumeButton());
 
@@ -8496,14 +8667,14 @@ function resolveProviderMediaLink(
     }
 
     function triggerPrimeAdapterSkip(kind) {
-        if (isProviderSafeModeEnabled("prime")) return false;
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime")) return false;
 
         const button = findPrimeAdapterSkipButton(kind);
         if (!button) return false;
 
         try {
             button.click();
-            recordProviderFlightEvent("executed", {
+            (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("executed", {
                 category: "skip",
                 provider: "prime",
                 detail: { kind }
@@ -8552,11 +8723,11 @@ function resolveProviderMediaLink(
         }
 
         if (triggered) {
-            providerApiNotifyExtensionChange("primeAutoSkip", {
+            (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("primeAutoSkip", {
                 triggeredKinds
             });
             for (const kind of triggeredKinds) {
-                recordProviderFlightEvent("executed", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("executed", {
                     category: "skip",
                     provider: "prime",
                     detail: { kind }
@@ -8579,8 +8750,8 @@ function resolveProviderMediaLink(
     }
 
     function syncPrimeAdapterAutoSkipObserver(settings = primeSettings) {
-        const enabled = !isProviderSafeModeEnabled("prime") &&
-            shouldProviderResourceObserveDom() &&
+        const enabled = !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime") &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)() &&
             Boolean(
                 settings?.streamShellPrimeAutoSkipIntro ||
                 settings?.streamShellPrimeAutoSkipRecap ||
@@ -8626,7 +8797,7 @@ function resolveProviderMediaLink(
     }
 
     function getPrimeAdapterSkipState(kind, settings = primeSettings) {
-        const watchContext = isWatchContext("prime");
+        const watchContext = (0, ssPlayerPorts.nowPlaying.isWatchContext)("prime");
         const enabled = primeAdapterSkipKindEnabled(kind, settings);
         const buttonPresent = watchContext && Boolean(
             findPrimeAdapterSkipButton(kind)
@@ -8641,7 +8812,7 @@ function resolveProviderMediaLink(
 
     function getPrimeAdapterExtensionState() {
         const root = document.documentElement;
-        const safeMode = isProviderSafeModeEnabled("prime");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime");
         const uiFixMarker = readPrimeAdapterMarker(
             "data-stream-shell-prime-ui-fix"
         );
@@ -8707,7 +8878,7 @@ function resolveProviderMediaLink(
     function getPrimeAdapterExtensionCapabilities({ watchContext }) {
         const state = getPrimeAdapterExtensionState();
 
-        const markerCapability = markerState => makeCapability(
+        const markerCapability = markerState => (0, ssPlayerPorts.providerApi.makeCapability)(
             true,
             state.rootReady,
             markerState.marker
@@ -8715,7 +8886,7 @@ function resolveProviderMediaLink(
                 : (markerState.enabled ? "marker-missing" : "off")
         );
 
-        const skipCapability = skipState => makeCapability(
+        const skipCapability = skipState => (0, ssPlayerPorts.providerApi.makeCapability)(
             true,
             watchContext,
             skipState.enabled
@@ -8727,7 +8898,7 @@ function resolveProviderMediaLink(
             uiFix: markerCapability(state.uiFix),
             hideXray: markerCapability(state.hideXray),
             hideOverlay: markerCapability(state.hideOverlay),
-            subtitleStyling: makeCapability(
+            subtitleStyling: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.rootReady && state.subtitles.marker,
                 state.subtitles.anarchy
@@ -8737,7 +8908,7 @@ function resolveProviderMediaLink(
             skipIntro: skipCapability(state.skipIntro),
             skipRecap: skipCapability(state.skipRecap),
             skipPromos: skipCapability(state.skipPromos),
-            resumeBootstrap: makeCapability(
+            resumeBootstrap: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.resumeBootstrap.playerPresent || state.resumeBootstrap.buttonPresent,
                 state.resumeBootstrap.state,
@@ -8747,21 +8918,21 @@ function resolveProviderMediaLink(
     }
 
     function resolvePrimeAdapterMediaUrl(identity, fallbackUrl = "") {
-        const expected = getResolvableProviderIdentity(
+        const expected = (0, ssPlayerPorts.shared.getResolvableProviderIdentity)(
             "prime",
             identity,
             fallbackUrl
         );
 
         if (expected?.identity) {
-            const currentUrl = normalizeProviderResumeUrl(
+            const currentUrl = (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(
                 "prime",
                 window.location.href
             );
 
             if (
-                isProviderOwnedMediaUrl("prime", currentUrl) &&
-                getProviderMediaIdentity("prime", currentUrl) === expected.identity
+                (0, ssPlayerPorts.shared.isProviderOwnedMediaUrl)("prime", currentUrl) &&
+                (0, ssPlayerPorts.shared.getProviderMediaIdentity)("prime", currentUrl) === expected.identity
             ) {
                 return {
                     provider: "prime",
@@ -8777,14 +8948,14 @@ function resolveProviderMediaLink(
             );
 
             for (const anchor of candidates) {
-                const candidate = normalizeProviderResumeUrl(
+                const candidate = (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(
                     "prime",
                     anchor.href
                 );
 
                 if (
-                    isProviderOwnedMediaUrl("prime", candidate) &&
-                    getProviderMediaIdentity("prime", candidate) === expected.identity
+                    (0, ssPlayerPorts.shared.isProviderOwnedMediaUrl)("prime", candidate) &&
+                    (0, ssPlayerPorts.shared.getProviderMediaIdentity)("prime", candidate) === expected.identity
                 ) {
                     return {
                         provider: "prime",
@@ -8797,7 +8968,7 @@ function resolveProviderMediaLink(
             }
         }
 
-        return resolveProviderMediaLink(
+        return (0, ssPlayerPorts.shared.resolveProviderMediaLink)(
             "prime",
             identity,
             fallbackUrl,
@@ -8851,8 +9022,8 @@ function resolveProviderMediaLink(
             prepareResume: preparePrimeAdapterResume,
             isResumeMediaReady: isPrimeAdapterResumeMediaReady,
             extensions,
-            getTitle: async () => cleanProviderTitle(
-                getPrimeProviderTitle(),
+            getTitle: async () => (0, ssPlayerPorts.nowPlaying.cleanProviderTitle)(
+                (0, ssPlayerPorts.nowPlaying.getPrimeProviderTitle)(),
                 "prime"
             ),
             getExtensionState: getPrimeAdapterExtensionState
@@ -8864,7 +9035,7 @@ function resolveProviderMediaLink(
         return adapter;
     }
 
-    registerProviderAdapter(
+    (0, ssPlayerPorts.providerApi.registerProviderAdapter)(
         "prime",
         createPrimeProviderAdapter
     );
@@ -9207,48 +9378,8 @@ function resolveProviderMediaLink(
         new Set();
 
 
-    function getYouTubeVideoId() {
-        try {
-            const url =
-                new URL(
-                    location.href
-                );
-
-
-            if (
-                url.pathname ===
-                    "/watch"
-            ) {
-                return String(
-                    url.searchParams.get(
-                        "v"
-                    ) ||
-                    ""
-                );
-            }
-
-
-            if (
-                url.pathname.startsWith(
-                    "/shorts/"
-                )
-            ) {
-                return url.pathname
-                    .split("/")
-                    .filter(Boolean)[1] ||
-                    "";
-            }
-
-        } catch {
-        }
-
-
-        return "";
-    }
-
-
     function setYouTubeThemeMarker() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             document.documentElement?.removeAttribute(
                 "data-stream-shell-youtube-theme"
             );
@@ -9285,7 +9416,7 @@ function resolveProviderMediaLink(
 
 
     function syncYouTubeCleanupMarkers() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             const safeRoot = document.documentElement;
             if (safeRoot) {
                 for (const attribute of Object.values(YOUTUBE_CLEANUP_SETTINGS)) {
@@ -9348,7 +9479,7 @@ function resolveProviderMediaLink(
         root =
             document
     ) {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             clearYouTubeTextCleanupTargets();
             return;
         }
@@ -9440,7 +9571,7 @@ function resolveProviderMediaLink(
 
 
     function syncYouTubeAutoplaySetting() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             return;
         }
 
@@ -9483,7 +9614,7 @@ function resolveProviderMediaLink(
     function applyYouTubePreferredQuality(
         force = false
     ) {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             return;
         }
 
@@ -9498,7 +9629,7 @@ function resolveProviderMediaLink(
 
 
         const videoId =
-            getYouTubeVideoId();
+            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
 
 
         if (
@@ -9531,7 +9662,7 @@ function resolveProviderMediaLink(
                     if (
                         response?.ok &&
                         videoId ===
-                            getYouTubeVideoId()
+                            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)()
                     ) {
                         youtubeLastQualityVideoId =
                             videoId;
@@ -9553,7 +9684,7 @@ function resolveProviderMediaLink(
             ++youtubeQualityGeneration;
 
         const videoId =
-            getYouTubeVideoId();
+            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
 
 
         for (
@@ -9566,8 +9697,8 @@ function resolveProviderMediaLink(
                         generation !==
                             youtubeQualityGeneration ||
                         videoId !==
-                            getYouTubeVideoId() ||
-                        !shouldProviderResourceObserveDom()
+                            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)() ||
+                        !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                     ) {
                         return;
                     }
@@ -9585,7 +9716,7 @@ function resolveProviderMediaLink(
 
     function extractYouTubeUploadTimestamp() {
         const videoId =
-            getYouTubeVideoId();
+            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
 
 
         if (
@@ -10111,7 +10242,7 @@ function resolveProviderMediaLink(
 
 
     function applyYouTubeUploadDate() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             restoreYouTubeUploadDate();
             return;
         }
@@ -10266,7 +10397,7 @@ function resolveProviderMediaLink(
 
 
     function getActiveYouTubeVideo() {
-        return getPrimaryVideo();
+        return (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
     }
 
 
@@ -10317,7 +10448,7 @@ function resolveProviderMediaLink(
 
         const scope =
             shorts
-                ? getActiveYouTubeShortsRenderer()
+                ? (0, ssPlayerPorts.nowPlaying.getActiveYouTubeShortsRenderer)()
                 : document;
 
 
@@ -10366,7 +10497,7 @@ function resolveProviderMediaLink(
 
 
     function runYouTubeAutoLike() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             return;
         }
 
@@ -10398,7 +10529,7 @@ function resolveProviderMediaLink(
 
 
         const videoId =
-            getYouTubeVideoId();
+            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
 
 
         if (
@@ -10874,7 +11005,7 @@ function resolveProviderMediaLink(
 
     function scheduleYouTubeShortsLikeIconSync() {
         if (
-            !shouldProviderResourceObserveDom()
+            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
         ) {
             return;
         }
@@ -10883,7 +11014,7 @@ function resolveProviderMediaLink(
         const run =
             () => {
                 if (
-                    shouldProviderResourceObserveDom()
+                    (0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                 ) {
                     syncYouTubeShortsLikeIcon();
                 }
@@ -11039,10 +11170,10 @@ function resolveProviderMediaLink(
         const allowed =
             enabled !==
                 false &&
-            !isProviderSafeModeEnabled(
+            !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(
                 "youtube"
             ) &&
-            shouldProviderResourceObserveDom() &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)() &&
             location.pathname.startsWith(
                 "/shorts/"
             );
@@ -11050,7 +11181,7 @@ function resolveProviderMediaLink(
 
         if (
             !allowed ||
-            getActiveYouTubeShortsRenderer()
+            (0, ssPlayerPorts.nowPlaying.getActiveYouTubeShortsRenderer)()
         ) {
             disconnectYouTubeShortsLikeDiscoveryObserver();
             return false;
@@ -11092,7 +11223,7 @@ function resolveProviderMediaLink(
                 new MutationObserver(
                     () => {
                         if (
-                            !shouldProviderResourceObserveDom() ||
+                            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)() ||
                             !location.pathname.startsWith(
                                 "/shorts/"
                             )
@@ -11103,7 +11234,7 @@ function resolveProviderMediaLink(
 
 
                         const activeScope =
-                            getActiveYouTubeShortsRenderer();
+                            (0, ssPlayerPorts.nowPlaying.getActiveYouTubeShortsRenderer)();
 
 
                         if (
@@ -11167,10 +11298,10 @@ function resolveProviderMediaLink(
         const allowed =
             enabled !==
                 false &&
-            !isProviderSafeModeEnabled(
+            !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(
                 "youtube"
             ) &&
-            shouldProviderResourceObserveDom() &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)() &&
             location.pathname.startsWith(
                 "/shorts/"
             );
@@ -11197,7 +11328,7 @@ function resolveProviderMediaLink(
 
 
         const scope =
-            getActiveYouTubeShortsRenderer();
+            (0, ssPlayerPorts.nowPlaying.getActiveYouTubeShortsRenderer)();
 
 
         if (
@@ -11245,7 +11376,7 @@ function resolveProviderMediaLink(
                 new MutationObserver(
                     mutations => {
                         if (
-                            !shouldProviderResourceObserveDom()
+                            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                         ) {
                             return;
                         }
@@ -11318,7 +11449,7 @@ function resolveProviderMediaLink(
 
         if (
             !isShort ||
-            isProviderSafeModeEnabled(
+            (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(
                 "youtube"
             )
         ) {
@@ -11328,7 +11459,7 @@ function resolveProviderMediaLink(
 
 
         const scope =
-            getActiveYouTubeShortsRenderer();
+            (0, ssPlayerPorts.nowPlaying.getActiveYouTubeShortsRenderer)();
 
 
         syncYouTubeShortsLikeObserver();
@@ -11474,12 +11605,12 @@ function resolveProviderMediaLink(
     }
     function syncYouTubeLoopSetting() {
         const video =
-            getPrimaryVideo();
+            (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
 
 
         if (
             !video ||
-            !getYouTubeVideoId()
+            !(0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)()
         ) {
             return;
         }
@@ -11491,7 +11622,7 @@ function resolveProviderMediaLink(
             );
 
 
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             if (video.loop !== isShort) {
                 video.loop = isShort;
             }
@@ -11536,7 +11667,7 @@ function resolveProviderMediaLink(
 
 
     function dismissYouTubeContinueWatching() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             return;
         }
 
@@ -11601,7 +11732,7 @@ function resolveProviderMediaLink(
                 confirm?.click();
 
 
-                getPrimaryVideo()
+                (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)()
                     ?.play?.()
                     ?.catch?.(
                         () => {}
@@ -11664,7 +11795,7 @@ function resolveProviderMediaLink(
 
 
     function dismissYouTubeTranslatedAudioSurvey() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             document
                 .querySelectorAll(
                     "[data-stream-shell-translated-audio-survey-hidden]"
@@ -11888,7 +12019,7 @@ function resolveProviderMediaLink(
             120
     ) {
         if (
-            !shouldProviderResourceObserveDom()
+            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
         ) {
             clearYouTubeUtilityDomTimer();
             return;
@@ -11918,7 +12049,7 @@ function resolveProviderMediaLink(
 
 
                     if (
-                        !shouldProviderResourceObserveDom()
+                        !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                     ) {
                         youtubeUtilityPendingWork.clear();
                         return;
@@ -12075,7 +12206,7 @@ function resolveProviderMediaLink(
                 new MutationObserver(
                     mutations => {
                         if (
-                            !shouldProviderResourceObserveDom()
+                            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                         ) {
                             return;
                         }
@@ -12145,10 +12276,10 @@ function resolveProviderMediaLink(
         if (
             typeof MutationObserver !==
                 "function" ||
-            isProviderSafeModeEnabled(
+            (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(
                 "youtube"
             ) ||
-            !shouldProviderResourceObserveDom()
+            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
         ) {
             disconnectYouTubeRuntimeObservers();
             return false;
@@ -12183,7 +12314,7 @@ function resolveProviderMediaLink(
 
 
         if (
-            !shouldProviderResourceObserveDom()
+            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
         ) {
             return;
         }
@@ -12214,7 +12345,7 @@ function resolveProviderMediaLink(
                         if (
                             generation !==
                                 youtubeUtilitySettleGeneration ||
-                            !shouldProviderResourceObserveDom()
+                            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                         ) {
                             return;
                         }
@@ -12257,7 +12388,7 @@ function resolveProviderMediaLink(
         scheduleYouTubeNavigationSettle();
 
 
-        providerApiNotifyExtensionChange(
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)(
             "youtubeUtilities",
             {
                 reason:
@@ -12309,36 +12440,65 @@ function resolveProviderMediaLink(
                 )
         };
     }
+    function clearYouTubeSafeModeState() {
+        const root = document.documentElement;
+        if (!root) return;
+
+        root.removeAttribute("data-stream-shell-youtube-theme");
+        root.removeAttribute("data-stream-shell-youtube-extras");
+        root.removeAttribute("data-stream-shell-youtube-top-ui");
+
+        for (const attribute of Object.values(YOUTUBE_CLEANUP_SETTINGS)) {
+            root.removeAttribute(attribute);
+        }
+
+        try { (0, ssPlayerPorts.windowed.clearYouTubeTopUiTimer)(); } catch {}
+        try { (0, ssPlayerPorts.windowed.restoreYouTubeTheaterModeIfNeeded)(); } catch {}
+        try { clearYouTubeTextCleanupTargets(); } catch {}
+        try { restoreYouTubeUploadDate(); } catch {}
+        try { clearYouTubeShortsLikeIcons(); } catch {}
+
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
+        if (video) {
+            try {
+                video.loop = location.pathname.startsWith("/shorts/");
+            } catch {
+            }
+        }
+    }
+
+    function suspendYouTubeFeaturesForSafeMode() {
+        clearYouTubeSafeModeState();
+        try { disconnectYouTubeRuntimeObservers(); } catch {}
+        try { clearYouTubeUtilityDomTimer(); } catch {}
+        try { cancelYouTubeUtilitySettlePasses(); } catch {}
+    }
+
+    function restoreYouTubeFeaturesAfterSafeMode() {
+        try { setYouTubeThemeMarker(); } catch {}
+        try { syncYouTubeCleanupMarkers(); } catch {}
+        try { syncYouTubeRuntimeObservers(); } catch {}
+        try { handleYouTubeUtilityNavigation(); } catch {}
+    }
+
+    async function reloadYouTubeUtilitySettings() {
+        const stored = await chrome.storage.local.get(Object.keys(YOUTUBE_UTILITY_DEFAULTS));
+        youtubeUtilitySettings = { ...YOUTUBE_UTILITY_DEFAULTS, ...stored };
+    }
+
     async function startYouTubeUtilities() {
-        if (getCurrentProvider() !== "youtube") return;
-        return startProviderFeatureOnce(`youtube-utilities:${getCurrentProvider()}`, async () => {
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "youtube") return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`youtube-utilities:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, async () => {
         if (
-            getCurrentProvider() !==
+            (0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !==
                 "youtube"
         ) {
             return;
         }
 
 
-        const keys = [
-            ...Object.keys(
-                YOUTUBE_UTILITY_DEFAULTS
-            )
-        ];
-
-
         try {
-            const stored =
-                await chrome.storage.local.get(
-                    keys
-                );
-
-
-            youtubeUtilitySettings = {
-                ...YOUTUBE_UTILITY_DEFAULTS,
-                ...stored
-            };
-
+            await reloadYouTubeUtilitySettings();
         } catch {
         }
 
@@ -12408,7 +12568,7 @@ function resolveProviderMediaLink(
                 scheduleYouTubePreferredQuality();
 
 
-                providerApiNotifyExtensionChange(
+                (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)(
                     "youtubeUtilities",
                     {
                         reason: "settings"
@@ -12441,7 +12601,7 @@ function resolveProviderMediaLink(
             "loadedmetadata",
             () => {
                 if (
-                    !shouldProviderResourceObserveDom()
+                    !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                 ) {
                     return;
                 }
@@ -12462,7 +12622,7 @@ function resolveProviderMediaLink(
         syncYouTubeRuntimeObservers();
 
 
-        onProviderResourceGovernorChange(
+        (0, ssPlayerPorts.providerApi.onProviderResourceGovernorChange)(
             (state, previous) => {
                 // Provider focus or playback-rate changes need not restart
                 // five SPA settle passes while DOM observing remains allowed.
@@ -12491,11 +12651,11 @@ function resolveProviderMediaLink(
 
 
         youtubeAutoLikeTimer =
-            createProviderResourceLoop(
+            (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
                 "youtube-auto-like",
                 () => {
                     if (
-                        shouldProviderResourceObserveDom()
+                        (0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                     ) {
                         runYouTubeAutoLike();
                     }
@@ -12515,6 +12675,14 @@ function resolveProviderMediaLink(
      * YouTube selectors, root markers or utility internals directly.
      */
 
+    const YOUTUBE_EXTRAS_STORAGE_KEY = "streamShellYoutubeExtrasEnabled";
+    let youtubeExtrasBaseEnabled = true;
+    let youtubeExtrasScopedEnabled;
+
+    function isYouTubeExtrasEnabled() {
+        return youtubeExtrasScopedEnabled ?? youtubeExtrasBaseEnabled;
+    }
+
     let youtubeNowPlayingStaticCache =
         null;
 
@@ -12530,7 +12698,7 @@ function resolveProviderMediaLink(
         const configuredEnabled = entries
             .filter(([key]) => youtubeUtilitySettings[key] === true)
             .map(([key]) => key.replace(/^streamShellYoutubeCleanup/, ""));
-        const safeMode = isProviderSafeModeEnabled("youtube");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube");
         const enabled = safeMode ? [] : configuredEnabled;
 
         const activeMarkers = entries.filter(([, attribute]) =>
@@ -12550,9 +12718,9 @@ function resolveProviderMediaLink(
     function getYouTubeAdapterExtensionState() {
         const root = document.documentElement;
         const player = getYouTubePlayer();
-        const video = getPrimaryVideo();
-        const videoId = getYouTubeVideoId();
-        const rydRatio = getYouTubeRydLikeRatio();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
+        const videoId = (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
+        const rydRatio = (0, ssPlayerPorts.nowPlaying.getYouTubeRydLikeRatio)();
         const uploadDatePresent = Boolean(
             document.querySelector("[data-stream-shell-upload-date]")
         );
@@ -12565,7 +12733,7 @@ function resolveProviderMediaLink(
         const themeMarker = readYouTubeAdapterMarker(
             "data-stream-shell-youtube-theme"
         );
-        const safeMode = isProviderSafeModeEnabled("youtube");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube");
 
         return {
             safeMode,
@@ -12576,12 +12744,12 @@ function resolveProviderMediaLink(
             },
             windowedPlayer: {
                 active: windowedMarker === "youtube",
-                watchContext: isWindowedPlayerWatchContext("youtube"),
-                theater: Boolean(getYouTubeWatchContainer()?.hasAttribute("theater"))
+                watchContext: (0, ssPlayerPorts.windowed.isWindowedPlayerWatchContext)("youtube"),
+                theater: Boolean((0, ssPlayerPorts.windowed.getYouTubeWatchContainer)()?.hasAttribute("theater"))
             },
             extras: {
-                enabled: !safeMode && youtubeExtrasEnabled !== false,
-                configuredEnabled: youtubeExtrasEnabled !== false,
+                enabled: !safeMode && isYouTubeExtrasEnabled(),
+                configuredEnabled: isYouTubeExtrasEnabled(),
                 active: extrasMarker === "true"
             },
             ryd: {
@@ -12632,56 +12800,56 @@ function resolveProviderMediaLink(
         const state = getYouTubeAdapterExtensionState();
 
         return {
-            rydRatio: makeCapability(
+            rydRatio: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.ryd.available,
                 state.ryd.available ? `${state.ryd.ratio}%` : "missing"
             ),
-            windowedPlayer: makeCapability(
+            windowedPlayer: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext,
                 state.windowedPlayer.active ? "on" : "off"
             ),
-            extras: makeCapability(
+            extras: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext,
                 state.extras.active ? "on" : (state.extras.enabled ? "ready" : "disabled")
             ),
-            theme: makeCapability(
+            theme: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.rootReady,
                 state.theme.marker ? "on" : (state.theme.enabled ? "marker-missing" : "off")
             ),
-            uploadDate: makeCapability(
+            uploadDate: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.uploadDate.present,
                 state.uploadDate.enabled
                     ? (state.uploadDate.present ? "present" : "not-present")
                     : "disabled"
             ),
-            qualityControl: makeCapability(
+            qualityControl: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.quality.playerPresent,
                 state.quality.enabled
                     ? (state.quality.playerPresent ? `ready · ${state.quality.preferred}` : "player-missing")
                     : "disabled"
             ),
-            autoLike: makeCapability(
+            autoLike: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext && Boolean(video),
                 state.autoLike.enabled ? "armed" : "disabled"
             ),
-            keepPlaying: makeCapability(
+            keepPlaying: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext,
                 state.keepPlaying.enabled ? "armed" : "disabled"
             ),
-            loop: makeCapability(
+            loop: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext && Boolean(video),
                 state.loop.overrideEnabled ? "override" : "native"
             ),
-            cleanup: makeCapability(
+            cleanup: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.rootReady,
                 `${state.cleanup.enabledCount}/${state.cleanup.configuredCount} active`
@@ -12690,24 +12858,24 @@ function resolveProviderMediaLink(
     }
 
     function syncYouTubeAdapterWindowedPlayer(enabled) {
-        const active = !isProviderSafeModeEnabled("youtube") &&
+        const active = !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube") &&
             Boolean(enabled) &&
-            isWindowedPlayerWatchContext("youtube");
+            (0, ssPlayerPorts.windowed.isWindowedPlayerWatchContext)("youtube");
 
-        setWindowedPlayerRootMarker("youtube", active);
-        bindYouTubeTopUiPointer(active);
-        scheduleYouTubeWindowedLayoutRefresh();
+        (0, ssPlayerPorts.windowed.setWindowedPlayerRootMarker)("youtube", active);
+        (0, ssPlayerPorts.windowed.bindYouTubeTopUiPointer)(active);
+        (0, ssPlayerPorts.windowed.scheduleYouTubeWindowedLayoutRefresh)();
 
         if (active) {
-            scheduleYouTubeTheaterMode();
+            (0, ssPlayerPorts.windowed.scheduleYouTubeTheaterMode)();
         } else {
-            restoreYouTubeTheaterModeIfNeeded();
-            clearYouTubeTopUiTimer();
-            setYouTubeTopUiVisible(false);
+            (0, ssPlayerPorts.windowed.restoreYouTubeTheaterModeIfNeeded)();
+            (0, ssPlayerPorts.windowed.clearYouTubeTopUiTimer)();
+            (0, ssPlayerPorts.windowed.setYouTubeTopUiVisible)(false);
         }
 
-        syncYouTubeExtrasMode(active && youtubeExtrasEnabled);
-        providerApiNotifyExtensionChange("windowedPlayer", {
+        (0, ssPlayerPorts.windowed.syncYouTubeExtrasMode)(active && isYouTubeExtrasEnabled());
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("windowedPlayer", {
             active
         });
 
@@ -12715,66 +12883,30 @@ function resolveProviderMediaLink(
     }
 
     function createYouTubeProviderAdapter(baseAdapter) {
+        const scopedExtrasKey = (0, ssPlayerPorts.bootstrap.displayScopedStorageKey)(YOUTUBE_EXTRAS_STORAGE_KEY);
         const extensions = {
             ryd: {
-                getRatio: () => getYouTubeRydLikeRatio()
+                getRatio: () => (0, ssPlayerPorts.nowPlaying.getYouTubeRydLikeRatio)()
             },
             windowedPlayer: {
-                storageKeys: [
-                    YOUTUBE_EXTRAS_STORAGE_KEY,
-                    displayScopedStorageKey(YOUTUBE_EXTRAS_STORAGE_KEY)
-                ],
+                storageKeys: [YOUTUBE_EXTRAS_STORAGE_KEY, scopedExtrasKey],
                 hydrate(stored) {
-                    youtubeExtrasEnabled = readDisplayScopedSetting(
-                        stored,
-                        YOUTUBE_EXTRAS_STORAGE_KEY,
-                        true
-                    ) !== false;
+                    youtubeExtrasBaseEnabled = stored[YOUTUBE_EXTRAS_STORAGE_KEY] !== false;
+                    youtubeExtrasScopedEnabled = Object.prototype.hasOwnProperty.call(stored, scopedExtrasKey)
+                        ? stored[scopedExtrasKey] !== false
+                        : undefined;
                 },
                 handleStorageChanges(changes) {
-                    const scopedKey = displayScopedStorageKey(
-                        YOUTUBE_EXTRAS_STORAGE_KEY
-                    );
-
-                    if (Object.prototype.hasOwnProperty.call(changes || {}, scopedKey)) {
-                        if (changes[scopedKey]?.newValue === undefined) {
-                            chrome.storage.local.get(YOUTUBE_EXTRAS_STORAGE_KEY)
-                                .then(stored => {
-                                    youtubeExtrasEnabled = stored[YOUTUBE_EXTRAS_STORAGE_KEY] !== false;
-                                    syncYouTubeAdapterWindowedPlayer(
-                                        document.documentElement?.getAttribute(
-                                            "data-stream-shell-windowed-player"
-                                        ) === "youtube"
-                                    );
-                                })
-                                .catch(() => {});
-                        } else {
-                            youtubeExtrasEnabled = changes[scopedKey]?.newValue !== false;
-                        }
-                        return true;
+                    const base = changes?.[YOUTUBE_EXTRAS_STORAGE_KEY];
+                    const scoped = changes?.[scopedExtrasKey];
+                    if (base) youtubeExtrasBaseEnabled = base.newValue !== false;
+                    if (scoped) {
+                        youtubeExtrasScopedEnabled = scoped.newValue === undefined
+                            ? undefined
+                            : scoped.newValue !== false;
                     }
-
-                    if (!Object.prototype.hasOwnProperty.call(
-                        changes || {},
-                        YOUTUBE_EXTRAS_STORAGE_KEY
-                    )) {
-                        return false;
-                    }
-
-                    chrome.storage.local.get(scopedKey)
-                        .then(stored => {
-                            if (!Object.prototype.hasOwnProperty.call(stored, scopedKey)) {
-                                youtubeExtrasEnabled = changes[YOUTUBE_EXTRAS_STORAGE_KEY]
-                                    ?.newValue !== false;
-                                syncYouTubeAdapterWindowedPlayer(
-                                    document.documentElement?.getAttribute(
-                                        "data-stream-shell-windowed-player"
-                                    ) === "youtube"
-                                );
-                            }
-                        })
-                        .catch(() => {});
-                    return false;
+                    // Report either change so an in-flight recovery cannot replace the cached fallback.
+                    return Boolean(base || scoped);
                 },
                 sync: syncYouTubeAdapterWindowedPlayer,
                 start(sync) {
@@ -12792,7 +12924,7 @@ function resolveProviderMediaLink(
             },
             extras: {
                 getState: () => getYouTubeAdapterExtensionState().extras,
-                sync: enabled => syncYouTubeExtrasMode(Boolean(enabled))
+                sync: enabled => (0, ssPlayerPorts.windowed.syncYouTubeExtrasMode)(Boolean(enabled))
             },
             theme: {
                 getState: () => getYouTubeAdapterExtensionState().theme,
@@ -12866,13 +12998,13 @@ function resolveProviderMediaLink(
             async getMediaSnapshot() {
                 const identity =
                     adapter.getIdentity?.() ||
-                    getProviderMediaIdentity(
+                    (0, ssPlayerPorts.shared.getProviderMediaIdentity)(
                         "youtube",
                         window.location.href
                     );
 
                 const videoId =
-                    getYouTubeVideoId();
+                    (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
 
                 const staticKey =
                     videoId ||
@@ -12902,15 +13034,15 @@ function resolveProviderMediaLink(
                             youtubeNowPlayingStaticCache.identity,
 
                         likeRatio:
-                            getYouTubeRydLikeRatio(),
+                            (0, ssPlayerPorts.nowPlaying.getYouTubeRydLikeRatio)(),
 
-                        ...getPlaybackSnapshot()
+                        ...(0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)()
                     };
                 }
 
 
                 const media =
-                    await getProviderMediaSnapshot(
+                    await (0, ssPlayerPorts.providerApi.getProviderMediaSnapshot)(
                         "youtube",
                         adapter
                     );
@@ -12942,7 +13074,7 @@ function resolveProviderMediaLink(
 
 
                 media.likeRatio =
-                    getYouTubeRydLikeRatio();
+                    (0, ssPlayerPorts.nowPlaying.getYouTubeRydLikeRatio)();
 
 
                 return media;
@@ -12955,7 +13087,7 @@ function resolveProviderMediaLink(
         return adapter;
     }
 
-    registerProviderAdapter(
+    (0, ssPlayerPorts.providerApi.registerProviderAdapter)(
         "youtube",
         createYouTubeProviderAdapter
     );
@@ -12987,7 +13119,7 @@ function resolveProviderMediaLink(
             at: Date.now()
         };
 
-        recordProviderFlightEvent(ok === true ? "completed" : "failed", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)(ok === true ? "completed" : "failed", {
             category: "repair",
             level: ok === true ? "info" : "error",
             provider,
@@ -13000,117 +13132,45 @@ function resolveProviderMediaLink(
         return providerRepairLastResult;
     }
 
-    async function hydratePlaybackRepairSettings(provider) {
-        const keys = playbackUtilityKeysForProvider(provider);
-        if (!keys.length) return;
-
-        try {
-            const stored = await chrome.storage.local.get(keys);
-            for (const key of keys) {
-                playbackUtilitySettings[key] = stored[key] === undefined
-                    ? playbackUtilityDefaults[key]
-                    : stored[key];
-            }
-        } catch {
-        }
-    }
-
     async function hydrateProviderFeatureRepairSettings(provider) {
         try {
-            if (provider === "youtube") {
-                const stored = await chrome.storage.local.get(
-                    Object.keys(YOUTUBE_UTILITY_DEFAULTS)
-                );
-                youtubeUtilitySettings = {
-                    ...YOUTUBE_UTILITY_DEFAULTS,
-                    ...stored
-                };
-                return;
-            }
-
-            if (provider === "netflix") {
-                const stored = await chrome.storage.local.get(
-                    Object.keys(NETFLIX_ENHANCEMENT_DEFAULTS)
-                );
-                netflixEnhancementSettings = {
-                    ...NETFLIX_ENHANCEMENT_DEFAULTS,
-                    ...stored
-                };
-                return;
-            }
-
-            if (provider === "prime") {
-                const stored = await chrome.storage.local.get(
-                    Object.keys(PRIME_SETTINGS_DEFAULTS)
-                );
-                primeSettings = {
-                    ...PRIME_SETTINGS_DEFAULTS,
-                    ...stored
-                };
-                return;
-            }
-
-            if (provider === "crunchyroll") {
-                const stored = await chrome.storage.local.get(
-                    Object.keys(CRUNCHYROLL_ENHANCEMENT_DEFAULTS)
-                );
-                crunchyrollEnhancementSettings = {
-                    ...CRUNCHYROLL_ENHANCEMENT_DEFAULTS,
-                    ...stored
-                };
+            switch (provider) {
+                case "youtube":
+                    await (0, ssPlayerPorts.youtube.reloadYouTubeUtilitySettings)();
+                    break;
+                case "netflix":
+                    await (0, ssPlayerPorts.netflix.reloadNetflixEnhancementSettings)();
+                    break;
+                case "prime":
+                    await (0, ssPlayerPorts.prime.reloadPrimeSettings)();
+                    break;
+                case "crunchyroll":
+                    await (0, ssPlayerPorts.crunchyroll.reloadCrunchyrollEnhancementSettings)();
+                    break;
             }
         } catch {
+            // A storage read failure leaves the provider settings in memory.
         }
-    }
-
-    async function resyncWindowedPlayerRepairState(provider, adapter) {
-        if (!WINDOWED_PLAYER_PROVIDERS.has(provider)) return false;
-
-        const storageKey = getWindowedPlayerStorageKey(provider);
-        const extension = adapter?.extensions?.windowedPlayer || null;
-        const storageKeys = [
-            storageKey,
-            ...(Array.isArray(extension?.storageKeys)
-                ? extension.storageKeys
-                : [])
-        ];
-
-        let stored = {};
-        try {
-            stored = await chrome.storage.local.get(storageKeys);
-        } catch {
-        }
-
-        try {
-            extension?.hydrate?.(stored);
-        } catch {
-        }
-
-        syncWindowedPlayerMode(
-            provider,
-            stored[storageKey] === true
-        );
-        return true;
     }
 
     async function applyProviderRepairState(provider, adapter) {
-        startManagedMarkerGuard();
-        await resyncWindowedPlayerRepairState(provider, adapter);
+        (0, ssPlayerPorts.bootstrap.startManagedMarkerGuard)();
+        await (0, ssPlayerPorts.windowed.restoreWindowedPlayerSettings)(provider, adapter);
 
         try {
-            syncPlaybackUtilities(provider);
+            (0, ssPlayerPorts.playback.syncPlaybackUtilities)(provider);
         } catch {
         }
 
         if (provider === "youtube") {
-            try { setYouTubeThemeMarker(); } catch {}
-            try { syncYouTubeCleanupMarkers(); } catch {}
-            try { handleYouTubeUtilityNavigation(); } catch {}
+            try { (0, ssPlayerPorts.youtube.setYouTubeThemeMarker)(); } catch {}
+            try { (0, ssPlayerPorts.youtube.syncYouTubeCleanupMarkers)(); } catch {}
+            try { (0, ssPlayerPorts.youtube.handleYouTubeUtilityNavigation)(); } catch {}
         } else if (provider === "netflix") {
-            try { runNetflixEnhancements(); } catch {}
+            try { (0, ssPlayerPorts.netflix.runNetflixEnhancements)(); } catch {}
         } else if (provider === "prime") {
-            try { syncPrimeEnhancementMarkers(); } catch {}
-            try { syncPrimeAutoSkipObserver(); } catch {}
+            try { (0, ssPlayerPorts.prime.syncPrimeEnhancementMarkers)(); } catch {}
+            try { (0, ssPlayerPorts.prime.syncPrimeAutoSkipObserver)(); } catch {}
         } else if (provider === "crunchyroll") {
             try {
                 adapter?.extensions?.enhancements?.syncSettings?.();
@@ -13119,29 +13179,19 @@ function resolveProviderMediaLink(
             }
         } else if (provider === "disney") {
             try {
-                adapter?.extensions?.subtitleStyling?.sync?.(
-                    playbackUtilitySettings
-                );
+                adapter?.extensions?.subtitleStyling?.sync?.();
             } catch {
             }
         }
 
-        providerApiNotifyExtensionChange("diagnosticsRepair", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("diagnosticsRepair", {
             repair: "content-state"
         });
         return true;
     }
 
-    function rebuildProviderAdapterForRepair(provider) {
-        providerAdapterInstances.delete(provider);
-        const adapter = getProviderAdapter(provider);
-        return adapter?.adapterKind === provider
-            ? adapter
-            : null;
-    }
-
     async function executeProviderRepair(action) {
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         const normalizedAction = String(action || "");
 
         if (!provider || !PROVIDER_REPAIR_ACTIONS.has(normalizedAction)) {
@@ -13153,7 +13203,7 @@ function resolveProviderMediaLink(
             );
         }
 
-        recordProviderFlightEvent("requested", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("requested", {
             category: "repair",
             provider,
             detail: { action: normalizedAction }
@@ -13163,7 +13213,7 @@ function resolveProviderMediaLink(
             let detail = {};
 
             if (normalizedAction === "restore-managed-marker") {
-                startManagedMarkerGuard();
+                (0, ssPlayerPorts.bootstrap.startManagedMarkerGuard)();
                 const restored = document.documentElement
                     ?.getAttribute("data-stream-shell") === "true";
                 detail = { markerPresent: restored };
@@ -13173,12 +13223,12 @@ function resolveProviderMediaLink(
                     restored,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
 
             if (normalizedAction === "clear-pending-resume") {
-                const cleared = await cancelPendingProviderResume(
+                const cleared = await (0, ssPlayerPorts.providerApi.cancelPendingProviderResume)(
                     provider,
                     "diagnostics-repair"
                 );
@@ -13189,7 +13239,7 @@ function resolveProviderMediaLink(
                     cleared,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
 
@@ -13203,10 +13253,10 @@ function resolveProviderMediaLink(
                     );
                 }
 
-                const bridgeReady = await probeNetflixPlayerBridge();
+                const bridgeReady = await (0, ssPlayerPorts.netflix.probeNetflixPlayerBridge)();
                 detail = {
                     bridgeReady,
-                    lastError: netflixPlayerBridgeLastError || null
+                    lastError: ssPlayerPorts.netflix.netflixPlayerBridgeLastError || null
                 };
                 const result = setProviderRepairResult(
                     provider,
@@ -13214,12 +13264,12 @@ function resolveProviderMediaLink(
                     bridgeReady,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
 
             if (normalizedAction === "resync-adapter") {
-                const adapter = rebuildProviderAdapterForRepair(provider);
+                const adapter = (0, ssPlayerPorts.providerApi.rebuildProviderAdapterForRepair)(provider);
                 const ok = Boolean(adapter);
                 detail = {
                     adapterKind: adapter?.adapterKind || null,
@@ -13231,12 +13281,12 @@ function resolveProviderMediaLink(
                     ok,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
 
             if (normalizedAction === "resync-content-state") {
-                const adapter = getProviderAdapter(provider);
+                const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider);
                 const ok = await applyProviderRepairState(provider, adapter);
                 detail = { adapterKind: adapter?.adapterKind || null };
                 const result = setProviderRepairResult(
@@ -13245,15 +13295,15 @@ function resolveProviderMediaLink(
                     ok,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
 
             if (normalizedAction === "reinitialize-runtime") {
-                await initializeContinueWatchingCompletePercent();
-                await hydratePlaybackRepairSettings(provider);
+                await (0, ssPlayerPorts.providerApi.initializeContinueWatchingCompletePercent)();
+                await (0, ssPlayerPorts.playback.reloadPlaybackUtilitySettings)(provider);
                 await hydrateProviderFeatureRepairSettings(provider);
-                const adapter = rebuildProviderAdapterForRepair(provider);
+                const adapter = (0, ssPlayerPorts.providerApi.rebuildProviderAdapterForRepair)(provider);
                 const ok = Boolean(adapter) &&
                     await applyProviderRepairState(provider, adapter);
                 detail = {
@@ -13266,7 +13316,7 @@ function resolveProviderMediaLink(
                     ok,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
         } catch (error) {
@@ -13345,7 +13395,7 @@ function resolveProviderMediaLink(
         }
 
         let markerStateMismatch = false;
-        const safeMode = isProviderSafeModeEnabled(provider);
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider);
         if (!safeMode && provider === "youtube") {
             markerStateMismatch = Boolean(
                 extensionState?.theme?.enabled &&
@@ -13422,7 +13472,7 @@ function resolveProviderMediaLink(
             .then(sendResponse)
             .catch(error => sendResponse({
                 ok: false,
-                provider: getCurrentProvider(),
+                provider: (0, ssPlayerPorts.nowPlaying.getCurrentProvider)(),
                 action: String(message.action || ""),
                 detail: {
                     reason: String(error?.message || error || "repair-failed")
@@ -13447,15 +13497,15 @@ function resolveProviderMediaLink(
     }
 
     async function getProviderDiagnosticSnapshot() {
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         const videos = [...document.querySelectorAll("video")];
-        const video = getPrimaryVideo() || videos[0] || null;
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)() || videos[0] || null;
         const currentTime = video && Number.isFinite(video.currentTime) ? video.currentTime : null;
         const duration = video && Number.isFinite(video.duration) && video.duration > 0 ? video.duration : null;
-        const adapter = getProviderAdapter(provider);
+        const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider);
         const capabilities = adapter?.getCapabilities?.() || { common: {}, extensions: {} };
         const extensionState = adapter?.getExtensionState?.() || null;
-        const selfTest = getProviderApiSelfTest(provider);
+        const selfTest = (0, ssPlayerPorts.providerApi.getProviderApiSelfTest)(provider);
         const resumeKey = provider
             ? `streamShellPendingResume_${provider}`
             : null;
@@ -13501,10 +13551,10 @@ function resolveProviderMediaLink(
                 },
                 capabilities,
                 extensionState,
-                safeMode: getProviderSafeModeState(provider),
-                resourceGovernor: getProviderResourceGovernorState(),
+                safeMode: (0, ssPlayerPorts.safeModeState.getProviderSafeModeState)(provider),
+                resourceGovernor: (0, ssPlayerPorts.providerApi.getProviderResourceGovernorState)(),
                 youtubeRuntime: provider === "youtube"
-                    ? getYouTubeRuntimeDiagnosticState()
+                    ? (0, ssPlayerPorts.youtube.getYouTubeRuntimeDiagnosticState)()
                     : null,
                 selfTest,
                 repair
@@ -13583,11 +13633,61 @@ function resolveProviderMediaLink(
 
         return true;
     });
+    let windowedPlayerSettingsRevision = 0;
+
+    let windowedPlayerToggleQueue = Promise.resolve();
+
+    function toggleWindowedPlayerSetting(provider) {
+        if (!WINDOWED_PLAYER_PROVIDERS.has(provider)) return;
+
+        const storageKey = getWindowedPlayerStorageKey(provider);
+        const scopedStorageKey = (0, ssPlayerPorts.bootstrap.displayScopedStorageKey)(storageKey);
+        // Rapid gestures on this page must read the result of the previous write.
+        windowedPlayerToggleQueue = windowedPlayerToggleQueue.then(async () => {
+            const stored = await chrome.storage.local.get([storageKey, scopedStorageKey]);
+            const enabled = (0, ssPlayerPorts.bootstrap.readDisplayScopedSetting)(stored, storageKey, false) === true;
+            await chrome.storage.local.set({ [scopedStorageKey]: !enabled });
+        }).catch(() => {});
+        return windowedPlayerToggleQueue;
+    }
+
+    function readWindowedPlayerSettings(storageKey, scopedStorageKey, extension) {
+        return chrome.storage.local.get([
+            storageKey,
+            scopedStorageKey,
+            ...(Array.isArray(extension?.storageKeys) ? extension.storageKeys : [])
+        ]);
+    }
+
+    async function restoreWindowedPlayerSettings(provider, adapter) {
+        if (!WINDOWED_PLAYER_PROVIDERS.has(provider)) return;
+
+        if (adapter === undefined) adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider);
+        const extension = adapter?.extensions?.windowedPlayer;
+        const storageKey = getWindowedPlayerStorageKey(provider);
+        const scopedStorageKey = (0, ssPlayerPorts.bootstrap.displayScopedStorageKey)(storageKey);
+        const revision = windowedPlayerSettingsRevision;
+
+        let stored;
+        try {
+            stored = await readWindowedPlayerSettings(storageKey, scopedStorageKey, extension);
+        } catch {
+            // Keep the current player settings if storage is unavailable.
+            return;
+        }
+        // The live storage listener has already processed the newer change.
+        if (revision !== windowedPlayerSettingsRevision) return;
+
+        try { extension?.hydrate?.(stored); } catch {}
+        const enabled = (0, ssPlayerPorts.bootstrap.readDisplayScopedSetting)(stored, storageKey, false) === true;
+        syncWindowedPlayerMode(provider, enabled);
+    }
+
     async function startWindowedPlayer() {
-        if (!WINDOWED_PLAYER_PROVIDERS.has(getCurrentProvider())) return;
-        return startProviderFeatureOnce(`windowed-player:${getCurrentProvider()}`, async () => {
+        if (!WINDOWED_PLAYER_PROVIDERS.has((0, ssPlayerPorts.nowPlaying.getCurrentProvider)())) return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`windowed-player:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, async () => {
         const provider =
-            getCurrentProvider();
+            (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
 
 
         if (
@@ -13607,13 +13707,13 @@ function resolveProviderMediaLink(
 
 
         const scopedStorageKey =
-            displayScopedStorageKey(
+            (0, ssPlayerPorts.bootstrap.displayScopedStorageKey)(
                 storageKey
             );
 
 
         const adapter =
-            getProviderAdapter(
+            (0, ssPlayerPorts.providerApi.getProviderAdapter)(
                 provider
             );
 
@@ -13624,7 +13724,6 @@ function resolveProviderMediaLink(
             null;
 
 
-        let enabled = false;
         // Keep the current display override and its legacy fallback in memory.
         // Reading storage again inside onChanged can finish out of order and
         // overwrite a newer setting after rapid toggles/imports.
@@ -13632,30 +13731,12 @@ function resolveProviderMediaLink(
         let scopedEnabled;
 
         try {
-            const storageKeys = [
-                storageKey,
-                scopedStorageKey,
-                ...(
-                    Array.isArray(
-                        windowedExtension?.storageKeys
-                    )
-                        ? windowedExtension.storageKeys
-                        : []
-                )
-            ];
-
-
-            const stored =
-                await chrome.storage.local.get(
-                    storageKeys
-                );
-
+            const stored = await readWindowedPlayerSettings(storageKey, scopedStorageKey, windowedExtension);
 
             baseEnabled = stored[storageKey] === true;
             scopedEnabled = Object.prototype.hasOwnProperty.call(
                 stored, scopedStorageKey
             ) ? stored[scopedStorageKey] === true : undefined;
-            enabled = readDisplayScopedSetting(stored, storageKey, false) === true;
 
             windowedExtension
                 ?.hydrate
@@ -13666,7 +13747,7 @@ function resolveProviderMediaLink(
 
 
         const sync = () => {
-            enabled = scopedEnabled === undefined ? baseEnabled : scopedEnabled;
+            const enabled = scopedEnabled === undefined ? baseEnabled : scopedEnabled;
             syncWindowedPlayerMode(provider, enabled);
         };
 
@@ -13725,6 +13806,7 @@ function resolveProviderMediaLink(
                 if (
                     changed
                 ) {
+                    windowedPlayerSettingsRevision++;
                     sync();
                 }
             }
@@ -13768,11 +13850,11 @@ function resolveProviderMediaLink(
      */
 
     async function start() {
-        await waitForDocumentElement();
+        await (0, ssPlayerPorts.bootstrap.waitForDocumentElement)();
 
 
         const managed =
-            await waitUntilManaged();
+            await (0, ssPlayerPorts.bootstrap.waitUntilManaged)();
 
 
         if (
@@ -13788,43 +13870,43 @@ function resolveProviderMediaLink(
          * marker here because the provider themes are intentionally scoped
          * to Stream Shell windows.
          */
-        await initializeManagedLayoutProfile();
+        await (0, ssPlayerPorts.bootstrap.initializeManagedLayoutProfile)();
 
 
-        startManagedMarkerGuard();
+        (0, ssPlayerPorts.bootstrap.startManagedMarkerGuard)();
 
 
-        await initializeProviderSafeMode();
+        await (0, ssPlayerPorts.safeMode.initializeProviderSafeMode)();
 
 
-        await initializeContinueWatchingCompletePercent();
+        await (0, ssPlayerPorts.providerApi.initializeContinueWatchingCompletePercent)();
 
 
-        startProviderApi();
+        (0, ssPlayerPorts.providerApi.startProviderApi)();
 
 
-        startProviderResourceGovernor();
+        (0, ssPlayerPorts.providerApi.startProviderResourceGovernor)();
 
 
-        startWindowedPlayer();
+        (0, ssPlayerPorts.windowed.startWindowedPlayer)();
 
 
-        startPlaybackUtilities();
+        (0, ssPlayerPorts.playback.startPlaybackUtilities)();
 
 
-        startNetflixEnhancements();
+        (0, ssPlayerPorts.netflix.startNetflixEnhancements)();
 
 
-        startCrunchyrollEnhancements();
+        (0, ssPlayerPorts.crunchyroll.startCrunchyrollEnhancements)();
 
 
-        startPrimeEnhancements();
+        (0, ssPlayerPorts.prime.startPrimeEnhancements)();
 
 
-        startYouTubeUtilities();
+        (0, ssPlayerPorts.youtube.startYouTubeUtilities)();
 
 
-        startNowPlayingTracking();
+        (0, ssPlayerPorts.tracking.startNowPlayingTracking)();
     }
 
 

@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.31: optional HUD is not loaded by default; wait for managed slot,
  * limit to top frame and bind script injection to the request document. */
 const assert = require('node:assert/strict');
@@ -13,10 +14,7 @@ const loader = fs.readFileSync(path.join(root, 'providers/player/twitch-hud-load
 const background = fs.readFileSync(path.join(root, 'background/src/09-message-router.js'), 'utf8');
 const hud = fs.readFileSync(path.join(root, 'providers/player/twitch-workspace-v2.js'), 'utf8');
 assert.match(background, /message\.type === "twitch-workspace-v2-load-hud"/);
-assert.match(background, /sender\.frameId !== 0/);
-assert.match(background, /getTwitchWorkspaceV2Context\(tab\.windowId\)/);
-assert.match(background, /documentIds: \[sender\.documentId\]/);
-assert.match(background, /files: \["providers\/player\/twitch-workspace-v2\.js"\]/);
+assert.match(background, /ssBackgroundPorts\.twitch\.loadTwitchWorkspaceV2Content/);
 assert.match(hud, /__streamShellTwitchHudLoaded === true/);
 
 async function flush() { for (let i = 0; i < 6; i++) await Promise.resolve(); }

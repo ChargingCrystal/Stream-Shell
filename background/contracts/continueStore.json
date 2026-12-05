@@ -1,0 +1,33 @@
+{
+  "files": [
+    "background/src/08a-continue-watching.js"
+  ],
+  "exports": {
+    "writeContinueWatchingList": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "normalizeContinueWatchingCompletePercent": {
+        "write": false
+      },
+      "sanitizeContinueWatchingEntries": {
+        "write": false
+      },
+      "normalizeContinueWatchingEntry": {
+        "write": false
+      },
+      "getProviderMediaIdentity": {
+        "write": false
+      },
+      "getContinueWatchingMinimumPercent": {
+        "write": false
+      },
+      "isValidContinueWatchingEntry": {
+        "write": false
+      }
+    }
+  }
+}

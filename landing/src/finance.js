@@ -5,7 +5,7 @@
         "com.streamshell.finance";
 
     const FINANCE_CONFIG_KEY =
-        "streamShellSubscriptionFinance";
+        ssLandingPorts.shared.STREAM_SHELL_FINANCE_CONFIG_KEY;
 
     const SUBSCRIPTION_KEY =
         "streamShellSubscriptions";
@@ -41,21 +41,6 @@
         "";
 
 
-    function clampCents(value) {
-        const number =
-            Number(value);
-
-        if (!Number.isFinite(number) || number < 0) {
-            return 0;
-        }
-
-        return Math.min(
-            999999999,
-            Math.round(number)
-        );
-    }
-
-
     function normalizeConfig(raw) {
         const result = {
             version: 1,
@@ -69,7 +54,7 @@
 
             result.items[provider.id] = {
                 amountCents:
-                    clampCents(item.amountCents),
+                    (0, ssLandingPorts.shared.clampSubscriptionFinanceCents)(item.amountCents),
 
                 cadence:
                     item.cadence === "yearly"
@@ -155,7 +140,7 @@
 
                 const amountCents =
                     String(
-                        clampCents(finance.amountCents)
+                        (0, ssLandingPorts.shared.clampSubscriptionFinanceCents)(finance.amountCents)
                     ).padStart(9, "0");
 
                 return [
@@ -247,7 +232,7 @@
 
     function monthlyEquivalent(item) {
         const cents =
-            clampCents(item.amountCents);
+            (0, ssLandingPorts.shared.clampSubscriptionFinanceCents)(item.amountCents);
 
         return item.cadence === "yearly"
             ? Math.round(cents / 12)
@@ -295,17 +280,6 @@
                     stored[FINANCE_CONFIG_KEY]
                 )
         };
-    }
-
-
-    async function saveFinanceConfig(config) {
-        const stored = await chrome.storage.local.get(FINANCE_CONFIG_KEY);
-        const current = stored[FINANCE_CONFIG_KEY] || {};
-        await chrome.storage.local.set({
-            [FINANCE_CONFIG_KEY]: {...current, ...normalizeConfig(config),
-                items: {...current.items, ...Object.fromEntries(PROVIDERS.map(provider =>
-                    [provider.id, normalizeConfig(config).items[provider.id]]))}}
-        });
     }
 
 
@@ -649,41 +623,6 @@
     }
 
 
-    function readConfigFromOverlay(baseConfig) {
-        const config =
-            normalizeConfig(
-                baseConfig
-            );
-
-        for (const provider of PROVIDERS) {
-            const amount =
-                overlay?.querySelector(
-                    `[data-finance-amount="${provider.id}"]`
-                );
-
-            const cadence =
-                overlay?.querySelector(
-                    `[data-finance-cadence="${provider.id}"]`
-                );
-
-            config.items[provider.id] = {
-                amountCents:
-                    clampCents(
-                        Number(amount?.value || 0) *
-                        100
-                    ),
-
-                cadence:
-                    cadence?.value === "yearly"
-                        ? "yearly"
-                        : "monthly"
-            };
-        }
-
-        return config;
-    }
-
-
     function renderReport(report) {
         const status =
             overlay?.querySelector(
@@ -808,24 +747,15 @@
     }
 
 
-    async function reconcile(
-        subscriptions,
-        baseConfig
-    ) {
+    async function reconcile(subscriptions) {
         const button =
             overlay?.querySelector(
                 "#finance-reconcile"
             );
 
-        await financeWriteQueue;
-        const config =
-            readConfigFromOverlay(
-                baseConfig
-            );
-
-        await saveFinanceConfig(
-            config
-        );
+        await pendingFinanceWrite;
+        const stored = await chrome.storage.local.get(FINANCE_CONFIG_KEY);
+        const config = normalizeConfig(stored[FINANCE_CONFIG_KEY]);
 
         for (const provider of PROVIDERS) {
             const subscription =
@@ -1120,8 +1050,7 @@
             "click",
             () => {
                 reconcile(
-                    state.subscriptions,
-                    state.config
+                    state.subscriptions
                 ).catch(
                     renderEngineError
                 );
@@ -1169,8 +1098,7 @@
 
         if (hasSavedValues) {
             reconcile(
-                state.subscriptions,
-                state.config
+                state.subscriptions
             ).catch(
                 renderEngineError
             );
@@ -1179,22 +1107,16 @@
 
 
 
-    let financeWriteQueue = Promise.resolve();
+    let pendingFinanceWrite = Promise.resolve();
     document.addEventListener("change", event => {
         const input = event.target;
         const id = input.dataset?.financeAmount || input.dataset?.financeCadence;
         if (!id || !overlay || !overlay.contains(input)) return;
         if (input.checkValidity && !input.checkValidity()) { input.reportValidity(); return; }
         const field = input.dataset.financeAmount ? "amountCents" : "cadence";
-        const value = field === "amountCents" ? clampCents(Number(input.value) * 100) :
-            (input.value === "yearly" ? "yearly" : "monthly");
-        financeWriteQueue = financeWriteQueue.catch(() => {}).then(async () => {
-            const stored = await chrome.storage.local.get(FINANCE_CONFIG_KEY);
-            const current = stored[FINANCE_CONFIG_KEY] || {version:1,items:{}};
-            await chrome.storage.local.set({[FINANCE_CONFIG_KEY]: {...current,
-                items: {...current.items, [id]: {amountCents:0,cadence:"monthly",
-                    ...current.items?.[id], [field]:value}}}});
-        }).catch(renderEngineError);
+        const value = field === "amountCents" ? Number(input.value) * 100 : input.value;
+        pendingFinanceWrite = (0, ssLandingPorts.shared.updateSubscriptionFinanceItem)(id, field, value);
+        void pendingFinanceWrite.catch(renderEngineError);
     });
     chrome.storage.onChanged?.addListener((changes,area) => {
         if (area !== "local" || !changes[FINANCE_CONFIG_KEY] || !overlay) return;

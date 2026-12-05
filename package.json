@@ -1,0 +1,24 @@
+{
+  "devDependencies": {
+    "acorn": "8.15.0",
+    "eslint-scope": "8.4.0"
+  },
+  "name": "stream-shell",
+  "version": "0.23.67",
+  "private": true,
+  "author": "Sven Rieseler",
+  "scripts": {
+    "build": "node tools/architecture.mjs build",
+    "check:architecture": "node tools/architecture.mjs check",
+    "check": "node tools/check-project.mjs",
+    "test": "node --test tools/tests/*.test.mjs",
+    "test:browser": "node providers/tests/youtube-blocklist.test.cjs && node shared/tests/form-controls.browser.cjs",
+    "check:twitch": "node tools/check-twitch.mjs",
+    "task": "node tools/task.mjs",
+    "check:filters": "node tools/task.mjs check youtube-filters",
+    "check:library": "node tools/task.mjs check media-library"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

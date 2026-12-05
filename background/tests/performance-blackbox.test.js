@@ -48,6 +48,7 @@ const native = read('native/titlebar-src/18-Json-Diagnostics-And-Cleanup.cs');
 const routing = read('native/titlebar-src/16-Native-Command-Routing.cs');
 const lifecycle = read('native/titlebar-src/01-HostLifecycle-And-WindowProc.cs');
 const background = read('background/src/00a-flight-recorder.js');
+const titlebar = read('background/src/06-titlebar.js');
 const router = read('background/src/09-message-router.js');
 assert.match(native,/performance-.*\.jsonl/);
 assert.match(native,/Directory\.CreateDirectory\(PerformanceLogDirectory\)/);
@@ -57,9 +58,79 @@ assert.match(routing,/case "performance-event":/);
 assert.match(routing,/MarkPerformanceHeartbeat\(\)/);
 assert.match(lifecycle,/StartPerformanceHeartbeatWatchdog\(\)/);
 assert.match(background,/STREAM_SHELL_PERFORMANCE_FALLBACK_LIMIT = 240/);
-assert.match(background,/titlebarPort\.postMessage\(/);
-assert.match(router,/isShellHomeUiSender\(sender\)/);
 assert.ok(!read('manifest.json').includes('"downloads"'), 'new download permission unnecessary');
 assert.match(read('dashboard/dashboard.html'),/shared\/performance-watchdog\.js/);
 assert.match(read('landing/landing.html'),/shared\/performance-watchdog\.js/);
-console.log('PASS: perf black box event thresholds, visible-only gap, native JSONL writer, sender boundary');
+const storeKey = 'streamShellPerformanceIncidents';
+let storedEvents = Array.from({length: 240}, (_, index) => ({at: index}));
+let listener;
+let failNative = false;
+const attemptedNative = [];
+const workspace = {
+    shuttingDown: false,
+    TITLEBAR_PROTOCOL_VERSION: 9,
+};
+const nativePort = {
+    postMessage(message) {
+        attemptedNative.push({...message});
+        if (failNative) throw new Error('native helper gone');
+    }
+};
+const worker = vm.createContext({
+    nativePort,
+    ssBackgroundPorts: {config: workspace, admission: workspace, telemetry: {}, titlebar: {}},
+    chrome: {
+        runtime: {onMessage: {addListener(handler) { listener = handler; }}},
+        storage: {onChanged: {addListener() {}}, local: {
+            async get(key) { return {[key]: storedEvents}; },
+            async set(value) { storedEvents = value[storeKey]; }
+        }}
+    }
+});
+vm.runInContext(background, worker);
+vm.runInContext(titlebar, worker);
+vm.runInContext('titlebarPort = nativePort; titlebarProtocolReady = true;', worker);
+worker.ssBackgroundPorts.telemetry.queueStreamShellPerformanceIncident = worker.queueStreamShellPerformanceIncident;
+worker.ssBackgroundPorts.titlebar.reportStreamShellPerformanceIncident = worker.reportStreamShellPerformanceIncident;
+const helpers = read('background/src/09-message-helpers.js');
+vm.runInContext(helpers + router, worker);
+workspace.DASHBOARD_URL = 'chrome-extension://test/dashboard/dashboard.html';
+workspace.LANDING_URL = 'chrome-extension://test/landing/landing.html';
+
+function send(incident, url = workspace.DASHBOARD_URL) {
+    return new Promise(resolve => {
+        listener({type: 'stream-shell-performance-event', incident}, {url}, resolve);
+    });
+}
+const drain = () => vm.runInContext('streamShellPerformanceStoreQueue', worker);
+
+assert.equal((await send({kind: 'renderer-long-task', durationMs: 700}, 'https://example.com/')).ok, false);
+assert.equal((await send({kind: 'wrong-kind', durationMs: 700})).ok, true);
+await drain();
+assert.equal(attemptedNative.length, 0);
+assert.equal(storedEvents[0].at, 0);
+
+assert.equal((await send({kind: 'renderer-long-task', durationMs: 700.4, visible: true, source: 'landing'})).ok, true);
+assert.deepEqual(attemptedNative[0], {
+    type: 'performance-event', protocolVersion: 9, source: 'dashboard',
+    kind: 'renderer-long-task', durationMs: 700, visible: true
+});
+await drain();
+assert.equal(storedEvents.length, 240);
+assert.equal(storedEvents[0].at, 1);
+assert.equal(storedEvents.at(-1).durationMs, 700);
+
+failNative = true;
+assert.equal((await send({kind: 'renderer-timer-gap', durationMs: 4300}, workspace.LANDING_URL)).ok, true);
+await drain();
+assert.equal(attemptedNative.at(-1).source, 'landing');
+assert.equal(storedEvents.at(-1).durationMs, 4300);
+
+vm.runInContext('titlebarProtocolReady = false;', worker);
+const previousAttempts = attemptedNative.length;
+await send({kind: 'renderer-long-task', durationMs: 900});
+await drain();
+assert.equal(attemptedNative.length, previousAttempts);
+assert.equal(storedEvents.at(-1).durationMs, 900);
+
+console.log('PASS: performance watchdog, sender boundary, native payload and bounded durable fallback');

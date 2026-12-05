@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const source=fs.readFileSync(path.resolve(__dirname,'../src/09b-youtube-shorts-resolver.js'),'utf8');
 const id='UC'+'a'.repeat(22),vid='abc123def45';let fetches=0;

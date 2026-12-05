@@ -1,0 +1,54 @@
+{
+  "files": [
+    "background/src/state-publisher.js"
+  ],
+  "exports": {},
+  "imports": {
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "visibility": {
+      "isLandingExposed": {
+        "write": false
+      }
+    },
+    "titlebar": {
+      "getTitlebarVisibilityMode": {
+        "write": false
+      },
+      "sendTitlebarState": {
+        "write": false
+      }
+    },
+    "audio": {
+      "refreshTitlebarVolumeActive": {
+        "write": false
+      }
+    },
+    "twitch": {
+      "getTwitchWorkspaceV2Summary": {
+        "write": false
+      },
+      "twitchWorkspaceV2SummaryFromRecord": {
+        "write": false
+      }
+    },
+    "resources": {
+      "syncManagedProviderResources": {
+        "write": false
+      }
+    },
+    "telemetry": {
+      "recordFlightEvent": {
+        "write": false
+      }
+    },
+    "stateNotifications": {
+      "bindShellStatePublisher": {
+        "write": false
+      }
+    }
+  }
+}

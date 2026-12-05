@@ -29,94 +29,57 @@ function normalizeDirectLinkUrl(
 }
 
 
-async function saveDirectLinkFromBrowser(
-    rawUrl,
-    rawTitle
-) {
-    const url =
-        normalizeDirectLinkUrl(
-            rawUrl
-        );
+let directLinkQueue = Promise.resolve();
 
-
-    if (
-        !url
-    ) {
-        return false;
+function normalizedDirectLinks(items) {
+    const seen = new Set();
+    const result = [];
+    for (const item of Array.isArray(items) ? items : []) {
+        const url = normalizeDirectLinkUrl(item?.url);
+        if (!url || seen.has(url)) continue;
+        seen.add(url);
+        const host = new URL(url).hostname.replace(/^www\./i, "");
+        const title = String(item.title || host || url).trim() || url;
+        const savedAt = Number(item.savedAt ?? Date.now()) || Date.now();
+        result.push({ url, title, host, savedAt });
     }
-
-
-    let host =
-        "";
-
-
-    try {
-        host =
-            new URL(
-                url
-            ).hostname.replace(
-                /^www\./i,
-                ""
-            );
-    } catch {
-    }
-
-
-    const title =
-        String(
-            rawTitle ||
-            host ||
-            url
-        ).trim() ||
-        url;
-
-
-    const stored =
-        await chrome.storage.local.get(
-            DIRECT_LINK_STORAGE_KEY
-        );
-
-
-    const existing =
-        Array.isArray(
-            stored[
-                DIRECT_LINK_STORAGE_KEY
-            ]
-        )
-            ? stored[
-                DIRECT_LINK_STORAGE_KEY
-            ]
-            : [];
-
-
-    const next = [
-        {
-            url,
-            title,
-            host,
-            savedAt:
-                Date.now()
-        },
-
-        ...existing.filter(
-            item =>
-                normalizeDirectLinkUrl(
-                    item?.url
-                ) !==
-                url
-        )
-    ];
-
-
-    await chrome.storage.local.set({
-        [DIRECT_LINK_STORAGE_KEY]:
-            next
-    });
-
-
-    return true;
+    return result;
 }
 
+function requestDirectLinks(action, payload) {
+    const operation = directLinkQueue.then(async () => {
+        const stored = await chrome.storage.local.get(DIRECT_LINK_STORAGE_KEY);
+        if (action === "has") {
+            const url = normalizeDirectLinkUrl(payload);
+            const rows = stored[DIRECT_LINK_STORAGE_KEY];
+            return Boolean(url && Array.isArray(rows) && rows.some(item => normalizeDirectLinkUrl(item?.url) === url));
+        }
+        const current = normalizedDirectLinks(stored[DIRECT_LINK_STORAGE_KEY])
+            .sort((left, right) => right.savedAt - left.savedAt);
+        let items;
+        if (action === "get") return current;
+        if (action === "remove") {
+            const url = normalizeDirectLinkUrl(payload);
+            if (!url) return current;
+            items = current.filter(item => item.url !== url);
+        } else if (action === "merge" || action === "import") {
+            items = normalizedDirectLinks([...normalizedDirectLinks(payload), ...current]);
+        } else {
+            throw new Error("Unknown Direct Links action");
+        }
+        await chrome.storage.local.set({ [DIRECT_LINK_STORAGE_KEY]: items });
+        return action === "import" ? { added: items.length - current.length } : items;
+    });
+    directLinkQueue = operation.catch(() => {});
+    return operation;
+}
+
+async function saveDirectLinkFromBrowser(rawUrl, title) {
+    const url = normalizeDirectLinkUrl(rawUrl);
+    if (!url) return false;
+    await requestDirectLinks("merge", [{ url, title, savedAt: Date.now() }]);
+    return true;
+}
 
 function removeLegacyDirectLinkContextMenu() {
     if (

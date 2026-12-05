@@ -8,10 +8,8 @@
      */
 
     const STREAM_SHELL_PROVIDER_API_VERSION = 1;
-    const CONTINUE_WATCHING_STORAGE_KEY = "streamShellContinueWatching";
     const CONTINUE_WATCHING_COMPLETE_PERCENT_STORAGE_KEY = "streamShellContinueWatchingCompletePercent";
     const CONTINUE_WATCHING_DEFAULT_COMPLETE_PERCENT = 95;
-    const CONTINUE_WATCHING_MAX_ITEMS = 50;
     let continueWatchingCompletePercent = CONTINUE_WATCHING_DEFAULT_COMPLETE_PERCENT;
     const PENDING_RESUME_KEY_PREFIX = "streamShellPendingResume_";
 
@@ -26,17 +24,12 @@
     let providerApiLastResumeFlightKey = "";
     let providerApiResumeGeneration = 0;
 
-    function normalizeContinueWatchingCompletePercent(
-        value,
-        fallback = CONTINUE_WATCHING_DEFAULT_COMPLETE_PERCENT
-    ) {
-        const numeric = Number(value);
-        if (!Number.isFinite(numeric)) return fallback;
-        return Math.max(1, Math.min(100, Math.round(numeric)));
+    function isContinueWatchingComplete(progressPercent) {
+        return progressPercent >= continueWatchingCompletePercent;
     }
 
     function setContinueWatchingCompletePercent(value) {
-        continueWatchingCompletePercent = normalizeContinueWatchingCompletePercent(
+        continueWatchingCompletePercent = (0, ssPlayerPorts.shared.normalizeContinueWatchingCompletePercent)(
             value,
             CONTINUE_WATCHING_DEFAULT_COMPLETE_PERCENT
         );
@@ -78,7 +71,7 @@
     }
 
     function registerProviderAdapter(provider, factory) {
-        if (!provider || !PROVIDERS[provider] || typeof factory !== "function") {
+        if (!provider || !(0, ssPlayerPorts.bootstrap.readPlayerProviderLabel)(provider) || typeof factory !== "function") {
             return false;
         }
 
@@ -88,7 +81,7 @@
     }
 
     function providerApiNotifyExtensionChange(name, detail = {}) {
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         if (!provider) return;
 
         providerApiEmit("extensionchange", {
@@ -112,9 +105,9 @@
 
 
     function getProviderCapabilities(provider, adapter = null) {
-        const video = getPrimaryVideo();
-        const playback = getPlaybackSnapshot();
-        const watchContext = Boolean(provider && isWatchContext(provider));
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
+        const playback = (0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)();
+        const watchContext = Boolean(provider && (0, ssPlayerPorts.nowPlaying.isWatchContext)(provider));
         const hasDuration = Number.isFinite(playback.duration) && playback.duration > 0;
 
         return {
@@ -149,7 +142,7 @@
     }
 
     async function getProviderMediaSnapshot(
-        provider = getCurrentProvider(),
+        provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)(),
         adapter = null
     ) {
         const resolvedAdapter = adapter || getProviderAdapter(provider);
@@ -159,64 +152,63 @@
         const title = await (
             typeof resolvedAdapter?.getTitle === "function"
                 ? resolvedAdapter.getTitle()
-                : getProviderTitle(provider)
+                : (0, ssPlayerPorts.nowPlaying.getProviderTitle)(provider)
         );
         if (!title) return null;
 
         const image = await (
             typeof resolvedAdapter?.getArtwork === "function"
                 ? resolvedAdapter.getArtwork()
-                : getProviderArtwork(provider)
+                : (0, ssPlayerPorts.nowPlaying.getProviderArtwork)(provider)
         );
         const playback = typeof resolvedAdapter?.getPlayback === "function"
             ? resolvedAdapter.getPlayback()
-            : getPlaybackSnapshot();
+            : (0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)();
 
         const resumeUrl = typeof resolvedAdapter?.getResumeUrl === "function"
             ? resolvedAdapter.getResumeUrl()
-            : normalizeProviderResumeUrl(provider, window.location.href);
+            : (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(provider, window.location.href);
 
         return {
             provider,
             title,
             image,
-            url: resumeUrl || normalizeProviderResumeUrl(provider, window.location.href),
-            identity: resolvedAdapter?.getIdentity?.() || getProviderMediaIdentity(provider, window.location.href),
+            url: resumeUrl || (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(provider, window.location.href),
+            identity: resolvedAdapter?.getIdentity?.() || (0, ssPlayerPorts.shared.getProviderMediaIdentity)(provider, window.location.href),
             likeRatio: null,
             ...playback
         };
     }
 
     async function providerApiPlay() {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video) return false;
         await video.play();
         return true;
     }
 
     function providerApiPause() {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video) return false;
         video.pause();
         return true;
     }
 
     function providerApiSeekTo(seconds) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const value = Number(seconds);
         if (!video || !Number.isFinite(value)) return false;
-        const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : null;
-        video.currentTime = Math.max(0, duration ? Math.min(value, Math.max(0, duration - .25)) : value);
+        video.currentTime = (0, ssPlayerPorts.shared.clampProviderSeekTarget)(value, video.duration);
         return true;
     }
 
     function providerApiSeekBy(seconds) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         return video ? providerApiSeekTo(video.currentTime + Number(seconds || 0)) : false;
     }
 
     function providerApiSetVolume(value) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const numeric = Number(value);
         if (!video || !Number.isFinite(numeric)) return false;
         video.volume = Math.max(0, Math.min(1, numeric));
@@ -224,14 +216,14 @@
     }
 
     function providerApiToggleMute() {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video) return false;
         video.muted = !video.muted;
         return video.muted;
     }
 
     function providerApiSetPlaybackRate(value) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const numeric = Number(value);
         if (!video || !Number.isFinite(numeric) || numeric <= 0) return false;
 
@@ -245,27 +237,27 @@
         return true;
     }
 
-    function createBaseProviderAdapter(provider) {
+    function createBaseProviderAdapter(provider, label) {
         const adapter = {
             id: provider,
-            label: PROVIDERS[provider].label,
+            label,
             apiVersion: STREAM_SHELL_PROVIDER_API_VERSION,
             adapterKind: "generic",
             getUrl: () => window.location.href,
-            getResumeUrl: () => normalizeProviderResumeUrl(provider, window.location.href),
-            getIdentity: () => getProviderMediaIdentity(provider, window.location.href),
+            getResumeUrl: () => (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(provider, window.location.href),
+            getIdentity: () => (0, ssPlayerPorts.shared.getProviderMediaIdentity)(provider, window.location.href),
             linkResolverStrategy: "identity + canonical fallback",
             resolveMediaUrl: (identity, fallbackUrl = "") =>
-                resolveProviderMediaLink(
+                (0, ssPlayerPorts.shared.resolveProviderMediaLink)(
                     provider,
                     identity,
                     fallbackUrl,
                     window.location.origin
                 ),
-            isWatchContext: () => isWatchContext(provider),
-            getTitle: () => getProviderTitle(provider),
-            getArtwork: () => getProviderArtwork(provider),
-            getPlayback: () => getPlaybackSnapshot(),
+            isWatchContext: () => (0, ssPlayerPorts.nowPlaying.isWatchContext)(provider),
+            getTitle: () => (0, ssPlayerPorts.nowPlaying.getProviderTitle)(provider),
+            getArtwork: () => (0, ssPlayerPorts.nowPlaying.getProviderArtwork)(provider),
+            getPlayback: () => (0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)(),
             getMediaSnapshot: () => getProviderMediaSnapshot(provider),
             play: providerApiPlay,
             pause: providerApiPause,
@@ -282,14 +274,21 @@
         return adapter;
     }
 
-    function getProviderAdapter(provider = getCurrentProvider()) {
-        if (!provider || !PROVIDERS[provider]) return null;
+    function rebuildProviderAdapterForRepair(provider) {
+        providerAdapterInstances.delete(provider);
+        const adapter = getProviderAdapter(provider);
+        return adapter?.adapterKind === provider ? adapter : null;
+    }
+
+    function getProviderAdapter(provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)()) {
+        const label = (0, ssPlayerPorts.bootstrap.readPlayerProviderLabel)(provider);
+        if (!label) return null;
 
         if (providerAdapterInstances.has(provider)) {
             return providerAdapterInstances.get(provider);
         }
 
-        const baseAdapter = createBaseProviderAdapter(provider);
+        const baseAdapter = createBaseProviderAdapter(provider, label);
         const factory = providerAdapterFactories.get(provider);
         let adapter = baseAdapter;
 
@@ -302,7 +301,7 @@
         }
 
         adapter.id = provider;
-        adapter.label = adapter.label || PROVIDERS[provider].label;
+        adapter.label = adapter.label || label;
         adapter.apiVersion = STREAM_SHELL_PROVIDER_API_VERSION;
         adapter.adapterKind = String(adapter.adapterKind || "generic");
         // Rebind the inherited generic getter to the *resolved* adapter.
@@ -315,10 +314,17 @@
             adapter.getCapabilities = () => getProviderCapabilities(provider, adapter);
         }
         adapter.extensions = adapter.extensions || {};
+        for (const extension of Object.values(adapter.extensions)) {
+            if (Array.isArray(extension?.storageKeys)) Object.freeze(extension.storageKeys);
+            Object.freeze(extension);
+        }
+        Object.freeze(adapter.extensions);
+        if (adapter.resumeConfirmation) Object.freeze(adapter.resumeConfirmation);
+        Object.freeze(adapter);
 
         providerAdapterInstances.set(provider, adapter);
 
-        recordProviderFlightEvent("initialized", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("initialized", {
             category: "adapter",
             provider,
             detail: {

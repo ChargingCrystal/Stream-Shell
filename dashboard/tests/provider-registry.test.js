@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Shared provider registry + Dashboard layout smoke tests.
    Run: node dashboard/tests/provider-registry.test.js */
 const fs = require('node:fs');
@@ -8,7 +9,7 @@ const root = path.join(__dirname, '../..');
 function element(tag = 'div') {
     return {
         tag, children: [], dataset: {}, style: { properties: {}, setProperty(name, value) { this.properties[name] = value; } }, className: '', textContent: '',
-        classList: { toggle() {}, add() {} },
+        classList: { active: false, toggle(name, enabled) { if (name === "active") this.active = enabled; }, add() {} },
         addEventListener() {}, remove() {},
         setAttribute(name, value) { this[name] = value; },
         append(...children) { this.children.push(...children); },
@@ -21,17 +22,17 @@ const stored = {};
 const ctx = vm.createContext({
     URL, console,
     document: { querySelector: s => s === '.provider-selector' ? selector : null, createElement: element },
-    chrome: { runtime: { getURL: file => `chrome-extension://test/${file}` }, storage: { local: { set: async payload => Object.assign(stored, payload) } } },
+    chrome: { runtime: { getURL: file => `chrome-extension://test/${file}` }, storage: { local: { get: async () => ({...stored}), set: async payload => Object.assign(stored, payload) } } },
     crypto: { randomUUID: () => '22222222-2222-2222-2222-222222222222' },
     settingsValues: {},
-    PROVIDERS: new Set(['youtube','netflix','prime','disney','crunchyroll']),
-    PROVIDER_NAMES: { youtube: 'YouTube' },
-    currentLeftMode: 'netflix',
     renderProviderPlaybackIndicators() {}, renderAvailabilityIndicators() {},
-    settingsCenterIsOpen: () => false,
+    settingsPageIsOpen: () => false,
     console
 });
-for (const rel of ['shared/provider-registry-core.js','dashboard/src/provider-registry.js']) {
+const stateSource = fs.readFileSync(path.join(root, 'dashboard/src/state.js'), 'utf8');
+vm.runInContext(stateSource.slice(stateSource.indexOf('let currentLeftMode =')), ctx);
+vm.runInContext(fs.readFileSync(path.join(root, 'dashboard/src/settings-storage.js'), 'utf8'), ctx);
+for (const rel of ['shared/provider-registry-core.js','dashboard/src/provider-identity.js','dashboard/src/provider-registry.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), ctx);
 }
 const exec = expression => vm.runInContext(expression, ctx);
@@ -43,6 +44,12 @@ assert.equal(exec('defaultStreamShellProviderRegistry().providers.find(p => p.id
 assert.deepEqual(plain('STREAM_SHELL_PROVIDER_GRID_PATTERNS'), {
     1: [1], 2: [2], 3: [3], 4: [1,2,1], 5: [1,3,1], 6: [2,2,2], 7: [2,3,2]
 });
+assert.equal(exec('ssDashboardPorts.shared.isStreamShellBuiltinProvider("youtube")'), true);
+assert.equal(exec('ssDashboardPorts.shared.isStreamShellBuiltinProvider("mangayomi")'), false);
+assert.equal(exec('Reflect.set(STREAM_SHELL_PROVIDER_BUILTINS[0], "id", "custom")'), false);
+assert.equal(exec('Reflect.set(ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_GRID_PATTERNS[4], 0, 9)'), false);
+exec('defaultStreamShellProviderRegistry().providers.find(p => p.id === "mangayomi").showOnDashboard = true');
+assert.equal(exec('defaultStreamShellProviderRegistry().providers.find(p => p.id === "mangayomi").showOnDashboard'), false);
 const clean = plain('normalizeStreamShellProviderRegistry({dashboardOrder:["disney","disney","prime","bogus"],providers:[{id:"prime",showOnDashboard:false}]})');
 assert.equal(clean.dashboardOrder.length, 7);
 assert.equal(clean.dashboardOrder[0], 'disney');
@@ -71,18 +78,27 @@ assert.equal(norm.titlebarOrder.length,16);
 const bad = plain('normalizeStreamShellProviderRegistry({ providers: [...custom,{id:"custom-aaaaaaa1",kind:"custom",name:"X",url:"https://duplicate.com"},{id:"custom-evil000",kind:"custom",name:"X",url:"javascript:foo"}]})');
 assert.equal(bad.providers.length,16);
 ctx.registry = norm;
-exec('settingsValues[STREAM_SHELL_PROVIDER_REGISTRY_KEY] = registry; syncDashboardProviderIdentities();');
-assert.equal(exec('PROVIDERS.has("custom-aaaaaaa1")'), true);
-assert.equal(exec('PROVIDER_NAMES["custom-aaaaaaa1"]'), 'Provider 1');
+exec('cacheDashboardProviderConfiguration(registry, false); syncDashboardProviderIdentities(getStreamShellProviderRegistry());');
+assert.equal(exec('hasDashboardProvider("custom-aaaaaaa1")'), true);
+assert.equal(exec('getDashboardProviderName("custom-aaaaaaa1")'), 'Provider 1');
+exec('listDashboardProviderNames().find(([id]) => id === "custom-aaaaaaa1")[1] = "Changed"');
+assert.equal(exec('getDashboardProviderName("custom-aaaaaaa1")'), 'Provider 1', 'returned names are detached');
+exec('syncDashboardProviderIdentities(defaultStreamShellProviderRegistry())');
+assert.equal(exec('hasDashboardProvider("custom-aaaaaaa1")'), false);
+assert.equal(exec('getDashboardProviderName("custom-aaaaaaa1")'), undefined);
 // Music remains opt-in when upgrading an existing registry.
 assert.equal(exec('normalizeStreamShellProviderRegistry({providers:[]}).providers.find(p=>p.id==="youtube-music").enabled'),false);
-exec('settingsValues[STREAM_SHELL_PROVIDER_REGISTRY_KEY] = defaultStreamShellProviderRegistry();');
-exec('Object.assign(settingsValues[STREAM_SHELL_PROVIDER_REGISTRY_KEY].providers.find(p=>p.id==="youtube-music"), {enabled:true,showOnDashboard:true,showInTitlebar:true});renderProviderSelector();');
+exec('settingsValues[STREAM_SHELL_PROVIDER_REGISTRY_KEY] = defaultStreamShellProviderRegistry(); cacheDashboardProviderConfiguration(getCachedProviderRegistry(), false);');
+exec('Object.assign(settingsValues[STREAM_SHELL_PROVIDER_REGISTRY_KEY].providers.find(p=>p.id==="youtube-music"), {enabled:true,showOnDashboard:true,showInTitlebar:true});cacheDashboardProviderConfiguration(getCachedProviderRegistry(),false);renderProviderSelector();');
+exec('ssDashboardPorts.state.updateDashboardLeftMode("netflix");renderProviderSelector();');
+assert.equal(selector.children.flatMap(row => row.children).find(card => card.classList.active)?.dataset.provider, 'netflix');
+exec('ssDashboardPorts.state.updateDashboardLeftMode("prime");renderProviderSelector();');
+assert.equal(selector.children.flatMap(row => row.children).find(card => card.classList.active)?.dataset.provider, 'prime');
 assert.equal(selector.dataset.providerCount,'5','YouTube and Music share one footprint');
 const pair=selector.children.flatMap(r=>r.children).find(c=>c.className==='provider-card-split');
 assert.ok(pair);assert.deepEqual(pair.children.map(c=>c.dataset.provider),['youtube','youtube-music']);
 assert.ok(pair.children.every(c=>c.tag==='button'),'separate accessible controls, no nested buttons');
-exec('settingsValues[STREAM_SHELL_PROVIDER_REGISTRY_KEY].providers.find(p=>p.id==="youtube").showOnDashboard=false;renderProviderSelector();');
+exec('settingsValues[STREAM_SHELL_PROVIDER_REGISTRY_KEY].providers.find(p=>p.id==="youtube").showOnDashboard=false;cacheDashboardProviderConfiguration(getCachedProviderRegistry(),false);renderProviderSelector();');
 assert.equal(selector.dataset.providerCount,'5');
 assert.ok(selector.children.flatMap(r=>r.children).some(c=>c.dataset.provider==='youtube-music'),'Music alone is a full card');
 for (let count=1;count<=7;count++) {
@@ -95,3 +111,23 @@ for (let count=1;count<=7;count++) {
     assert.equal(selector.children.flatMap(row=>row.children).length, count);
 }
 console.log('Shared registry + custom URL validation + all Dashboard layouts: PASS');
+
+(async () => {
+    const key = 'streamShellProviderRegistry';
+    // Start at six Dashboard slots. Only one of two queued pins may claim the last slot.
+    stored[key] = plain('normalizeStreamShellProviderRegistry({providers: custom.slice(0,3).map((p,i)=>({...p,showOnDashboard:i===0}))})');
+    const results = await exec('Promise.allSettled([setProviderVisibility("dashboard","custom-aaaaaaa1",true), setProviderVisibility("dashboard","custom-aaaaaaa2",true)])');
+    assert.deepEqual(Array.from(results, result => result.status), ['fulfilled', 'rejected']);
+    assert.equal(stored[key].providers.find(p => p.id === 'custom-aaaaaaa1').showOnDashboard, true);
+    assert.equal(stored[key].providers.find(p => p.id === 'custom-aaaaaaa2').showOnDashboard, false);
+
+    // An import and a subsequent edit use the same queue and the edit reads the imported state.
+    ctx.imported = plain('defaultStreamShellProviderRegistry()');
+    ctx.imported.titlebarOrder.unshift(ctx.imported.titlebarOrder.pop());
+    const order = [...ctx.imported.titlebarOrder];
+    await exec('Promise.all([persistProviderRegistrySettings({streamShellProviderRegistry: imported}), setProviderVisibility("titlebar", "netflix", false)])');
+    assert.deepEqual(Array.from(stored[key].titlebarOrder), order);
+    assert.equal(stored[key].providers.find(p => p.id === 'netflix').showInTitlebar, false);
+    assert.equal(stored[key].providers.find(p => p.id === 'netflix').showOnDashboard, true);
+    console.log('Provider writes validate against current storage and preserve imported order: PASS');
+})().catch(error => { console.error(error); process.exitCode = 1; });

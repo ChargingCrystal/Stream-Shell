@@ -1,0 +1,73 @@
+{
+  "files": [
+    "dashboard/src/now-playing-ui.js",
+    "dashboard/src/now-playing-artwork.js",
+    "dashboard/src/now-playing-progress.js",
+    "dashboard/src/now-playing-render.js",
+    "dashboard/src/clock.js"
+  ],
+  "exports": {
+    "renderProviderPlaybackIndicators": {
+      "kind": "function",
+      "writable": false
+    },
+    "renderNowPlaying": {
+      "kind": "function",
+      "writable": false
+    },
+    "getLiveNowPlayingCurrentTime": {
+      "kind": "function",
+      "writable": false
+    },
+    "formatPlaybackTime": {
+      "kind": "function",
+      "writable": false
+    },
+    "syncNowPlayingWidth": {
+      "kind": "function",
+      "writable": false
+    },
+    "readDashboardNowPlaying": {
+      "kind": "function",
+      "writable": false
+    },
+    "activateDashboardNowPlaying": {
+      "kind": "function",
+      "writable": false
+    },
+    "readDashboardNowPlayingProvider": {
+      "kind": "function",
+      "writable": false
+    },
+    "readDashboardNowPlayingRating": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "providerIdentity": {
+      "hasDashboardProvider": {
+        "write": false
+      },
+      "getDashboardProviderName": {
+        "write": false
+      },
+      "NOW_PLAYING_KEYS": {
+        "write": false
+      }
+    },
+    "presentation": {
+      "syncContextualSlotWidth": {
+        "write": false
+      },
+      "setContextualControlVisible": {
+        "write": false
+      }
+    },
+    "state": {
+      "readDashboardLeftMode": {
+        "write": false
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Native titlebar provider protocol and registry independence; Node mock. */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,12 +14,13 @@ const ctx=vm.createContext({
         onChanged: {addListener: listener => listeners.push(listener)},
         local: {get: async key => ({[key]: storage[key]})}
     }},
-    shuttingDown:false, titlebarPort: {postMessage: message => posted.push(message)},
-    titlebarProtocolReady:true, TITLEBAR_PROTOCOL_VERSION:9
+    shuttingDown:false, nativePort: {postMessage: message => posted.push(message)},
+     TITLEBAR_PROTOCOL_VERSION:9
 });
 for (const rel of ['shared/provider-registry-core.js','background/src/06-titlebar.js']) {
     vm.runInContext(fs.readFileSync(path.join(root,rel),'utf8'),ctx,{filename:rel});
 }
+vm.runInContext('titlebarPort = nativePort; titlebarProtocolReady = true;', ctx);
 const run=expression=>vm.runInContext(expression,ctx);
 const plain=expression=>JSON.parse(JSON.stringify(run(expression)));
 async function main(){

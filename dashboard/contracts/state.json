@@ -1,0 +1,16 @@
+{
+  "files": [
+    "dashboard/src/state.js"
+  ],
+  "exports": {
+    "readDashboardLeftMode": {
+      "kind": "function",
+      "writable": false
+    },
+    "updateDashboardLeftMode": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

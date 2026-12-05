@@ -1,0 +1,151 @@
+{
+  "files": [
+    "background/src/00-config-home.js"
+  ],
+  "exports": {
+    "openShellHome": {
+      "kind": "function",
+      "writable": false
+    },
+    "openShellWarmLastProvider": {
+      "kind": "function",
+      "writable": false
+    },
+    "openWorkspaceFromPopup": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+        "write": false
+      },
+      "normalizeStreamShellProviderRegistry": {
+        "write": false
+      }
+    },
+    "providerTargets": {
+      "refreshStreamShellProviderTargets": {
+        "write": false
+      },
+      "getProviderTarget": {
+        "write": false
+      }
+    },
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      },
+      "reopenWorkspaceAdmission": {
+        "write": false
+      },
+      "runStreamShellWindowTransition": {
+        "write": false
+      },
+      "rememberStreamShellRendererLaunch": {
+        "write": false
+      }
+    },
+    "providerSelection": {
+      "switchProvider": {
+        "write": false
+      }
+    },
+    "providers": {
+      "getProviderWindows": {
+        "write": false
+      },
+      "forgetProviderWindow": {
+        "write": false
+      },
+      "pauseProviderWindowPlayback": {
+        "write": false
+      },
+      "setWindowMuted": {
+        "write": false
+      },
+      "ensureProviderWindow": {
+        "write": false
+      }
+    },
+    "windows": {
+      "safelyRemoveWindow": {
+        "write": false
+      },
+      "parkWindowOffscreenAndMinimize": {
+        "write": false
+      },
+      "safelyMinimizeWindow": {
+        "write": false
+      },
+      "parkWindowOffscreen": {
+        "write": false
+      },
+      "restoreWindow": {
+        "write": false
+      }
+    },
+    "display": {
+      "refreshStreamShellDisplayProfile": {
+        "write": false
+      },
+      "LEFT": {
+        "write": false
+      },
+      "RIGHT": {
+        "write": false
+      },
+      "getStreamShellDisplayProfile": {
+        "write": false
+      }
+    },
+    "titlebar": {
+      "clearTitlebarFullscreenState": {
+        "write": false
+      },
+      "ensureTitlebarNative": {
+        "write": false
+      },
+      "claimFocusedTitlebarSurface": {
+        "write": false
+      },
+      "scheduleTitlebarClaimRetries": {
+        "write": false
+      },
+      "isTitlebarConnected": {
+        "write": false
+      }
+    },
+    "twitch": {
+      "deactivateTwitchForRightSurface": {
+        "write": false
+      }
+    },
+    "audio": {
+      "stopVolumeCaptureForProviderChange": {
+        "write": false
+      }
+    },
+    "landingSurface": {
+      "ensureLandingWindow": {
+        "write": false
+      }
+    },
+    "dashboardSurface": {
+      "ensureDashboardWindow": {
+        "write": false
+      }
+    },
+    "selfTest": {
+      "runStreamShellLaunchSelfTest": {
+        "write": false
+      }
+    },
+    "stateNotifications": {
+      "broadcastState": {
+        "write": false
+      }
+    }
+  }
+}

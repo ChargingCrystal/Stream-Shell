@@ -1,0 +1,44 @@
+{
+  "files": [
+    "landing/src/selection.js"
+  ],
+  "exports": {
+    "loadSelectedMediaState": {
+      "kind": "function",
+      "writable": false
+    },
+    "isLandingMediaSelected": {
+      "kind": "function",
+      "writable": false
+    },
+    "syncLandingMediaSelection": {
+      "kind": "function",
+      "writable": false
+    },
+    "clearLandingMediaSelection": {
+      "kind": "function",
+      "writable": false
+    },
+    "refreshLandingSelectedAvailability": {
+      "kind": "function",
+      "writable": false
+    },
+    "selectLandingMedia": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "view": {
+      "getMediaKey": {
+        "write": false
+      },
+      "findMediaPanelRow": {
+        "write": false
+      },
+      "syncMediaPanelSelection": {
+        "write": false
+      }
+    }
+  }
+}

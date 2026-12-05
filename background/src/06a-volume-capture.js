@@ -10,6 +10,16 @@
  * tabCapture API receives the activeTab grant it explicitly requires.
  */
 
+let titlebarVolumeActive = false;
+
+function isTitlebarVolumeActive() {
+    return titlebarVolumeActive;
+}
+
+function resetTitlebarVolumeActive() {
+    titlebarVolumeActive = false;
+}
+
 const VOLUME_CAPTURE_SESSION_KEY =
     "streamShellVolumeCaptureSession";
 
@@ -72,11 +82,11 @@ function normalizeVolumeCaptureProfile(value) {
 
 
 function isVolumeCaptureProvider(provider) {
-    return Boolean(PROVIDERS[provider] || provider === "twitch");
+    return Boolean((0, ssBackgroundPorts.providerTargets.getProviderTarget)(provider) || provider === "twitch");
 }
 
 function volumeCaptureProviders() {
-    return [...Object.keys(PROVIDERS), "twitch"];
+    return [...(0, ssBackgroundPorts.providerTargets.listProviderTargetIds)(), "twitch"];
 }
 
 function providerFromVolumeTabUrl(url) {
@@ -332,7 +342,7 @@ async function resumeVolumeCaptureAfterFullscreen(tabId) {
     if (!tab?.id || provider !== session.provider) {
         await setVolumeCaptureSession(null);
         titlebarVolumeActive = false;
-        if (!shuttingDown) await broadcastState();
+        if (!ssBackgroundPorts.admission.shuttingDown) await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
         return {
             ok: false,
             resumed: false,
@@ -367,7 +377,7 @@ async function resumeVolumeCaptureAfterFullscreen(tabId) {
         await closeVolumeOffscreenDocument();
         await setVolumeCaptureSession(null);
         titlebarVolumeActive = false;
-        if (!shuttingDown) await broadcastState();
+        if (!ssBackgroundPorts.admission.shuttingDown) await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
         return {
             ok: false,
             resumed: false,
@@ -388,7 +398,7 @@ async function resumeVolumeCaptureAfterFullscreen(tabId) {
         await closeVolumeOffscreenDocument();
         await setVolumeCaptureSession(null);
         titlebarVolumeActive = false;
-        if (!shuttingDown) await broadcastState();
+        if (!ssBackgroundPorts.admission.shuttingDown) await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
         return {
             ok: false,
             resumed: false,
@@ -403,8 +413,8 @@ async function resumeVolumeCaptureAfterFullscreen(tabId) {
 
     titlebarVolumeActive = true;
 
-    if (!shuttingDown) {
-        await broadcastState();
+    if (!ssBackgroundPorts.admission.shuttingDown) {
+        await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
     }
 
     return {
@@ -571,9 +581,9 @@ async function stopVolumeCapture(shouldBroadcast = true) {
 
     if (
         shouldBroadcast &&
-        !shuttingDown
+        !ssBackgroundPorts.admission.shuttingDown
     ) {
-        await broadcastState();
+        await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
     }
 }
 
@@ -593,7 +603,7 @@ async function stopVolumeCaptureForProviderChange(nextProvider) {
 
 async function startVolumeCapture(tab, provider) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !tab?.id ||
         !isVolumeCaptureProvider(provider)
     ) {
@@ -672,13 +682,13 @@ async function startVolumeCapture(tab, provider) {
     titlebarVolumeActive =
         true;
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
     return true;
 }
 
 
 async function toggleVolumeCaptureFromCommand(tab) {
-    if (shuttingDown) {
+    if (ssBackgroundPorts.admission.shuttingDown) {
         return;
     }
 
@@ -687,7 +697,7 @@ async function toggleVolumeCaptureFromCommand(tab) {
             "leftMode",
             "rightMode",
             "providerWindows",
-            TWITCH_WINDOW_STORAGE_KEY
+            ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY
         ]);
 
     const tabProvider = providerFromVolumeTabUrl(tab?.url);
@@ -697,11 +707,11 @@ async function toggleVolumeCaptureFromCommand(tab) {
     if (
         tabProvider === "twitch" &&
         state.rightMode === "twitch" &&
-        tab?.windowId === state[TWITCH_WINDOW_STORAGE_KEY]
+        tab?.windowId === state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY]
     ) {
         provider = "twitch";
-        expectedWindowId = state[TWITCH_WINDOW_STORAGE_KEY];
-    } else if (PROVIDERS[state.leftMode]) {
+        expectedWindowId = state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY];
+    } else if ((0, ssBackgroundPorts.providerTargets.getProviderTarget)(state.leftMode)) {
         provider = state.leftMode;
         expectedWindowId = state.providerWindows?.[provider];
     } else if (tabProvider && tabProvider !== "twitch") {
@@ -715,7 +725,7 @@ async function toggleVolumeCaptureFromCommand(tab) {
 
     if (
         provider === "twitch" &&
-        await getTwitchSetting("streamShellTwitchAutoMute", true)
+        await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchAutoMute", true)
     ) {
         const session = await getVolumeCaptureSession();
         if (session?.provider === "twitch") {
@@ -871,8 +881,8 @@ chrome.tabCapture.onStatusChanged.addListener(
                     titlebarVolumeActive =
                         false;
 
-                    if (!shuttingDown) {
-                        await broadcastState();
+                    if (!ssBackgroundPorts.admission.shuttingDown) {
+                        await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
                     }
                 }
             )
@@ -908,8 +918,8 @@ chrome.runtime.onMessage.addListener(
                     titlebarVolumeActive =
                         false;
 
-                    if (!shuttingDown) {
-                        await broadcastState();
+                    if (!ssBackgroundPorts.admission.shuttingDown) {
+                        await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
                     }
                 }
             )

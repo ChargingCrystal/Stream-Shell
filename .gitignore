@@ -33,3 +33,6 @@ mangayomi-bridge.enabled
 
 # Local planning scratchpad; keep outside public repo
 /docs/TODO_RULED_OUT.txt
+
+# Build-time tooling (not shipped in extension ZIPs)
+node_modules/

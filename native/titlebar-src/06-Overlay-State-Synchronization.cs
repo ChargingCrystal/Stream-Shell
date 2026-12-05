@@ -13,14 +13,145 @@ using System.Threading;
 // Original v0.20.12 source: lines 3698-3916.
 internal static partial class StreamShellTitlebarHost
 {
+    private static bool IsNativeSettingsOpen { get { return settingsOpen; } }
+    private static bool IsNativeVolumeActive { get { return volumeActive; } }
+    private static bool IsNativeDisplayInitialized { get { return initialized; } }
+    private static string NativeLayoutProfile { get { return layoutProfile; } }
+    private static string NativeLeftMode { get { return leftMode; } }
+    private static string NativeRightMode { get { return rightMode; } }
+    private static string NativeVolumeShortcut { get { return volumeShortcut; } }
+    private static string NativeEffectiveVisibility { get { return lastEffectiveVisibility; } }
+    private static PaneBounds NativeLeftPane { get { return leftPane; } }
+    private static PaneBounds NativeRightPane { get { return rightPane; } }
+
+    private static bool initialized;
+    private static string layoutProfile = "wide";
+    private static string leftMode = "landing";
+    private static string rightMode = "dashboard";
+    private static string twitchTarget = "resume";
+    private static bool settingsOpen = false;
+    private static bool volumeActive = false;
+    private static bool fullscreenActive = false;
+    private static string volumeShortcut = "Ctrl+Shift+8";
+    private static string visibilityMode = "none";
+    private static PaneBounds leftPane = new PaneBounds(0, 0, 1920, 1080);
+    private static PaneBounds rightPane = new PaneBounds(1920, 0, 1920, 1080);
+    private static bool firstSyncLogged;
+    private static string nativeVisibilityDiagnosticKey = null;
+    private static string lastEffectiveVisibility = "none";
+
+    private static void InitializeNativeDisplayState(string json)
+    {
+        lock (StateLock)
+        {
+            leftPane = new PaneBounds(
+                GetJsonInt(json, "left", 0),
+                GetJsonInt(json, "top", 0),
+                GetJsonInt(json, "width", 1920),
+                GetJsonInt(json, "height", 1080)
+            );
+
+            rightPane = new PaneBounds(
+                GetJsonInt(json, "rightLeft", 1920),
+                GetJsonInt(json, "rightTop", 0),
+                GetJsonInt(json, "rightWidth", 1920),
+                GetJsonInt(json, "rightHeight", 1080)
+            );
+
+            layoutProfile = GetJsonString(json, "layoutProfile") ?? "wide";
+            leftMode = GetJsonString(json, "leftMode") ?? "landing";
+            rightMode = GetJsonString(json, "rightMode") ?? "dashboard";
+            twitchTarget = GetJsonString(json, "twitchTarget") ?? "resume";
+            visibilityMode = GetJsonString(json, "visibilityMode") ?? "none";
+            settingsOpen = GetJsonBool(json, "settingsOpen", false);
+            volumeActive = GetJsonBool(json, "volumeActive", false);
+            fullscreenActive = GetJsonBool(json, "fullscreenActive", false);
+            volumeShortcut = GetJsonString(json, "volumeShortcut") ?? "";
+            initialized = true;
+        }
+    }
+
+    private static void UpdateNativeDisplayState(string json)
+    {
+        lock (StateLock)
+        {
+            string nextLayoutProfile = GetJsonString(json, "layoutProfile");
+            string nextLeft = GetJsonString(json, "leftMode");
+            string nextRight = GetJsonString(json, "rightMode");
+            string nextTwitchTarget = GetJsonString(json, "twitchTarget");
+            string nextVisibility = GetJsonString(json, "visibilityMode");
+
+            if (!String.IsNullOrWhiteSpace(nextLayoutProfile)) layoutProfile = nextLayoutProfile;
+            if (!String.IsNullOrWhiteSpace(nextLeft)) leftMode = nextLeft;
+            if (!String.IsNullOrWhiteSpace(nextRight)) rightMode = nextRight;
+            if (!String.IsNullOrWhiteSpace(nextTwitchTarget)) twitchTarget = nextTwitchTarget;
+            if (!String.IsNullOrWhiteSpace(nextVisibility)) visibilityMode = nextVisibility;
+            settingsOpen = GetJsonBool(json, "settingsOpen", settingsOpen);
+            volumeActive = GetJsonBool(json, "volumeActive", volumeActive);
+            fullscreenActive = GetJsonBool(json, "fullscreenActive", fullscreenActive);
+
+            // Display-profile geometry can change while the native host
+            // remains connected (for example after docking and reopening
+            // Stream Shell). Keep pane discovery synchronized with the
+            // extension instead of requiring a native-host restart.
+            leftPane = new PaneBounds(
+                GetJsonInt(json, "left", leftPane.Left),
+                GetJsonInt(json, "top", leftPane.Top),
+                GetJsonInt(json, "width", leftPane.Width),
+                GetJsonInt(json, "height", leftPane.Height)
+            );
+
+            rightPane = new PaneBounds(
+                GetJsonInt(json, "rightLeft", rightPane.Left),
+                GetJsonInt(json, "rightTop", rightPane.Top),
+                GetJsonInt(json, "rightWidth", rightPane.Width),
+                GetJsonInt(json, "rightHeight", rightPane.Height)
+            );
+        }
+    }
+
+    private sealed class NativeDisplaySnapshot
+    {
+        public readonly bool Ready;
+        public readonly string Profile;
+        public readonly string LeftMode;
+        public readonly string RightMode;
+        public readonly string TwitchTarget;
+        public readonly string Visibility;
+        public readonly bool SettingsOpen;
+        public readonly bool VolumeActive;
+        public readonly bool FullscreenActive;
+
+        public NativeDisplaySnapshot()
+        {
+            lock (StateLock)
+            {
+                Ready = IsNativeProtocolCompatible() && initialized;
+                Profile = layoutProfile ?? "unknown";
+                LeftMode = leftMode ?? "unknown";
+                RightMode = rightMode ?? "unknown";
+                TwitchTarget = twitchTarget ?? "resume";
+                Visibility = visibilityMode ?? "none";
+                SettingsOpen = settingsOpen;
+                VolumeActive = volumeActive;
+                FullscreenActive = fullscreenActive;
+            }
+        }
+    }
+
+    private static PaneBounds ReadRightPaneBounds()
+    {
+        lock (StateLock) return new PaneBounds(rightPane.Left, rightPane.Top, rightPane.Width, rightPane.Height);
+    }
+
     private static void SyncOverlays()
     {
-        if (!initialized || shuttingDown)
+        if (!initialized || IsHostShuttingDown)
         {
-            PerformanceVisibilityReason = shuttingDown ? "shutdown" : "not-initialized";
+            NotePerformanceVisibility(IsHostShuttingDown ? "shutdown" : "not-initialized");
             HideChromeBackdrop();
             HideRightChrome();
-            HideOverlay(leftOverlay, true);
+            HideOverlay(LeftToolbarHandle, true);
             return;
         }
 
@@ -30,16 +161,16 @@ internal static partial class StreamShellTitlebarHost
         // Pending claims must still be given an opportunity to finish.
         if (!HasPendingSurfaceClaim() && IsForeignFullscreenCoveringShell())
         {
-            PerformanceVisibilityReason = "foreign-fullscreen";
+            NotePerformanceVisibility("foreign-fullscreen");
             lastEffectiveVisibility = "none";
             HideChromeBackdrop();
             HideRightChrome();
-            HideOverlay(leftOverlay, true);
-            NativeHealth.MarkFullCoverIdle();
+            HideOverlay(LeftToolbarHandle, true);
+            MarkNativeFullCoverIdle();
             return;
         }
 
-        PerformanceUiPhase = "prune";
+        NotePerformanceUiPhase("prune");
         PruneStaleSurfaceState();
 
         PaneBounds left;
@@ -64,7 +195,7 @@ internal static partial class StreamShellTitlebarHost
 
         if (IsHeartbeatFresh())
         {
-            PerformanceUiPhase = "claims";
+            NotePerformanceUiPhase("claims");
             TryCompleteSurfaceClaims(
                 left,
                 right,
@@ -80,7 +211,7 @@ internal static partial class StreamShellTitlebarHost
             ClearPendingSurfaceClaims();
         }
 
-        PerformanceUiPhase = "find-targets";
+        NotePerformanceUiPhase("find-targets");
         TargetInfo leftTarget = compactLayout
             ? FindCompactSurfaceTarget(left, currentLeftMode)
             : FindWideSurfaceTarget(left, "left", currentLeftMode);
@@ -119,7 +250,7 @@ internal static partial class StreamShellTitlebarHost
          * Only successful extension claims register shell HWNDs. This routine
          * merely repairs identities and keeps observed normal Opera separate.
          */
-        PerformanceUiPhase = "taskbar";
+        NotePerformanceUiPhase("taskbar");
         SyncTaskbarIntegration(currentVisibility, compactLayout, leftTarget);
 
         string effectiveVisibility = ComputeNativeEffectiveVisibility(
@@ -173,7 +304,7 @@ internal static partial class StreamShellTitlebarHost
         }
         else
         {
-            PerformanceUiPhase = "alt-tab";
+            NotePerformanceUiPhase("alt-tab");
             SyncAltTabIntegration(effectiveVisibility, leftTarget, rightTarget, currentRightMode, left, right);
         }
 
@@ -181,7 +312,7 @@ internal static partial class StreamShellTitlebarHost
         // temporarily into Landing's owner graph when selected so an ordinary
         // RIGHT Dashboard click cannot reorder Landing over it. The native
         // timer reconciles ownership even when Chromium sends no focus event.
-        PerformanceUiPhase = "mangayomi-owner";
+        NotePerformanceUiPhase("mangayomi-owner");
         SyncMangayomiWideOwner(compactLayout, currentLeftMode, leftTarget);
 
         // Alt+Tab ownership can itself change sibling HWND z-order. Audit only
@@ -192,11 +323,11 @@ internal static partial class StreamShellTitlebarHost
         if (!compactLayout && !spanningShellFullscreen && IsHeartbeatFresh() &&
             String.Equals(currentRightMode, "twitch", StringComparison.OrdinalIgnoreCase))
         {
-            PerformanceUiPhase = "twitch-z-order";
+            NotePerformanceUiPhase("twitch-z-order");
             RepairWideTwitchClusterZOrder();
         }
 
-        PerformanceUiPhase = "chrome-theme";
+        NotePerformanceUiPhase("chrome-theme");
         SyncWindowChromeTheme(effectiveVisibility);
 
         // True fullscreen hides our own custom chrome only. Compact treats the
@@ -206,10 +337,10 @@ internal static partial class StreamShellTitlebarHost
         // never resized or restyled here.
         if (spanningShellFullscreen)
         {
-            PerformanceVisibilityReason = "shell-fullscreen";
+            NotePerformanceVisibility("shell-fullscreen");
             HideChromeBackdrop();
             HideRightChrome();
-            HideOverlay(leftOverlay, true);
+            HideOverlay(LeftToolbarHandle, true);
             return;
         }
 
@@ -238,19 +369,19 @@ internal static partial class StreamShellTitlebarHost
                IsTrustedShellTarget(leftTarget))
             : CanKeepWideLeftChromeWithForeignForeground(leftTarget);
 
-        PerformanceUiPhase = "position-chrome";
+        NotePerformanceUiPhase("position-chrome");
         if (!showLeftChrome)
         {
-            PerformanceVisibilityReason = !IsHeartbeatFresh() ? "lease-stale-or-protocol" :
-                (leftTarget == null ? "no-left-target" : "foreground-or-occlusion");
+            NotePerformanceVisibility(!IsHeartbeatFresh() ? "lease-stale-or-protocol" :
+                (leftTarget == null ? "no-left-target" : "foreground-or-occlusion"));
             HideChromeBackdrop();
-            HideOverlay(leftOverlay, true);
+            HideOverlay(LeftToolbarHandle, true);
         }
         else
         {
-            PerformanceVisibilityReason = "show-left";
+            NotePerformanceVisibility("show-left");
             PositionChromeBackdrop(leftTarget);
-            PositionOverlay(leftOverlay, leftTarget, true);
+            PositionOverlay(LeftToolbarHandle, leftTarget, true);
         }
 
         /* Right Dashboard chrome is HWND-owned/non-TOPMOST and therefore keeps

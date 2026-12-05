@@ -1,3 +1,28 @@
+let titlebarPort = null;
+let titlebarConnectPromise = null;
+let titlebarProtocolReady = false;
+let titlebarLastStateKey = null;
+let titlebarSettingsOpen = false;
+
+// Invalidates outstanding claim retries when native focus returns to unmanaged windows.
+let titlebarClaimRetryGeneration = 0;
+let titlebarReconcileTimer = null;
+
+let titlebarLastNativeStatus = null;
+let titlebarFullscreenWindowId = null;
+
+function clearTitlebarFullscreenState(windowId = null) {
+    if (windowId === null || windowId === titlebarFullscreenWindowId) {
+        titlebarFullscreenWindowId = null;
+    }
+}
+
+async function updateTitlebarFullscreenState(windowId, active) {
+    if (active) titlebarFullscreenWindowId = windowId;
+    else clearTitlebarFullscreenState(windowId);
+    await syncConnectedTitlebarNative().catch(() => {});
+}
+
 /*
  * ================================================================
  * OPTIONAL NATIVE TITLEBAR TOOLBAR
@@ -34,18 +59,15 @@ const streamShellTitlebarRasterCache = new Map();
 const streamShellTitlebarArtworkStatus = new Map();
 
 function streamShellTitlebarButtons(registryValue, sevenSeas = false) {
-    const registry = normalizeStreamShellProviderRegistry(registryValue);
-    const byId = new Map(registry.providers.map(provider => [provider.id, provider]));
-    return registry.titlebarOrder.map(id => byId.get(id))
-        .filter(provider => provider?.enabled && provider?.showInTitlebar &&
-            (provider.id !== "mangayomi" || sevenSeas))
+    const registry = (0, ssBackgroundPorts.shared.normalizeStreamShellProviderRegistry)(registryValue);
+    return (0, ssBackgroundPorts.shared.streamShellVisibleProviders)(registry, "titlebar", sevenSeas)
         .map(provider => {
             const name = provider.name.replace(/[\r\n\t]/g, " ").slice(0, 48).trim() || provider.id;
             const icon = (STREAM_SHELL_TITLEBAR_BUILTIN_LABELS[provider.id] || provider.icon ||
                 name.slice(0, 2).toUpperCase()).replace(/[\r\n\t]/g, " ").slice(0, 8).trim() || "?";
             return { id: provider.id, icon, name, kind: provider.kind,
                 artKey: provider.artKey || "",
-                color: streamShellValidatedTitlebarColor(provider.titlebarColor) };
+                color: (0, ssBackgroundPorts.shared.streamShellValidatedTitlebarColor)(provider.titlebarColor) };
         }).slice(0, 128);
 }
 
@@ -103,7 +125,7 @@ async function streamShellRasterizeTitlebarIcon(relativePath) {
     const pending = (async () => {
         try {
             const result = await streamShellWithTimeout(async () => {
-                await ensureVolumeOffscreenDocument();
+                await (0, ssBackgroundPorts.audio.ensureVolumeOffscreenDocument)();
                 const response = await chrome.runtime.sendMessage({
                     target:"stream-shell-titlebar-svg-offscreen",
                     type:"titlebar-render-icon", path:relativePath
@@ -132,13 +154,13 @@ async function streamShellTitlebarIconData(button) {
         streamShellTitlebarArtworkStatus.set(button.id,{source:"text",reason:"artwork-key-not-set"});
         return "";
     }
-    const primaryPath = streamShellNativeCustomIconPath(button.artKey);
+    const primaryPath = (0, ssBackgroundPorts.shared.streamShellNativeCustomIconPath)(button.artKey);
     const primary = await streamShellReadNativeTitlebarPng(primaryPath);
     if (primary.pngBase64) {
         streamShellTitlebarArtworkStatus.set(button.id,{source:"native-png",reason:"raw-png-direct",path:primaryPath});
         return primary.pngBase64;
     }
-    const fallbackPath = streamShellCustomArtworkPath(button.artKey, "icon");
+    const fallbackPath = (0, ssBackgroundPorts.shared.streamShellCustomArtworkPath)(button.artKey, "icon");
     const fallback = await streamShellRasterizeTitlebarIcon(fallbackPath);
     if (fallback.pngBase64) {
         streamShellTitlebarArtworkStatus.set(button.id,{source:"provider-svg",reason:"ok",path:fallbackPath,primaryFailure:primary.reason});
@@ -168,7 +190,7 @@ function sendTitlebarProviderPayload() {
     if (!titlebarPort || !titlebarProtocolReady || titlebarProviderPayloadB64 === null) return;
     try {
         titlebarPort.postMessage({
-            type: "provider-buttons", protocolVersion: TITLEBAR_PROTOCOL_VERSION,
+            type: "provider-buttons", protocolVersion: ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
             generation: titlebarProviderGeneration, payloadB64: titlebarProviderPayloadB64
         });
         titlebarProviderLastSentAt = Date.now();
@@ -192,12 +214,12 @@ function streamShellApplyTitlebarPayload(payload, phase) {
 }
 
 async function syncTitlebarProviderRegistry(registryValue = undefined) {
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
     if (registryValue === undefined) {
         const expectedEpoch = titlebarProviderStorageEpoch;
-        const stored = await chrome.storage.local.get(STREAM_SHELL_PROVIDER_REGISTRY_KEY);
+        const stored = await chrome.storage.local.get(ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY);
         if (expectedEpoch !== titlebarProviderStorageEpoch) return;
-        registryValue = stored[STREAM_SHELL_PROVIDER_REGISTRY_KEY];
+        registryValue = stored[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY];
     }
     const gateValue = await chrome.storage.local.get("streamShellSevenSeasAcknowledged");
     const sevenSeas = gateValue.streamShellSevenSeasAcknowledged === true;
@@ -220,14 +242,14 @@ async function syncTitlebarProviderRegistry(registryValue = undefined) {
     // Phase 1: send ALL buttons immediately, with text/initials. This has no
     // dependency on PNG/SVG decoding or on the offscreen audio document.
     const textPayload = await streamShellTitlebarPayload(registryValue, {includeArtwork:false, sevenSeas});
-    if (shuttingDown || renderEpoch !== titlebarProviderStorageEpoch ||
+    if (ssBackgroundPorts.admission.shuttingDown || renderEpoch !== titlebarProviderStorageEpoch ||
         sequence !== titlebarProviderRenderSequence) return;
     streamShellApplyTitlebarPayload(textPayload,"buttons-ready");
 
     // Phase 2: enhance the same buttons with icons. If rasterization fails,
     // the native helper keeps the valid text-only list instead of losing a provider.
     void streamShellTitlebarPayload(registryValue, {sevenSeas}).then(payload => {
-        if (shuttingDown || renderEpoch !== titlebarProviderStorageEpoch ||
+        if (ssBackgroundPorts.admission.shuttingDown || renderEpoch !== titlebarProviderStorageEpoch ||
             sequence !== titlebarProviderRenderSequence) return;
         streamShellApplyTitlebarPayload(payload,"artwork-ready");
     }).catch(error => {
@@ -240,29 +262,29 @@ async function syncTitlebarProviderRegistry(registryValue = undefined) {
 // Provider changes affect only the LEFT titlebar buttons. No focus, restore,
 // native claims, pane reassert or rightMode updates occur on this path.
 chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "local" || (!changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY] && !changes.streamShellSevenSeasAcknowledged)) return;
+    if (area !== "local" || (!changes[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY] && !changes.streamShellSevenSeasAcknowledged)) return;
     titlebarProviderStorageEpoch++;
-    void syncTitlebarProviderRegistry(changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY]?.newValue)
+    void syncTitlebarProviderRegistry(changes[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]?.newValue)
         .catch(error => console.warn("Native provider sync failed:", error));
 });
 
 function getTitlebarGeometryStateKey() {
     return [
-        LEFT.left,
-        LEFT.top,
-        LEFT.width,
-        LEFT.height,
-        RIGHT.left,
-        RIGHT.top,
-        RIGHT.width,
-        RIGHT.height
+        ssBackgroundPorts.display.LEFT.left,
+        ssBackgroundPorts.display.LEFT.top,
+        ssBackgroundPorts.display.LEFT.width,
+        ssBackgroundPorts.display.LEFT.height,
+        ssBackgroundPorts.display.RIGHT.left,
+        ssBackgroundPorts.display.RIGHT.top,
+        ssBackgroundPorts.display.RIGHT.width,
+        ssBackgroundPorts.display.RIGHT.height
     ].join(",");
 }
 
 
 async function syncConnectedTitlebarNative() {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !titlebarPort ||
         !titlebarProtocolReady
     ) {
@@ -276,7 +298,7 @@ async function syncConnectedTitlebarNative() {
             "twitchTarget"
         ]);
 
-    await refreshTitlebarVolumeActive(
+    await (0, ssBackgroundPorts.audio.refreshTitlebarVolumeActive)(
         state.leftMode ||
             "landing",
         state.rightMode ||
@@ -307,7 +329,7 @@ function scheduleWideRightPaneReassert(expectedRightMode) {
 
     for (const delay of [0, 180, 480]) {
         setTimeout(async () => {
-            if (shuttingDown || !titlebarPort || !titlebarProtocolReady) return;
+            if (ssBackgroundPorts.admission.shuttingDown || !titlebarPort || !titlebarProtocolReady) return;
             try {
                 const current = await chrome.storage.local.get("rightMode");
                 if (current.rightMode !== expectedRightMode) return;
@@ -318,7 +340,7 @@ function scheduleWideRightPaneReassert(expectedRightMode) {
                 if (latest.rightMode !== expectedRightMode || !titlebarPort || !titlebarProtocolReady) return;
                 titlebarPort.postMessage({
                     type: "reassert-right-pane",
-                    protocolVersion: TITLEBAR_PROTOCOL_VERSION,
+                    protocolVersion: ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
                     rightMode: expectedRightMode
                 });
             } catch {
@@ -330,7 +352,7 @@ function scheduleWideRightPaneReassert(expectedRightMode) {
 
 async function ensureTitlebarNative() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
@@ -368,7 +390,7 @@ async function connectTitlebarNative() {
     try {
         port =
             chrome.runtime.connectNative(
-                TITLEBAR_NATIVE_HOST
+                ssBackgroundPorts.config.TITLEBAR_NATIVE_HOST
             );
     } catch {
         return;
@@ -403,7 +425,7 @@ async function connectTitlebarNative() {
                 titlebarPort =
                     null;
 
-                resetTwitchWorkspaceV2ClaimCache();
+                titlebarTwitchLifecycle?.reset();
                 titlebarLastNativeStatus = null;
                 titlebarLastStateKey =
                     null;
@@ -456,7 +478,7 @@ async function connectTitlebarNative() {
                         ) {
                             finish(
                                 message.protocolVersion ===
-                                    TITLEBAR_PROTOCOL_VERSION
+                                    ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
                             );
                         }
                     };
@@ -477,7 +499,7 @@ async function connectTitlebarNative() {
                             "hello",
 
                         protocolVersion:
-                            TITLEBAR_PROTOCOL_VERSION
+                            ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
                     });
                 } catch {
                     finish(false);
@@ -487,13 +509,13 @@ async function connectTitlebarNative() {
 
     if (
         !protocolAccepted ||
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         titlebarLastNativeStatus = {
             event:
                 "protocol-unavailable",
             expected:
-                TITLEBAR_PROTOCOL_VERSION
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
         };
 
         try {
@@ -507,7 +529,7 @@ async function connectTitlebarNative() {
         port;
     titlebarProtocolReady =
         true;
-    resetTwitchWorkspaceV2ClaimCache();
+    titlebarTwitchLifecycle?.reset();
 
     const state =
         await chrome.storage.local.get([
@@ -532,7 +554,7 @@ async function connectTitlebarNative() {
     } catch {
     }
 
-    await refreshTitlebarVolumeActive(
+    await (0, ssBackgroundPorts.audio.refreshTitlebarVolumeActive)(
         state.leftMode ||
             "landing",
         state.rightMode ||
@@ -546,45 +568,46 @@ async function connectTitlebarNative() {
         titlebarPort !==
             port ||
         !titlebarProtocolReady ||
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
+    const volumeActive = (0, ssBackgroundPorts.audio.isTitlebarVolumeActive)();
     try {
         port.postMessage({
             type:
                 "init",
 
             protocolVersion:
-                TITLEBAR_PROTOCOL_VERSION,
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
 
             left:
-                LEFT.left,
+                ssBackgroundPorts.display.LEFT.left,
 
             top:
-                LEFT.top,
+                ssBackgroundPorts.display.LEFT.top,
 
             width:
-                LEFT.width,
+                ssBackgroundPorts.display.LEFT.width,
 
             height:
-                LEFT.height,
+                ssBackgroundPorts.display.LEFT.height,
 
             rightLeft:
-                RIGHT.left,
+                ssBackgroundPorts.display.RIGHT.left,
 
             rightTop:
-                RIGHT.top,
+                ssBackgroundPorts.display.RIGHT.top,
 
             rightWidth:
-                RIGHT.width,
+                ssBackgroundPorts.display.RIGHT.width,
 
             rightHeight:
-                RIGHT.height,
+                ssBackgroundPorts.display.RIGHT.height,
 
             layoutProfile:
-                streamShellDisplayProfileCache?.mode || "wide",
+                (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() || "wide",
 
             leftMode:
                 state.leftMode ||
@@ -603,17 +626,16 @@ async function connectTitlebarNative() {
             settingsOpen:
                 titlebarSettingsOpen,
 
-            volumeActive:
-                titlebarVolumeActive,
+            volumeActive,
 
             fullscreenActive:
-                titlebarFullscreenActive,
+                (titlebarFullscreenWindowId !== null),
 
             volumeShortcut
         });
 
         titlebarLastStateKey =
-            `${state.leftMode || "landing"}|${state.rightMode || "dashboard"}|${state.twitchTarget || "resume"}|${visibilityMode}|${streamShellDisplayProfileCache?.mode || "wide"}|${titlebarSettingsOpen ? "1" : "0"}|${titlebarVolumeActive ? "1" : "0"}|${titlebarFullscreenActive ? "1" : "0"}|${getTitlebarGeometryStateKey()}`;
+            `${state.leftMode || "landing"}|${state.rightMode || "dashboard"}|${state.twitchTarget || "resume"}|${visibilityMode}|${(0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() || "wide"}|${titlebarSettingsOpen ? "1" : "0"}|${volumeActive ? "1" : "0"}|${(titlebarFullscreenWindowId !== null) ? "1" : "0"}|${getTitlebarGeometryStateKey()}`;
 
         // Rehydrate native buttons after every successful helper handshake.
         void syncTitlebarProviderRegistry();
@@ -622,11 +644,7 @@ async function connectTitlebarNative() {
 
         /* A native-host restart loses the HWND member map while the browser
          * windows themselves survive. Re-announce A-D once after reconnect. */
-        getTwitchWorkspaceV2Record()
-            .then(record => {
-                if (record) scheduleTwitchWorkspaceV2Claims(record);
-            })
-            .catch(() => {});
+        void titlebarTwitchLifecycle?.reconnected().catch(() => {});
     } catch {
         try {
             port.disconnect();
@@ -652,16 +670,11 @@ function stopTitlebarNative() {
     titlebarSettingsOpen =
         false;
 
-    titlebarVolumeActive =
-        false;
+    (0, ssBackgroundPorts.audio.resetTitlebarVolumeActive)();
 
-    titlebarFullscreenActive =
-        false;
+    clearTitlebarFullscreenState();
 
-    titlebarFullscreenWindowId =
-        null;
-
-    resetTwitchWorkspaceV2ClaimCache();
+    titlebarTwitchLifecycle?.reset();
     stopTitlebarReconcileLoop();
 
     if (
@@ -687,7 +700,7 @@ function stopTitlebarNative() {
 
 async function getTitlebarVisibilityMode() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return "none";
     }
@@ -702,9 +715,9 @@ async function getTitlebarVisibilityMode() {
                     "providerWindows",
                     "landingWindowId",
                     "dashboardWindowId",
-                    TWITCH_WINDOW_STORAGE_KEY,
-                    TWITCH_SPLIT_LAB_STORAGE_KEY,
-                    TWITCH_WORKSPACE_V2_STORAGE_KEY,
+                    ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY,
+                    ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY,
+                    ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY,
                     "rightMode"
                 ]),
                 chrome.windows.getAll({
@@ -738,17 +751,17 @@ async function getTitlebarVisibilityMode() {
 
         if (
             Number.isInteger(
-                state[TWITCH_WINDOW_STORAGE_KEY]
+                state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY]
             )
         ) {
             shellWindowIds.add(
-                state[TWITCH_WINDOW_STORAGE_KEY]
+                state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY]
             );
         }
 
         const splitWindowIds =
-            Array.isArray(state[TWITCH_SPLIT_LAB_STORAGE_KEY]?.windowIds)
-                ? state[TWITCH_SPLIT_LAB_STORAGE_KEY].windowIds
+            Array.isArray(state[ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY]?.windowIds)
+                ? state[ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY].windowIds
                 : [];
 
         for (const windowId of splitWindowIds) {
@@ -757,7 +770,7 @@ async function getTitlebarVisibilityMode() {
             }
         }
 
-        const workspaceRecord = state[TWITCH_WORKSPACE_V2_STORAGE_KEY];
+        const workspaceRecord = state[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
         for (const slotId of ["a", "b", "c", "d"]) {
             const windowId = workspaceRecord?.slots?.[slotId]?.windowId;
             if (Number.isInteger(windowId)) shellWindowIds.add(windowId);
@@ -813,7 +826,7 @@ async function claimFocusedTitlebarSurface(
     expectedWindowId = null
 ) {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return false;
     }
@@ -831,15 +844,15 @@ async function claimFocusedTitlebarSurface(
 
     try {
         const layoutProfile =
-            streamShellDisplayProfileCache?.mode || "wide";
+            (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() || "wide";
 
         const state =
             await chrome.storage.local.get([
                 "providerWindows",
                 "landingWindowId",
                 "dashboardWindowId",
-                TWITCH_WINDOW_STORAGE_KEY,
-                TWITCH_WORKSPACE_V2_STORAGE_KEY,
+                ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY,
+                ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY,
                 "leftMode",
                 "rightMode"
             ]);
@@ -912,13 +925,13 @@ async function claimFocusedTitlebarSurface(
                     : "right";
         } else if (
             layoutProfile === "wide" &&
-            focusedWindow.id === state[TWITCH_WINDOW_STORAGE_KEY]
+            focusedWindow.id === state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY]
         ) {
             surfaceMode = "twitch";
             surfaceSide = "right";
         } else {
             if (layoutProfile === "wide") {
-                const workspaceRecord = state[TWITCH_WORKSPACE_V2_STORAGE_KEY];
+                const workspaceRecord = state[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
                 for (const slotId of ["a", "b", "c", "d"]) {
                     if (workspaceRecord?.slots?.[slotId]?.windowId === focusedWindow.id) {
                         surfaceMode = "twitch";
@@ -941,7 +954,7 @@ async function claimFocusedTitlebarSurface(
                     )
                         .find(
                             ([provider, windowId]) =>
-                                PROVIDERS[provider] &&
+                                (0, ssBackgroundPorts.providerTargets.getProviderTarget)(provider) &&
                                 windowId === focusedWindow.id
                         );
 
@@ -1003,7 +1016,7 @@ async function claimFocusedTitlebarSurface(
                 "claim",
 
             protocolVersion:
-                TITLEBAR_PROTOCOL_VERSION,
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
 
             layoutProfile,
 
@@ -1017,7 +1030,7 @@ async function claimFocusedTitlebarSurface(
         };
 
         if (surfaceMember) {
-            const rect = getTwitchWorkspaceV2Rects()[surfaceMember];
+            const rect = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)()[surfaceMember];
             if (rect) {
                 claim.member = surfaceMember;
                 claim.left = rect.left;
@@ -1055,7 +1068,7 @@ function cancelTitlebarClaimRetries(
                 "claim-cancel",
 
             protocolVersion:
-                TITLEBAR_PROTOCOL_VERSION
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
         });
     } catch {
     }
@@ -1066,7 +1079,7 @@ function scheduleTitlebarClaimRetries(
     expectedWindowId
 ) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !Number.isInteger(
             expectedWindowId
         )
@@ -1089,7 +1102,7 @@ function scheduleTitlebarClaimRetries(
         setTimeout(
             () => {
                 if (
-                    shuttingDown ||
+                    ssBackgroundPorts.admission.shuttingDown ||
                     generation !==
                         titlebarClaimRetryGeneration
                 ) {
@@ -1131,12 +1144,108 @@ let titlebarSlowReconcileInFlight = false;
 let titlebarSlowReconcileSkippedUnmanaged = 0;
 let titlebarSlowReconcileLastRanAt = null;
 function shouldDeferTitlebarSlowReconcile() {
-    return streamShellDisplayProfileCache?.mode === 'wide' &&
-        shellWideFocusCacheReady === true && shellWideFocusVisibility === 'none';
+    return (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() === 'wide' &&
+        ssBackgroundPorts.focusCache.shellWideFocusCacheReady === true && ssBackgroundPorts.focusCache.shellWideFocusVisibility === 'none';
+}
+
+function isTitlebarConnected() {
+    return Boolean(titlebarPort);
+}
+
+function isTitlebarTwitchCommandReady() {
+    return !ssBackgroundPorts.admission.shuttingDown && isTitlebarConnected() &&
+        Boolean(titlebarProtocolReady);
+}
+
+function postTitlebarTwitchCommand(command) {
+    if (!isTitlebarTwitchCommandReady()) return false;
+    try {
+        titlebarPort.postMessage({
+            ...command,
+            protocolVersion: ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
+        });
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function postTitlebarTwitchWindowClaim(member, titleHint, {left, top, width, height},
+    {browserWindowId, forceRebind} = {}) {
+    return postTitlebarTwitchCommand({
+        type: "claim",
+        layoutProfile: "wide",
+        side: "right",
+        mode: "twitch",
+        member,
+        titleHint,
+        // The legacy Split Lab sends no browser-window identity.
+        ...(browserWindowId === undefined ? {} : {browserWindowId, forceRebind}),
+        left, top, width, height
+    });
+}
+
+function postTitlebarTwitchClusterRaise(selectedMember) {
+    return postTitlebarTwitchCommand({type: "raise-twitch-cluster", selectedMember});
+}
+
+function postTitlebarTwitchPaneFullscreen(member, enabled, {left, top, width, height}) {
+    return postTitlebarTwitchCommand({
+        type: "set-twitch-pane-fullscreen",
+        member,
+        enabled: enabled === true,
+        left, top, width, height
+    });
+}
+
+function getTitlebarTwitchClusterDiagnostics() {
+    return {
+        nativeClusterMembers: Number.isInteger(titlebarLastNativeStatus?.twitchClusterMembers)
+            ? titlebarLastNativeStatus.twitchClusterMembers
+            : null,
+        nativeClusterMap: titlebarLastNativeStatus?.twitchClusterMap || null
+    };
+}
+
+function getFreshTitlebarTwitchMemberIds() {
+    const status = titlebarLastNativeStatus;
+    if (status?.event !== "status" || status.heartbeatFresh !== true) return null;
+
+    // A fresh empty map means the helper reports no members. A stale
+    // heartbeat cannot be used to invalidate a previously confirmed claim.
+    return new Set(String(status.twitchClusterMap || "")
+        .split(";").map(entry => entry.split("=")[0].toLowerCase()).filter(Boolean));
+}
+
+function getTitlebarDiagnosticsSnapshot() {
+    return {
+        titlebarConnected: isTitlebarConnected(),
+        titlebarProtocolReady: titlebarProtocolReady === true,
+        titlebarProtocolVersion: ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
+        titlebarReconcileIntervalMs: ssBackgroundPorts.config.TITLEBAR_RECONCILE_INTERVAL_MS,
+        titlebarNativeStatus: structuredClone(titlebarLastNativeStatus),
+        titlebarSettingsOpen: titlebarSettingsOpen === true,
+        titlebarVolumeActive: (0, ssBackgroundPorts.audio.isTitlebarVolumeActive)() === true,
+        titlebarArtwork: structuredClone(Object.fromEntries(streamShellTitlebarArtworkStatus)),
+        titlebarProviderSync: {
+            phase: titlebarProviderSyncPhase,
+            generation: titlebarProviderGeneration,
+            acknowledgedGeneration: titlebarProviderAckGeneration,
+            lastSentAt: titlebarProviderLastSentAt,
+            lastAcknowledgedAt: titlebarProviderLastAckAt,
+            skippedIcons: titlebarProviderLastRejectedIconCount,
+            lastError: titlebarProviderLastError
+        },
+        runtimeCounters: {
+            nativeSlowAuditSkippedUnmanaged: titlebarSlowReconcileSkippedUnmanaged,
+            nativeSlowAuditLastRunAt: titlebarSlowReconcileLastRanAt,
+            nativeSlowAuditDeferred: shouldDeferTitlebarSlowReconcile()
+        }
+    };
 }
 
 async function titlebarReconcileSlowPass() {
-    if (titlebarSlowReconcileInFlight || shuttingDown || !titlebarProtocolReady) return;
+    if (titlebarSlowReconcileInFlight || ssBackgroundPorts.admission.shuttingDown || !titlebarProtocolReady) return;
     if (shouldDeferTitlebarSlowReconcile()) {
         titlebarSlowReconcileSkippedUnmanaged++;
         return;
@@ -1145,7 +1254,7 @@ async function titlebarReconcileSlowPass() {
     titlebarSlowReconcileLastRanAt = Date.now();
     try {
         await claimFocusedTitlebarSurface();
-        await reconcileTwitchWorkspaceV2Claims();
+        await titlebarTwitchLifecycle?.audit();
     } catch (error) {
         console.warn("Stream Shell native surface reconciliation failed:", error);
     } finally {
@@ -1153,11 +1262,31 @@ async function titlebarReconcileSlowPass() {
     }
 }
 
+function reportStreamShellPerformanceIncident(input) {
+    const incident = (0, ssBackgroundPorts.telemetry.queueStreamShellPerformanceIncident)(input);
+    if (!incident || ssBackgroundPorts.admission.shuttingDown ||
+        !titlebarProtocolReady) return;
+
+    try {
+        titlebarPort?.postMessage({
+            type: 'performance-event',
+            protocolVersion: ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
+            source: incident.source,
+            kind: incident.kind,
+            durationMs: incident.durationMs,
+            visible: incident.visible
+        });
+    } catch {
+        // The worker has already queued the local copy.
+    }
+}
+
+
 function startTitlebarReconcileLoop() {
     stopTitlebarReconcileLoop();
 
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !titlebarPort ||
         !titlebarProtocolReady
     ) {
@@ -1172,7 +1301,7 @@ function startTitlebarReconcileLoop() {
         setInterval(
             () => {
                 if (
-                    shuttingDown ||
+                    ssBackgroundPorts.admission.shuttingDown ||
                     !titlebarPort ||
                     !titlebarProtocolReady
                 ) {
@@ -1184,10 +1313,10 @@ function startTitlebarReconcileLoop() {
                 // Delayed service-worker callbacks are evidence of a stall,
                 // though browser power management can cause similar gaps.
                 const tickNow = performance.now();
-                const lag = tickNow - lastPerformanceTick - TITLEBAR_RECONCILE_INTERVAL_MS;
+                const lag = tickNow - lastPerformanceTick - ssBackgroundPorts.config.TITLEBAR_RECONCILE_INTERVAL_MS;
                 lastPerformanceTick = tickNow;
                 if (lag >= 2000 && lag < 86400000) {
-                    void recordStreamShellPerformanceIncident({
+                    reportStreamShellPerformanceIncident({
                         source: 'background', kind: 'background-timer-gap',
                         durationMs: lag, visible: true
                     });
@@ -1201,7 +1330,7 @@ function startTitlebarReconcileLoop() {
                         sentAtUtc: new Date().toISOString(),
 
                         protocolVersion:
-                            TITLEBAR_PROTOCOL_VERSION
+                            ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
                     });
                 } catch {
                     return;
@@ -1225,7 +1354,7 @@ function startTitlebarReconcileLoop() {
                     void titlebarReconcileSlowPass();
                 }
             },
-            TITLEBAR_RECONCILE_INTERVAL_MS
+            ssBackgroundPorts.config.TITLEBAR_RECONCILE_INTERVAL_MS
         );
 }
 
@@ -1250,7 +1379,7 @@ function requestTitlebarFocus(
                 "focus",
 
             protocolVersion:
-                TITLEBAR_PROTOCOL_VERSION,
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
 
             side
         });
@@ -1290,10 +1419,11 @@ function sendTitlebarState(
             : "resume";
 
     const layoutProfile =
-        streamShellDisplayProfileCache?.mode || "wide";
+        (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() || "wide";
 
+    const volumeActive = (0, ssBackgroundPorts.audio.isTitlebarVolumeActive)();
     const key =
-        `${nextLeft}|${nextRight}|${nextTwitchTarget}|${nextVisibility}|${layoutProfile}|${titlebarSettingsOpen ? "1" : "0"}|${titlebarVolumeActive ? "1" : "0"}|${titlebarFullscreenActive ? "1" : "0"}|${getTitlebarGeometryStateKey()}`;
+        `${nextLeft}|${nextRight}|${nextTwitchTarget}|${nextVisibility}|${layoutProfile}|${titlebarSettingsOpen ? "1" : "0"}|${volumeActive ? "1" : "0"}|${(titlebarFullscreenWindowId !== null) ? "1" : "0"}|${getTitlebarGeometryStateKey()}`;
 
     if (
         key ===
@@ -1308,7 +1438,7 @@ function sendTitlebarState(
                 "state",
 
             protocolVersion:
-                TITLEBAR_PROTOCOL_VERSION,
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
 
             layoutProfile,
 
@@ -1327,35 +1457,34 @@ function sendTitlebarState(
             settingsOpen:
                 titlebarSettingsOpen,
 
-            volumeActive:
-                titlebarVolumeActive,
+            volumeActive,
 
             fullscreenActive:
-                titlebarFullscreenActive,
+                (titlebarFullscreenWindowId !== null),
 
             left:
-                LEFT.left,
+                ssBackgroundPorts.display.LEFT.left,
 
             top:
-                LEFT.top,
+                ssBackgroundPorts.display.LEFT.top,
 
             width:
-                LEFT.width,
+                ssBackgroundPorts.display.LEFT.width,
 
             height:
-                LEFT.height,
+                ssBackgroundPorts.display.LEFT.height,
 
             rightLeft:
-                RIGHT.left,
+                ssBackgroundPorts.display.RIGHT.left,
 
             rightTop:
-                RIGHT.top,
+                ssBackgroundPorts.display.RIGHT.top,
 
             rightWidth:
-                RIGHT.width,
+                ssBackgroundPorts.display.RIGHT.width,
 
             rightHeight:
-                RIGHT.height
+                ssBackgroundPorts.display.RIGHT.height
         });
 
         titlebarLastStateKey =
@@ -1406,11 +1535,29 @@ async function setTitlebarSettingsOpen(
 }
 
 
+let titlebarTwitchLifecycle = null;
+
+function bindTitlebarTwitchLifecycle({ reset, reconnected, audit, accepted, expired }) {
+    if (titlebarTwitchLifecycle || [reset, reconnected, audit, accepted, expired].some(handler => typeof handler !== "function")) {
+        throw new Error("The native Twitch claim lifecycle must be bound exactly once.");
+    }
+    titlebarTwitchLifecycle = Object.freeze({ reset, reconnected, audit, accepted, expired });
+}
+
+let titlebarActionHandler = null;
+
+function bindTitlebarActionHandler(handler) {
+    if (titlebarActionHandler || typeof handler !== "function") {
+        throw new Error("Native titlebar action handler must be bound exactly once.");
+    }
+    titlebarActionHandler = handler;
+}
+
 function handleTitlebarNativeMessage(
     message
 ) {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
@@ -1441,7 +1588,7 @@ function handleTitlebarNativeMessage(
     }
 
     if (message?.event === "provider-buttons-ack") {
-        if (message.accepted === true && message.protocolVersion === TITLEBAR_PROTOCOL_VERSION &&
+        if (message.accepted === true && message.protocolVersion === ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION &&
             message.generation === titlebarProviderGeneration) {
             titlebarProviderAckGeneration = message.generation;
             titlebarProviderLastAckAt = Date.now();
@@ -1459,8 +1606,7 @@ function handleTitlebarNativeMessage(
             "claim-accepted"
     ) {
         try {
-            rememberTwitchWorkspaceV2NativeCaption(message);
-            acknowledgeTwitchWorkspaceV2Claim(message);
+            titlebarTwitchLifecycle?.accepted(message);
         } catch {
         }
         /*
@@ -1472,7 +1618,7 @@ function handleTitlebarNativeMessage(
     }
 
     if (message?.event === "claim-expired") {
-        invalidateTwitchWorkspaceV2Claim(message);
+        titlebarTwitchLifecycle?.expired(message);
         return;
     }
 
@@ -1483,135 +1629,8 @@ function handleTitlebarNativeMessage(
         return;
     }
 
-    const action =
-        message.action;
-
-    Promise.resolve()
-        .then(
-            async () => {
-                if (
-                    action ===
-                    "landing"
-                ) {
-                    if (streamShellDisplayProfileCache?.mode === "compact") {
-                        await showDashboard();
-                    } else {
-                        await showLanding(true);
-                    }
-                    return;
-                }
-
-                if (action === "reload") {
-                    await reloadLeft();
-                    return;
-                }
-
-                if (typeof action === "string" && action.startsWith("custom-") && !PROVIDERS[action]) {
-                    await refreshStreamShellProviderTargets();
-                }
-                if (action === "mangayomi") {
-                    await switchProvider("mangayomi");
-                    return;
-                }
-                if (
-                    PROVIDERS[
-                        action
-                    ]
-                ) {
-                    await switchProvider(
-                        action
-                    );
-                    return;
-                }
-
-                if (
-                    action ===
-                    "dashboard"
-                ) {
-                    await showDashboard();
-                    requestTitlebarFocus(
-                        streamShellDisplayProfileCache?.mode === "compact" ? "left" : "right"
-                    );
-                    return;
-                }
-
-                if (
-                    action ===
-                    "settings"
-                ) {
-                    await showDashboard();
-                    requestTitlebarFocus(
-                        streamShellDisplayProfileCache?.mode === "compact" ? "left" : "right"
-                    );
-
-                    const state =
-                        await chrome.storage.local.get([
-                            "leftMode",
-                            "activeProvider"
-                        ]);
-
-                    const provider =
-                        PROVIDERS[state.leftMode]
-                            ? state.leftMode
-                            : (
-                                PROVIDERS[state.activeProvider]
-                                    ? state.activeProvider
-                                    : "youtube"
-                            );
-
-                    try {
-                        await chrome.runtime.sendMessage({
-                            type:
-                                "dashboard-toggle-settings",
-
-                            provider
-                        });
-                    } catch {
-                    }
-
-                    return;
-                }
-
-                if (
-                    action ===
-                    "discord"
-                ) {
-                    await showDiscord();
-                    return;
-                }
-
-                if (
-                    action ===
-                    "twitch"
-                ) {
-                    await showTwitch("resume");
-                    return;
-                }
-
-                if (
-                    action ===
-                    "twitch-drops"
-                ) {
-                    await showTwitch("drops");
-                    return;
-                }
-
-                if (
-                    action ===
-                    "kill"
-                ) {
-                    await killStreamShell();
-                }
-            }
-        )
-        .catch(
-            error => {
-                console.error(
-                    "Native titlebar action failed:",
-                    error
-                );
-            }
-        );
+    if (typeof message.action !== "string" || !titlebarActionHandler) return;
+    titlebarActionHandler(message.action);
 }
 
 

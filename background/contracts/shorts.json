@@ -1,0 +1,13 @@
+{
+  "files": [
+    "background/src/09b-youtube-shorts-resolver.js"
+  ],
+  "exports": {},
+  "imports": {
+    "filters": {
+      "YOUTUBE_BLOCKLIST_KEY": {
+        "write": false
+      }
+    }
+  }
+}

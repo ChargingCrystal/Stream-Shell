@@ -49,45 +49,7 @@ function windowsOverlap(
 }
 
 
-async function getNativeForegroundBounds() {
-    try {
-        const response =
-            await chrome.runtime.sendNativeMessage(
-                DISCORD_NATIVE_HOST,
-                {
-                    action:
-                        "foreground"
-                }
-            );
-
-        if (
-            !response?.ok ||
-            !response?.hasWindow
-        ) {
-            return null;
-        }
-
-        return windowBounds(
-            response
-        );
-    } catch {
-        /*
-         * Older helper builds do not know the foreground action yet.
-         * In that case the caller safely treats external focus as
-         * potentially covering Landing.
-         */
-        return null;
-    }
-}
-
-
 async function isLandingExposed() {
-    if (
-        shuttingDown
-    ) {
-        return false;
-    }
-
     const stored =
         await chrome.storage.local.get([
             "leftMode",
@@ -229,7 +191,7 @@ async function isLandingExposed() {
          * Landing restores the normal Stream Shell brand.
          */
         const foregroundBounds =
-            await getNativeForegroundBounds();
+            windowBounds(await (0, ssBackgroundPorts.discordNative.readNativeForegroundWindow)());
 
         if (
             foregroundBounds &&

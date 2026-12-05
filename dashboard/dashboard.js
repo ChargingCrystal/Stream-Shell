@@ -1,3 +1,86 @@
+
+/* Generated internal ports. Edit tools/architecture/contracts.json, not this output. */
+const ssDashboardPorts = Object.freeze({
+"shared": Object.freeze(Object.defineProperties(Object.create(null), {
+"normalizeStreamShellProviderRegistry": {get: () => normalizeStreamShellProviderRegistry},
+"STREAM_SHELL_PROVIDER_REGISTRY_KEY": {get: () => STREAM_SHELL_PROVIDER_REGISTRY_KEY},
+"streamShellDashboardGroups": {get: () => streamShellDashboardGroups},
+"STREAM_SHELL_PROVIDER_GRID_PATTERNS": {get: () => STREAM_SHELL_PROVIDER_GRID_PATTERNS},
+"streamShellCustomArtworkPath": {get: () => streamShellCustomArtworkPath},
+"streamShellValidatedCustomUrl": {get: () => streamShellValidatedCustomUrl},
+"streamShellValidatedArtworkKey": {get: () => streamShellValidatedArtworkKey},
+"streamShellProviderAccentRgb": {get: () => streamShellProviderAccentRgb},
+"streamShellNativeCustomIconPath": {get: () => streamShellNativeCustomIconPath},
+"streamShellValidatedTitlebarColor": {get: () => streamShellValidatedTitlebarColor},
+"streamShellSubscriptionEntries": {get: () => streamShellSubscriptionEntries},
+"STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY": {get: () => STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY},
+"defaultStreamShellProviderRegistry": {get: () => defaultStreamShellProviderRegistry},
+"streamShellPersistentBackgroundProvider": {get: () => streamShellPersistentBackgroundProvider},
+"streamShellProviderBackgroundPaths": {get: () => streamShellProviderBackgroundPaths},
+"streamShellVisibleProviders": {get: () => streamShellVisibleProviders},
+"updateSubscriptionFinanceItem": {get: () => updateSubscriptionFinanceItem},
+"isStreamShellBuiltinProvider": {get: () => isStreamShellBuiltinProvider}
+})),
+"state": Object.freeze(Object.defineProperties(Object.create(null), {
+"readDashboardLeftMode": {get: () => readDashboardLeftMode},
+"updateDashboardLeftMode": {get: () => updateDashboardLeftMode}
+})),
+"providers": Object.freeze(Object.defineProperties(Object.create(null), {
+"getStreamShellProviderRegistry": {get: () => getStreamShellProviderRegistry},
+"renderProviderSelector": {get: () => renderProviderSelector},
+"setProviderEnabled": {get: () => setProviderEnabled},
+"setProviderVisibility": {get: () => setProviderVisibility},
+"setProviderTitlebarColor": {get: () => setProviderTitlebarColor},
+"persistProviderRegistrySettings": {get: () => persistProviderRegistrySettings},
+"cacheDashboardProviderConfiguration": {get: () => cacheDashboardProviderConfiguration},
+"streamShellPinnedProviders": {get: () => streamShellPinnedProviders},
+"updateStreamShellProviderRegistry": {get: () => updateStreamShellProviderRegistry},
+"deleteCustomProviderRegistration": {get: () => deleteCustomProviderRegistration}
+})),
+"subscriptions": Object.freeze(Object.defineProperties(Object.create(null), {
+"renderSubscriptionSettingsPage": {get: () => renderSubscriptionSettingsPage},
+"saveSubscriptionConfigField": {get: () => saveSubscriptionConfigField}
+})),
+"shell": Object.freeze(Object.defineProperties(Object.create(null), {
+"renderState": {get: () => renderState}
+})),
+"nowPlaying": Object.freeze(Object.defineProperties(Object.create(null), {
+"renderProviderPlaybackIndicators": {get: () => renderProviderPlaybackIndicators},
+"renderNowPlaying": {get: () => renderNowPlaying},
+"getLiveNowPlayingCurrentTime": {get: () => getLiveNowPlayingCurrentTime},
+"formatPlaybackTime": {get: () => formatPlaybackTime},
+"syncNowPlayingWidth": {get: () => syncNowPlayingWidth},
+"readDashboardNowPlaying": {get: () => readDashboardNowPlaying},
+"activateDashboardNowPlaying": {get: () => activateDashboardNowPlaying},
+"readDashboardNowPlayingProvider": {get: () => readDashboardNowPlayingProvider},
+"readDashboardNowPlayingRating": {get: () => readDashboardNowPlayingRating}
+})),
+"discovery": Object.freeze(Object.defineProperties(Object.create(null), {
+"renderAvailabilityIndicators": {get: () => renderAvailabilityIndicators},
+"openProvider": {get: () => openProvider}
+})),
+"settings": Object.freeze(Object.defineProperties(Object.create(null), {
+"openSettingsCenter": {get: () => openSettingsCenter},
+"selectSettingsSection": {get: () => selectSettingsSection},
+"handleSettingsClick": {get: () => handleSettingsClick},
+"toggleSettingsCenter": {get: () => toggleSettingsCenter}
+})),
+"providerIdentity": Object.freeze(Object.defineProperties(Object.create(null), {
+"hasDashboardProvider": {get: () => hasDashboardProvider},
+"getDashboardProviderName": {get: () => getDashboardProviderName},
+"listDashboardProviderNames": {get: () => listDashboardProviderNames},
+"NOW_PLAYING_KEYS": {get: () => NOW_PLAYING_KEYS},
+"syncDashboardProviderIdentities": {get: () => syncDashboardProviderIdentities}
+})),
+"presentation": Object.freeze(Object.defineProperties(Object.create(null), {
+"syncContextualSlotWidth": {get: () => syncContextualSlotWidth},
+"setContextualControlVisible": {get: () => setContextualControlVisible},
+"createAvailabilityIcon": {get: () => createAvailabilityIcon}
+})),
+"interactions": Object.freeze(Object.defineProperties(Object.create(null), {
+
+}))
+});
 /* Stream Shell provider registry v2: shared validation for Dashboard and background.
  * Custom providers are HTTPS-only basic windows, never injected adapters. */
 const STREAM_SHELL_PROVIDER_REGISTRY_KEY = "streamShellProviderRegistry";
@@ -8,17 +91,30 @@ const STREAM_SHELL_PROVIDER_BUILTINS = Object.freeze([
     { id: "prime", name: "Prime Video", url: "https://www.primevideo.com/" },
     { id: "disney", name: "Disney+", url: "https://www.disneyplus.com/" },
     { id: "crunchyroll", name: "Crunchyroll", url: "https://www.crunchyroll.com/" }
-]);
+].map(provider => Object.freeze(provider)));
 const STREAM_SHELL_NATIVE_APPS = Object.freeze([
     { id: "mangayomi", name: "Mangayomi", kind: "native", enabled: true,
       showOnDashboard: false, showInTitlebar: false }
-]);
+].map(provider => Object.freeze(provider)));
 const STREAM_SHELL_NATIVE_APP_IDS = new Set(STREAM_SHELL_NATIVE_APPS.map(p => p.id));
 const STREAM_SHELL_PROVIDER_GRID_PATTERNS = Object.freeze({
-    1: [1], 2: [2], 3: [3], 4: [1, 2, 1],
-    5: [1, 3, 1], 6: [2, 2, 2], 7: [2, 3, 2]
+    1: Object.freeze([1]),
+    2: Object.freeze([2]),
+    3: Object.freeze([3]),
+    4: Object.freeze([1, 2, 1]),
+    5: Object.freeze([1, 3, 1]),
+    6: Object.freeze([2, 2, 2]),
+    7: Object.freeze([2, 3, 2])
 });
 const STREAM_SHELL_BUILTIN_IDS = new Set(STREAM_SHELL_PROVIDER_BUILTINS.map(p => p.id));
+
+function isStreamShellBuiltinProvider(id) {
+    return STREAM_SHELL_BUILTIN_IDS.has(id);
+}
+
+function isStreamShellNativeProvider(id) {
+    return STREAM_SHELL_NATIVE_APP_IDS.has(id);
+}
 
 function streamShellValidatedCustomUrl(input) {
     const raw = typeof input === "string" ? input.trim() : "";
@@ -68,11 +164,21 @@ function defaultStreamShellProviderRegistry() {
                 ...p, kind: "builtin", enabled: !p.optional, showOnDashboard: !p.optional,
                 showInTitlebar: !p.optional
             })),
-            ...STREAM_SHELL_NATIVE_APPS
+            ...STREAM_SHELL_NATIVE_APPS.map(provider => ({ ...provider }))
         ],
         dashboardOrder: [...ids, ...STREAM_SHELL_NATIVE_APP_IDS],
         titlebarOrder: [...ids, ...STREAM_SHELL_NATIVE_APP_IDS]
     };
+}
+
+// The caller supplies a normalized registry. Each surface retains its own order.
+function streamShellVisibleProviders(registry, surface, sevenSeas) {
+    const dashboard = surface === "dashboard";
+    const byId = new Map(registry.providers.map(provider => [provider.id, provider]));
+    const order = dashboard ? registry.dashboardOrder : registry.titlebarOrder;
+    return order.map(id => byId.get(id)).filter(provider => provider?.enabled &&
+        (dashboard ? provider.showOnDashboard : provider.showInTitlebar) &&
+        (provider.id !== "mangayomi" || sevenSeas === true));
 }
 
 function streamShellDashboardGroups(providers) {
@@ -229,6 +335,49 @@ function streamShellProviderAccentRgb(id, registry) {
         prime:"0, 168, 225", disney:"69, 116, 255", crunchyroll:"255, 101, 0",
         mangayomi:"220, 40, 80", discord:"88, 101, 242"})[id] || "157, 177, 210";
 }
+const STREAM_SHELL_FINANCE_CONFIG_KEY = "streamShellSubscriptionFinance";
+let subscriptionFinanceWriteQueue = Promise.resolve();
+
+function clampSubscriptionFinanceCents(value) {
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? Math.min(999999999, Math.round(number)) : 0;
+}
+
+// Both extension pages use the same origin-scoped lock for read/merge/write.
+function updateSubscriptionFinanceItem(id, field, value) {
+    if (typeof id !== "string" || !/^[a-z0-9][a-z0-9-]*$/.test(id) ||
+        (field !== "amountCents" && field !== "cadence")) {
+        return Promise.reject(new Error("Invalid subscription finance update."));
+    }
+    const nextValue = field === "amountCents"
+        ? clampSubscriptionFinanceCents(value)
+        : (value === "yearly" ? "yearly" : "monthly");
+    const write = async () => {
+        const key = STREAM_SHELL_FINANCE_CONFIG_KEY;
+        const stored = await chrome.storage.local.get(key);
+        const current = stored[key] || { version: 1, items: {} };
+        const previous = Object.hasOwn(current.items || {}, id) ? current.items[id] : undefined;
+        await chrome.storage.local.set({ [key]: {
+            ...current,
+            items: { ...current.items, [id]: { amountCents: 0, cadence: "monthly", ...previous, [field]: nextValue } }
+        } });
+    };
+    const pending = subscriptionFinanceWriteQueue.catch(() => {}).then(() =>
+        globalThis.navigator?.locks
+            ? globalThis.navigator.locks.request("stream-shell-subscription-finance", write)
+            : write());
+    subscriptionFinanceWriteQueue = pending;
+    return pending;
+}
+let currentLeftMode = "landing";
+
+function readDashboardLeftMode() {
+    return currentLeftMode;
+}
+
+function updateDashboardLeftMode(mode) {
+    currentLeftMode = mode;
+}
 const PROVIDER_NAMES = {
     youtube:
         "YouTube",
@@ -250,296 +399,62 @@ const PROVIDER_NAMES = {
 };
 
 
-// Only the five browser adapters use provider playback / reload controls.
+// Browser adapters are available before the stored registry is hydrated.
 const PROVIDERS =
     new Set(["youtube", "netflix", "prime", "disney", "crunchyroll"]);
 
 
-const WORDMARKS = {
-    "youtube-music": "assets/providers/wordmarks/youtube-music.svg",
-    youtube:
-        "assets/providers/wordmarks/youtube.svg",
-
-    netflix:
-        "assets/providers/wordmarks/netflix.svg",
-
-    prime:
-        "assets/providers/wordmarks/prime.svg",
-
-    disney:
-        "assets/providers/wordmarks/disney.svg",
-
-    crunchyroll:
-        "assets/providers/wordmarks/crunchyroll.svg",
-
-    mangayomi:
-        "assets/providers/wordmarks/mangayomi.svg"
-};
-
-
-const RIGHT_MODE_NAMES = {
-    dashboard:
-        "Dashboard",
-
-    discord:
-        "Discord",
-
-    twitch:
-        "Twitch Workspace"
-};
-
-
-const clock =
-    document.getElementById(
-        "clock"
-    );
-
-
-const date =
-    document.getElementById(
-        "date"
-    );
-
-
-const brandArea =
-    document.getElementById(
-        "brand-area"
-    );
-
-
-const leftStatus =
-    document.getElementById(
-        "left-status"
-    );
-
-
-const rightStatus =
-    document.getElementById(
-        "right-status"
-    );
-
-
-const statusGroup =
-    document.querySelector(
-        ".status-group"
-    );
-
-
-const nowPlayingSlot =
-    document.getElementById(
-        "now-playing-slot"
-    );
-
-
-const nowPlayingPanel =
-    document.getElementById(
-        "now-playing"
-    );
-
-
-const nowPlayingSettingsButton =
-    document.getElementById(
-        "now-playing-settings"
-    );
-
-
-const settingsCenter =
-    document.getElementById(
-        "settings-center"
-    );
-
-
-const settingsProviderTabs =
-    document.getElementById(
-        "settings-provider-tabs"
-    );
-
-
-const settingsSidebar =
-    document.getElementById(
-        "settings-sidebar"
-    );
-
-
-const settingsContent =
-    document.getElementById(
-        "settings-content"
-    );
-
-
-const settingsImportFile =
-    document.getElementById(
-        "settings-import-file"
-    );
-
-const settingsIoStatus =
-    document.getElementById(
-        "settings-io-status"
-    );
-
-
-const settingsDiagnosticsOverlay =
-    document.getElementById(
-        "settings-diagnostics-overlay"
-    );
-
-const settingsDiagnosticsContent =
-    document.getElementById(
-        "settings-diagnostics-content"
-    );
-
-const settingsDiagnosticsStatus =
-    document.getElementById(
-        "settings-diagnostics-status"
-    );
-
-const reloadLeftSlot =
-    document.getElementById(
-        "reload-left-slot"
-    );
-
-
-const reloadLeftButton =
-    document.getElementById(
-        "reload-left"
-    );
-
-
-const nowPlayingArtwork =
-    document.getElementById(
-        "now-playing-artwork"
-    );
-
-
-const nowPlayingTitleViewport =
-    document.getElementById(
-        "now-playing-title-viewport"
-    );
-
-
-const nowPlayingTitle =
-    document.getElementById(
-        "now-playing-title"
-    );
-
-
-const nowPlayingState =
-    document.getElementById(
-        "now-playing-state"
-    );
-
-
-const nowPlayingRating =
-    document.getElementById(
-        "now-playing-rating"
-    );
-
-
-const nowPlayingProgress =
-    document.getElementById(
-        "now-playing-progress"
-    );
-
-
-const nowPlayingTime =
-    document.getElementById(
-        "now-playing-time"
-    );
-
-
-const panorama =
-    document.getElementById(
-        "panorama-background"
-    );
-
-
-const providerWordmark =
-    document.getElementById(
-        "provider-wordmark"
-    );
-
-const providerCustomWordmark =
-    document.getElementById("provider-custom-wordmark");
-
-
-const SELECTED_MEDIA_KEY =
-    "streamShellSelectedMedia";
-
-
-const SELECTED_AVAILABILITY_KEY =
-    "streamShellSelectedAvailability";
-
-
-const NOW_PLAYING_KEY_PREFIX =
-    "streamShellNowPlaying_";
-
-
-const NOW_PLAYING_KEYS =
-    Object.fromEntries(
-        Object.keys(
-            PROVIDER_NAMES
-        ).map(
-            provider => [
-                provider,
-                `${NOW_PLAYING_KEY_PREFIX}${provider}`
-            ]
-        )
-    );
-
-
-let selectedMedia =
-    null;
-
-
-let selectedAvailability =
-    null;
-
-
-let nowPlayingByProvider =
-    {};
-
-
-let currentLeftMode =
-    "landing";
-
-
-let nowPlayingMarqueeSignature =
-    "";
-
-
-const nowPlayingArtworkFallbacks =
-    new Map();
-
-
-const nowPlayingTmdbMatches =
-    new Map();
-
-
-const failedNowPlayingArtworkSources =
-    new Set();
-
+const NOW_PLAYING_KEYS = Object.freeze(Object.fromEntries(
+    Object.keys(PROVIDER_NAMES).map(provider => [provider, `streamShellNowPlaying_${provider}`])
+));
+
+function hasDashboardProvider(id) {
+    return PROVIDERS.has(id);
+}
+
+function getDashboardProviderName(id) {
+    return PROVIDER_NAMES[id];
+}
+
+function listDashboardProviderNames() {
+    return Object.entries(PROVIDER_NAMES);
+}
+
+function syncDashboardProviderIdentities(registry) {
+    for (const provider of registry.providers) {
+        PROVIDERS.add(provider.id);
+        PROVIDER_NAMES[provider.id] = provider.name;
+    }
+    for (const id of Array.from(PROVIDERS)) {
+        if (!registry.providers.some(p => p.id === id)) {
+            PROVIDERS.delete(id);
+            delete PROVIDER_NAMES[id];
+        }
+    }
+}
+
+let dashboardProviderRegistry;
+let dashboardProviderSevenSeas = false;
+
+function cacheDashboardProviderConfiguration(registry, sevenSeas) {
+    dashboardProviderRegistry = (0, ssDashboardPorts.shared.normalizeStreamShellProviderRegistry)(registry);
+    dashboardProviderSevenSeas = sevenSeas === true;
+}
 
 function getStreamShellProviderRegistry() {
-    return normalizeStreamShellProviderRegistry(
-        settingsValues[STREAM_SHELL_PROVIDER_REGISTRY_KEY]
-    );
+    return (0, ssDashboardPorts.shared.normalizeStreamShellProviderRegistry)(dashboardProviderRegistry);
 }
 
 function streamShellPinnedProviders(registry = getStreamShellProviderRegistry()) {
-    const lookup = new Map(registry.providers.map(p => [p.id, p]));
-    return registry.dashboardOrder
-        .map(id => lookup.get(id))
-        .filter(p => p?.enabled && p?.showOnDashboard &&
-            (p.id !== "mangayomi" || settingsValues.streamShellSevenSeasAcknowledged === true))
-        ;
+    return (0, ssDashboardPorts.shared.streamShellVisibleProviders)(registry, "dashboard", dashboardProviderSevenSeas);
 }
 
 function renderProviderSelector() {
     const root = document.querySelector(".provider-selector");
     if (!root) return;
 
-    const pinned = streamShellDashboardGroups(streamShellPinnedProviders());
-    const layout = STREAM_SHELL_PROVIDER_GRID_PATTERNS[pinned.length] || [];
+    const pinned = (0, ssDashboardPorts.shared.streamShellDashboardGroups)(streamShellPinnedProviders());
+    const layout = ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_GRID_PATTERNS[pinned.length] || [];
     root.replaceChildren();
     root.dataset.providerCount = String(pinned.length);
     root.style.setProperty("--compact-provider-count", String(Math.max(1, pinned.length)));
@@ -547,6 +462,7 @@ function renderProviderSelector() {
     // comfortably without changing the fixed outer or media-column gutters.
     root.style.setProperty("--compact-provider-gap-factor",
         String(Math.min(1.8, Math.max(0.7, 5 / Math.max(1, pinned.length)))));
+    const leftMode = (0, ssDashboardPorts.state.readDashboardLeftMode)();
     let index = 0;
 
     for (const size of layout) {
@@ -568,7 +484,7 @@ function renderProviderSelector() {
             card.dataset.provider = provider.id;
             card.title = provider.name;
             card.setAttribute("aria-label", provider.name);
-            card.classList.toggle("active", provider.id === currentLeftMode);
+            card.classList.toggle("active", provider.id === leftMode);
             const icon = provider.kind === "custom"
                 ? document.createElement("span")
                 : document.createElement("img");
@@ -577,7 +493,7 @@ function renderProviderSelector() {
                 icon.textContent = provider.icon || provider.name.slice(0, 2).toUpperCase();
                 icon.setAttribute("aria-hidden", "true");
                 card.classList.add("provider-card-custom");
-                const assetPath = streamShellCustomArtworkPath(provider.artKey, "icon");
+                const assetPath = (0, ssDashboardPorts.shared.streamShellCustomArtworkPath)(provider.artKey, "icon");
                 if (assetPath) {
                     const artwork = document.createElement("img");
                     artwork.className = "provider-card-custom-image";
@@ -602,48 +518,99 @@ function renderProviderSelector() {
     }
 
     // Reinstall per-card UI decorations after replacing the old DOM nodes.
-    renderProviderPlaybackIndicators();
-    renderAvailabilityIndicators();
+    (0, ssDashboardPorts.nowPlaying.renderProviderPlaybackIndicators)();
+    (0, ssDashboardPorts.discovery.renderAvailabilityIndicators)();
 }
 
 let streamShellProviderRegistryWriteQueue = Promise.resolve();
 
+function queueProviderRegistryWrite(write) {
+    const next = streamShellProviderRegistryWriteQueue.catch(() => {}).then(() =>
+        globalThis.navigator?.locks
+            ? globalThis.navigator.locks.request("stream-shell-provider-registry", write)
+            : write());
+    streamShellProviderRegistryWriteQueue = next;
+    return next;
+}
+
+function persistProviderRegistrySettings(settings) {
+    if (!Object.hasOwn(settings, ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY)) return chrome.storage.local.set(settings);
+    return queueProviderRegistryWrite(() => chrome.storage.local.set(settings));
+}
+
 function updateStreamShellProviderRegistry(mutator) {
-    // Serialize rapid show/hide + ordering clicks to prevent lost updates.
-    const nextWrite = streamShellProviderRegistryWriteQueue.catch(() => {}).then(async () => {
-        const current = getStreamShellProviderRegistry();
-        const proposed = mutator(current);
-        if (settingsValues.streamShellSevenSeasAcknowledged !== true) {
+    return queueProviderRegistryWrite(async () => {
+        const key = ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY;
+        const stored = await chrome.storage.local.get([key, "streamShellSevenSeasAcknowledged"]);
+        const current = (0, ssDashboardPorts.shared.normalizeStreamShellProviderRegistry)(stored[key]);
+        const sevenSeas = stored.streamShellSevenSeasAcknowledged === true;
+        const proposed = mutator(current, sevenSeas);
+        if (!sevenSeas) {
             const native = proposed.providers.find(p => p.id === "mangayomi");
             if (native) { native.enabled = false; native.showOnDashboard = false; native.showInTitlebar = false; }
         }
-        const next = normalizeStreamShellProviderRegistry(proposed);
-        await chrome.storage.local.set({ [STREAM_SHELL_PROVIDER_REGISTRY_KEY]: next });
-        settingsValues[STREAM_SHELL_PROVIDER_REGISTRY_KEY] = next;
-        syncDashboardProviderIdentities(next);
-        renderProviderSelector();
-        if (settingsCenterIsOpen() && settingsProvider === "general" && settingsSection === "providers") {
-            renderSettingsContent();
-        }
+        const next = (0, ssDashboardPorts.shared.normalizeStreamShellProviderRegistry)(proposed);
+        await chrome.storage.local.set({ [ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]: next });
+        return next;
     });
-    streamShellProviderRegistryWriteQueue = nextWrite;
-    return nextWrite;
 }
 
-function syncDashboardProviderIdentities(registry = getStreamShellProviderRegistry()) {
-    for (const provider of registry.providers) {
-        PROVIDERS.add(provider.id);
-        PROVIDER_NAMES[provider.id] = provider.name;
+function setProviderEnabled(id, enabled) {
+    return updateStreamShellProviderRegistry(registry => {
+        const provider = registry.providers.find(item => item.id === id);
+        if (provider) provider.enabled = enabled;
+        return registry;
+    });
+}
+
+function setProviderVisibility(surface, id, visible) {
+    if (surface !== "dashboard" && surface !== "titlebar") {
+        return Promise.reject(new Error("Invalid provider surface."));
     }
-    for (const id of Array.from(PROVIDERS)) {
-        if (!registry.providers.some(p => p.id === id)) {
-            PROVIDERS.delete(id);
-            delete PROVIDER_NAMES[id];
+    return updateStreamShellProviderRegistry((registry, sevenSeas) => {
+        const provider = registry.providers.find(item => item.id === id);
+        if (!provider) return registry;
+        if (surface === "titlebar") {
+            provider.showInTitlebar = visible;
+        } else {
+            provider.showOnDashboard = visible;
+            const pins = (0, ssDashboardPorts.shared.streamShellVisibleProviders)(registry, "dashboard", sevenSeas);
+            if (!pins.length || (0, ssDashboardPorts.shared.streamShellDashboardGroups)(pins).length > 7) {
+                throw new Error("Dashboard needs between one and seven provider slots.");
+            }
         }
-    }
+        return registry;
+    });
+}
+
+function setProviderTitlebarColor(id, color) {
+    return updateStreamShellProviderRegistry(registry => {
+        const provider = registry.providers.find(item => item.id === id);
+        if (provider) provider.titlebarColor = color;
+        return registry;
+    });
+}
+
+function deleteCustomProviderRegistration(id) {
+    return updateStreamShellProviderRegistry(registry => {
+        if (!registry.providers.some(item => item.id === id && item.kind === "custom")) return registry;
+        registry.providers = registry.providers.filter(item => item.id !== id);
+        registry.dashboardOrder = registry.dashboardOrder.filter(item => item !== id);
+        registry.titlebarOrder = registry.titlebarOrder.filter(item => item !== id);
+        return registry;
+    });
 }
 
 let editingStreamShellProviderId = null;
+
+function beginCustomProviderEdit(id) {
+    editingStreamShellProviderId = id;
+}
+
+function cancelCustomProviderEdit() {
+    editingStreamShellProviderId = null;
+}
+
 function streamShellCustomProviderId() {
     return `custom-${crypto.randomUUID().replaceAll("-", "")}`;
 }
@@ -653,10 +620,10 @@ function streamShellProviderFormError(text) {
 }
 function saveStreamShellCustomProvider() {
     const name = document.querySelector("#settings-custom-provider-name")?.value.trim().slice(0, 48) || "";
-    const url = streamShellValidatedCustomUrl(document.querySelector("#settings-custom-provider-url")?.value);
+    const url = (0, ssDashboardPorts.shared.streamShellValidatedCustomUrl)(document.querySelector("#settings-custom-provider-url")?.value);
     const icon = document.querySelector("#settings-custom-provider-icon")?.value.trim().slice(0, 8) || "";
     const rawArtKey = document.querySelector("#settings-custom-provider-art-key")?.value.trim() || "";
-    const artKey = streamShellValidatedArtworkKey(rawArtKey);
+    const artKey = (0, ssDashboardPorts.shared.streamShellValidatedArtworkKey)(rawArtKey);
     if (rawArtKey && !artKey) {
         streamShellProviderFormError("Artwork key: a-z, 0-9, _ or -, maximum 32 characters.");
         return;
@@ -667,21 +634,21 @@ function saveStreamShellCustomProvider() {
     }
     const editId = editingStreamShellProviderId;
     editingStreamShellProviderId = null;
-    updateStreamShellProviderRegistry(registry => {
+    applyProviderRegistryUpdate((0, ssDashboardPorts.providers.updateStreamShellProviderRegistry)((registry, sevenSeas) => {
         if (editId) {
             const item = registry.providers.find(p => p.id === editId && p.kind === "custom");
             if (!item) throw new Error("Provider no longer exists.");
             Object.assign(item, { name, url, icon, artKey });
         } else {
             const id = streamShellCustomProviderId();
-            const hasSpace = streamShellPinnedProviders(registry).length < 7;
+            const hasSpace = (0, ssDashboardPorts.shared.streamShellVisibleProviders)(registry, "dashboard", sevenSeas).length < 7;
             registry.providers.push({ id, kind: "custom", name, url, icon, artKey,
                 enabled: true, showOnDashboard: hasSpace, showInTitlebar: true });
             registry.dashboardOrder.push(id);
             registry.titlebarOrder.push(id);
         }
         return registry;
-    }).catch(error => {
+    })).catch(error => {
         editingStreamShellProviderId = editId;
         renderSettingsContent();
         streamShellProviderFormError(error.message);
@@ -690,7 +657,7 @@ function saveStreamShellCustomProvider() {
 
 // Local filename convention only; image files are user-maintained, never bundled.
 function streamShellLocalArtworkFiles(rawKey) {
-    const key = streamShellValidatedArtworkKey(rawKey) || "key";
+    const key = (0, ssDashboardPorts.shared.streamShellValidatedArtworkKey)(rawKey) || "key";
     return {
         icon: `assets/providers/custom/custom_${key}_icon.svg`,
         wordmark: `assets/providers/custom/custom_${key}_wordmark.svg`,
@@ -714,12 +681,12 @@ function renderProviderRegistrySettings() {
         if (input && document.activeElement !== input) {
             input.value = stored.streamShellMangayomiExecutable || "";
         }
-        settingsValues.streamShellMangayomiExecutable = stored.streamShellMangayomiExecutable || "";
+        cacheMangayomiExecutable(stored.streamShellMangayomiExecutable);
     }).catch(() => {});
-    const registry = getStreamShellProviderRegistry();
-    const sevenSeas = settingsValues.streamShellSevenSeasAcknowledged === true;
+    const registry = (0, ssDashboardPorts.providers.getStreamShellProviderRegistry)();
+    const sevenSeas = isSevenSeasAcknowledged();
     const byId = new Map(registry.providers.map(p => [p.id, p]));
-    const visible = streamShellDashboardGroups(streamShellPinnedProviders(registry)).length;
+    const visible = (0, ssDashboardPorts.shared.streamShellDashboardGroups)((0, ssDashboardPorts.providers.streamShellPinnedProviders)(registry)).length;
     const rows = registry.dashboardOrder.map((id, index) => {
         const p = byId.get(id);
         const locked = p.id === "mangayomi" && !sevenSeas;
@@ -730,11 +697,11 @@ function renderProviderRegistrySettings() {
             <span class="setting-copy"><strong>${label}</strong>
             <span>${p.kind === "native" ? "Native Windows app · optional helper" : p.kind === "builtin" ? "Integrated" : "Basic HTTPS window"}${p.kind === "custom" ? " · " + escapeSettingsHtml(p.url) : ""}</span></span>
             <label class="settings-provider-registry-toggle">
-                <span class="settings-switch" style="--settings-accent-rgb:${streamShellProviderAccentRgb(id, registry)}"><input type="checkbox" data-registry-enabled="${id}" ${p.enabled && !locked ? "checked" : ""} ${locked ? "disabled" : ""}><span aria-hidden="true"></span></span>
+                <span class="settings-switch" style="--settings-accent-rgb:${(0, ssDashboardPorts.shared.streamShellProviderAccentRgb)(id, registry)}"><input type="checkbox" data-registry-enabled="${id}" ${p.enabled && !locked ? "checked" : ""} ${locked ? "disabled" : ""}><span aria-hidden="true"></span></span>
                 <span>Enabled</span>
             </label>
             <label class="settings-provider-registry-toggle">
-                <span class="settings-switch" style="--settings-accent-rgb:${streamShellProviderAccentRgb(id, registry)}"><input type="checkbox" data-registry-visibility="${id}" ${pinned ? "checked" : ""} ${p.enabled && !locked ? "" : "disabled"}><span aria-hidden="true"></span></span>
+                <span class="settings-switch" style="--settings-accent-rgb:${(0, ssDashboardPorts.shared.streamShellProviderAccentRgb)(id, registry)}"><input type="checkbox" data-registry-visibility="${id}" ${pinned ? "checked" : ""} ${p.enabled && !locked ? "" : "disabled"}><span aria-hidden="true"></span></span>
                 <span>Dashboard</span>
             </label>
             ${p.kind === "custom" ? `<button type="button" class="settings-provider-registry-move" data-registry-edit="${id}" aria-label="Edit ${label}">✎</button>
@@ -750,7 +717,7 @@ function renderProviderRegistrySettings() {
             <span class="setting-copy"><strong>${escapeSettingsHtml(p.name)}</strong>
                 <span>${p.kind === "native" ? "Native Windows app" : p.kind === "builtin" ? "Integrated" : "Basic HTTPS window"}</span></span>
             <label class="settings-provider-registry-toggle">
-                <span class="settings-switch" style="--settings-accent-rgb:${streamShellProviderAccentRgb(id, registry)}"><input type="checkbox" data-registry-titlebar-visible="${id}" ${p.showInTitlebar && p.enabled && !locked ? "checked" : ""} ${p.enabled && !locked ? "" : "disabled"}><span aria-hidden="true"></span></span>
+                <span class="settings-switch" style="--settings-accent-rgb:${(0, ssDashboardPorts.shared.streamShellProviderAccentRgb)(id, registry)}"><input type="checkbox" data-registry-titlebar-visible="${id}" ${p.showInTitlebar && p.enabled && !locked ? "checked" : ""} ${p.enabled && !locked ? "" : "disabled"}><span aria-hidden="true"></span></span>
                 <span>Titlebar</span>
             </label>
             <label class="settings-provider-titlebar-color" title="Titlebar theme / active-state background color; icons always stay neutral monochrome">
@@ -790,7 +757,7 @@ function renderProviderRegistrySettings() {
     </div>`;
     const nativeSetup = `<div class="settings-custom-provider-form">
         <div class="settings-custom-provider-fields"><label>Mangayomi.exe path (optional)
-        <input id="settings-mangayomi-path" placeholder="C:\\Apps\\Mangayomi\\Mangayomi.exe" spellcheck="false" value="${escapeSettingsHtml(settingsValues.streamShellMangayomiExecutable || '')}">
+        <input id="settings-mangayomi-path" placeholder="C:\\Apps\\Mangayomi\\Mangayomi.exe" spellcheck="false" value="${escapeSettingsHtml(getCachedMangayomiExecutable() || '')}">
         </label></div><div class="settings-custom-provider-actions">
         <button type="button" id="settings-mangayomi-save" class="settings-provider-registry-move">Save path</button>
         <button type="button" id="settings-mangayomi-kill" class="settings-provider-registry-move" title="Force-close the configured Mangayomi process and its child processes">Kill Mangayomi (process)</button></div>
@@ -800,7 +767,7 @@ function renderProviderRegistrySettings() {
         `<p class="ss-seven-seas-status">${sevenSeas ? "Third-party integrations unlocked." : "Mangayomi is locked. Enable General → Seven Seas to unlock it."}</p>` +
         `<div class="settings-provider-registry-columns">` +
             settingsSubgroup("Dashboard", `<div class="ss-provider-list">${rows}</div>` +
-                `<p class="ss-provider-selection-count">${streamShellPinnedProviders(registry).length} providers selected · ${visible}/7 dashboard slots</p>` +
+                `<p class="ss-provider-selection-count">${(0, ssDashboardPorts.providers.streamShellPinnedProviders)(registry).length} providers selected · ${visible}/7 dashboard slots</p>` +
                 renderSettingsProviderPreview(registry, "dashboard"),
                 "Drag the handles or preview buttons to reorder. YouTube and Music share one slot.") +
             settingsSubgroup("Native titlebar (unlimited)", `<div class="ss-provider-list">${titlebarRows}</div>` +
@@ -811,6 +778,18 @@ function renderProviderRegistrySettings() {
         settingsSubgroup(editing ? "Edit custom provider" : "Add custom provider", form)
     );
 }
+
+async function applyProviderRegistryUpdate(operation) {
+    const next = await operation;
+    cacheProviderRegistry(next);
+    syncProviderLayoutConfiguration();
+    if (settingsPageIsOpen("general", "providers")) renderSettingsContent();
+}
+
+async function removeCustomProvider(id) {
+    await applyProviderRegistryUpdate((0, ssDashboardPorts.providers.deleteCustomProviderRegistration)(id));
+    if (editingStreamShellProviderId === id) cancelCustomProviderEdit();
+}
 /* Settings-only layout previews. Both surfaces write the existing registry order. */
 function settingsProviderDragHandle(id, surface, label) {
     return `<button type="button" class="ss-provider-drag" draggable="true"
@@ -820,22 +799,21 @@ function settingsProviderDragHandle(id, surface, label) {
 function settingsProviderPreviewContent(provider, surface) {
     const label = provider.id === "youtube-music" ? "Music" : provider.name;
     const path = surface === "titlebar"
-        ? (provider.kind === "custom" ? streamShellNativeCustomIconPath(provider.artKey) : `native/titlebar-icons/${provider.id}.png`)
+        ? (provider.kind === "custom" ? (0, ssDashboardPorts.shared.streamShellNativeCustomIconPath)(provider.artKey) : `native/titlebar-icons/${provider.id}.png`)
         : provider.kind === "custom"
-        ? streamShellCustomArtworkPath(provider.artKey,"icon")
+        ? (0, ssDashboardPorts.shared.streamShellCustomArtworkPath)(provider.artKey,"icon")
         : `assets/providers/icons/${provider.id}.svg`;
     const icon = path ? `<img src="${escapeSettingsHtml(chrome.runtime.getURL(path))}" alt="" draggable="false">` :
         `<span class="ss-preview-initials">${escapeSettingsHtml(provider.icon || provider.name.slice(0,2))}</span>`;
     return icon + `<span>${escapeSettingsHtml(label)}</span>`;
 }
 function renderSettingsProviderPreview(registry, surface) {
-    const lookup = new Map(registry.providers.map(p=>[p.id,p]));
-    const allowed = p => p && p.enabled && (p.id !== "mangayomi" || settingsValues.streamShellSevenSeasAcknowledged === true);
-    const groups = surface === "dashboard" ? streamShellDashboardGroups(streamShellPinnedProviders(registry)) :
-        registry.titlebarOrder.map(id=>lookup.get(id)).filter(p=>allowed(p) && p.showInTitlebar).map(p=>[p]);
+    const groups = surface === "dashboard" ? (0, ssDashboardPorts.shared.streamShellDashboardGroups)((0, ssDashboardPorts.providers.streamShellPinnedProviders)(registry)) :
+        (0, ssDashboardPorts.shared.streamShellVisibleProviders)(registry, "titlebar",
+            isSevenSeasAcknowledged()).map(p=>[p]);
     const tile = group => {
         const first=group[0], id=first.id;
-        const color=streamShellValidatedTitlebarColor(first.titlebarColor);
+        const color=(0, ssDashboardPorts.shared.streamShellValidatedTitlebarColor)(first.titlebarColor);
         return `<button type="button" draggable="true" class="ss-layout-tile ${group.length===2?"ss-layout-tile-split":""}"
             data-ss-drag="${id}" data-ss-order-item="${id}" data-ss-order-surface="${surface}"
             ${color && surface==="titlebar" ? `style="--preview-tint:${color}"` : ""}
@@ -846,7 +824,7 @@ function renderSettingsProviderPreview(registry, surface) {
     let content;
     if(surface==="dashboard") {
         let index=0;
-        content=(STREAM_SHELL_PROVIDER_GRID_PATTERNS[groups.length] || []).map(count=>
+        content=(ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_GRID_PATTERNS[groups.length] || []).map(count=>
             `<div class="ss-layout-preview-row" data-columns="${count}">${Array.from({length:count},()=>tile(groups[index++])).join("")}</div>`).join("");
     } else content=groups.map(tile).join("");
     return `<div class="ss-layout-preview ss-layout-preview-${surface}" aria-label="${surface} layout preview">
@@ -884,8 +862,11 @@ function clearSettingsProviderDrop() {
         el.classList.remove("ss-drop-before","ss-drop-after","ss-dragging");
     });
 }
+function reorderProviders(surface, source, target, after) {
+    return applyProviderRegistryUpdate((0, ssDashboardPorts.providers.updateStreamShellProviderRegistry)(registry => reorderSettingsProviders(registry, surface, source, target, after)));
+}
 function saveSettingsProviderDrop(surface,source,target,after) {
-    return updateStreamShellProviderRegistry(registry=>reorderSettingsProviders(registry,surface,source,target,after))
+    return reorderProviders(surface, source, target, after)
         .then(()=>{
             const status=document.querySelector(`.ss-layout-preview-${surface} .ss-reorder-status`);
             if(status)status.textContent="Order saved";
@@ -927,7 +908,7 @@ document.addEventListener("keydown",event=>{
     if(!handle || !event.altKey || !["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
     event.preventDefault();
     const surface=handle.dataset.ssOrderSurface,id=handle.dataset.ssDrag;
-    const registry=getStreamShellProviderRegistry();
+    const registry=(0, ssDashboardPorts.providers.getStreamShellProviderRegistry)();
     const order=registry[surface==="dashboard"?"dashboardOrder":"titlebarOrder"];
     const step=["ArrowDown","ArrowRight"].includes(event.key)?1:-1;
     let index=order.indexOf(id)+step;
@@ -990,11 +971,8 @@ function syncSettingsTitlebarPreview() {
         settingsTitlebarPreviewObserver.observe(canvas);
     }
 }
-
-function renderSubscriptionSettingsPage() {
-    const entries = streamShellSubscriptionEntries(getStreamShellProviderRegistry(),
-        settingsValues[STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY]);
-    const esc = escapeSettingsHtml;
+function renderSubscriptionSettingsPage(registry, config, financeItems, esc) {
+    const entries = (0, ssDashboardPorts.shared.streamShellSubscriptionEntries)(registry, config);
     const field = (p,key,label,type="text",value=p[key]) =>
         `<label>${label}<input type="${type}" data-subscription-id="${esc(p.id)}"
           data-subscription-field="${key}" value="${esc(value ?? "")}" ${type === "number" ? 'min="0" max="100000" step="0.01"' : ""}></label>`;
@@ -1002,19 +980,19 @@ function renderSubscriptionSettingsPage() {
         data-subscription-id="${esc(p.id)}" data-subscription-field="${key}">
         ${options.map(([id,name])=>`<option value="${id}" ${p[key]===id?"selected":""}>${name}</option>`).join("")}
         </select></label>`;
-    return settingsSubgroup("Subscriptions", `<p>Choose subscriptions independently of Dashboard pins.
+    return `<p>Choose subscriptions independently of Dashboard pins.
         Prices and billing intervals are shared with Finance. YouTube Premium and Music share one entry.
         Automatic sync uses existing provider adapters; custom providers use manual details.</p>
         <div id="subscription-settings-feedback" role="status"></div>` +
         `<div class="subscription-settings-grid">` + entries.map(p=>`<fieldset class="subscription-settings-entry"><legend>${esc(p.name)}</legend>
-        <label class="subscription-settings-visible"><span class="settings-switch" style="--settings-accent-rgb:${streamShellProviderAccentRgb(p.id, getStreamShellProviderRegistry())}"><input type="checkbox"
+        <label class="subscription-settings-visible"><span class="settings-switch" style="--settings-accent-rgb:${(0, ssDashboardPorts.shared.streamShellProviderAccentRgb)(p.id, registry)}"><input type="checkbox"
         data-subscription-id="${esc(p.id)}" data-subscription-field="visible" ${p.visible?"checked":""}><span aria-hidden="true"></span></span> Show on Landing</label>
         <div class="subscription-settings-finance">
         <label>Price (EUR)<input type="number" min="0" max="9999999.99" step="0.01"
           data-subscription-finance="amountCents" data-subscription-id="${esc(p.id)}"
-          value="${((settingsValues.streamShellSubscriptionFinance?.items?.[p.id]?.amountCents || 0)/100).toFixed(2)}"></label>
+          value="${((financeItems[p.id]?.amountCents || 0)/100).toFixed(2)}"></label>
         <label>Interval<select data-subscription-finance="cadence" data-subscription-id="${esc(p.id)}">
-          <option value="monthly">Monthly</option><option value="yearly" ${settingsValues.streamShellSubscriptionFinance?.items?.[p.id]?.cadence==="yearly"?"selected":""}>Yearly</option></select></label>
+          <option value="monthly">Monthly</option><option value="yearly" ${financeItems[p.id]?.cadence==="yearly"?"selected":""}>Yearly</option></select></label>
         </div>
         <div class="subscription-settings-fields">
         ${select(p,"mode","Data source",p.supported?[["auto",p.id==="discord"?"Automatic (Google Play)":"Automatic"],["manual","Manual"]]:[["manual","Manual"]])}
@@ -1023,90 +1001,22 @@ function renderSubscriptionSettingsPage() {
         ${field(p,"date","Next payment / end date","date")}
         ${select(p,"dateKind","Date meaning",[["renews","Renews"],["ends","Ends"]])}
         ${field(p,"url","Billing / account URL","url")}
-        </div></fieldset>`).join("") + "</div>");
+        </div></fieldset>`).join("") + "</div>";
 }
+
 let subscriptionSettingsWriteQueue = Promise.resolve();
-document.addEventListener("change", event => {
-    const input = event.target.closest?.("[data-subscription-field]");
-    if (!input) return;
-    const id = input.dataset.subscriptionId, field = input.dataset.subscriptionField;
-    const value = field === "visible" ? input.checked : input.value;
-    if (field === "url" && value && !streamShellValidatedCustomUrl(value)) {
-        input.setCustomValidity("Enter a valid HTTPS URL."); input.reportValidity(); return;
-    }
-    input.setCustomValidity("");
-    subscriptionSettingsWriteQueue = subscriptionSettingsWriteQueue.catch(()=>{}).then(async()=>{
-        const stored = await chrome.storage.local.get(STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY);
-        const config = {...stored[STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY]};
-        config[id] = {...config[id], [field]:value};
-        await chrome.storage.local.set({[STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY]:config});
-        settingsValues[STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY] = config;
-    }).catch(error=>{
-        const feedback = document.querySelector("#subscription-settings-feedback");
-        if (feedback) feedback.textContent = "Unable to save: " + error.message;
+function saveSubscriptionConfigField(id, field, value) {
+    const key = ssDashboardPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY;
+    const pending = subscriptionSettingsWriteQueue.catch(() => {}).then(async () => {
+        const stored = await chrome.storage.local.get(key);
+        const config = {...stored[key]};
+        config[id] = {...config[id], [field]: value};
+        await chrome.storage.local.set({[key]: config});
+        return config;
     });
-}, true);
-
-let openingSubscriptionSettings = false;
-async function openRequestedSubscriptionSettings() {
-    if (openingSubscriptionSettings) return;
-    const stored = await chrome.storage.local.get("streamShellOpenSubscriptionSettings");
-    if (!stored.streamShellOpenSubscriptionSettings) return;
-    openingSubscriptionSettings = true;
-    try {
-        await openSettingsCenter("general");
-        selectSettingsSection("subscriptions");
-        await chrome.storage.local.remove("streamShellOpenSubscriptionSettings");
-    } finally {openingSubscriptionSettings = false;}
+    subscriptionSettingsWriteQueue = pending;
+    return pending;
 }
-chrome.storage.onChanged.addListener((changes,area)=>{
-    if(area==="local" && changes.streamShellOpenSubscriptionSettings?.newValue)
-        openRequestedSubscriptionSettings().catch(()=>{});
-});
-
-
-function subscriptionFinanceReference(id) {
-    const finance = settingsValues.streamShellSubscriptionFinance?.items?.[id];
-    if (!finance) return "Price: maintained in the Finance overview.";
-    const amount = Number(finance.amountCents);
-    if (!Number.isFinite(amount)) return "Price: maintained in the Finance overview.";
-    return "Finance: " + escapeSettingsHtml(new Intl.NumberFormat(undefined,
-        {style:"currency",currency:"EUR"}).format(amount / 100)) +
-        (finance.cadence === "yearly" ? " / year" : " / month");
-}
-chrome.storage.onChanged.addListener((changes,area)=>{
-    if (area !== "local" || !changes.streamShellSubscriptionFinance) return;
-    settingsValues.streamShellSubscriptionFinance = changes.streamShellSubscriptionFinance.newValue;
-    if (settingsCenterIsOpen() && settingsProvider === "general" && settingsSection === "subscriptions")
-        document.querySelectorAll("[data-subscription-finance]").forEach(input=>{
-            if (document.activeElement===input) return;
-            const item=settingsValues.streamShellSubscriptionFinance?.items?.[input.dataset.subscriptionId] || {};
-            input.value=input.dataset.subscriptionFinance==="cadence" ? (item.cadence || "monthly") :
-                ((item.amountCents || 0)/100).toFixed(2);
-        });
-});
-
-
-document.addEventListener("change",event=>{
-    const input=event.target.closest?.("[data-subscription-finance]");
-    if(!input)return;
-    if(!input.checkValidity()){input.reportValidity();return;}
-    const id=input.dataset.subscriptionId, field=input.dataset.subscriptionFinance;
-    const value=field==="amountCents"?Math.round(Number(input.value)*100):input.value;
-    subscriptionSettingsWriteQueue=subscriptionSettingsWriteQueue.catch(()=>{}).then(async()=>{
-        const key="streamShellSubscriptionFinance";
-        const stored=await chrome.storage.local.get(key);
-        const current=stored[key] || {version:1,items:{}};
-        const next={...current,items:{...current.items,[id]:{
-            amountCents:0,cadence:"monthly",...current.items?.[id],[field]:value
-        }}};
-        await chrome.storage.local.set({[key]:next});
-        settingsValues[key]=next;
-    }).catch(error=>{
-        const feedback=document.querySelector("#subscription-settings-feedback");
-        if(feedback)feedback.textContent="Unable to save: "+error.message;
-    });
-},true);
 /*
  * ============================================================
  * CONTEXTUAL DASHBOARD MOTION
@@ -1287,6 +1197,47 @@ function setContextualControlVisible(
         220
     );
 }
+const statusGroup = document.querySelector(".status-group");
+const nowPlayingSlot = document.getElementById("now-playing-slot");
+const nowPlayingPanel = document.getElementById("now-playing");
+const nowPlayingSettingsButton = document.getElementById("now-playing-settings");
+const nowPlayingArtwork = document.getElementById("now-playing-artwork");
+const nowPlayingTitleViewport = document.getElementById("now-playing-title-viewport");
+const nowPlayingTitle = document.getElementById("now-playing-title");
+const nowPlayingState = document.getElementById("now-playing-state");
+const nowPlayingRating = document.getElementById("now-playing-rating");
+const nowPlayingProgress = document.getElementById("now-playing-progress");
+const nowPlayingTime = document.getElementById("now-playing-time");
+
+function readDashboardNowPlayingProvider() {
+    return nowPlayingPanel?.dataset.provider || null;
+}
+
+function readDashboardNowPlayingRating() {
+    return {
+        hasRating: nowPlayingRating?.hidden === false && Boolean(nowPlayingRating.textContent?.trim()),
+        ratingKind: nowPlayingRating?.dataset.ratingKind || null
+    };
+}
+
+function activateDashboardNowPlaying(event) {
+    if (!nowPlayingPanel || nowPlayingPanel.classList.contains("empty")) return false;
+
+    event.preventDefault();
+    const provider = readDashboardNowPlayingProvider();
+    if (provider && (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(provider)) {
+        chrome.runtime.sendMessage({ type: "dashboard-switch-provider", provider });
+    }
+    return true;
+}
+
+nowPlayingPanel?.addEventListener("keydown", event => {
+    if (event.target.closest?.("button") || (event.key !== "Enter" && event.key !== " ")) return;
+    activateDashboardNowPlaying(event);
+});
+
+let nowPlayingMarqueeSignature = "";
+
 /*
  * ============================================================
  * NOW PLAYING
@@ -1317,7 +1268,7 @@ function syncNowPlayingWidth() {
             `${width}px`;
 
 
-        syncContextualSlotWidth(
+        (0, ssDashboardPorts.presentation.syncContextualSlotWidth)(
             nowPlayingSlot,
             nowPlayingPanel
         );
@@ -1768,11 +1719,12 @@ function getPlaybackLabel(
 
 
 function renderProviderPlaybackIndicators() {
+    const leftMode = (0, ssDashboardPorts.state.readDashboardLeftMode)();
     const visibleProvider =
-        PROVIDERS.has(
-            currentLeftMode
+        (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(
+            leftMode
         )
-            ? currentLeftMode
+            ? leftMode
             : null;
 
 
@@ -1831,6 +1783,15 @@ function renderProviderPlaybackIndicators() {
         );
 }
 
+
+const nowPlayingTmdbMatches =
+    new Map();
+
+const nowPlayingArtworkFallbacks =
+    new Map();
+
+const failedNowPlayingArtworkSources =
+    new Set();
 
 function normalizeNowPlayingArtworkQuery(
     rawTitle
@@ -1931,23 +1892,11 @@ async function resolveNowPlayingTmdbMatch(
     const promise =
         (async () => {
             try {
-                const api =
-                    window.StreamShellMediaApi;
-
-
-                if (
-                    !api ||
-                    !await api.hasToken()
-                ) {
+                if (!await window.StreamShellMediaApi?.hasToken()) {
                     return null;
                 }
 
-
-                const results =
-                    await api.searchMedia(
-                        query
-                    );
-
+                const results = await window.StreamShellMediaApi.searchMedia(query);
 
                 if (
                     !Array.isArray(
@@ -2158,7 +2107,7 @@ async function applyNowPlayingRating(
     nowPlayingPanel?.classList.remove("has-rating");
 
     const match = await resolveNowPlayingTmdbMatch(provider, rawTitle);
-    const currentProvider = currentLeftMode;
+    const currentProvider = (0, ssDashboardPorts.state.readDashboardLeftMode)();
     const currentRawTitle = String(
         nowPlayingByProvider[currentProvider]?.title || ""
     ).trim();
@@ -2209,7 +2158,7 @@ function applyNowPlayingArtwork(
 
     const identityIsCurrent =
         () =>
-            currentLeftMode ===
+            (0, ssDashboardPorts.state.readDashboardLeftMode)() ===
                 provider &&
             `${provider}|${String(
                 nowPlayingByProvider[
@@ -2404,11 +2353,12 @@ function getLiveNowPlayingCurrentTime(
 
 
 function refreshNowPlayingProgress() {
+    const leftMode = (0, ssDashboardPorts.state.readDashboardLeftMode)();
     const provider =
-        PROVIDERS.has(
-            currentLeftMode
+        (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(
+            leftMode
         )
-            ? currentLeftMode
+            ? leftMode
             : null;
 
 
@@ -2505,12 +2455,23 @@ function refreshNowPlayingProgress() {
 }
 
 
+const nowPlayingByProvider = {};
+let startupNowPlayingChanges = new Set();
+
+function readDashboardNowPlaying(provider) {
+    const media = nowPlayingByProvider[provider];
+    if (!media) return null;
+    const { currentTime, duration, playbackState, updatedAt } = media;
+    return { currentTime, duration, playbackState, updatedAt };
+}
+
 function renderNowPlaying() {
+    const leftMode = (0, ssDashboardPorts.state.readDashboardLeftMode)();
     const provider =
-        PROVIDERS.has(
-            currentLeftMode
+        (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(
+            leftMode
         )
-            ? currentLeftMode
+            ? leftMode
             : null;
 
 
@@ -2528,7 +2489,7 @@ function renderNowPlaying() {
     if (
         !media?.title
     ) {
-        setContextualControlVisible(
+        (0, ssDashboardPorts.presentation.setContextualControlVisible)(
             nowPlayingSlot,
             nowPlayingPanel,
             false
@@ -2661,7 +2622,7 @@ function renderNowPlaying() {
         );
 
 
-    setContextualControlVisible(
+    (0, ssDashboardPorts.presentation.setContextualControlVisible)(
         nowPlayingSlot,
         nowPlayingPanel,
         true
@@ -2681,7 +2642,7 @@ function renderNowPlaying() {
         nowPlayingSettingsButton
     ) {
         const providerName =
-            PROVIDER_NAMES[provider] ||
+            (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) ||
             provider;
 
 
@@ -2711,9 +2672,7 @@ function renderNowPlaying() {
 
 
     nowPlayingPanel.title =
-        `Return to ${PROVIDER_NAMES[
-            provider
-        ] || provider}`;
+        `Return to ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider}`;
 
 
     const displayTitle =
@@ -2794,41 +2753,37 @@ function renderNowPlaying() {
     refreshNowPlayingMarquee();
 }
 
-async function loadNowPlaying() {
-    const keys =
-        Object.values(
-            NOW_PLAYING_KEYS
-        );
-
-
-    const stored =
-        await chrome.storage.local.get(
-            keys
-        );
-
-
-    nowPlayingByProvider =
-        {};
-
-
-    for (
-        const [provider, key]
-        of Object.entries(
-            NOW_PLAYING_KEYS
-        )
-    ) {
-        if (
-            stored[key]?.title
-        ) {
-            nowPlayingByProvider[provider] =
-                stored[key];
-        }
-    }
-
-
-    renderNowPlaying();
+function updateNowPlayingEntry(provider, value) {
+    if (value?.title) nowPlayingByProvider[provider] = value;
+    else delete nowPlayingByProvider[provider];
 }
 
+function handleNowPlayingStorageChanges(changes, areaName) {
+    if (areaName !== "local") return;
+    let changed = false;
+    for (const [provider, key] of Object.entries(ssDashboardPorts.providerIdentity.NOW_PLAYING_KEYS)) {
+        if (!Object.hasOwn(changes, key)) continue;
+        startupNowPlayingChanges?.add(provider);
+        updateNowPlayingEntry(provider, changes[key].newValue);
+        changed = true;
+    }
+    if (changed) renderNowPlaying();
+}
+
+async function loadNowPlaying() {
+    const providerKeys = Object.entries(ssDashboardPorts.providerIdentity.NOW_PLAYING_KEYS);
+    try {
+        const stored = await chrome.storage.local.get(providerKeys.map(([, key]) => key));
+        for (const [provider, key] of providerKeys) {
+            if (!startupNowPlayingChanges.has(provider)) updateNowPlayingEntry(provider, stored[key]);
+        }
+        renderNowPlaying();
+    } finally {
+        startupNowPlayingChanges = null;
+    }
+}
+
+chrome.storage.onChanged.addListener(handleNowPlayingStorageChanges);
 
 syncNowPlayingWidth();
 
@@ -2902,6 +2857,9 @@ document.addEventListener(
     }
 );
 
+
+const clock = document.getElementById("clock");
+const date = document.getElementById("date");
 
 /*
  * ============================================================
@@ -3255,7 +3213,7 @@ function setAvailabilityIndicator(
 
 
     indicator.appendChild(
-        createAvailabilityIcon(
+        (0, ssDashboardPorts.presentation.createAvailabilityIcon)(
             state
         )
     );
@@ -3286,9 +3244,7 @@ function clearAvailabilityIndicators() {
 
 
                 button.title =
-                    PROVIDER_NAMES[
-                        button.dataset.provider
-                    ] ||
+                    (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(button.dataset.provider) ||
                     "";
             }
         );
@@ -3330,10 +3286,10 @@ function renderAvailabilityIndicators() {
 
 
                 // No media-catalog availability exists for basic custom URLs.
-                if (!STREAM_SHELL_BUILTIN_IDS.has(provider)) {
+                if (!ssDashboardPorts.shared.isStreamShellBuiltinProvider(provider)) {
                     indicator.replaceChildren();
                     indicator.className = "provider-availability";
-                    button.title = `${PROVIDER_NAMES[provider] || provider} · Basic website`;
+                    button.title = `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider} · Basic website`;
                     return;
                 }
 
@@ -3353,9 +3309,7 @@ function renderAvailabilityIndicators() {
 
 
                     button.title =
-                        `${PROVIDER_NAMES[
-                            provider
-                        ]} · Availability unknown`;
+                        `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider)} · Availability unknown`;
 
 
                     return;
@@ -3373,9 +3327,7 @@ function renderAvailabilityIndicators() {
 
 
                     button.title =
-                        `${PROVIDER_NAMES[
-                            provider
-                        ]} · ${selectedMedia.title} available`;
+                        `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider)} · ${selectedMedia.title} available`;
 
 
                     return;
@@ -3393,9 +3345,7 @@ function renderAvailabilityIndicators() {
 
 
                     button.title =
-                        `${PROVIDER_NAMES[
-                            provider
-                        ]} · ${selectedMedia.title} requires purchase, rental or add-on`;
+                        `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider)} · ${selectedMedia.title} requires purchase, rental or add-on`;
 
 
                     return;
@@ -3409,9 +3359,7 @@ function renderAvailabilityIndicators() {
 
 
                 button.title =
-                    `${PROVIDER_NAMES[
-                        provider
-                    ]} · ${selectedMedia.title} not listed`;
+                    `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider)} · ${selectedMedia.title} not listed`;
             }
         );
 }
@@ -3558,67 +3506,6 @@ async function navigateProviderToSelectedMedia(
 }
 
 
-/* Mangayomi bridge results arrive asynchronously after a native source scan.
- * This listener is specifically for the WIDE right-side Dashboard bundle. */
-function streamShellDashboardMangayomiResults(data) {
-    if (document.body?.dataset?.layoutProfile !== "compact") return;
-    if (!data || !Array.isArray(data.sources)) return;
-    const existing = document.getElementById("ss-mangayomi-source-results");
-    existing?.remove();
-    const panel = document.createElement("section");
-    panel.id = "ss-mangayomi-source-results";
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "Mangayomi source search results");
-    Object.assign(panel.style, {
-        position:"fixed", top:"12%", left:"8%", right:"8%", bottom:"10%", zIndex:"2147483647",
-        overflow:"auto", color:"#eee", background:"#111116", border:"1px solid #34343c",
-        borderRadius:"18px", padding:"22px", boxShadow:"0 15px 70px #000a", fontSize:"14px"
-    });
-    const heading = document.createElement("h2");
-    heading.textContent = `Mangayomi · ${data.query} · ${data.scannedCount}/${data.sourceCount} sources`;
-    const close = document.createElement("button");
-    close.type = "button";
-    close.textContent = "×";
-    close.title = "Close source results";
-    close.style.cssText = "float:right;padding:4px 12px;color:inherit;background:transparent;border:1px solid #34343c;border-radius:9px;cursor:pointer";
-    close.addEventListener("click", () => panel.remove());
-    panel.append(close, heading);
-    for (const source of data.sources) {
-        const section = document.createElement("section");
-        section.style.cssText = "padding:10px 0;border-top:1px solid #272730";
-        const name = document.createElement("h3");
-        const hits = Array.isArray(source.hits) ? source.hits : [];
-        name.textContent = `${source.name || "Unknown source"} (${source.lang || "?"}) · ${source.status || "unknown"} · ${hits.length} hits`;
-        section.append(name);
-        for (const hit of hits) {
-            const item = document.createElement("div");
-            item.style.cssText = "padding:5px 10px;color:#d4d0d8";
-            item.textContent = hit.title || "Untitled result";
-            // Return source link as text only; search results do not verify a stream.
-            if (hit.url) item.title = String(hit.url).slice(0, 1024);
-            section.append(item);
-        }
-        panel.append(section);
-    }
-    if (data.truncatedSources) {
-        const note = document.createElement("p");
-        note.textContent = "Some sources were skipped by the bridge safety limit.";
-        panel.append(note);
-    }
-    document.body.append(panel);
-}
-
-
-if (typeof chrome !== "undefined" && chrome.runtime?.onMessage?.addListener) {
-    chrome.runtime.onMessage.addListener((message, sender) => {
-        if (message?.type !== "stream-shell-mangayomi-source-results" ||
-            sender?.id !== chrome.runtime.id) return;
-        const data = message.data;
-        if (!data?.ok || !Array.isArray(data.sources) || data.sources.length > 18 ||
-            typeof data.query !== "string" || data.query.length > 200) return;
-        streamShellDashboardMangayomiResults(data);
-    });
-}
 /*
  * ============================================================
  * OPEN PROVIDER + ADD TO RECENT
@@ -3645,7 +3532,7 @@ async function openProvider(
         if (
             !response?.ok ||
             !selectedMedia ||
-            !STREAM_SHELL_BUILTIN_IDS.has(provider)
+            !ssDashboardPorts.shared.isStreamShellBuiltinProvider(provider)
         ) {
             return;
         }
@@ -3683,6 +3570,22 @@ async function openProvider(
  * SELECTED MEDIA
  * ============================================================
  */
+
+const SELECTED_MEDIA_KEY =
+    "streamShellSelectedMedia";
+
+
+const SELECTED_AVAILABILITY_KEY =
+    "streamShellSelectedAvailability";
+
+
+let selectedMedia =
+    null;
+
+
+let selectedAvailability =
+    null;
+
 
 async function loadSelectedMedia() {
     const stored =
@@ -3729,40 +3632,6 @@ chrome.storage.onChanged.addListener(
             "local"
         ) {
             return;
-        }
-
-
-        for (
-            const [provider, key]
-            of Object.entries(
-                NOW_PLAYING_KEYS
-            )
-        ) {
-            if (
-                !changes[key]
-            ) {
-                continue;
-            }
-
-
-            const value =
-                changes[key]
-                    .newValue;
-
-
-            if (
-                value?.title
-            ) {
-                nowPlayingByProvider[provider] =
-                    value;
-
-            } else {
-
-                delete nowPlayingByProvider[provider];
-            }
-
-
-            renderNowPlaying();
         }
 
 
@@ -3852,7 +3721,7 @@ const SETTINGS_DEFAULTS = {
     streamShellSubscriptionConfig: {},
     streamShellDisplayMode: "auto",
     streamShellSevenSeasAcknowledged: false,
-    streamShellProviderRegistry: defaultStreamShellProviderRegistry(),
+    streamShellProviderRegistry: (0, ssDashboardPorts.shared.defaultStreamShellProviderRegistry)(),
 
     streamShellTwitchKeepActive: true,
     streamShellTwitchAutoClaimPoints: true,
@@ -4020,7 +3889,7 @@ const SETTINGS_SECTIONS = {
     ],
     youtube: [
         ["search", "Search"],
-        ["blocklist", "Blocklist"],
+        ["blocklist", "Content filters"],
         ["appearance", "Appearance"],
         ["player", "Player"],
         ["playback", "Playback"],
@@ -4190,6 +4059,13 @@ function defaultSettingsSection(provider) {
         "search";
 }
 
+const settingsCenter = document.getElementById("settings-center");
+const settingsProviderTabs = document.getElementById("settings-provider-tabs");
+const settingsSidebar = document.getElementById("settings-sidebar");
+const settingsContent = document.getElementById("settings-content");
+const settingsImportFile = document.getElementById("settings-import-file");
+const settingsIoStatus = document.getElementById("settings-io-status");
+
 let settingsProvider = "youtube";
 let settingsSection = "appearance";
 let settingsDisplayTarget = "32:9";
@@ -4201,8 +4077,6 @@ let settingsCloseTimer = null;
 let sleepTimerState = null;
 let settingsIoStatusTimer = null;
 let settingsSearchQuery = "";
-let settingsDiagnosticsSnapshot = null;
-let settingsDiagnosticsCloseTimer = null;
 
 const ANARCHY_NEON_COLORS = [
     "#ff1744", "#ff2d55", "#ff006e", "#ff1493",
@@ -4373,14 +4247,14 @@ function streamShellNormalizeSettingValue(key, value) {
     if (!SETTINGS_STORAGE_KEY_SET.has(key)) {
         throw new Error(`Unknown Stream Shell setting: ${key}`);
     }
-    if (key === STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY) {
+    if (key === ssDashboardPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY) {
         if (!value || typeof value !== "object" || Array.isArray(value))
             throw new Error("Invalid subscription configuration");
         const result = {};
         for (const [id,raw] of Object.entries(value).slice(0,200)) {
             if (!/^(youtube|netflix|prime|disney|crunchyroll|discord|mangayomi|custom-[a-z0-9]{8,40})$/.test(id) ||
                 !raw || typeof raw !== "object" || Array.isArray(raw)) continue;
-            const entry = streamShellSubscriptionEntries({providers:[
+            const entry = (0, ssDashboardPorts.shared.streamShellSubscriptionEntries)({providers:[
                 {id, name:id, kind:id.startsWith("custom-")?"custom":"builtin"}
             ]}, {[id]:raw}).find(p=>p.id===id);
             if (!entry) continue;
@@ -4390,8 +4264,8 @@ function streamShellNormalizeSettingValue(key, value) {
         }
         return result;
     }
-    if (key === STREAM_SHELL_PROVIDER_REGISTRY_KEY) {
-        return normalizeStreamShellProviderRegistry(value);
+    if (key === ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY) {
+        return (0, ssDashboardPorts.shared.normalizeStreamShellProviderRegistry)(value);
     }
     const base = baseSettingKeyForStorageKey(key);
     const fallback = SETTINGS_DEFAULTS[base];
@@ -4466,6 +4340,50 @@ function streamShellWriteSetting(key, value) {
         () => { if (streamShellSettingWriteQueues.get(key) === pending) streamShellSettingWriteQueues.delete(key); }
     );
     return pending;
+}
+
+// Cache ports return detached JSON-compatible values. Persistence stays with
+// the existing settings, provider registry and subscription write operations.
+function cloneSettingsCacheValue(value) {
+    return value == null || typeof value !== "object"
+        ? value
+        : JSON.parse(JSON.stringify(value));
+}
+
+function getCachedProviderRegistry() {
+    return cloneSettingsCacheValue(settingsValues[ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
+}
+
+function cacheProviderRegistry(value) {
+    settingsValues[ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY] = cloneSettingsCacheValue(value);
+}
+
+function isSevenSeasAcknowledged() {
+    return settingsValues.streamShellSevenSeasAcknowledged === true;
+}
+
+function getCachedMangayomiExecutable() {
+    return settingsValues.streamShellMangayomiExecutable || "";
+}
+
+function cacheMangayomiExecutable(value) {
+    settingsValues.streamShellMangayomiExecutable = value || "";
+}
+
+function getCachedSubscriptionConfig() {
+    return cloneSettingsCacheValue(settingsValues[ssDashboardPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY]);
+}
+
+function cacheSubscriptionConfig(value) {
+    settingsValues[ssDashboardPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY] = cloneSettingsCacheValue(value);
+}
+
+function getCachedSubscriptionFinanceItem(id) {
+    return cloneSettingsCacheValue(settingsValues.streamShellSubscriptionFinance?.items?.[id]);
+}
+
+function cacheSubscriptionFinance(value) {
+    settingsValues.streamShellSubscriptionFinance = cloneSettingsCacheValue(value);
 }
 let settingsExplanationsVisible = false;
 function settingsSectionIcon(id) {
@@ -5064,7 +4982,7 @@ function renderSleepTimerSubgroup(provider) {
     const mode = sleepTimerModeForProvider(provider);
     const foreign = sleepTimerState && sleepTimerState.provider !== provider;
     const foreignLabel = foreign
-        ? PROVIDER_NAMES[sleepTimerState.provider] || sleepTimerState.provider
+        ? (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(sleepTimerState.provider) || sleepTimerState.provider
         : "";
 
     const buttons = [
@@ -5176,7 +5094,7 @@ async function importStreamShellSettings(file) {
     const { next, legacyScopedKeys } = streamShellPrepareSettingsImport(source);
 
     // Never discard old scoped values before the replacement write succeeds.
-    await chrome.storage.local.set(next);
+    await (0, ssDashboardPorts.providers.persistProviderRegistrySettings)(next);
     if (legacyScopedKeys.length) {
         await chrome.storage.local.remove(legacyScopedKeys);
     }
@@ -5195,6 +5113,10 @@ async function importStreamShellSettings(file) {
     renderSettingsCenter();
     showSettingsIoStatus("Imported");
 }
+
+const settingsDiagnosticsOverlay = document.getElementById("settings-diagnostics-overlay");
+const settingsDiagnosticsContent = document.getElementById("settings-diagnostics-content");
+const settingsDiagnosticsStatus = document.getElementById("settings-diagnostics-status");
 
 function escapeSettingsHtml(value) {
     return String(value ?? "")
@@ -5265,7 +5187,7 @@ function diagnosticsCapabilityCell(capability) {
 }
 
 function diagnosticsCapabilityMatrix(providerStates, selfTest = {}) {
-    const rows = Object.entries(PROVIDER_NAMES).map(([provider, label]) => {
+    const rows = (0, ssDashboardPorts.providerIdentity.listDashboardProviderNames)().map(([provider, label]) => {
         const state = providerStates[provider] || {};
         const page = state.page || {};
         const cachedReport = selfTest?.providers?.[provider]?.report || null;
@@ -5355,16 +5277,18 @@ async function collectSettingsDiagnostics(options = {}) {
             return JSON.stringify(current) !== JSON.stringify(baseline);
         });
 
-    const liveProvider = PROVIDERS.has(currentLeftMode)
-        ? currentLeftMode
+    const leftMode = (0, ssDashboardPorts.state.readDashboardLeftMode)();
+    const liveProvider = (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(leftMode)
+        ? leftMode
         : null;
     const liveMedia = liveProvider
-        ? nowPlayingByProvider[liveProvider] || null
+        ? (0, ssDashboardPorts.nowPlaying.readDashboardNowPlaying)(liveProvider)
         : null;
     const liveCurrentTime = liveMedia
-        ? getLiveNowPlayingCurrentTime(liveMedia)
+        ? (0, ssDashboardPorts.nowPlaying.getLiveNowPlayingCurrentTime)(liveMedia)
         : null;
     const liveDuration = Number(liveMedia?.duration);
+    const { hasRating, ratingKind } = (0, ssDashboardPorts.nowPlaying.readDashboardNowPlayingRating)();
 
     const sleep = sleepTimerState
         ? {
@@ -5418,7 +5342,7 @@ async function collectSettingsDiagnostics(options = {}) {
             diagnosticsOpen: diagnosticsIsOpen()
         },
         shell: {
-            leftMode: runtime.leftMode || currentLeftMode || "unknown",
+            leftMode: runtime.leftMode || leftMode || "unknown",
             rightMode: runtime.rightMode || "unknown",
             activeProvider: runtime.activeProvider || null,
             browserWindowsTotal: Number.isInteger(runtime.browserWindowsTotal) ? runtime.browserWindowsTotal : null,
@@ -5472,8 +5396,8 @@ async function collectSettingsDiagnostics(options = {}) {
             progressPercent: Number.isFinite(Number(liveCurrentTime)) && Number.isFinite(liveDuration) && liveDuration > 0
                 ? Math.max(0, Math.min(100, Number(liveCurrentTime) / liveDuration * 100))
                 : null,
-            hasRating: nowPlayingRating?.hidden === false && Boolean(nowPlayingRating?.textContent?.trim()),
-            ratingKind: nowPlayingRating?.dataset?.ratingKind || null
+            hasRating,
+            ratingKind
         },
         sleepTimer: sleep,
         selfTest: runtime.launchSelfTest || null,
@@ -5536,7 +5460,7 @@ function diagnosticsTimelineCard(flightRecorder) {
                 })
                 : "—";
             const provider = event?.provider
-                ? (PROVIDER_NAMES[event.provider] || event.provider)
+                ? ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(event.provider) || event.provider)
                 : "Shell";
             const detail = diagnosticsTimelineDetail(event?.detail);
             const level = ["info", "warn", "error"].includes(event?.level)
@@ -5591,7 +5515,7 @@ function diagnosticsSafeModeCard(provider, page) {
         ? runtimeState.enabled === true
         : null;
     const runtimeMatches = runtimeEnabled === null || runtimeEnabled === storedEnabled;
-    const label = PROVIDER_NAMES[provider] || provider;
+    const label = (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider;
 
     return `
         <section class="settings-diagnostics-card settings-diagnostics-repair-card settings-diagnostics-action-card settings-diagnostics-safe-mode-card">
@@ -5628,11 +5552,11 @@ function diagnosticsSafeModeCard(provider, page) {
 }
 
 async function runSettingsDiagnosticsSafeMode(provider, enabled, button = null) {
-    if (!provider || !PROVIDERS.has(provider)) return;
+    if (!provider || !(0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(provider)) return;
 
     if (button) button.disabled = true;
     const next = enabled === true;
-    setDiagnosticsStatus(`${next ? "Enabling" : "Disabling"} ${PROVIDER_NAMES[provider] || provider} Safe Mode…`);
+    setDiagnosticsStatus(`${next ? "Enabling" : "Disabling"} ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider} Safe Mode…`);
 
     try {
         const key = providerSafeModeSettingKey(provider);
@@ -5796,7 +5720,7 @@ async function runSettingsDiagnosticsRepair(provider, action, button = null) {
     if (!provider || !action) return;
 
     if (button) button.disabled = true;
-    setDiagnosticsStatus(`Repairing ${PROVIDER_NAMES[provider] || provider}…`);
+    setDiagnosticsStatus(`Repairing ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider}…`);
 
     try {
         const result = await chrome.runtime.sendMessage({
@@ -5875,9 +5799,9 @@ function renderSettingsDiagnostics(snapshot) {
         diagnosticsRow("Display profile", displayModeLabel, displayProfile.supportedTarget ? "good" : "neutral") +
         diagnosticsRow("Target display", displayTargetLabel, displayProfile.supportedTarget ? "good" : "neutral") +
         diagnosticsRow("Applied layout", appliedLayoutLabel, displayProfile.mode === "compact" && displayProfile.compactHostReady !== true ? "neutral" : "good") +
-        diagnosticsRow("Settings provider", snapshot.settingsUi?.provider === "general" ? "General" : (PROVIDER_NAMES[snapshot.settingsUi?.provider] || snapshot.settingsUi?.provider), "neutral") +
+        diagnosticsRow("Settings provider", snapshot.settingsUi?.provider === "general" ? "General" : ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(snapshot.settingsUi?.provider) || snapshot.settingsUi?.provider), "neutral") +
         diagnosticsRow("Settings section", settingsSectionLabel(snapshot.settingsUi?.provider, snapshot.settingsUi?.section), "neutral") +
-        diagnosticsRow("Left pane", shell.leftMode === "dashboard" ? "Dashboard" : (PROVIDER_NAMES[shell.leftMode] || shell.leftMode), "neutral") +
+        diagnosticsRow("Left pane", shell.leftMode === "dashboard" ? "Dashboard" : ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(shell.leftMode) || shell.leftMode), "neutral") +
         diagnosticsRow("Right pane", shell.rightMode === "discord" ? "Discord" : "Dashboard", "neutral");
 
     const windowRows =
@@ -5905,7 +5829,7 @@ function renderSettingsDiagnostics(snapshot) {
             `${twitchWorkspace.nativeClusterMembers} HWNDs · helper cache` : 'Not reported',
         Number.isInteger(twitchWorkspace.nativeClusterMembers) ? 'good' : 'neutral');
 
-    const providerRows = Object.entries(PROVIDER_NAMES).map(([provider, label]) => {
+    const providerRows = (0, ssDashboardPorts.providerIdentity.listDashboardProviderNames)().map(([provider, label]) => {
         const state = providerStates[provider] || {};
         const page = state.page || {};
         const cachedEntry = selfTest?.providers?.[provider] || null;
@@ -5956,7 +5880,7 @@ function renderSettingsDiagnostics(snapshot) {
             ? resourceGovernor.workloads
             : [];
         activeRows =
-            diagnosticsRow("Provider", PROVIDER_NAMES[activeProviderName] || activeProviderName, "good") +
+            diagnosticsRow("Provider", (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(activeProviderName) || activeProviderName, "good") +
             diagnosticsRow("Document", `${activeProviderPage.readyState || "?"} · ${activeProviderPage.visibility || "?"}`, "neutral") +
             diagnosticsRow("Managed marker", activeProviderPage.managed ? "Present" : "Missing", diagnosticsStatusClass(activeProviderPage.managed)) +
             diagnosticsRow(
@@ -5989,7 +5913,7 @@ function renderSettingsDiagnostics(snapshot) {
             diagnosticsRow("Adapter self-test", activeProviderPage.api?.selfTest?.ok ? "Passed" : "Attention", activeProviderPage.api?.selfTest?.ok ? "good" : "bad");
 
         resumeRows =
-            diagnosticsRow("Provider", PROVIDER_NAMES[activeProviderName] || activeProviderName, "neutral") +
+            diagnosticsRow("Provider", (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(activeProviderName) || activeProviderName, "neutral") +
             diagnosticsRow("Resume strategy", activeProviderPage.api?.resume?.strategy || "pending-seek", "neutral") +
             diagnosticsRow(
                 "Stale-link resolver",
@@ -6001,7 +5925,7 @@ function renderSettingsDiagnostics(snapshot) {
             diagnosticsRow(
                 "Pending resume",
                 activeProviderPage.api?.resume?.pending
-                    ? `${formatPlaybackTime(activeProviderPage.api.resume.targetTime)} · ${activeProviderPage.api.resume.identityMatches === false ? "identity mismatch" : "waiting/applying"}`
+                    ? `${(0, ssDashboardPorts.nowPlaying.formatPlaybackTime)(activeProviderPage.api.resume.targetTime)} · ${activeProviderPage.api.resume.identityMatches === false ? "identity mismatch" : "waiting/applying"}`
                     : "None",
                 activeProviderPage.api?.resume?.identityMatches === false ? "bad" : (activeProviderPage.api?.resume?.pending ? "neutral" : "good")
             );
@@ -6066,7 +5990,7 @@ function renderSettingsDiagnostics(snapshot) {
         const providerWindowId = providerStates[activeProviderName]?.windowId;
         if (activeProviderName && cachedReport) {
             activeRows =
-                diagnosticsRow("Provider", PROVIDER_NAMES[activeProviderName] || activeProviderName, 'good') +
+                diagnosticsRow("Provider", (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(activeProviderName) || activeProviderName, 'good') +
                 diagnosticsRow("Window", Number.isInteger(providerWindowId) ? `Registered · ${providerWindowId}` : 'Not registered', 'neutral') +
                 diagnosticsRow("Provider API", `v${cachedReport.apiVersion || '?'} · cached self-test`, cachedReport.ok !== false ? 'good' : 'bad') +
                 diagnosticsRow("Managed marker", cachedReport.managed ? 'Confirmed at last test' : 'Absent at last test', cachedReport.managed ? 'good' : 'bad') +
@@ -6086,7 +6010,7 @@ function renderSettingsDiagnostics(snapshot) {
                 cap?.available ? 'good' : 'neutral'
             )).join('') || diagnosticsRow('Features', 'Not reported in last self-test', 'neutral');
         } else if (activeProviderName) {
-            activeRows = diagnosticsRow('Provider', PROVIDER_NAMES[activeProviderName] || activeProviderName, 'good') +
+            activeRows = diagnosticsRow('Provider', (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(activeProviderName) || activeProviderName, 'good') +
                 diagnosticsRow('Window', Number.isInteger(providerWindowId) ? `Registered · ${providerWindowId}` : 'Not registered', 'neutral') +
                 diagnosticsRow('Provider API', 'Waiting for cached self-test', 'neutral');
             resumeRows = diagnosticsRow('Resume', 'Not yet reported', 'neutral');
@@ -6099,7 +6023,7 @@ function renderSettingsDiagnostics(snapshot) {
     }
 
     const mediaRows =
-        diagnosticsRow("Now Playing provider", playback.provider ? (PROVIDER_NAMES[playback.provider] || playback.provider) : "None", playback.provider ? "good" : "neutral") +
+        diagnosticsRow("Now Playing provider", playback.provider ? ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(playback.provider) || playback.provider) : "None", playback.provider ? "good" : "neutral") +
         diagnosticsRow("Playback state", playback.state || "Idle", playback.state ? "good" : "neutral") +
         diagnosticsRow("Progress", Number.isFinite(playback.progressPercent) ? `${playback.progressPercent.toFixed(1)}%` : "—", "neutral") +
         diagnosticsRow(playback.provider === "youtube" ? "RYD ratio" : "TMDB rating", playback.hasRating ? "Available" : "Not available", playback.hasRating ? "good" : "neutral");
@@ -6107,7 +6031,7 @@ function renderSettingsDiagnostics(snapshot) {
     const audioRows =
         diagnosticsRow("Audio capture", audio.active ? "Active" : "Idle / not sampled", audio.active ? "good" : "neutral") +
         diagnosticsRow("Offscreen audio", audio.offscreenDocumentAlive === null ? 'Not polled (Deep only)' : (audio.offscreenDocumentAlive ? "Alive" : "Not present"), audio.offscreenDocumentAlive === true ? 'good' : 'neutral') +
-        diagnosticsRow("Capture provider", audio.provider ? (PROVIDER_NAMES[audio.provider] || audio.provider) : "—", "neutral") +
+        diagnosticsRow("Capture provider", audio.provider ? ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(audio.provider) || audio.provider) : "—", "neutral") +
         diagnosticsRow("Processing", audio.active ? `${audio.profile || "normal"} · ${audio.percent || 100}%` : "—", "neutral");
 
     const targetBounds = displayTarget.bounds;
@@ -6152,7 +6076,7 @@ function renderSettingsDiagnostics(snapshot) {
         diagnosticsRow("Settings loaded", settings.loaded ? "Yes" : "No", diagnosticsStatusClass(settings.loaded)) +
         diagnosticsRow("Settings keys", settings.keys ?? 0, "neutral") +
         diagnosticsRow("Changed from defaults", settings.modifiedFromDefaults ?? 0, "neutral") +
-        diagnosticsRow("Sleep timer", sleep.active ? `${PROVIDER_NAMES[sleep.provider] || sleep.provider} · ${sleep.mode}` : "Off", sleep.active ? "good" : "neutral");
+        diagnosticsRow("Sleep timer", sleep.active ? `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(sleep.provider) || sleep.provider} · ${sleep.mode}` : "Off", sleep.active ? "good" : "neutral");
 
     const manifestRows =
         diagnosticsRow("Manifest", manifest.manifestVersion ? `MV${manifest.manifestVersion}` : "Unknown", manifest.manifestVersion ? "good" : "neutral") +
@@ -6196,7 +6120,7 @@ function renderSettingsDiagnostics(snapshot) {
         diagnosticsSection(
             "02",
             "Active provider",
-            activeProviderName ? `${PROVIDER_NAMES[activeProviderName] || activeProviderName} content/runtime state and targeted recovery.` : "No provider is currently active.",
+            activeProviderName ? `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(activeProviderName) || activeProviderName} content/runtime state and targeted recovery.` : "No provider is currently active.",
             diagnosticsCard("Provider state", activeRows, "", "settings-diagnostics-provider-state-card") +
             diagnosticsSafeModeCard(activeProviderName, activeProviderPage) +
             diagnosticsRepairCard(activeProviderName, activeProviderPage),
@@ -6254,6 +6178,8 @@ function setDiagnosticsStatus(text) {
 // first; only the selected provider gets one direct content-script request.
 // No window enumeration, script injection or native IPC. Never poll.
 let settingsDiagnosticsPanelEpoch = 0;
+let settingsDiagnosticsSnapshot = null;
+let settingsDiagnosticsCloseTimer = null;
 let settingsDiagnosticsPanelProbePending = false;
 function settingsDiagnosticsBounded(promise, ms) {
     return Promise.race([
@@ -6289,7 +6215,7 @@ async function hydrateActiveProviderDiagnostics(snapshot, epoch) {
         settingsDiagnosticsSnapshot = snapshot;
         renderSettingsDiagnostics(snapshot);
         setDiagnosticsStatus('Cached health + live ' +
-            (PROVIDER_NAMES[provider] || provider) + ' probe · ' +
+            ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider) + ' probe · ' +
             new Date().toLocaleTimeString());
     } catch {
         // A timeout or inaccessible content script is "not probed", not a
@@ -6310,7 +6236,9 @@ async function refreshSettingsDiagnostics() {
     const startedAt = performance.now();
 
     try {
-        settingsDiagnosticsSnapshot = await collectSettingsDiagnostics({ full: false });
+        const snapshot = await collectSettingsDiagnostics({ full: false });
+        if (epoch !== settingsDiagnosticsPanelEpoch) return;
+        settingsDiagnosticsSnapshot = snapshot;
         renderSettingsDiagnostics(settingsDiagnosticsSnapshot);
         const elapsedMs = Math.max(0, Math.round(performance.now() - startedAt));
         setDiagnosticsStatus(`Cached health · ${elapsedMs}ms · active provider probe pending`);
@@ -6318,6 +6246,7 @@ async function refreshSettingsDiagnostics() {
         // the panel is already usable. Do not block the open/refresh action.
         void hydrateActiveProviderDiagnostics(settingsDiagnosticsSnapshot, epoch);
     } catch {
+        if (epoch !== settingsDiagnosticsPanelEpoch) return;
         settingsDiagnosticsSnapshot = null;
         settingsDiagnosticsContent.innerHTML = `
             <div class="settings-diagnostics-loading settings-diagnostics-error">
@@ -6347,7 +6276,9 @@ function openSettingsDiagnostics() {
     settingsDiagnosticsOverlay.hidden = false;
     settingsCenter?.classList.add("diagnostics-open");
     requestAnimationFrame(() => {
-        settingsDiagnosticsOverlay.classList.add("visible");
+        if (!settingsDiagnosticsOverlay.hidden && settingsDiagnosticsCloseTimer === null) {
+            settingsDiagnosticsOverlay.classList.add("visible");
+        }
     });
 
     refreshSettingsDiagnostics();
@@ -6743,7 +6674,7 @@ function providerSafeModeSettingKey(provider) {
 }
 
 function renderProviderSafeModeSettings(provider) {
-    const label = PROVIDER_NAMES[provider] || provider;
+    const label = (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider;
 
     return settingsPage(
         "Safe mode",
@@ -6771,7 +6702,7 @@ function renderSettingsSearchResults(provider, query) {
     if (!normalized) {
         return `
             <div class="settings-search-empty">
-                <strong>Search ${PROVIDER_NAMES[provider] || provider}</strong>
+                <strong>Search ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider}</strong>
                 <span>Type a setting, behavior or feature name to jump straight to it.</span>
             </div>
         `;
@@ -6825,7 +6756,7 @@ function renderSettingsSearch(provider) {
         <section class="settings-group settings-group-page settings-search-page">
             <div class="settings-group-heading">
                 <h2>Search</h2>
-                <p>Find settings for ${PROVIDER_NAMES[provider] || provider} without hunting through every section.</p>
+                <p>Find settings for ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider} without hunting through every section.</p>
             </div>
 
             <div class="settings-search-box">
@@ -6839,8 +6770,8 @@ function renderSettingsSearch(provider) {
                     type="search"
                     autocomplete="off"
                     spellcheck="false"
-                    placeholder="Search ${PROVIDER_NAMES[provider] || provider} settings…"
-                    aria-label="Search ${PROVIDER_NAMES[provider] || provider} settings"
+                    placeholder="Search ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider} settings…"
+                    aria-label="Search ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider} settings"
                 >
             </div>
 
@@ -6861,27 +6792,39 @@ function updateSettingsSearchResults() {
 function renderYoutubeBlocklistSettings() {
     return `<section class="settings-group settings-group-page ss-filter-page" data-youtube-blocklist>
         <div class="settings-group-heading ss-filter-heading"><h2>Filter lists</h2><div class="ss-filter-actions">
-        <label class="ss-filter-enable">Enable filters<span class="settings-switch"><input type="checkbox" role="switch" data-blocklist-enabled><span aria-hidden="true"></span></span></label>
+        <label class="ss-filter-enable">Enable lists<span class="settings-switch"><input type="checkbox" role="switch" data-blocklist-enabled><span aria-hidden="true"></span></span></label>
         <button type="button" class="settings-provider-registry-move" data-blocklist-import>Import JSON list</button></div></div>
         <p data-blocklist-status role="status"></p><div data-blocklist-lists></div>
         <p class="ss-filter-help">Each import adds a separate list. Remove takes priority when lists overlap; otherwise the first matching list supplies the blur text.</p>
+        <div class="ss-filter-list-row">
+        <label class="settings-switch"><input type="checkbox" role="switch" data-members-enabled aria-label="Enable members-only filter"><span aria-hidden="true"></span></label>
+        <span class="ss-filter-title">Members-only content</span>
+        <select data-members-mode aria-label="Members-only filter action"><option value="blur">Blur</option><option value="remove">Remove</option></select>
+        <input type="text" data-members-text maxlength="80" placeholder="Members only" aria-label="Members-only blur label">
+        <span aria-hidden="true"></span></div>
         <input type="file" accept=".json,application/json" data-blocklist-file hidden></section>`;
 }
 async function mountYoutubeBlocklistSettings(root) {
     const host=root.querySelector('[data-youtube-blocklist]'); if(!host)return;
     const status=host.querySelector('[data-blocklist-status]'), file=host.querySelector('[data-blocklist-file]'), enabled=host.querySelector('[data-blocklist-enabled]');
-    let busy=false;
+    let busy=false, lastState=null;
     async function api(action,payload={}) {
         if(busy)return; busy=true;
         host.querySelectorAll('button,input,select').forEach(el=>el.disabled=true);
         try {
-            const result=await chrome.runtime.sendMessage({type:'youtube-blocklist-api',action,...payload});
+            const result=await chrome.runtime.sendMessage({...payload,type:'youtube-blocklist-api',action});
             if(!result?.ok)throw Error(result?.error || 'Filter service unavailable.');
             render(result.state);status.textContent='';
         } catch(error){status.textContent=error.message;}
-        finally {busy=false;host.querySelectorAll('button,input,select').forEach(el=>el.disabled=false);}
+        finally {busy=false;host.querySelectorAll('button,input,select').forEach(el=>el.disabled=false);host.querySelector('[data-members-text]').disabled=lastState?.members?.mode==='remove';}
     }
     function render(state) {
+        lastState=state;
+        host.querySelector('[data-members-enabled]').checked=state.members.mode!=='off';
+        host.querySelector('[data-members-mode]').value=state.members.mode==='remove'?'remove':'blur';
+        host.querySelector('[data-members-text]').style.visibility=state.members.mode==='remove'?'hidden':'';
+        host.querySelector('[data-members-text]').value=state.members.text;
+        host.querySelector('[data-members-mode]').dispatchEvent(new Event('change'));
         enabled.checked=state.enabled;
         const list=host.querySelector('[data-blocklist-lists]');list.replaceChildren();
         for(const entry of state.lists){
@@ -6904,6 +6847,10 @@ async function mountYoutubeBlocklistSettings(root) {
     host.querySelector('[data-blocklist-import]').onclick=()=>file.click();
     file.onchange=async()=>{const selected=file.files[0];if(!selected)return;try{if(selected.size>5*1024*1024)throw Error('Maximum JSON size is 5 MB.');await api('import',{data:JSON.parse(await selected.text())});}catch(e){status.textContent=e.message;}file.value='';};
     enabled.onchange=()=>api('enable',{enabled:enabled.checked});
+    const membersMode=host.querySelector('[data-members-mode]'), membersText=host.querySelector('[data-members-text]');
+    const saveMembers=()=>{if(!busy)api('members',{mode:host.querySelector('[data-members-enabled]').checked?membersMode.value:'off',text:membersText.value});};
+    host.querySelector('[data-members-enabled]').onchange=saveMembers;
+    membersMode.onchange=saveMembers;membersText.onchange=saveMembers;
     await api('get');
 }
 /* Personal notes belong to one provider/category, with no prefilled content. */
@@ -6996,6 +6943,78 @@ async function mountSettingsPageNote(root, provider, section) {
     }
 }
 
+let openingSubscriptionSettings = false;
+
+async function openRequestedSubscriptionSettings() {
+    if (openingSubscriptionSettings) return;
+    const stored = await chrome.storage.local.get("streamShellOpenSubscriptionSettings");
+    if (openingSubscriptionSettings || !stored.streamShellOpenSubscriptionSettings) return;
+
+    openingSubscriptionSettings = true;
+    try {
+        await openSettingsCenter("general");
+        selectSettingsSection("subscriptions");
+        await chrome.storage.local.remove("streamShellOpenSubscriptionSettings");
+    } finally {
+        openingSubscriptionSettings = false;
+    }
+}
+
+function showSubscriptionSaveError(error) {
+    const feedback = document.querySelector("#subscription-settings-feedback");
+    if (feedback) feedback.textContent = "Unable to save: " + error.message;
+}
+
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local") return;
+    if (changes.streamShellOpenSubscriptionSettings?.newValue) {
+        openRequestedSubscriptionSettings().catch(() => {});
+    }
+    if (!changes.streamShellSubscriptionFinance) return;
+
+    cacheSubscriptionFinance(changes.streamShellSubscriptionFinance.newValue);
+    if (!settingsCenterIsOpen() || settingsProvider !== "general" || settingsSection !== "subscriptions") return;
+
+    for (const input of document.querySelectorAll("[data-subscription-finance]")) {
+        if (document.activeElement === input) continue;
+        const item = getCachedSubscriptionFinanceItem(input.dataset.subscriptionId) || {};
+        input.value = input.dataset.subscriptionFinance === "cadence"
+            ? (item.cadence || "monthly")
+            : ((item.amountCents || 0) / 100).toFixed(2);
+    }
+});
+
+document.addEventListener("change", event => {
+    const input = event.target.closest?.("[data-subscription-field]");
+    if (!input) return;
+
+    const {subscriptionId: id, subscriptionField: field} = input.dataset;
+    const value = field === "visible" ? input.checked : input.value;
+    if (field === "url" && value && !(0, ssDashboardPorts.shared.streamShellValidatedCustomUrl)(value)) {
+        input.setCustomValidity("Enter a valid HTTPS URL.");
+        input.reportValidity();
+        return;
+    }
+
+    input.setCustomValidity("");
+    (0, ssDashboardPorts.subscriptions.saveSubscriptionConfigField)(id, field, value)
+        .then(cacheSubscriptionConfig)
+        .catch(showSubscriptionSaveError);
+}, true);
+
+document.addEventListener("change", event => {
+    const input = event.target.closest?.("[data-subscription-finance]");
+    if (!input) return;
+    if (!input.checkValidity()) {
+        input.reportValidity();
+        return;
+    }
+
+    const {subscriptionId: id, subscriptionFinance: field} = input.dataset;
+    const value = field === "amountCents" ? Number(input.value) * 100 : input.value;
+    (0, ssDashboardPorts.shared.updateSubscriptionFinanceItem)(id, field, value)
+        .catch(showSubscriptionSaveError);
+}, true);
 let settingsCategoryOrder = {};
 function renderSettingsContent() {
     if (!settingsContent) {
@@ -7017,7 +7036,12 @@ function renderSettingsContent() {
     }
 
     if (settingsProvider === "general" && settingsSection === "subscriptions") {
-        html = renderSubscriptionSettingsPage();
+        html = settingsSubgroup("Subscriptions", (0, ssDashboardPorts.subscriptions.renderSubscriptionSettingsPage)(
+            (0, ssDashboardPorts.providers.getStreamShellProviderRegistry)(),
+            getCachedSubscriptionConfig(),
+            cloneSettingsCacheValue(settingsValues.streamShellSubscriptionFinance?.items) || {},
+            escapeSettingsHtml
+        ));
     }
 
     if (settingsProvider === "general" && settingsSection === "providers") {
@@ -7350,7 +7374,7 @@ function renderSettingsContent() {
 
     if (settingsProvider === "youtube" && settingsSection === "blocklist") html = renderYoutubeBlocklistSettings();
 
-    const contextName = settingsProvider === "general" ? "General" : (PROVIDER_NAMES[settingsProvider] || settingsProvider);
+    const contextName = settingsProvider === "general" ? "General" : ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(settingsProvider) || settingsProvider);
     settingsContent.innerHTML = `<div class="settings-workspace-bar">
         <span class="settings-workspace-context">${escapeSettingsHtml(contextName)} <span aria-hidden="true">/</span> ${escapeSettingsHtml(settingsSectionLabel(settingsProvider, settingsSection))}</span>
         <button type="button" class="settings-note-edit settings-help-toggle" data-settings-note-edit aria-label="Edit page note" title="Edit page note">✎</button>
@@ -7438,6 +7462,12 @@ function renderSettingsCenter() {
     renderSettingsContent();
 }
 
+function syncProviderLayoutConfiguration() {
+    (0, ssDashboardPorts.providers.cacheDashboardProviderConfiguration)(getCachedProviderRegistry(), isSevenSeasAcknowledged());
+    (0, ssDashboardPorts.providerIdentity.syncDashboardProviderIdentities)((0, ssDashboardPorts.providers.getStreamShellProviderRegistry)());
+    (0, ssDashboardPorts.providers.renderProviderSelector)();
+}
+
 async function loadSettingsValues() {
     try {
         const stored = await chrome.storage.local.get(
@@ -7453,19 +7483,19 @@ async function loadSettingsValues() {
     }
 
     settingsLoaded = true;
-    syncDashboardProviderIdentities();
-    renderProviderSelector();
+    syncProviderLayoutConfiguration();
 }
 
 async function openSettingsCenter(provider) {
+    const leftMode = (0, ssDashboardPorts.state.readDashboardLeftMode)();
     if (
         provider &&
         SETTINGS_SECTIONS[provider]
     ) {
         settingsProvider = provider;
-    } else if (PROVIDERS.has(currentLeftMode) && SETTINGS_SECTIONS[currentLeftMode]) {
-        settingsProvider = currentLeftMode;
-    } else if (PROVIDERS.has(currentLeftMode)) {
+    } else if ((0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(leftMode) && SETTINGS_SECTIONS[leftMode]) {
+        settingsProvider = leftMode;
+    } else if ((0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(leftMode)) {
         // Basic custom sites have no per-provider adapters/settings pages yet.
         settingsProvider = "general";
     }
@@ -7519,6 +7549,10 @@ function closeSettingsCenter() {
         },
         260
     );
+}
+
+function settingsPageIsOpen(provider, section) {
+    return settingsCenterIsOpen() && settingsProvider === provider && settingsSection === section;
 }
 
 function settingsCenterIsOpen() {
@@ -7580,7 +7614,7 @@ function handleSettingsClick(event) {
         event.stopPropagation();
 
         toggleSettingsCenter(
-            nowPlayingPanel.dataset.provider || currentLeftMode
+            (0, ssDashboardPorts.nowPlaying.readDashboardNowPlayingProvider)() || (0, ssDashboardPorts.state.readDashboardLeftMode)()
         );
         return true;
     }
@@ -7672,58 +7706,22 @@ function handleSettingsClick(event) {
     }
     if (button.id === "settings-custom-provider-cancel") {
         event.preventDefault();
-        editingStreamShellProviderId = null;
+        cancelCustomProviderEdit();
         renderSettingsContent();
         return true;
     }
     if (button.dataset.registryEdit) {
         event.preventDefault();
-        editingStreamShellProviderId = button.dataset.registryEdit;
+        beginCustomProviderEdit(button.dataset.registryEdit);
         renderSettingsContent();
         return true;
     }
     if (button.dataset.registryRemove) {
         event.preventDefault();
         const id = button.dataset.registryRemove;
-        updateStreamShellProviderRegistry(registry => {
-            registry.providers = registry.providers.filter(p => p.id !== id || p.kind === "builtin");
-            registry.dashboardOrder = registry.dashboardOrder.filter(p => p !== id);
-            registry.titlebarOrder = registry.titlebarOrder.filter(p => p !== id);
-            return registry;
-        }).then(() => {
-            if (editingStreamShellProviderId === id) editingStreamShellProviderId = null;
+        removeCustomProvider(id).then(() => {
             renderSettingsContent();
         }).catch(error => console.error("Provider removal failed", error));
-        return true;
-    }
-
-    if (button.dataset.registryTitlebarMove) {
-        event.preventDefault();
-        const id = button.dataset.registryTitlebarMove;
-        const direction = Number(button.dataset.registryTitlebarDirection);
-        updateStreamShellProviderRegistry(registry => {
-            const index = registry.titlebarOrder.indexOf(id);
-            const target = index + direction;
-            if (index < 0 || target < 0 || target >= registry.titlebarOrder.length) return registry;
-            [registry.titlebarOrder[index], registry.titlebarOrder[target]] =
-                [registry.titlebarOrder[target], registry.titlebarOrder[index]];
-            return registry;
-        }).catch(error => console.error("Titlebar reorder failed", error));
-        return true;
-    }
-
-    if (button.dataset.registryMove) {
-        event.preventDefault();
-        const id = button.dataset.registryMove;
-        const direction = Number(button.dataset.registryDirection);
-        updateStreamShellProviderRegistry(registry => {
-            const index = registry.dashboardOrder.indexOf(id);
-            const target = index + direction;
-            if (index < 0 || target < 0 || target >= registry.dashboardOrder.length) return registry;
-            [registry.dashboardOrder[index], registry.dashboardOrder[target]] =
-                [registry.dashboardOrder[target], registry.dashboardOrder[index]];
-            return registry;
-        }).catch(error => console.error("Provider reorder failed", error));
         return true;
     }
 
@@ -7816,7 +7814,7 @@ async function persistSettingInput(input) {
     if (normalized.key === "streamShellSevenSeasAcknowledged") {
         // Repaint actual provider controls immediately; runtime gating lives in
         // background + search handlers, not just in these checkboxes.
-        renderProviderSelector();
+        syncProviderLayoutConfiguration();
         if (!settingsCenter.hidden) renderSettingsContent();
     }
     // Flight Recorder failure must not turn a successful settings save into an error.
@@ -7886,11 +7884,7 @@ document.addEventListener(
         if (enableInput) {
             const id = enableInput.dataset.registryEnabled;
             const requested = enableInput.checked;
-            updateStreamShellProviderRegistry(registry => {
-                const p = registry.providers.find(item => item.id === id);
-                if (p) p.enabled = requested;
-                return registry;
-            }).catch(error => console.error("Provider enable failed", error));
+            applyProviderRegistryUpdate((0, ssDashboardPorts.providers.setProviderEnabled)(id, requested)).catch(error => console.error("Provider enable failed", error));
             return;
         }
 
@@ -7900,18 +7894,14 @@ document.addEventListener(
             const input = titlebarColorPicker || titlebarColorHex;
             const id = titlebarColorPicker ? input.dataset.registryTitlebarColorPicker : input.dataset.registryTitlebarColorHex;
             const raw = input.value.trim();
-            const color = streamShellValidatedTitlebarColor(raw);
+            const color = (0, ssDashboardPorts.shared.streamShellValidatedTitlebarColor)(raw);
             if (!color && raw) {
                 input.setCustomValidity?.("Use #RRGGBB or leave the field empty for the default titlebar theme.");
                 input.reportValidity?.();
                 return;
             }
             input.setCustomValidity?.("");
-            updateStreamShellProviderRegistry(registry => {
-                const provider = registry.providers.find(item => item.id === id);
-                if (provider) provider.titlebarColor = color;
-                return registry;
-            }).catch(error => console.error("Titlebar color update failed", error));
+            applyProviderRegistryUpdate((0, ssDashboardPorts.providers.setProviderTitlebarColor)(id, color)).catch(error => console.error("Titlebar color update failed", error));
             return;
         }
 
@@ -7919,11 +7909,7 @@ document.addEventListener(
         if (titlebarInput) {
             const id = titlebarInput.dataset.registryTitlebarVisible;
             const requested = titlebarInput.checked;
-            updateStreamShellProviderRegistry(registry => {
-                const p = registry.providers.find(provider => provider.id === id);
-                if (p) p.showInTitlebar = requested;
-                return registry;
-            }).catch(error => {
+            applyProviderRegistryUpdate((0, ssDashboardPorts.providers.setProviderVisibility)("titlebar", id, requested)).catch(error => {
                 titlebarInput.checked = !requested;
                 console.error("Titlebar visibility failed", error);
             });
@@ -7934,18 +7920,7 @@ document.addEventListener(
         if (pinInput) {
             const id = pinInput.dataset.registryVisibility;
             const requested = pinInput.checked;
-            const current = getStreamShellProviderRegistry();
-            const pins = streamShellPinnedProviders(current);
-            const after = requested ? [...pins, current.providers.find(p => p.id === id)] : pins.filter(p => p.id !== id);
-            if (!after.length || streamShellDashboardGroups(after).length > 7) {
-                pinInput.checked = !requested;
-                return;
-            }
-            updateStreamShellProviderRegistry(registry => {
-                const provider = registry.providers.find(p => p.id === id);
-                if (provider) provider.showOnDashboard = requested;
-                return registry;
-            }).catch(error => {
+            applyProviderRegistryUpdate((0, ssDashboardPorts.providers.setProviderVisibility)("dashboard", id, requested)).catch(error => {
                 pinInput.checked = !requested;
                 console.error("Provider pinning failed", error);
             });
@@ -7984,6 +7959,10 @@ settingsImportFile?.addEventListener(
 );
 
 chrome.runtime.onMessage.addListener(message => {
+    if (message?.type === "dashboard-toggle-settings") {
+        toggleSettingsCenter(message.provider).catch(() => {});
+        return;
+    }
     if (message?.type !== "sleep-timer-state") return;
     sleepTimerState = message.session || null;
     if (!settingsCenter.hidden && settingsSection === "automation") {
@@ -8036,13 +8015,12 @@ chrome.storage.onChanged.addListener(
             relevant = true;
         }
 
-        if (changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY] || changes.streamShellSevenSeasAcknowledged) {
-            syncDashboardProviderIdentities();
-            renderProviderSelector();
+        if (changes[ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY] || changes.streamShellSevenSeasAcknowledged) {
+            syncProviderLayoutConfiguration();
             // Apply newly selected custom art to the currently visible backdrop
             // without navigating or recreating a provider window.
             chrome.runtime.sendMessage({ type: "get-state" })
-                .then(renderState).catch(() => {});
+                .then(ssDashboardPorts.shell.renderState).catch(() => {});
         }
         if (relevant && !settingsCenter.hidden) {
             renderSettingsContent();
@@ -8051,8 +8029,8 @@ chrome.storage.onChanged.addListener(
 );
 
 notifySettingsVisibility(false);
-renderProviderSelector();
-loadSettingsValues().then(() => openRequestedSubscriptionSettings()).catch(() => {});
+(0, ssDashboardPorts.providers.renderProviderSelector)();
+loadSettingsValues().then(openRequestedSubscriptionSettings).catch(() => {});
 /*
  * ============================================================
  * CLICK ROUTER
@@ -8062,6 +8040,7 @@ loadSettingsValues().then(() => openRequestedSubscriptionSettings()).catch(() =>
 document.addEventListener(
     "click",
     event => {
+        if (event.target.closest?.(".ss-choice-menu")) return;
         if (
             document.body.dataset.layoutProfile === "compact" &&
             event.target.closest?.("#compact-home-runtime-root")
@@ -8079,7 +8058,7 @@ document.addEventListener(
             insideSettings
         ) {
             if (
-                handleSettingsClick(
+                (0, ssDashboardPorts.settings.handleSettingsClick)(
                     event
                 )
             ) {
@@ -8092,7 +8071,7 @@ document.addEventListener(
 
 
         if (
-            handleSettingsClick(
+            (0, ssDashboardPorts.settings.handleSettingsClick)(
                 event
             )
         ) {
@@ -8110,37 +8089,9 @@ document.addEventListener(
             );
 
 
-        if (
-            nowPlayingTarget &&
-            !nowPlayingPanel.classList.contains(
-                "empty"
-            )
-        ) {
-            event.preventDefault();
-
-
-            const provider =
-                nowPlayingPanel.dataset.provider;
-
-
-            if (
-                provider &&
-                PROVIDERS.has(
-                    provider
-                )
-            ) {
-                chrome.runtime.sendMessage({
-                    type:
-                        "dashboard-switch-provider",
-
-                    provider
-                });
-            }
-
-
+        if (nowPlayingTarget && (0, ssDashboardPorts.nowPlaying.activateDashboardNowPlaying)(event)) {
             return;
         }
-
 
         const button =
             event.target.closest(
@@ -8164,11 +8115,11 @@ document.addEventListener(
 
         if (
             provider &&
-            PROVIDERS.has(
+            (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(
                 provider
             )
         ) {
-            openProvider(
+            (0, ssDashboardPorts.discovery.openProvider)(
                 provider
             );
 
@@ -8204,59 +8155,6 @@ document.addEventListener(
 
     true
 );
-
-
-nowPlayingPanel.addEventListener(
-    "keydown",
-    event => {
-        if (
-            event.target.closest?.(
-                "button"
-            )
-        ) {
-            return;
-        }
-
-
-        if (
-            (
-                event.key !==
-                    "Enter" &&
-                event.key !==
-                    " "
-            ) ||
-            nowPlayingPanel.classList.contains(
-                "empty"
-            )
-        ) {
-            return;
-        }
-
-
-        event.preventDefault();
-
-
-        const provider =
-            nowPlayingPanel.dataset.provider;
-
-
-        if (
-            provider &&
-            PROVIDERS.has(
-                provider
-            )
-        ) {
-            chrome.runtime.sendMessage({
-                type:
-                    "dashboard-switch-provider",
-
-                provider
-            });
-        }
-    }
-);
-
-
 /*
  * ============================================================
  * COMPACT HOME LAZY LOADER
@@ -8298,6 +8196,45 @@ function ensureCompactHomeRuntimeLoaded(layoutProfile) {
 
     return compactHomeRuntimeLoadPromise;
 }
+const WORDMARKS = Object.freeze({
+    "youtube-music": "assets/providers/wordmarks/youtube-music.svg",
+    youtube:
+        "assets/providers/wordmarks/youtube.svg",
+
+    netflix:
+        "assets/providers/wordmarks/netflix.svg",
+
+    prime:
+        "assets/providers/wordmarks/prime.svg",
+
+    disney:
+        "assets/providers/wordmarks/disney.svg",
+
+    crunchyroll:
+        "assets/providers/wordmarks/crunchyroll.svg",
+
+    mangayomi:
+        "assets/providers/wordmarks/mangayomi.svg"
+});
+const RIGHT_MODE_NAMES = Object.freeze({
+    dashboard:
+        "Dashboard",
+
+    discord:
+        "Discord",
+
+    twitch:
+        "Twitch Workspace"
+});
+const brandArea = document.getElementById("brand-area");
+const leftStatus = document.getElementById("left-status");
+const rightStatus = document.getElementById("right-status");
+const reloadLeftSlot = document.getElementById("reload-left-slot");
+const reloadLeftButton = document.getElementById("reload-left");
+const panorama = document.getElementById("panorama-background");
+const providerWordmark = document.getElementById("provider-wordmark");
+const providerCustomWordmark = document.getElementById("provider-custom-wordmark");
+
 
 let twitchWorkspaceBackdrop = null;
 
@@ -8448,18 +8385,6 @@ chrome.runtime.onMessage.addListener(
             );
             return;
         }
-
-
-        if (
-            message.type ===
-            "dashboard-toggle-settings"
-        ) {
-            toggleSettingsCenter(
-                message.provider
-            ).catch(
-                () => {}
-            );
-        }
     }
 );
 
@@ -8474,8 +8399,8 @@ function renderState(
     }
 
 
-    const provider = streamShellPersistentBackgroundProvider(
-        state, getStreamShellProviderRegistry()
+    const provider = (0, ssDashboardPorts.shared.streamShellPersistentBackgroundProvider)(
+        state, (0, ssDashboardPorts.providers.getStreamShellProviderRegistry)()
     );
 
     const reportedLayoutProfile =
@@ -8524,17 +8449,16 @@ function renderState(
     renderTwitchWorkspaceBackdrop(state, rightMode);
 
 
-    currentLeftMode =
-        leftMode;
+    (0, ssDashboardPorts.state.updateDashboardLeftMode)(leftMode);
 
 
     if (
         reloadLeftButton
     ) {
-        setContextualControlVisible(
+        (0, ssDashboardPorts.presentation.setContextualControlVisible)(
             reloadLeftSlot,
             reloadLeftButton,
-            PROVIDERS.has(
+            (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(
                 leftMode
             )
         );
@@ -8562,18 +8486,18 @@ function renderState(
             : "wide";
 
 
-    const customProvider = getStreamShellProviderRegistry().providers.find(
+    const customProvider = (0, ssDashboardPorts.providers.getStreamShellProviderRegistry)().providers.find(
         entry => entry.id === provider && (entry.kind === "custom" || entry.id === "youtube-music")
     );
     const neutralBackground = "radial-gradient(ellipse at 77% 20%, rgba(70, 79, 104, .21), transparent 62%), linear-gradient(135deg, #0b0e17, #03050a)";
-    const backgroundPaths = streamShellProviderBackgroundPaths(provider, backgroundVariant, getStreamShellProviderRegistry());
+    const backgroundPaths = (0, ssDashboardPorts.shared.streamShellProviderBackgroundPaths)(provider, backgroundVariant, (0, ssDashboardPorts.providers.getStreamShellProviderRegistry)());
     panorama.style.backgroundImage = [
         ...backgroundPaths.map(path => `url("${chrome.runtime.getURL(path)}")`),
         neutralBackground
     ].join(", ");
 
     const wordmark = WORDMARKS[provider] ||
-        (customProvider ? streamShellCustomArtworkPath(customProvider.artKey, "wordmark") : null);
+        (customProvider ? (0, ssDashboardPorts.shared.streamShellCustomArtworkPath)(customProvider.artKey, "wordmark") : null);
     providerWordmark.onload = () => {
         if (document.body.dataset.provider !== provider) return;
         providerWordmark.hidden = false;
@@ -8607,9 +8531,7 @@ function renderState(
             "landing"
             ? "Landing"
             : (
-                PROVIDER_NAMES[
-                    leftMode
-                ] ||
+                (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(leftMode) ||
                 leftMode
             );
 
@@ -8623,8 +8545,8 @@ function renderState(
 
     requestAnimationFrame(
         () => {
-            syncNowPlayingWidth();
-            renderNowPlaying();
+            (0, ssDashboardPorts.nowPlaying.syncNowPlayingWidth)();
+            (0, ssDashboardPorts.nowPlaying.renderNowPlaying)();
         }
     );
 

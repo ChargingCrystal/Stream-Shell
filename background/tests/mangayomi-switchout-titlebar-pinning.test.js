@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* 0.21.6: Native app pinning and lossless left-side handoff. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -13,18 +14,19 @@ const browser = read('background/src/02-providers.js');
 
 // Previously the JS worker sent mangayomi but TryApplyProviderConfig rejected
 // the ENTIRE message. No valid button made it to native chrome.
-assert.match(buttons, /\^\(youtube\|netflix\|prime\|disney\|crunchyroll\|mangayomi\|custom-/);
+assert.match(buttons, /\^\(youtube\|youtube-music\|netflix\|prime\|disney\|crunchyroll\|mangayomi\|custom-/);
 assert.match(buttons, /case "mangayomi": return new ButtonDef\("MY", id, "mangayomi\.png"/);
 assert.ok(fs.existsSync(path.join(root, 'native/titlebar-icons/mangayomi.png')));
 
 const posted=[];
 const ctx=vm.createContext({ URL, btoa, TextEncoder, console,
   chrome:{storage:{onChanged:{addListener:()=>{}},local:{get: async()=>({streamShellSevenSeasAcknowledged:true})}}},
-  shuttingDown:false, titlebarPort:{postMessage:m=>posted.push(m)},
-  titlebarProtocolReady:true, TITLEBAR_PROTOCOL_VERSION:9
+  shuttingDown:false, nativePort:{postMessage:m=>posted.push(m)},
+   TITLEBAR_PROTOCOL_VERSION:9
 });
 for (const file of ['shared/provider-registry-core.js','background/src/06-titlebar.js'])
   vm.runInContext(read(file),ctx);
+vm.runInContext('titlebarPort = nativePort; titlebarProtocolReady = true;', ctx);
 vm.runInContext(`const reg = defaultStreamShellProviderRegistry();
 reg.providers.find(p=>p.id==='mangayomi').showInTitlebar = true;
 globalThis.testRegistry = reg;`,ctx);
@@ -36,10 +38,10 @@ globalThis.testRegistry = reg;`,ctx);
   assert.match(actual,/^mangayomi\tMY\tMangayomi\t/m);
   assert.ok(actual.split('\n').length===6,'one native app + five builtins');
   // Browser provider and Landing switches should hide BEFORE updating leftMode.
-  assert.ok(browser.indexOf('await hideMangayomiIfActive();',browser.indexOf('async function _switchProvider('))>=0);
-  assert.ok(browser.indexOf('await hideMangayomiIfActive();',browser.indexOf('async function _switchProvider('))
+  assert.ok(browser.indexOf('await (0, ssBackgroundPorts.mangayomiNative.hideMangayomiIfActive)();',browser.indexOf('async function _switchProvider('))>=0);
+  assert.ok(browser.indexOf('await (0, ssBackgroundPorts.mangayomiNative.hideMangayomiIfActive)();',browser.indexOf('async function _switchProvider('))
     <browser.indexOf('leftMode: providerName',browser.indexOf('async function _switchProvider(')));
-  assert.match(read('background/src/03-landing-window.js'), /await hideMangayomiIfActive\(\)/);
+  assert.match(read('background/src/03-landing-window.js'), /await \(0, ssBackgroundPorts\.mangayomiNative\.hideMangayomiIfActive\)\(\)/);
 
   // Hiding an owned Flutter window must not rely solely on SW_MINIMIZE.
   assert.match(helper, /ShowWindow\(hwnd, SW_HIDE\)/);

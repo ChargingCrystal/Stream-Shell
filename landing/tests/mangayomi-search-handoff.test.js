@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 // A clickable, truthful search handoff. Stock Mangayomi has no source-result API.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -64,11 +65,12 @@ assert.equal(vm.runInContext('streamShellMangayomiSearchTitle("Hey\\nworld", "no
 
     const landing = read('landing/src/library.js');
     const anilist = read('landing/src/anilist.js');
-    assert.match(landing,/streamShellMangayomiSearchButton\(media\.title, media\.mediaType\)/);
-    assert.match(landing,/streamShellMangayomiSearchButton\(anilist\.title, "anime"\)/);
-    assert.match(anilist,/streamShellMangayomiSearchButton\(media\.title, media\.mediaType\)/);
-    for (const build of ['landing/build-landing.ps1','dashboard/build-dashboard.ps1']) {
-        assert.match(read(build),/"mangayomi-search-handoff\.js"/);
+    assert.match(landing,/ssLandingPorts\.cards\.streamShellMangayomiSearchButton\)\(media\.title, media\.mediaType\)/);
+    assert.match(landing,/ssLandingPorts\.cards\.streamShellMangayomiSearchButton\)\(anilist\.title, "anime"\)/);
+    assert.match(anilist,/ssLandingPorts\.cards\.streamShellMangayomiSearchButton\)\(media\.title, media\.mediaType\)/);
+    const { contracts: { bundles } } = await import('../../tools/architecture/lib.mjs');
+    for (const id of ['landing', 'compact']) {
+        assert.ok(bundles[id].files.includes('landing/src/mangayomi-search-handoff.js'), id);
     }
     console.log('Mangayomi normal-click lookup and Shift-click native switch: PASS');
 })().catch(e=>{console.error(e);process.exitCode=1});

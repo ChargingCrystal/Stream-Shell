@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 let identify;class Element {constructor(data){this.data=data;}setAttribute(k,v){this[k]=v;}}
 vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../providers/player/youtube-blocklist-main.js'),'utf8'),{Element,document:{addEventListener:(name,fn)=>identify=fn}});

@@ -12,17 +12,17 @@ function createMediaItem(
         addedAt = null,
         openedAt = null,
         openedProvider = "",
-        generation = null
+        isCurrent = null
     }
 ) {
     const key =
-        getMediaKey(
+        (0, ssLandingPorts.view.getMediaKey)(
             media
         );
 
 
     const row =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "article",
             "media-item"
         );
@@ -34,8 +34,7 @@ function createMediaItem(
 
     row.classList.toggle(
         "selected",
-        key ===
-            selectedMediaKey
+        (0, ssLandingPorts.selection.isLandingMediaSelected)(key)
     );
 
 
@@ -44,7 +43,7 @@ function createMediaItem(
      */
 
     const refresh =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "media-item-refresh"
         );
@@ -69,7 +68,7 @@ function createMediaItem(
 
 
     refresh.appendChild(
-        createRefreshIcon()
+        (0, ssLandingPorts.view.createRefreshIcon)()
     );
 
 
@@ -78,7 +77,7 @@ function createMediaItem(
      */
 
     const main =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "media-item-main"
         );
@@ -93,32 +92,29 @@ function createMediaItem(
 
 
     const titleRow =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-title-row"
         );
 
 
     titleRow.append(
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "span",
             "media-item-title",
             media.title
         ),
 
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "span",
             "media-item-type",
-            MEDIA_TYPE_NAMES[
-                media.mediaType
-            ] ||
-            media.mediaType
+            (0, ssLandingPorts.state.readLandingMediaTypeName)(media.mediaType)
         )
     );
 
 
     const meta =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-meta"
         );
@@ -129,10 +125,10 @@ function createMediaItem(
         "watchlist"
     ) {
         meta.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "",
-                `Added ${formatDateTime(
+                `Added ${(0, ssLandingPorts.view.formatDateTime)(
                     addedAt
                 )}`
             )
@@ -144,10 +140,10 @@ function createMediaItem(
             media.year
         ) {
             meta.appendChild(
-                createElement(
+                (0, ssLandingPorts.view.createElement)(
                     "span",
                     "",
-                    `Released ${formatReleaseDate(
+                    `Released ${(0, ssLandingPorts.view.formatReleaseDate)(
                         media
                     )}`
                 )
@@ -159,10 +155,10 @@ function createMediaItem(
         "recent"
     ) {
         meta.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "",
-                `Opened ${formatDateTime(
+                `Opened ${(0, ssLandingPorts.view.formatDateTime)(
                     openedAt
                 )}`
             )
@@ -173,14 +169,11 @@ function createMediaItem(
             openedProvider
         ) {
             meta.appendChild(
-                createElement(
+                (0, ssLandingPorts.view.createElement)(
                     "span",
                     "",
                     `via ${
-                        PROVIDER_NAMES[
-                            openedProvider
-                        ] ||
-                        openedProvider
+                        (0, ssLandingPorts.state.readLandingProviderName)(openedProvider)
                     }`
                 )
             );
@@ -192,10 +185,10 @@ function createMediaItem(
             media.year
         ) {
             meta.appendChild(
-                createElement(
+                (0, ssLandingPorts.view.createElement)(
                     "span",
                     "",
-                    `Released ${formatReleaseDate(
+                    `Released ${(0, ssLandingPorts.view.formatReleaseDate)(
                         media
                     )}`
                 )
@@ -205,10 +198,10 @@ function createMediaItem(
     } else {
 
         meta.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "",
-                `Released ${formatReleaseDate(
+                `Released ${(0, ssLandingPorts.view.formatReleaseDate)(
                     media
                 )}`
             )
@@ -223,7 +216,7 @@ function createMediaItem(
                 0
         ) {
             meta.appendChild(
-                createElement(
+                (0, ssLandingPorts.view.createElement)(
                     "span",
                     "",
                     `TMDB ${media.rating.toFixed(
@@ -247,7 +240,7 @@ function createMediaItem(
             media.title
     ) {
         main.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "div",
                 "media-item-original",
                 media.originalTitle
@@ -257,7 +250,7 @@ function createMediaItem(
 
 
     const providers =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-providers"
         );
@@ -273,7 +266,7 @@ function createMediaItem(
      */
 
     const actions =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-actions"
         );
@@ -284,7 +277,7 @@ function createMediaItem(
         "search"
     ) {
         const bookmark =
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "button",
                 `media-item-action${
                     saved
@@ -309,7 +302,7 @@ function createMediaItem(
 
 
         bookmark.appendChild(
-            createBookmarkIcon()
+            (0, ssLandingPorts.view.createBookmarkIcon)()
         );
 
 
@@ -322,7 +315,7 @@ function createMediaItem(
         "watchlist"
     ) {
         const remove =
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "button",
                 "media-item-action remove",
                 "×"
@@ -357,7 +350,7 @@ function createMediaItem(
     loadAvailabilityIntoRow(
         row,
         media,
-        generation
+        isCurrent
     );
 
 

@@ -1,0 +1,87 @@
+{
+  "files": [
+    "background/src/04-dashboard-window.js"
+  ],
+  "exports": {
+    "showDashboard": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "dashboardSurface": {
+      "ensureDashboardWindow": {
+        "write": false
+      }
+    },
+    "display": {
+      "getStreamShellDisplayProfile": {
+        "write": false
+      },
+      "LEFT": {
+        "write": false
+      },
+      "RIGHT": {
+        "write": false
+      }
+    },
+    "mangayomiNative": {
+      "hideMangayomiIfActive": {
+        "write": false
+      },
+      "scheduleMangayomiWideReassert": {
+        "write": false
+      }
+    },
+    "twitch": {
+      "deactivateTwitchForRightSurface": {
+        "write": false
+      }
+    },
+    "discordNative": {
+      "hideDiscordForDashboard": {
+        "write": false
+      }
+    },
+    "providers": {
+      "getProviderWindows": {
+        "write": false
+      },
+      "pauseProviderWindowPlayback": {
+        "write": false
+      },
+      "setWindowMuted": {
+        "write": false
+      }
+    },
+    "windows": {
+      "parkWindowOffscreenAndMinimize": {
+        "write": false
+      },
+      "restoreWindow": {
+        "write": false
+      }
+    },
+    "titlebar": {
+      "claimFocusedTitlebarSurface": {
+        "write": false
+      },
+      "scheduleTitlebarClaimRetries": {
+        "write": false
+      },
+      "scheduleWideRightPaneReassert": {
+        "write": false
+      }
+    },
+    "stateNotifications": {
+      "broadcastState": {
+        "write": false
+      }
+    }
+  }
+}

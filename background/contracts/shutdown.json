@@ -1,0 +1,75 @@
+{
+  "files": [
+    "background/src/07-shutdown.js"
+  ],
+  "exports": {
+    "killStreamShell": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "admission": {
+      "runWorkspaceShutdown": {
+        "write": false
+      }
+    },
+    "audio": {
+      "stopVolumeCapture": {
+        "write": false
+      }
+    },
+    "providers": {
+      "clearProviderCreationLocks": {
+        "write": false
+      },
+      "takeProviderWindowsForShutdown": {
+        "write": false
+      }
+    },
+    "landingSurface": {
+      "clearLandingCreationLock": {
+        "write": false
+      }
+    },
+    "dashboardSurface": {
+      "clearDashboardCreationLock": {
+        "write": false
+      }
+    },
+    "titlebar": {
+      "stopTitlebarNative": {
+        "write": false
+      }
+    },
+    "mangayomiNative": {
+      "mangayomiNativeCommand": {
+        "write": false
+      }
+    },
+    "twitch": {
+      "closeTwitchWorkspaceV2Windows": {
+        "write": false
+      }
+    },
+    "config": {
+      "TWITCH_WINDOW_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_SPLIT_LAB_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_RAID_GUARD_SESSION_KEY": {
+        "write": false
+      }
+    },
+    "windows": {
+      "safelyRemoveWindow": {
+        "write": false
+      }
+    }
+  }
+}

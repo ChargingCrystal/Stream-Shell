@@ -337,48 +337,8 @@
         new Set();
 
 
-    function getYouTubeVideoId() {
-        try {
-            const url =
-                new URL(
-                    location.href
-                );
-
-
-            if (
-                url.pathname ===
-                    "/watch"
-            ) {
-                return String(
-                    url.searchParams.get(
-                        "v"
-                    ) ||
-                    ""
-                );
-            }
-
-
-            if (
-                url.pathname.startsWith(
-                    "/shorts/"
-                )
-            ) {
-                return url.pathname
-                    .split("/")
-                    .filter(Boolean)[1] ||
-                    "";
-            }
-
-        } catch {
-        }
-
-
-        return "";
-    }
-
-
     function setYouTubeThemeMarker() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             document.documentElement?.removeAttribute(
                 "data-stream-shell-youtube-theme"
             );
@@ -415,7 +375,7 @@
 
 
     function syncYouTubeCleanupMarkers() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             const safeRoot = document.documentElement;
             if (safeRoot) {
                 for (const attribute of Object.values(YOUTUBE_CLEANUP_SETTINGS)) {
@@ -478,7 +438,7 @@
         root =
             document
     ) {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             clearYouTubeTextCleanupTargets();
             return;
         }
@@ -570,7 +530,7 @@
 
 
     function syncYouTubeAutoplaySetting() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             return;
         }
 

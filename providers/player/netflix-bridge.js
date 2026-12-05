@@ -2,12 +2,11 @@
     "use strict";
 
     const CHANNEL = "stream-shell-netflix-player-bridge-v1";
-    const RUNTIME_KEY = "__streamShellNetflixPlayerBridgeRuntimeV1";
 
-    const previousRuntime = window[RUNTIME_KEY];
-    if (typeof previousRuntime?.handler === "function") {
+    const previousHandler = window.__streamShellNetflixPlayerBridgeRuntimeV1?.handler;
+    if (typeof previousHandler === "function") {
         try {
-            window.removeEventListener("message", previousRuntime.handler);
+            window.removeEventListener("message", previousHandler);
         } catch {
         }
     }
@@ -144,7 +143,7 @@
     };
 
     window.addEventListener("message", handler);
-    window[RUNTIME_KEY] = {
+    window.__streamShellNetflixPlayerBridgeRuntimeV1 = {
         handler,
         initializedAt: Date.now()
     };

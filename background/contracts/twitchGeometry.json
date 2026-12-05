@@ -1,0 +1,18 @@
+{
+  "files": [
+    "background/src/twitch-geometry.js"
+  ],
+  "exports": {
+    "getTwitchWorkspaceV2Rects": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "display": {
+      "RIGHT": {
+        "write": false
+      }
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "StreamShellAniList": {
+    "source": "media/anilist-api.js",
+    "attachments": [
+      "landing/landing.html",
+      "dashboard/src/compact-home-prefix.js"
+    ],
+    "consumers": {
+      "landing/src/anilist.js": [
+        "details"
+      ],
+      "landing/src/cross-source.js": [
+        "details",
+        "searchAnime"
+      ],
+      "landing/src/search.js": [
+        "search"
+      ],
+      "landing/src/anilist-card-parts.js": [
+        "validCover"
+      ]
+    }
+  },
+  "StreamShellAvailability": {
+    "source": "media/availability.js",
+    "attachments": [
+      "landing/landing.html",
+      "dashboard/src/compact-home-prefix.js"
+    ],
+    "consumers": {
+      "landing/src/availability.js": [
+        "getAvailability",
+        "refreshAvailability"
+      ],
+      "landing/src/orchestrator.js": [
+        "SELECTED_MEDIA_KEY"
+      ],
+      "landing/src/selection.js": [
+        "SELECTED_MEDIA_KEY",
+        "clearSelectedMedia",
+        "getAvailability",
+        "selectMedia"
+      ]
+    }
+  },
+  "StreamShellContinueWatching": {
+    "source": "media/continue-watching.js",
+    "attachments": [
+      "landing/landing.html",
+      "dashboard/src/compact-home-prefix.js"
+    ],
+    "consumers": {
+      "landing/src/library.js": [
+        "getAll",
+        "getSnapshot",
+        "removeById",
+        "setCompletePercent",
+        "setPolicy",
+        "setProviderEnabled"
+      ],
+      "landing/src/orchestrator.js": [
+        "STORAGE_KEY"
+      ],
+      "landing/src/watchlist-transfer.js": [
+        "getAll",
+        "importEntries"
+      ]
+    }
+  },
+  "StreamShellDirectLinks": {
+    "source": "media/direct-links.js",
+    "attachments": [
+      "landing/landing.html",
+      "dashboard/src/compact-home-prefix.js"
+    ],
+    "consumers": {
+      "landing/src/fmhy.js": [
+        "merge"
+      ],
+      "landing/src/library.js": [
+        "getAll",
+        "remove"
+      ],
+      "landing/src/orchestrator.js": [
+        "STORAGE_KEY"
+      ],
+      "landing/src/watchlist-transfer.js": [
+        "getAll",
+        "importEntries"
+      ]
+    }
+  },
+  "StreamShellExternalLibrary": {
+    "source": "media/external-library.js",
+    "attachments": [
+      "landing/landing.html",
+      "dashboard/src/compact-home-prefix.js"
+    ],
+    "consumers": {
+      "landing/src/anilist.js": [
+        "getAll",
+        "upsertAniList"
+      ],
+      "landing/src/cross-source.js": [
+        "getAll",
+        "upsertAniList"
+      ],
+      "landing/src/library.js": [
+        "add",
+        "getAll",
+        "remove"
+      ],
+      "landing/src/search.js": [
+        "getAll"
+      ],
+      "landing/src/watchlist-transfer.js": [
+        "getAll"
+      ]
+    }
+  },
+  "StreamShellHistory": {
+    "source": "media/history.js",
+    "attachments": [
+      "landing/landing.html",
+      "dashboard/dashboard.html"
+    ],
+    "consumers": {
+      "dashboard/src/provider-open.js": [
+        "add"
+      ],
+      "landing/src/library.js": [
+        "getAll"
+      ],
+      "landing/src/orchestrator.js": [
+        "STORAGE_KEY"
+      ]
+    }
+  },
+  "StreamShellMediaApi": {
+    "source": "media/media-api.js",
+    "attachments": [
+      "landing/landing.html",
+      "dashboard/dashboard.html"
+    ],
+    "consumers": {
+      "dashboard/src/now-playing-artwork.js": [
+        "hasToken",
+        "searchMedia"
+      ],
+      "landing/src/cross-source.js": [
+        "hasToken",
+        "searchMedia"
+      ],
+      "landing/src/search.js": [
+        "hasToken",
+        "searchMedia"
+      ],
+      "landing/src/token.js": [
+        "saveToken"
+      ],
+      "media/availability.js": [
+        "getWatchProviders"
+      ]
+    }
+  },
+  "StreamShellWatchlist": {
+    "source": "media/watchlist.js",
+    "attachments": [
+      "landing/landing.html",
+      "dashboard/src/compact-home-prefix.js"
+    ],
+    "consumers": {
+      "landing/src/cross-source.js": [
+        "add",
+        "contains",
+        "getAll"
+      ],
+      "landing/src/library.js": [
+        "getAll",
+        "remove",
+        "removeLinked",
+        "toggle"
+      ],
+      "landing/src/orchestrator.js": [
+        "STORAGE_KEY"
+      ],
+      "landing/src/watchlist-transfer.js": [
+        "getAll",
+        "mergeTitles"
+      ]
+    }
+  },
+  "__streamShellTwitchCoreV1": {
+    "source": "providers/player/twitch-utility.js",
+    "attachments": [
+      "manifest.json"
+    ],
+    "ownerLifecycle": true,
+    "consumers": {
+      "providers/player/twitch-automation.js": [
+        "getRaidProtectionEnabled",
+        "getSlotId",
+        "isAlive",
+        "registerAutomation",
+        "stopPlaybackRecovery"
+      ]
+    }
+  },
+  "__streamShellTwitchErrorRecovery": {
+    "source": "providers/player/twitch-error-recovery.js",
+    "attachments": [
+      "background/src/05aa-twitch-workspace-v2.js"
+    ],
+    "consumers": {
+      "providers/player/twitch-automation.js": [
+        "create"
+      ]
+    }
+  },
+  "__streamShellPerformanceWatchdog": {
+    "source": "shared/performance-watchdog.js",
+    "attachments": [
+      "landing/landing.html",
+      "dashboard/dashboard.html"
+    ],
+    "ownerFlag": true,
+    "consumers": {}
+  },
+  "__streamShellTwitchHudLoaded": {
+    "source": "providers/player/twitch-workspace-v2.js",
+    "attachments": [
+      "background/src/05aa-twitch-workspace-v2.js"
+    ],
+    "ownerFlag": true,
+    "consumers": {}
+  },
+  "__streamShellTwitchAutomationLoaded": {
+    "source": "providers/player/twitch-automation.js",
+    "attachments": [
+      "background/src/05aa-twitch-workspace-v2.js"
+    ],
+    "ownerFlag": true,
+    "consumers": {}
+  },
+  "__streamShellNetflixPlayerBridgeRuntimeV1": {
+    "source": "providers/player/netflix-bridge.js",
+    "attachments": [
+      "manifest.json",
+      "background/src/14-repair.js"
+    ],
+    "consumers": {
+      "providers/player/netflix-bridge.js": [
+        "handler"
+      ]
+    }
+  }
+}

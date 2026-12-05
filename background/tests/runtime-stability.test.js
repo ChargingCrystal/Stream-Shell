@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.1: bounded diagnostics writes + explicit window-transition backpressure. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -16,7 +17,6 @@ const warnings = [];
 const ctx = vm.createContext({
     console: { warn: (...args) => warnings.push(args), log() {} },
     Date, Promise, setTimeout: setTimeoutFake, clearTimeout: clearTimeoutFake,
-    PROVIDERS: { youtube: {} },
     chrome: {
         runtime: { getURL: name => `chrome-extension://test/${name}` },
         storage: {
@@ -33,7 +33,7 @@ const ctx = vm.createContext({
         }
     }
 });
-for (const f of ['background/src/00a-flight-recorder.js', 'background/src/00-config-home.js']) {
+for (const f of ['background/src/00-provider-targets.js', 'background/src/00a-flight-recorder.js', 'background/src/config.js', 'background/src/workspace-admission.js', 'background/src/00-config-home.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
 }
 const run = code => vm.runInContext(code, ctx);

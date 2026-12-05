@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /** v0.20.24: named provider work is replaced, never stacked across SPA init. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

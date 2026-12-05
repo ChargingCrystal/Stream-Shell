@@ -1,11 +1,8 @@
-# Native hang diagnostics (0.22.3)
+# Native hang diagnostics
 
-This diagnostic update corrects evidence collection for the browser-wide Opera GX
-hang. It does not change Twitch/player load or claim to resolve the underlying freeze.
+## Install the current recorder
 
-## Install over 0.22.2
-
-1. Extract the update ZIP into the existing extension directory, replacing its files.
+1. Update the extension using the [installation instructions](../README.md#updating).
 2. Run `native/install-hang-diagnostics.cmd`. The script compiles the native host and
    runs isolated tests (including a dump of the test process) before installing it.
    These tests need no browser freeze, interaction or manual reproduction.
@@ -13,8 +10,7 @@ hang. It does not change Twitch/player load or claim to resolve the underlying f
 
 The script leaves the installed helper untouched if a pre-install check fails.
 Reloading the extension alone does not rebuild the installed native helper.
-The next `native-start` row must show `schema:3` and `hostVersion:"0.22.3"`.
-No Mangayomi rebuild, background image replacement or new browser permission.
+Check the next `native-start` row for the installed host version. Schema 3 first shipped in 0.22.3.
 
 ## Corrected timing
 
@@ -112,8 +108,3 @@ with contention, JSON parsing, retention and a real dump of the isolated test pr
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File native/tests/compile-titlebar-host.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File native/tests/test-hang-diagnostics.ps1
 ```
-
-Implementation environment: portable checks and local log replay ran; Windows
-compilation/runtime could not run here. The existing unrelated regression
-`mangayomi-titlebar-exception.test.js` still rejects the pre-existing legacy
-`native/StreamShellDiscordHost.cs`, as it does on the unchanged base repository.

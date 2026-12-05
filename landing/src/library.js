@@ -4,15 +4,18 @@
  * ============================================================
  */
 
+let watchlistItems = [];
+let continueWatchingItems = [];
+let recentItems = [];
+let directLinkItems = [];
 let streamShellExternalLibraryCount = 0;
 function updateWatchlistCount() {
-    watchlistCount.textContent =
-        String(
-            watchlistItems.length +
-            streamShellExternalLibraryCount +
-            continueWatchingItems.length +
-            directLinkItems.length
-        );
+    (0, ssLandingPorts.view.updateLandingWatchlistCount)(
+        watchlistItems.length +
+        streamShellExternalLibraryCount +
+        continueWatchingItems.length +
+        directLinkItems.length
+    );
 }
 
 
@@ -26,7 +29,7 @@ async function refreshWatchlistCache() {
     // Only count distinct displayed titles; paired TMDB/AniList records
     // remain separate in storage but must count as one Library entry.
     const externalItems = await window.StreamShellExternalLibrary.getAll();
-    streamShellExternalLibraryCount = streamShellLinkLibraryEntries(watchlistItems,externalItems).length - watchlistItems.length;
+    streamShellExternalLibraryCount = (0, ssLandingPorts.mediaMatching.streamShellLinkMediaEntries)(watchlistItems,externalItems).length - watchlistItems.length;
     updateWatchlistCount();
 }
 
@@ -66,21 +69,7 @@ function findWatchlistMedia(
 ) {
     return watchlistItems.find(
         item =>
-            getMediaKey(
-                item
-            ) ===
-            key
-    ) ||
-    null;
-}
-
-
-function findSearchMedia(
-    key
-) {
-    return searchResults.find(
-        item =>
-            getMediaKey(
+            (0, ssLandingPorts.view.getMediaKey)(
                 item
             ) ===
             key
@@ -94,7 +83,7 @@ function findRecentMedia(
 ) {
     return recentItems.find(
         item =>
-            getMediaKey(
+            (0, ssLandingPorts.view.getMediaKey)(
                 item
             ) ===
             key
@@ -103,20 +92,8 @@ function findRecentMedia(
 }
 
 
-function findVisibleMedia(
-    key
-) {
-    return (
-        findSearchMedia(
-            key
-        ) ||
-        findWatchlistMedia(
-            key
-        ) ||
-        findRecentMedia(
-            key
-        )
-    );
+function findSavedLandingMedia(key) {
+    return findWatchlistMedia(key) || findRecentMedia(key);
 }
 
 
@@ -124,14 +101,14 @@ function isSaved(
     media
 ) {
     const key =
-        getMediaKey(
+        (0, ssLandingPorts.view.getMediaKey)(
             media
         );
 
 
     return watchlistItems.some(
         item =>
-            getMediaKey(
+            (0, ssLandingPorts.view.getMediaKey)(
                 item
             ) ===
             key
@@ -158,12 +135,12 @@ function streamShellLibraryMatchesType(row) {
 }
 
 function streamShellLibraryToolbar() {
-    const host = createElement("div", "ss-library-controls");
-    const filters = createElement("div", "ss-library-filters ss-library-filter-inline");
+    const host = (0, ssLandingPorts.view.createElement)("div", "ss-library-controls");
+    const filters = (0, ssLandingPorts.view.createElement)("div", "ss-library-filters ss-library-filter-inline");
     filters.setAttribute("role", "group");
     filters.setAttribute("aria-label", "Filter library by media types (multiple allowed)");
     for (const [type, label] of streamShellLibraryFilterTypes) {
-        const button = createElement("button", "ss-library-filter", label);
+        const button = (0, ssLandingPorts.view.createElement)("button", "ss-library-filter", label);
         button.type = "button";
         const selected = streamShellLibrarySelectedTypes.has(type);
         button.classList.toggle("selected", selected);
@@ -183,23 +160,19 @@ function streamShellLibraryToolbar() {
     const selectedType = streamShellLibrarySelectedTypes.size === 1
         ? [...streamShellLibrarySelectedTypes][0] : null;
     if (selectedType && manualTypes[selectedType]) {
-        const form = createElement("form", "ss-library-add");
-        const title = createElement("input", "ss-library-title", "");
+        const form = (0, ssLandingPorts.view.createElement)("form", "ss-library-add");
+        const title = (0, ssLandingPorts.view.createElement)("input", "ss-library-title", "");
         title.type = "text";
         title.placeholder = `Add ${manualTypes[selectedType].toLowerCase()} title…`;
         title.required = true;
         title.maxLength = 240;
         title.setAttribute("aria-label", `${manualTypes[selectedType]} title`);
-        const add = createElement("button", "ss-library-add-button", "+ Add");
+        const add = (0, ssLandingPorts.view.createElement)("button", "ss-library-add-button", "+ Add");
         add.type = "submit";
-        const find = createElement("button", "ss-library-add-button ss-library-find", "Find on AniList");
+        const find = (0, ssLandingPorts.view.createElement)("button", "ss-library-add-button ss-library-find", "Find on AniList");
         find.type = "button";
         find.title = "Find metadata and cover on AniList";
-        find.addEventListener("click", () => {
-            if (title.value.trim()) mediaSearchInput.value = title.value.trim();
-            setMediaSearchSource("anilist");
-            mediaSearchInput.focus();
-        });
+        find.dataset.findLibraryMetadata = "true";
         form.append(title, find, add);
         form.addEventListener("submit", async event => {
             event.preventDefault();
@@ -219,25 +192,25 @@ function streamShellLibraryToolbar() {
 
 function streamShellExternalMediaRow(media) {
     const enriched = media.source === "anilist" && Number.isInteger(media.anilistId);
-    const row = createElement("article", "media-item ss-library-native-item" + (enriched ? " ss-library-anilist" : ""));
+    const row = (0, ssLandingPorts.view.createElement)("article", "media-item ss-library-native-item" + (enriched ? " ss-library-anilist" : ""));
     if (enriched) {
-        const cover = streamShellAniListCover(media, "ss-anilist-cover") ||
-            createElement("div", "ss-anilist-cover ss-anilist-cover-empty", "◈");
+        const cover = (0, ssLandingPorts.cards.streamShellAniListCover)(media, "ss-anilist-cover") ||
+            (0, ssLandingPorts.view.createElement)("div", "ss-anilist-cover ss-anilist-cover-empty", "◈");
         row.appendChild(cover);
     }
-    const main = createElement("div", "media-item-main");
-    const heading = createElement("div", "media-item-title-row");
-    heading.append(createElement("span", "media-item-title", media.title),
-        createElement("span", "media-item-type", media.mediaType));
-    main.append(heading, createElement("div", "media-item-meta", enriched
-        ? streamShellAniListMeta(media,media.addedAt)
+    const main = (0, ssLandingPorts.view.createElement)("div", "media-item-main");
+    const heading = (0, ssLandingPorts.view.createElement)("div", "media-item-title-row");
+    heading.append((0, ssLandingPorts.view.createElement)("span", "media-item-title", media.title),
+        (0, ssLandingPorts.view.createElement)("span", "media-item-type", media.mediaType));
+    main.append(heading, (0, ssLandingPorts.view.createElement)("div", "media-item-meta", enriched
+        ? (0, ssLandingPorts.cards.streamShellAniListMeta)(media,media.addedAt)
         : "Manually saved · Mangayomi"));
-    const actions = createElement("div", "media-item-actions");
-    const search = streamShellMangayomiSearchButton(media.title, media.mediaType);
+    const actions = (0, ssLandingPorts.view.createElement)("div", "media-item-actions");
+    const search = (0, ssLandingPorts.cards.streamShellMangayomiSearchButton)(media.title, media.mediaType);
     if (enriched) {
-        const details = createElement("button", "media-item-action", "ⓘ");
+        const details = (0, ssLandingPorts.view.createElement)("button", "media-item-action", "ⓘ");
         details.type = "button"; details.title = "Show AniList metadata";
-        const panel = streamShellAniListDetails(media);
+        const panel = (0, ssLandingPorts.cards.streamShellAniListDetails)(media);
         panel.hidden = true;
         details.setAttribute("aria-expanded", "false");
         details.addEventListener("click", () => {
@@ -247,7 +220,7 @@ function streamShellExternalMediaRow(media) {
         main.appendChild(panel);
         actions.appendChild(details);
     }
-    const remove = createElement("button", "media-item-action remove", "×");
+    const remove = (0, ssLandingPorts.view.createElement)("button", "media-item-action remove", "×");
     remove.type = "button"; remove.title = "Remove from local Library";
     remove.addEventListener("click", async () => {
         await window.StreamShellExternalLibrary.remove(media.id);
@@ -258,64 +231,11 @@ function streamShellExternalMediaRow(media) {
     row.append(main, actions);
     return row;
 }
-// Conservative, non-destructive joins. TMDB + AniList IDs are kept intact:
-// only a same-year, same-title Anime/TV (or Anime movie/Movie) is shown once.
-// Never merge manga/novels into a show, or uncertain/reused/remake titles.
-function streamShellLibraryTitleKey(title) {
-    return String(title || "").normalize("NFKC").toLocaleLowerCase("en")
-        .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-}
-function streamShellLibraryYear(item) {
-    const year = Number(item?.year || String(item?.releaseDate || "").slice(0,4));
-    return Number.isInteger(year) && year >= 1900 && year <= 2100 ? year : null;
-}
-function streamShellLibraryLinkKeys(item, type) {
-    const year = streamShellLibraryYear(item);
-    if (!year) return [];
-    const titles = [item.title, item.originalTitle, item.nativeTitle]
-        .map(streamShellLibraryTitleKey).filter(Boolean);
-    return [...new Set(titles)].map(title => `${type}:${year}:${title}`);
-}
-function streamShellLinkLibraryEntries(tmdbItems, externalItems) {
-    const tmdbRows = tmdbItems.map(media => ({kind:"tmdb",media}));
-    const nativeRows = externalItems.map(media => ({kind:"external",media}));
-    const index = new Map();
-    for (let i=0; i<tmdbItems.length; i++) {
-        const tmdb = tmdbItems[i];
-        for (const key of streamShellLibraryLinkKeys(tmdb, tmdb.mediaType)) {
-            if (!index.has(key)) index.set(key,new Set());
-            index.get(key).add(i);
-        }
-    }
-    const candidates = new Map();
-    const usedTmdb = new Map();
-    for (let i=0; i<externalItems.length; i++) {
-        const external = externalItems[i];
-        if (external.source !== "anilist" || external.mediaType !== "anime" ||
-            !Number.isInteger(external.anilistId)) continue;
-        const type = String(external.format || "").toUpperCase() === "MOVIE" ? "movie" : "tv";
-        const matches = new Set();
-        for (const key of streamShellLibraryLinkKeys(external, type))
-            for (const match of index.get(key) || []) matches.add(match);
-        if (matches.size !== 1) continue; // ambiguous title: do not guess
-        const match = [...matches][0];
-        candidates.set(i,match);
-        usedTmdb.set(match,(usedTmdb.get(match) || 0)+1);
-    }
-    const paired = new Set();
-    for (const [externalIndex,tmdbIndex] of candidates) {
-        if (usedTmdb.get(tmdbIndex) !== 1) continue;
-        const external = externalItems[externalIndex];
-        tmdbRows[tmdbIndex] = {kind:"linked",media:tmdbItems[tmdbIndex],anilist:external};
-        paired.add(externalIndex);
-    }
-    return [...tmdbRows,...nativeRows.filter((_,i)=>!paired.has(i))];
-}
 function streamShellSortedLibrary(tmdbItems,externalItems) {
-    const mode = watchlistSort.value || "added-desc";
-    const out = streamShellLinkLibraryEntries(tmdbItems,externalItems);
+    const mode = (0, ssLandingPorts.view.readWatchlistSortMode)();
+    const out = (0, ssLandingPorts.mediaMatching.streamShellLinkMediaEntries)(tmdbItems,externalItems);
     const title = row => String(row.media.title || "");
-    const year = row => streamShellLibraryYear(row.media) || 0;
+    const year = row => (0, ssLandingPorts.mediaMatching.streamShellMediaYear)(row.media) || 0;
     // Preserve the original TMDB addition date when AniList enriches it.
     const date = row => Number(row.media.addedAt) || 0;
     out.sort((a,b) => {
@@ -330,10 +250,10 @@ function streamShellSortedLibrary(tmdbItems,externalItems) {
 
 function streamShellLinkedMediaRow(tmdb, anilist, options = {mode:"watchlist",saved:true,addedAt:tmdb.addedAt}) {
     // Reuse the TMDB card, including selection and JustWatch availability.
-    const row = createMediaItem(tmdb,options);
+    const row = (0, ssLandingPorts.cards.createMediaItem)(tmdb,options);
     row.classList.add("ss-library-linked");
-    const cover = streamShellAniListCover(anilist,"ss-anilist-cover") ||
-        createElement("div","ss-anilist-cover ss-anilist-cover-empty","◈");
+    const cover = (0, ssLandingPorts.cards.streamShellAniListCover)(anilist,"ss-anilist-cover") ||
+        (0, ssLandingPorts.view.createElement)("div","ss-anilist-cover ss-anilist-cover-empty","◈");
     const main = row.querySelector(".media-item-main");
     row.insertBefore(cover,main);
     const type = main.querySelector(".media-item-type");
@@ -342,20 +262,20 @@ function streamShellLinkedMediaRow(tmdb, anilist, options = {mode:"watchlist",sa
     if (meta) {
         const stats = ["TMDB + AniList",anilist.episodes ? `${anilist.episodes} episodes` : null,
             anilist.score != null ? `AniList ${anilist.score}%` : null].filter(Boolean);
-        meta.appendChild(createElement("span","ss-library-linked-meta",stats.join(" · ")));
+        meta.appendChild((0, ssLandingPorts.view.createElement)("span","ss-library-linked-meta",stats.join(" · ")));
     }
     const actions = row.querySelector(".media-item-actions");
-    const details = createElement("button","media-item-action","ⓘ");
+    const details = (0, ssLandingPorts.view.createElement)("button","media-item-action","ⓘ");
     details.type = "button";
     details.title = "AniList metadata";
     details.setAttribute("aria-expanded","false");
-    const panel = streamShellAniListDetails(anilist);
+    const panel = (0, ssLandingPorts.cards.streamShellAniListDetails)(anilist);
     panel.hidden = true;
     details.addEventListener("click",() => {
         panel.hidden = !panel.hidden;
         details.setAttribute("aria-expanded",String(!panel.hidden));
     });
-    const mangayomi = streamShellMangayomiSearchButton(anilist.title, "anime");
+    const mangayomi = (0, ssLandingPorts.cards.streamShellMangayomiSearchButton)(anilist.title, "anime");
     actions.prepend(details);
     if (mangayomi) actions.prepend(mangayomi);
     row.appendChild(panel);
@@ -367,7 +287,7 @@ async function showWatchlist(
     customSubtitle =
         null
 ) {
-    openPanel(
+    (0, ssLandingPorts.view.openPanel)(
         "watchlist"
     );
 
@@ -376,26 +296,26 @@ async function showWatchlist(
     // the old "Saved locally…" subtitle while opening the Library.
     const toolbar = streamShellLibraryToolbar();
     const filters = toolbar.firstElementChild;
-    mediaPanelSubtitle.replaceChildren(filters);
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)(filters);
 
     await refreshWatchlistCache();
     const externalItems = await window.StreamShellExternalLibrary.getAll();
-    const tmdbItems = getSortedWatchlistItems();
+    const tmdbItems = (0, ssLandingPorts.view.getSortedWatchlistItems)(watchlistItems);
     const nativeItems = externalItems;
     const visibleRows = streamShellSortedLibrary(tmdbItems,nativeItems)
         .filter(streamShellLibraryMatchesType);
     const manualAdd = Array.from(toolbar.children).find(el => el.classList?.contains("ss-library-add"));
 
     if (!visibleRows.length) {
-        renderPanelMessage("No titles in the selected types",
+        (0, ssLandingPorts.view.renderPanelMessage)("No titles in the selected types",
             "Select another type above, or deselect all types to show everything.", { icon: "♡" });
-        if (manualAdd) mediaPanelBody.prepend(manualAdd);
+        if (manualAdd) (0, ssLandingPorts.view.prependMediaPanelBody)(manualAdd);
         return;
     }
 
 
     const list =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-list"
         );
@@ -405,10 +325,10 @@ async function showWatchlist(
         list.appendChild(row.kind === "linked"
             ? streamShellLinkedMediaRow(row.media,row.anilist)
             : row.kind === "tmdb"
-                ? createMediaItem(row.media, {mode:"watchlist", saved:true, addedAt:row.media.addedAt})
+                ? (0, ssLandingPorts.cards.createMediaItem)(row.media, {mode:"watchlist", saved:true, addedAt:row.media.addedAt})
                 : streamShellExternalMediaRow(row.media));
     }
-    mediaPanelBody.replaceChildren(...(manualAdd ? [manualAdd] : []), list);
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(...(manualAdd ? [manualAdd] : []), list);
 }
 
 
@@ -433,12 +353,12 @@ function formatPlaybackTime(seconds) {
 
 
 function createContinueWatchingItem(item) {
-    const row = createElement("article", "media-item continue-watching-item");
+    const row = (0, ssLandingPorts.view.createElement)("article", "media-item continue-watching-item");
 
-    const providerIcon = createElement("button", "continue-provider-icon");
+    const providerIcon = (0, ssLandingPorts.view.createElement)("button", "continue-provider-icon");
     providerIcon.type = "button";
     providerIcon.dataset.resumeContinue = item.id;
-    providerIcon.title = `Resume on ${PROVIDER_NAMES[item.provider] || item.provider}`;
+    providerIcon.title = `Resume on ${(0, ssLandingPorts.state.readLandingProviderName)(item.provider)}`;
 
     const image = document.createElement("img");
     image.src = `../assets/providers/icons/${item.provider}.svg`;
@@ -446,33 +366,33 @@ function createContinueWatchingItem(item) {
     image.setAttribute("aria-hidden", "true");
     providerIcon.appendChild(image);
 
-    const main = createElement("button", "media-item-main continue-watching-main");
+    const main = (0, ssLandingPorts.view.createElement)("button", "media-item-main continue-watching-main");
     main.type = "button";
     main.dataset.resumeContinue = item.id;
 
-    const titleRow = createElement("div", "media-item-title-row");
+    const titleRow = (0, ssLandingPorts.view.createElement)("div", "media-item-title-row");
     titleRow.append(
-        createElement("span", "media-item-title", item.title),
-        createElement("span", "media-item-type", PROVIDER_NAMES[item.provider] || item.provider)
+        (0, ssLandingPorts.view.createElement)("span", "media-item-title", item.title),
+        (0, ssLandingPorts.view.createElement)("span", "media-item-type", (0, ssLandingPorts.state.readLandingProviderName)(item.provider))
     );
 
     const progress = Number(item.progressPercent);
-    const meta = createElement("div", "media-item-meta");
+    const meta = (0, ssLandingPorts.view.createElement)("div", "media-item-meta");
     meta.append(
-        createElement("span", "", `${Number.isFinite(progress) ? progress.toFixed(1) : "—"}% watched`),
-        createElement("span", "", `${formatPlaybackTime(item.currentTime)} / ${formatPlaybackTime(item.duration)}`),
-        createElement("span", "", `Updated ${formatDateTime(item.updatedAt)}`)
+        (0, ssLandingPorts.view.createElement)("span", "", `${Number.isFinite(progress) ? progress.toFixed(1) : "—"}% watched`),
+        (0, ssLandingPorts.view.createElement)("span", "", `${formatPlaybackTime(item.currentTime)} / ${formatPlaybackTime(item.duration)}`),
+        (0, ssLandingPorts.view.createElement)("span", "", `Updated ${(0, ssLandingPorts.view.formatDateTime)(item.updatedAt)}`)
     );
 
-    const track = createElement("div", "continue-progress-track");
-    const fill = createElement("div", "continue-progress-fill");
+    const track = (0, ssLandingPorts.view.createElement)("div", "continue-progress-track");
+    const fill = (0, ssLandingPorts.view.createElement)("div", "continue-progress-fill");
     fill.style.width = `${Number.isFinite(progress) ? Math.max(0, Math.min(100, progress)) : 0}%`;
     track.appendChild(fill);
 
     main.append(titleRow, meta, track);
 
-    const actions = createElement("div", "media-item-actions");
-    const remove = createElement("button", "media-item-action remove", "×");
+    const actions = (0, ssLandingPorts.view.createElement)("div", "media-item-actions");
+    const remove = (0, ssLandingPorts.view.createElement)("button", "media-item-action remove", "×");
     remove.type = "button";
     remove.dataset.removeContinue = item.id;
     remove.title = "Remove from Continue Watching";
@@ -483,15 +403,9 @@ function createContinueWatchingItem(item) {
 }
 
 
-async function renderContinueWatchingSubtitle(completePercent) {
-    const policy = await window.StreamShellContinueWatching.getPolicy();
-    const accentStorage = await chrome.storage.local.get(STREAM_SHELL_PROVIDER_REGISTRY_KEY);
-    const accentRegistry = normalizeStreamShellProviderRegistry(accentStorage[STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
-    mediaPanelSubtitle.replaceChildren();
-    mediaPanelSubtitle.append(
-        document.createTextNode("Include progress from ")
-    );
-
+async function renderContinueWatchingSubtitle(completePercent, policy) {
+    const accentStorage = await chrome.storage.local.get(ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY);
+    const accentRegistry = (0, ssLandingPorts.shared.normalizeStreamShellProviderRegistry)(accentStorage[ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
     const minimum = document.createElement("input");
     minimum.type = "number"; minimum.className = "continue-complete-percent-input";
     minimum.min = "0"; minimum.max = String(completePercent - 1); minimum.step = "1";
@@ -501,7 +415,6 @@ async function renderContinueWatchingSubtitle(completePercent) {
         await window.StreamShellContinueWatching.setPolicy({minPercent:Number(minimum.value)});
         await showContinueWatching();
     });
-    mediaPanelSubtitle.append(minimum, document.createTextNode("% to "));
     const input = document.createElement("input");
     input.type = "number";
     input.className = "continue-complete-percent-input";
@@ -542,40 +455,41 @@ async function renderContinueWatchingSubtitle(completePercent) {
         await showContinueWatching();
     });
 
-    mediaPanelSubtitle.append(
-        input,
-        document.createTextNode("%")
-    );
-    const providers = createElement("div", "continue-provider-switches");
+    const providers = (0, ssLandingPorts.view.createElement)("div", "continue-provider-switches");
     for (const [id, name] of [["youtube","YouTube"],["netflix","Netflix"],["prime","Prime Video"],["disney","Disney+"],["crunchyroll","Crunchyroll"]]) {
-        const label = createElement("label", "ss-search-merge-toggle");
-        const wrap = createElement("span", "settings-switch");
-        wrap.style.setProperty("--settings-accent-rgb",streamShellProviderAccentRgb(id,accentRegistry));
+        const label = (0, ssLandingPorts.view.createElement)("label", "ss-search-merge-toggle");
+        const wrap = (0, ssLandingPorts.view.createElement)("span", "settings-switch");
+        wrap.style.setProperty("--settings-accent-rgb",(0, ssLandingPorts.shared.streamShellProviderAccentRgb)(id,accentRegistry));
         const toggle = document.createElement("input");toggle.type="checkbox";toggle.setAttribute("role","switch");
         toggle.checked = !policy.disabledProviders.includes(id);
         toggle.addEventListener("change", async () => {
-            const current = await window.StreamShellContinueWatching.getPolicy();
-            const disabled = new Set(current.disabledProviders);
-            if (toggle.checked) disabled.delete(id); else disabled.add(id);
-            await window.StreamShellContinueWatching.setPolicy({disabledProviders:[...disabled]});
+            await window.StreamShellContinueWatching.setProviderEnabled(id, toggle.checked);
         });
         const track = document.createElement("span");track.setAttribute("aria-hidden","true");
         wrap.append(toggle,track);label.append(wrap,document.createTextNode(name));providers.append(label);
     }
     providers.title = "Automatically add progress from these providers. Existing entries remain when disabled.";
-    mediaPanelSubtitle.append(providers);
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)(
+        document.createTextNode("Include progress from "),
+        minimum,
+        document.createTextNode("% to "),
+        input,
+        document.createTextNode("%"),
+        providers
+    );
 }
 
 
 async function showContinueWatching() {
-    openPanel("continue");
+    (0, ssLandingPorts.view.openPanel)("continue");
 
-    const completePercent = await window.StreamShellContinueWatching.getCompletePercent();
-    await renderContinueWatchingSubtitle(completePercent);
-    await refreshContinueWatchingCache();
+    const { completePercent, policy, items } = await window.StreamShellContinueWatching.getSnapshot();
+    await renderContinueWatchingSubtitle(completePercent, policy);
+    continueWatchingItems = items;
+    updateWatchlistCount();
 
     if (continueWatchingItems.length === 0) {
-        renderPanelMessage(
+        (0, ssLandingPorts.view.renderPanelMessage)(
             "Nothing waiting to resume",
             `Titles appear here automatically while you watch through Stream Shell and disappear at ${completePercent}%.`,
             { icon: "▶" }
@@ -583,11 +497,11 @@ async function showContinueWatching() {
         return;
     }
 
-    const list = createElement("div", "media-list");
+    const list = (0, ssLandingPorts.view.createElement)("div", "media-list");
     for (const item of continueWatchingItems) {
         list.appendChild(createContinueWatchingItem(item));
     }
-    mediaPanelBody.replaceChildren(list);
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(list);
 }
 
 
@@ -622,13 +536,12 @@ async function removeContinueWatching(id) {
  */
 
 async function showRecent() {
-    openPanel(
+    (0, ssLandingPorts.view.openPanel)(
         "recent"
     );
 
 
-    mediaPanelSubtitle.textContent =
-        "Last 10 titles opened through Stream Shell";
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)("Last 10 titles opened through Stream Shell");
 
 
     await refreshRecentCache();
@@ -638,7 +551,7 @@ async function showRecent() {
         recentItems.length ===
         0
     ) {
-        renderPanelMessage(
+        (0, ssLandingPorts.view.renderPanelMessage)(
             "Nothing opened yet",
             "Titles appear here after Stream Shell opens them through one of the providers.",
             {
@@ -653,7 +566,7 @@ async function showRecent() {
 
 
     const list =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-list"
         );
@@ -664,7 +577,7 @@ async function showRecent() {
         of recentItems
     ) {
         list.appendChild(
-            createMediaItem(
+            (0, ssLandingPorts.cards.createMediaItem)(
                 media,
                 {
                     mode:
@@ -681,7 +594,7 @@ async function showRecent() {
     }
 
 
-    mediaPanelBody.replaceChildren(
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(
         list
     );
 }
@@ -697,14 +610,14 @@ function createDirectLinkItem(
     item
 ) {
     const row =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "article",
             "media-item direct-link-item"
         );
 
 
     const launch =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "direct-link-launch",
             "↗"
@@ -724,27 +637,27 @@ function createDirectLinkItem(
 
 
     const main =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-main direct-link-main"
         );
 
 
     const titleRow =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-title-row"
         );
 
 
     titleRow.append(
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "span",
             "media-item-title",
             item.title
         ),
 
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "span",
             "media-item-type",
             "Direct"
@@ -753,17 +666,17 @@ function createDirectLinkItem(
 
 
     const meta =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-meta"
         );
 
 
     meta.appendChild(
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "span",
             "",
-            `Saved ${formatDateTime(
+            `Saved ${(0, ssLandingPorts.view.formatDateTime)(
                 item.savedAt
             )}`
         )
@@ -774,7 +687,7 @@ function createDirectLinkItem(
         item.host
     ) {
         meta.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "",
                 item.host
@@ -784,7 +697,7 @@ function createDirectLinkItem(
 
 
     const link =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "direct-link-url",
             item.url
@@ -811,14 +724,14 @@ function createDirectLinkItem(
 
 
     const actions =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-actions"
         );
 
 
     const remove =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "media-item-action remove",
             "×"
@@ -854,13 +767,12 @@ function createDirectLinkItem(
 
 
 async function showDirectLinks() {
-    openPanel(
+    (0, ssLandingPorts.view.openPanel)(
         "direct"
     );
 
 
-    mediaPanelSubtitle.textContent =
-        "Saved from Opera · opens outside Stream Shell";
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)("Saved from Opera · opens outside Stream Shell");
 
 
     await refreshDirectLinkCache();
@@ -870,7 +782,7 @@ async function showDirectLinks() {
         directLinkItems.length ===
         0
     ) {
-        renderPanelMessage(
+        (0, ssLandingPorts.view.renderPanelMessage)(
             "No direct links saved",
             "Use the Stream Shell extension button in Opera and choose ‘Save current page’. Direct links are stored locally with the Watchlist.",
             {
@@ -885,7 +797,7 @@ async function showDirectLinks() {
 
 
     const list =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-list"
         );
@@ -903,7 +815,7 @@ async function showDirectLinks() {
     }
 
 
-    mediaPanelBody.replaceChildren(
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(
         list
     );
 }
@@ -970,50 +882,22 @@ async function removeWatchlistItem(
 
 
     const external = await window.StreamShellExternalLibrary.getAll();
-    const linked = streamShellLinkLibraryEntries(watchlistItems, external)
+    const linked = (0, ssLandingPorts.mediaMatching.streamShellLinkMediaEntries)(watchlistItems, external)
         .find(row => row.kind === "linked" && row.media === media);
-    if (linked) await window.StreamShellExternalLibrary.remove(linked.anilist.id);
-
-    await window
-        .StreamShellWatchlist
-        .remove(
-            media
-        );
-
-
-    if (
-        selectedMediaKey ===
-        key
-    ) {
-        selectedMediaKey =
-            null;
-
-
-        await window
-            .StreamShellAvailability
-            .clearSelectedMedia();
+    if (linked) {
+        await window.StreamShellWatchlist.removeLinked(media, linked.anilist.id);
+    } else {
+        await window.StreamShellWatchlist.remove(media);
     }
 
 
+    await (0, ssLandingPorts.selection.clearLandingMediaSelection)(key);
     await showWatchlist();
 }
 
 
-async function toggleWatchlistForSearch(
-    key
-) {
-    const media =
-        findSearchMedia(
-            key
-        );
-
-
-    if (
-        !media
-    ) {
-        return;
-    }
-
+async function toggleSavedSearchMedia(media) {
+    if (!media) return false;
 
     const savedNow = await window
         .StreamShellWatchlist
@@ -1022,16 +906,8 @@ async function toggleWatchlistForSearch(
         );
     if (savedNow) void streamShellEnrichTmdbMedia(media);
 
-
     await refreshWatchlistCache();
-
-
-    if (
-        activePanel ===
-        "search"
-    ) {
-        await streamShellRenderUnifiedResults(mediaSearchInput.value.trim(), searchGeneration);
-    }
+    return true;
 }
 
 

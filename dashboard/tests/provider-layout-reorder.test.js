@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
 const handlers={};
@@ -8,6 +9,7 @@ const context=vm.createContext({
  escapeSettingsHtml:s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'),
  chrome:{runtime:{getURL:p=>p}}
 });
+vm.runInContext(fs.readFileSync(path.join(root, 'dashboard/src/settings-storage.js'), 'utf8'), context);
 for(const f of ['shared/provider-registry-core.js','dashboard/src/provider-layout-settings.js'])
  vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),context);
 const run=s=>vm.runInContext(s,context);

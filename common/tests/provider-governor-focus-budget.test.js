@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.15: focus metadata alone must not start multiple DOM/poll jobs at 0ms,
  * while true playback/visibility transitions continue waking immediately. */
 const fs=require('node:fs');const vm=require('node:vm');const assert=require('node:assert/strict');const path=require('node:path');

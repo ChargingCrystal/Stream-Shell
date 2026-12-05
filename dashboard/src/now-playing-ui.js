@@ -1,3 +1,44 @@
+const statusGroup = document.querySelector(".status-group");
+const nowPlayingSlot = document.getElementById("now-playing-slot");
+const nowPlayingPanel = document.getElementById("now-playing");
+const nowPlayingSettingsButton = document.getElementById("now-playing-settings");
+const nowPlayingArtwork = document.getElementById("now-playing-artwork");
+const nowPlayingTitleViewport = document.getElementById("now-playing-title-viewport");
+const nowPlayingTitle = document.getElementById("now-playing-title");
+const nowPlayingState = document.getElementById("now-playing-state");
+const nowPlayingRating = document.getElementById("now-playing-rating");
+const nowPlayingProgress = document.getElementById("now-playing-progress");
+const nowPlayingTime = document.getElementById("now-playing-time");
+
+function readDashboardNowPlayingProvider() {
+    return nowPlayingPanel?.dataset.provider || null;
+}
+
+function readDashboardNowPlayingRating() {
+    return {
+        hasRating: nowPlayingRating?.hidden === false && Boolean(nowPlayingRating.textContent?.trim()),
+        ratingKind: nowPlayingRating?.dataset.ratingKind || null
+    };
+}
+
+function activateDashboardNowPlaying(event) {
+    if (!nowPlayingPanel || nowPlayingPanel.classList.contains("empty")) return false;
+
+    event.preventDefault();
+    const provider = readDashboardNowPlayingProvider();
+    if (provider && (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(provider)) {
+        chrome.runtime.sendMessage({ type: "dashboard-switch-provider", provider });
+    }
+    return true;
+}
+
+nowPlayingPanel?.addEventListener("keydown", event => {
+    if (event.target.closest?.("button") || (event.key !== "Enter" && event.key !== " ")) return;
+    activateDashboardNowPlaying(event);
+});
+
+let nowPlayingMarqueeSignature = "";
+
 /*
  * ============================================================
  * NOW PLAYING
@@ -28,7 +69,7 @@ function syncNowPlayingWidth() {
             `${width}px`;
 
 
-        syncContextualSlotWidth(
+        (0, ssDashboardPorts.presentation.syncContextualSlotWidth)(
             nowPlayingSlot,
             nowPlayingPanel
         );
@@ -479,11 +520,12 @@ function getPlaybackLabel(
 
 
 function renderProviderPlaybackIndicators() {
+    const leftMode = (0, ssDashboardPorts.state.readDashboardLeftMode)();
     const visibleProvider =
-        PROVIDERS.has(
-            currentLeftMode
+        (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(
+            leftMode
         )
-            ? currentLeftMode
+            ? leftMode
             : null;
 
 

@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* No cross-store deletion and no false positives: only a unique, compatible,
  * same-year AniList anime is linked to an existing TMDB title for display. */
 const assert = require('node:assert/strict');
@@ -6,10 +7,31 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname,'../..');
 const script = fs.readFileSync(path.join(root,'landing/src/library.js'),'utf8');
-const ctx = vm.createContext({watchlistSort:{value:'added-desc'}});
+const elements = new Map();
+const savedPreferences = [];
+let finishPreferenceRead;
+const ctx = vm.createContext({
+    document: {
+        getElementById(id) {
+            if (!elements.has(id)) elements.set(id, {
+                hidden: true, dataset: {}, classList: { toggle() {} },
+                setAttribute() {}, addEventListener(type, handler) { this[type] = handler; }
+            });
+            return elements.get(id);
+        }
+    },
+    chrome: { storage: { local: {
+        get: () => new Promise(resolve => { finishPreferenceRead = resolve; }),
+        set: async patch => { savedPreferences.push(patch); }
+    } } }
+});
+for (const file of ['state.js', 'media-ui.js']) {
+    vm.runInContext(fs.readFileSync(path.join(root, 'landing/src', file), 'utf8'), ctx);
+}
 vm.runInContext(fs.readFileSync(path.join(root,'landing/src/mangayomi-search-handoff.js'),'utf8'),ctx);
+vm.runInContext(fs.readFileSync(path.join(root,'landing/src/media-matching.js'),'utf8'),ctx);
 vm.runInContext(script,ctx);
-const link = (tmdb,external) => Array.from(vm.runInContext('streamShellLinkLibraryEntries',ctx)(tmdb,external));
+const link = (tmdb,external) => Array.from(vm.runInContext('streamShellLinkMediaEntries',ctx)(tmdb,external));
 const soloTMDB = {id:111,mediaType:'tv',title:'Solo Leveling',releaseDate:'2024-01-07',addedAt:100};
 const soloAniList = {id:'uuid-ani',source:'anilist',mediaType:'anime',anilistId:151807,title:'Solo Leveling',year:2024,format:'TV',coverUrl:'https://s4.anilist.co/title.jpg',addedAt:200};
 let items = link([soloTMDB],[soloAniList]);
@@ -34,13 +56,70 @@ assert.equal(link([soloTMDB],[{...soloAniList,title:'Other Title',originalTitle:
 assert.equal(link([{...soloTMDB,title:'Dune'}],[soloAniList]).length,2,'unrelated titles never merge');
 // Render wiring: native AniList row is hidden only when paired, and linked
 // cards keep the original TMDB card factory (availability and action handlers).
-assert.match(script,/createMediaItem\(tmdb,options\)/);
-assert.match(script,/streamShellAniListCover\(anilist,"ss-anilist-cover"\)/);
+assert.match(script,/ssLandingPorts\.cards\.createMediaItem\)\(tmdb,options\)/);
+assert.match(script,/ssLandingPorts\.cards\.streamShellAniListCover\)\(anilist,"ss-anilist-cover"\)/);
 assert.match(script,/row\.insertBefore\(cover,main\)/);
 assert.match(script,/visibleRows = streamShellSortedLibrary\(tmdbItems,nativeItems\)\s*\.filter\(streamShellLibraryMatchesType\)/);
 assert.match(script,/streamShellLinkedMediaRow\(row\.media,row\.anilist\)/);
-assert.match(script,/streamShellLinkLibraryEntries\(watchlistItems,externalItems\)\.length - watchlistItems\.length/);
-console.log('Cross-source Library title linking: unique, typed, dated, non-destructive display PASS');
+assert.match(script,/ssLandingPorts\.mediaMatching\.streamShellLinkMediaEntries\)\(watchlistItems,externalItems\)\.length - watchlistItems\.length/);
+async function testLibraryViewState() {
+    const view = ctx.ssLandingPorts.view;
+    view.openPanel('continue');
+    assert.equal(view.readLandingPanelMode(), 'continue');
+    assert.equal(view.isLandingPanelVisible(), true);
+    view.openPanel('search');
+    view.closePanel();
+    assert.equal(view.readLandingPanelMode(), null);
+    assert.equal(view.isLandingPanelVisible(), false);
+
+    const body = elements.get('media-panel-body');
+    const subtitle = elements.get('media-panel-subtitle');
+    body.replaceChildren = (...content) => { body.children = content; };
+    subtitle.replaceChildren = (...content) => { subtitle.children = content; };
+    const selected = new Set();
+    function mediaRow(key) {
+        const row = { dataset: { mediaKey: key }, classList: {
+            toggle: (_, enabled) => enabled ? selected.add(row) : selected.delete(row),
+            remove: () => selected.delete(row)
+        } };
+        return row;
+    }
+    const first = mediaRow('one');
+    const second = mediaRow('two');
+    body.querySelectorAll = selector => selector === '.media-item.selected' ? [...selected] : body.children;
+    body.querySelector = selector => selector === '.media-item[data-media-key="two"]' ? second : null;
+    ctx.CSS = { escape: value => value };
+    view.replaceMediaPanelBody(first, second);
+    view.replaceMediaPanelSubtitle('Library');
+    const click = () => {};
+    view.onMediaPanelClick(click);
+    assert.deepEqual(subtitle.children, ['Library']);
+    assert.equal(body.click, click);
+    assert.equal(view.findMediaPanelRow('two'), second);
+    view.syncMediaPanelSelection('two');
+    assert.deepEqual([...selected], [second]);
+    view.syncMediaPanelSelection(null);
+    assert.equal(selected.size, 0);
+    assert.equal(Object.hasOwn(ctx.ssLandingPorts.state, 'mediaPanelBody'), false);
+
+    let notification;
+    view.onWatchlistSortChange(() => { notification = view.readWatchlistSortMode(); });
+    const load = view.loadWatchlistSortPreference();
+    const sortControl = elements.get('watchlist-sort');
+    sortControl.value = 'title-desc';
+    await sortControl.change();
+    finishPreferenceRead({ streamShellWatchlistSort: 'title-asc' });
+    await load;
+    assert.equal(notification, 'title-desc');
+    assert.equal(view.readWatchlistSortMode(), 'title-desc');
+    assert.equal(sortControl.value, 'title-desc');
+    assert.equal(savedPreferences[0].streamShellWatchlistSort, 'title-desc');
+    const dune = { id: 2, mediaType: 'movie', title: 'Dune' };
+    assert.deepEqual(Array.from(sorting([dune, soloTMDB], []), row => row.media.title), ['Solo Leveling', 'Dune']);
+}
+testLibraryViewState()
+    .then(() => console.log('Cross-source Library linking, panel state and sort ownership: PASS'))
+    .catch(error => { console.error(error); process.exitCode = 1; });
 
 // Render integration regression: linked row retains the original TMDB card
 // and gains cover and secondary app/detail actions without another media card.

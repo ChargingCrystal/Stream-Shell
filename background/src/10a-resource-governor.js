@@ -91,13 +91,15 @@ async function sendProviderResourceWindowState(windowId) {
     return true;
 }
 
-async function broadcastProviderResourceWindowStates() {
-    if (shuttingDown) return;
-
-    const providerWindows = await getProviderWindows();
-    await Promise.allSettled(
-        Object.values(providerWindows)
-            .filter(Number.isInteger)
-            .map(windowId => sendProviderResourceWindowState(windowId))
-    );
+async function broadcastProviderResourceWindowStates(windowIds) {
+    await Promise.allSettled(windowIds.filter(Number.isInteger).map(sendProviderResourceWindowState));
 }
+
+async function syncManagedProviderResources() {
+    if (ssBackgroundPorts.admission.shuttingDown) return;
+
+    const providerWindows = await (0, ssBackgroundPorts.providers.getProviderWindows)();
+    await broadcastProviderResourceWindowStates(Object.values(providerWindows));
+}
+
+

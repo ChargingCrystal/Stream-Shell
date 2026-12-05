@@ -1,154 +1,14 @@
-async function getDashboardWindowId() {
-    const stored =
-        await chrome.storage.local.get(
-            "dashboardWindowId"
-        );
-
-    return (
-        stored.dashboardWindowId ||
-        null
-    );
-}
-
-
-async function ensureDashboardWindow() {
-    if (
-        shuttingDown
-    ) {
-        throw new Error(
-            "Dashboard creation cancelled."
-        );
-    }
-
-    if (
-        dashboardCreationLock
-    ) {
-        return dashboardCreationLock;
-    }
-
-    dashboardCreationLock =
-        _ensureDashboardWindow()
-            .finally(
-                () => {
-                    dashboardCreationLock =
-                        null;
-                }
-            );
-
-    return dashboardCreationLock;
-}
-
-
-async function _ensureDashboardWindow() {
-    if (
-        shuttingDown
-    ) {
-        throw new Error(
-            "Dashboard creation cancelled."
-        );
-    }
-
-    let windowId =
-        await getDashboardWindowId();
-
-    if (
-        windowId
-    ) {
-        try {
-            await chrome.windows.get(
-                windowId
-            );
-
-            return windowId;
-        } catch {
-            await chrome.storage.local.remove(
-                "dashboardWindowId"
-            );
-        }
-    }
-
-    if (
-        shuttingDown
-    ) {
-        throw new Error(
-            "Dashboard creation cancelled."
-        );
-    }
-
-    const win =
-        await chrome.windows.create({
-            type:
-                "popup",
-
-            state:
-                "normal",
-
-            focused:
-                false,
-
-            left:
-                RIGHT.left,
-
-            top:
-                RIGHT.top,
-
-            width:
-                RIGHT.width,
-
-            height:
-                RIGHT.height,
-
-            url:
-                DASHBOARD_URL
-        });
-
-    if (
-        shuttingDown
-    ) {
-        if (
-            win?.id
-        ) {
-            await safelyRemoveWindow(
-                win.id
-            );
-        }
-
-        throw new Error(
-            "Dashboard creation cancelled during shutdown."
-        );
-    }
-
-    if (
-        !win?.id
-    ) {
-        throw new Error(
-            "Dashboard window could not be created."
-        );
-    }
-
-    windowId =
-        win.id;
-
-    await chrome.storage.local.set({
-        dashboardWindowId:
-            windowId
-    });
-
-    return windowId;
-}
-
-
 async function showDashboard() {
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
-    const dashboardId = await ensureDashboardWindow();
-    if (shuttingDown) return;
+    const dashboardId = await (0, ssBackgroundPorts.dashboardSurface.ensureDashboardWindow)();
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
-    const displayProfile = await getStreamShellDisplayProfile().catch(() => null);
+    const displayProfile = await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null);
     const compact = displayProfile?.mode === "compact";
-    if (compact) await hideMangayomiIfActive();
+    if (compact) await (0, ssBackgroundPorts.mangayomiNative.hideMangayomiIfActive)();
 
-    await deactivateTwitchForRightSurface({
+    await (0, ssBackgroundPorts.twitch.deactivateTwitchForRightSurface)({
         forceMinimize: compact
     });
 
@@ -156,10 +16,10 @@ async function showDashboard() {
     // right pane. Unrelated hide round-trips can reshuffle owned Opera HWNDs.
     const rightState = await chrome.storage.local.get("rightMode");
     if (rightState.rightMode === "discord") {
-        await hideDiscordForDashboard();
+        await (0, ssBackgroundPorts.discordNative.hideDiscordForDashboard)();
     }
 
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
     /* Publish Dashboard intent before its native focus transition. */
     await chrome.storage.local.set({
@@ -172,12 +32,12 @@ async function showDashboard() {
          * Compact uses mutually exclusive full-surface windows. Minimize every
          * provider before restoring Dashboard.
          */
-        const providerWindows = await getProviderWindows();
+        const providerWindows = await (0, ssBackgroundPorts.providers.getProviderWindows)();
         const providerEntries = Object.entries(providerWindows);
 
         await Promise.all(
             providerEntries.map(([providerName, windowId]) =>
-                pauseProviderWindowPlayback(
+                (0, ssBackgroundPorts.providers.pauseProviderWindowPlayback)(
                     windowId,
                     providerName,
                     "compact-dashboard"
@@ -187,40 +47,40 @@ async function showDashboard() {
 
         for (const [, windowId] of providerEntries) {
             if (Number.isInteger(windowId)) {
-                await setWindowMuted(windowId, true);
-                await parkWindowOffscreenAndMinimize(
+                await (0, ssBackgroundPorts.providers.setWindowMuted)(windowId, true);
+                await (0, ssBackgroundPorts.windows.parkWindowOffscreenAndMinimize)(
                     windowId,
-                    LEFT
+                    ssBackgroundPorts.display.LEFT
                 );
             }
         }
     }
 
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
-    await restoreWindow(
+    await (0, ssBackgroundPorts.windows.restoreWindow)(
         dashboardId,
-        compact ? LEFT : RIGHT,
+        compact ? ssBackgroundPorts.display.LEFT : ssBackgroundPorts.display.RIGHT,
         true
     );
 
-    await claimFocusedTitlebarSurface(
+    await (0, ssBackgroundPorts.titlebar.claimFocusedTitlebarSurface)(
         dashboardId
     );
-    scheduleTitlebarClaimRetries(
+    (0, ssBackgroundPorts.titlebar.scheduleTitlebarClaimRetries)(
         dashboardId
     );
 
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
 
     if (!compact) {
         // Right Dashboard was explicitly selected. Repair any owner-graph
         // ordering drift after Opera completes the focus hand-off, once only.
-        scheduleWideRightPaneReassert("dashboard");
+        (0, ssBackgroundPorts.titlebar.scheduleWideRightPaneReassert)("dashboard");
         // Also maintain Mangayomi's LEFT app over its Landing owner. Passive only.
-        scheduleMangayomiWideReassert();
+        (0, ssBackgroundPorts.mangayomiNative.scheduleMangayomiWideReassert)();
     }
 }
 

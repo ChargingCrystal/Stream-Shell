@@ -9,7 +9,7 @@
 const STREAM_SHELL_SELF_TEST_KEY = "streamShellLaunchSelfTest";
 const STREAM_SHELL_PROVIDER_API_VERSION = 1;
 
-async function runStreamShellLaunchSelfTest() {
+async function runStreamShellLaunchSelfTest(readTitlebarConnected) {
     const manifest = chrome.runtime.getManifest() || {};
     const startedAt = Date.now();
     let storageReadable = false;
@@ -35,7 +35,7 @@ async function runStreamShellLaunchSelfTest() {
     );
 
     const providers = {};
-    for (const provider of STREAM_SHELL_PROVIDER_BUILTINS.filter(p => p.id !== "youtube-music").map(p => p.id)) {
+    for (const provider of ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_BUILTINS.filter(p => p.id !== "youtube-music").map(p => p.id)) {
         const windowId = Number.isInteger(providerWindows?.[provider])
             ? providerWindows[provider]
             : null;
@@ -52,6 +52,7 @@ async function runStreamShellLaunchSelfTest() {
         };
     }
 
+    const titlebarConnected = readTitlebarConnected();
     const checks = {
         storage: {
             ok: storageReadable,
@@ -62,16 +63,16 @@ async function runStreamShellLaunchSelfTest() {
             state: `MV${manifest.manifest_version || "?"}`
         },
         providerRegistry: {
-            ok: STREAM_SHELL_PROVIDER_BUILTINS.length === 6,
-            state: `${STREAM_SHELL_PROVIDER_BUILTINS.length} built-in providers`
+            ok: ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_BUILTINS.length === 6,
+            state: `${ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_BUILTINS.length} built-in providers`
         },
         providerApi: {
             ok: true,
             state: `contract v${STREAM_SHELL_PROVIDER_API_VERSION}`
         },
         titlebarHelper: {
-            ok: Boolean(titlebarPort),
-            state: titlebarPort ? "connected" : "unavailable"
+            ok: titlebarConnected,
+            state: titlebarConnected ? "connected" : "unavailable"
         }
     };
 
@@ -94,7 +95,7 @@ async function runStreamShellLaunchSelfTest() {
     } catch {
     }
 
-    recordFlightEvent({
+    (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "self-test",
         action: "launch",
@@ -105,8 +106,8 @@ async function runStreamShellLaunchSelfTest() {
     return snapshot;
 }
 
-async function updateProviderSelfTestReport(provider, report) {
-    if (!PROVIDERS[provider] || !report || typeof report !== "object") return false;
+async function updateProviderSelfTestReport(provider, report, readTitlebarConnected) {
+    if (!(0, ssBackgroundPorts.providerTargets.getProviderTarget)(provider) || !report || typeof report !== "object") return false;
 
     let snapshot = null;
     try {
@@ -114,7 +115,7 @@ async function updateProviderSelfTestReport(provider, report) {
     } catch {
     }
 
-    if (!snapshot) snapshot = await runStreamShellLaunchSelfTest();
+    if (!snapshot) snapshot = await runStreamShellLaunchSelfTest(readTitlebarConnected);
 
     snapshot.providers = snapshot.providers || {};
     const previousProviderState = snapshot.providers[provider]?.state || "unknown";
@@ -157,7 +158,7 @@ async function updateProviderSelfTestReport(provider, report) {
         previousProviderState !== nextProviderState ||
         previousProviderOk !== nextProviderOk
     ) {
-        recordFlightEvent({
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
             source: "background",
             category: "self-test",
             action: "provider-transition",

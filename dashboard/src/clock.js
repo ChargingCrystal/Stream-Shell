@@ -1,3 +1,6 @@
+const clock = document.getElementById("clock");
+const date = document.getElementById("date");
+
 /*
  * ============================================================
  * CLOCK

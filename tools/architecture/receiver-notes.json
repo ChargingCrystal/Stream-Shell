@@ -1,0 +1,12 @@
+{
+  "kill-stream-shell": "Generic shutdown receiver. The Dashboard sends the distinct dashboard-kill-stream-shell message.",
+  "landing-show-twitch": "Home utility receiver for drops or resume. The Landing button sends landing-show-twitch-workspace.",
+  "show-dashboard": "Background receiver for showing Dashboard. No in-tree sender identified for this message.",
+  "show-discord": "Managed provider window receiver. Landing uses landing-show-discord.",
+  "show-landing": "Managed provider window receiver. No in-tree sender identified for this message.",
+  "switch-provider": "Managed provider window receiver. Dashboard uses dashboard-switch-provider.",
+  "twitch-arm-raid-guard": "Retained for previously loaded Twitch pages. [Release history](../release-notes/RELEASE_NOTES_v0.20.36.md) documents retirement of the sender.",
+  "twitch-workspace-v2-focus-slot": "Managed Twitch window receiver. [Router regression](../background/tests/message-router-boundary.test.js) invokes the route. No production sender identified.",
+  "twitch-workspace-v2-raise": "Managed Twitch window receiver for raising an existing workspace. No in-tree sender identified.",
+  "twitch-workspace-v2-show": "Managed Twitch window receiver for opening the workspace. Landing uses landing-show-twitch-workspace."
+}

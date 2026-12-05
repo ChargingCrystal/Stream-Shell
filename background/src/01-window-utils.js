@@ -25,7 +25,7 @@ async function restoreWindow(
     focused
 ) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !Number.isInteger(
             windowId
         )
@@ -40,7 +40,7 @@ async function restoreWindow(
          * the full verification/retry path for minimized or displaced windows. */
         const current = await chrome.windows.get(windowId).catch(() => null);
         if (current?.state === "normal" && streamShellWindowBoundsMatch(current, bounds, 2)) {
-            if (focused && !current.focused && !shuttingDown) {
+            if (focused && !current.focused && !ssBackgroundPorts.admission.shuttingDown) {
                 await chrome.windows.update(windowId, { focused: true });
             }
             return;
@@ -64,7 +64,7 @@ async function restoreWindow(
         );
 
         if (
-            shuttingDown
+            ssBackgroundPorts.admission.shuttingDown
         ) {
             return;
         }
@@ -91,7 +91,7 @@ async function restoreWindow(
             }
 
             if (
-                shuttingDown
+                ssBackgroundPorts.admission.shuttingDown
             ) {
                 return;
             }
@@ -139,7 +139,7 @@ async function restoreWindow(
 
         if (
             focused &&
-            !shuttingDown
+            !ssBackgroundPorts.admission.shuttingDown
         ) {
             await chrome.windows.update(
                 windowId,
@@ -168,7 +168,7 @@ async function restoreWindow(
 
 
 async function getStreamShellParkingBounds(
-    referenceBounds = LEFT
+    referenceBounds = ssBackgroundPorts.display.LEFT
 ) {
     let displays = [];
 
@@ -204,10 +204,10 @@ async function getStreamShellParkingBounds(
 
 async function parkWindowOffscreen(
     windowId,
-    referenceBounds = LEFT
+    referenceBounds = ssBackgroundPorts.display.LEFT
 ) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !Number.isInteger(windowId)
     ) {
         return;
@@ -230,10 +230,10 @@ async function parkWindowOffscreen(
 
 async function parkWindowOffscreenAndMinimize(
     windowId,
-    referenceBounds = LEFT
+    referenceBounds = ssBackgroundPorts.display.LEFT
 ) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !Number.isInteger(windowId)
     ) {
         return;
@@ -262,7 +262,7 @@ async function safelyMinimizeWindow(
     windowId
 ) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !Number.isInteger(
             windowId
         )

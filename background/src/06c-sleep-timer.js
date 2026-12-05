@@ -25,7 +25,7 @@ async function getSleepTimerSession() {
     try {
         const stored = await chrome.storage.session.get(SLEEP_TIMER_SESSION_KEY);
         const session = stored[SLEEP_TIMER_SESSION_KEY];
-        return session && PROVIDERS[session.provider] && Number.isInteger(session.tabId)
+        return session && (0, ssBackgroundPorts.providerTargets.getProviderTarget)(session.provider) && Number.isInteger(session.tabId)
             ? session
             : null;
     } catch {
@@ -53,7 +53,7 @@ async function broadcastSleepTimerState(session = null) {
 }
 
 async function getProviderActiveTab(provider) {
-    const windows = await getProviderWindows();
+    const windows = await (0, ssBackgroundPorts.providers.getProviderWindows)();
     const windowId = windows?.[provider];
     if (!Number.isInteger(windowId)) return null;
 
@@ -94,8 +94,8 @@ async function executeSleepTimer(session) {
 
     await clearSleepTimer(false);
 
-    if (session.action === "dashboard" && !shuttingDown) {
-        try { await showDashboard(); } catch {}
+    if (session.action === "dashboard" && !ssBackgroundPorts.admission.shuttingDown) {
+        try { await (0, ssBackgroundPorts.dashboard.showDashboard)(); } catch {}
     }
 
     await broadcastSleepTimerState(null);

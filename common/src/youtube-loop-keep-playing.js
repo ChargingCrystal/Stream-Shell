@@ -1,11 +1,11 @@
     function syncYouTubeLoopSetting() {
         const video =
-            getPrimaryVideo();
+            (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
 
 
         if (
             !video ||
-            !getYouTubeVideoId()
+            !(0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)()
         ) {
             return;
         }
@@ -17,7 +17,7 @@
             );
 
 
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             if (video.loop !== isShort) {
                 video.loop = isShort;
             }
@@ -62,7 +62,7 @@
 
 
     function dismissYouTubeContinueWatching() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             return;
         }
 
@@ -127,7 +127,7 @@
                 confirm?.click();
 
 
-                getPrimaryVideo()
+                (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)()
                     ?.play?.()
                     ?.catch?.(
                         () => {}
@@ -190,7 +190,7 @@
 
 
     function dismissYouTubeTranslatedAudioSurvey() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             document
                 .querySelectorAll(
                     "[data-stream-shell-translated-audio-survey-hidden]"

@@ -1,10 +1,11 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Seven Seas is a real native-command gate, not a hidden UI toggle. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '../..');
-const source = fs.readFileSync(path.join(root, 'background/src/05-mangayomi.js'),'utf8');
+const source = fs.readFileSync(path.join(root, 'background/src/mangayomi-native.js'),'utf8') + "\n" + fs.readFileSync(path.join(root, 'background/src/05-mangayomi.js'),'utf8');
 const registry = fs.readFileSync(path.join(root, 'shared/provider-registry-core.js'),'utf8');
 (async () => {
   let enabled = false;

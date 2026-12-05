@@ -1,0 +1,93 @@
+{
+  "files": [
+    "common/src/netflix-enhancements.js",
+    "common/src/provider-adapter-netflix.js"
+  ],
+  "exports": {
+    "runNetflixEnhancements": {
+      "kind": "function",
+      "writable": false
+    },
+    "startNetflixEnhancements": {
+      "kind": "function",
+      "writable": false
+    },
+    "netflixPlayerBridgeLastError": {
+      "kind": "value",
+      "writable": false
+    },
+    "probeNetflixPlayerBridge": {
+      "kind": "function",
+      "writable": false
+    },
+    "reloadNetflixEnhancementSettings": {
+      "kind": "function",
+      "writable": false
+    },
+    "suspendNetflixFeaturesForSafeMode": {
+      "kind": "function",
+      "writable": false
+    },
+    "restoreNetflixFeaturesAfterSafeMode": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "providerApi": {
+      "getProviderAdapter": {
+        "write": false
+      },
+      "shouldProviderResourceObserveDom": {
+        "write": false
+      },
+      "startProviderFeatureOnce": {
+        "write": false
+      },
+      "providerApiNotifyExtensionChange": {
+        "write": false
+      },
+      "createProviderResourceLoop": {
+        "write": false
+      },
+      "onProviderResourceGovernorChange": {
+        "write": false
+      },
+      "makeCapability": {
+        "write": false
+      },
+      "registerProviderAdapter": {
+        "write": false
+      }
+    },
+    "safeModeState": {
+      "isProviderSafeModeEnabled": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "getCurrentProvider": {
+        "write": false
+      },
+      "getPrimaryVideo": {
+        "write": false
+      },
+      "getNetflixDomProviderTitle": {
+        "write": false
+      },
+      "getNetflixProviderTitle": {
+        "write": false
+      }
+    },
+    "bootstrap": {
+      "recordProviderFlightEvent": {
+        "write": false
+      }
+    },
+    "shared": {
+      "clampProviderSeekTarget": {
+        "write": false
+      }
+    }
+  }
+}

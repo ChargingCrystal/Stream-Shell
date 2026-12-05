@@ -1,0 +1,26 @@
+[
+  {
+    "file": "background/src/06a-volume-capture.js",
+    "transport": "runtime",
+    "expression": "{ ...message, target: \"stream-shell-volume-offscreen\" }",
+    "contract": "Offscreen audio RPC. sendVolumeOffscreenMessage forces the offscreen target; volume-audio.js owns the action dispatcher."
+  },
+  {
+    "file": "background/src/11-playback-state-events.js",
+    "transport": "runtime",
+    "expression": "queued.message",
+    "contract": "Shell UI snapshot push. The local queue owns the sole producer and discards stale snapshots before sending to Dashboard."
+  },
+  {
+    "file": "popup/popup.js",
+    "transport": "runtime",
+    "expression": "{ type, ...payload }",
+    "contract": "Popup send(type, payload) accepts literal route names from popup handlers only. The worker gateway authorizes the popup sender."
+  },
+  {
+    "file": "providers/player/twitch-workspace-v2.js",
+    "transport": "runtime",
+    "expression": "{ type, ...payload }",
+    "contract": "Twitch HUD send(type, payload) accepts route names from the HUD and delegates slot operations to the worker gateway."
+  }
+]

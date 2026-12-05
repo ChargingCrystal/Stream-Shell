@@ -1,0 +1,73 @@
+{
+  "files": [
+    "background/src/06a-volume-capture.js"
+  ],
+  "exports": {
+    "getVolumeCaptureSession": {
+      "kind": "function",
+      "writable": false
+    },
+    "ensureVolumeOffscreenDocument": {
+      "kind": "function",
+      "writable": false
+    },
+    "suspendVolumeCaptureForFullscreen": {
+      "kind": "function",
+      "writable": false
+    },
+    "resumeVolumeCaptureAfterFullscreen": {
+      "kind": "function",
+      "writable": false
+    },
+    "refreshTitlebarVolumeActive": {
+      "kind": "function",
+      "writable": false
+    },
+    "stopVolumeCapture": {
+      "kind": "function",
+      "writable": false
+    },
+    "stopVolumeCaptureForProviderChange": {
+      "kind": "function",
+      "writable": false
+    },
+    "isTitlebarVolumeActive": {
+      "kind": "function",
+      "writable": false
+    },
+    "resetTitlebarVolumeActive": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "providerTargets": {
+      "getProviderTarget": {
+        "write": false
+      },
+      "listProviderTargetIds": {
+        "write": false
+      }
+    },
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "stateNotifications": {
+      "broadcastState": {
+        "write": false
+      }
+    },
+    "config": {
+      "TWITCH_WINDOW_STORAGE_KEY": {
+        "write": false
+      }
+    },
+    "twitchSettings": {
+      "getTwitchSetting": {
+        "write": false
+      }
+    }
+  }
+}

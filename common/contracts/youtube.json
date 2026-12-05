@@ -1,0 +1,142 @@
+{
+  "files": [
+    "common/src/youtube-utilities-base.js",
+    "common/src/youtube-quality.js",
+    "common/src/youtube-upload-date.js",
+    "common/src/youtube-auto-like.js",
+    "common/src/youtube-shorts-like-icon.js",
+    "common/src/youtube-loop-keep-playing.js",
+    "common/src/youtube-runtime.js",
+    "common/src/youtube-utilities-start.js",
+    "common/src/provider-adapter-youtube.js"
+  ],
+  "exports": {
+    "setYouTubeThemeMarker": {
+      "kind": "function",
+      "writable": false
+    },
+    "syncYouTubeCleanupMarkers": {
+      "kind": "function",
+      "writable": false
+    },
+    "handleYouTubeUtilityNavigation": {
+      "kind": "function",
+      "writable": false
+    },
+    "getYouTubeRuntimeDiagnosticState": {
+      "kind": "function",
+      "writable": false
+    },
+    "startYouTubeUtilities": {
+      "kind": "function",
+      "writable": false
+    },
+    "reloadYouTubeUtilitySettings": {
+      "kind": "function",
+      "writable": false
+    },
+    "suspendYouTubeFeaturesForSafeMode": {
+      "kind": "function",
+      "writable": false
+    },
+    "restoreYouTubeFeaturesAfterSafeMode": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "safeModeState": {
+      "isProviderSafeModeEnabled": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "getYouTubeVideoId": {
+        "write": false
+      },
+      "getPrimaryVideo": {
+        "write": false
+      },
+      "getActiveYouTubeShortsRenderer": {
+        "write": false
+      },
+      "getCurrentProvider": {
+        "write": false
+      },
+      "getYouTubeRydLikeRatio": {
+        "write": false
+      },
+      "getPlaybackSnapshot": {
+        "write": false
+      }
+    },
+    "providerApi": {
+      "shouldProviderResourceObserveDom": {
+        "write": false
+      },
+      "providerApiNotifyExtensionChange": {
+        "write": false
+      },
+      "startProviderFeatureOnce": {
+        "write": false
+      },
+      "onProviderResourceGovernorChange": {
+        "write": false
+      },
+      "createProviderResourceLoop": {
+        "write": false
+      },
+      "makeCapability": {
+        "write": false
+      },
+      "getProviderMediaSnapshot": {
+        "write": false
+      },
+      "registerProviderAdapter": {
+        "write": false
+      }
+    },
+    "windowed": {
+      "clearYouTubeTopUiTimer": {
+        "write": false
+      },
+      "restoreYouTubeTheaterModeIfNeeded": {
+        "write": false
+      },
+      "isWindowedPlayerWatchContext": {
+        "write": false
+      },
+      "getYouTubeWatchContainer": {
+        "write": false
+      },
+      "setWindowedPlayerRootMarker": {
+        "write": false
+      },
+      "bindYouTubeTopUiPointer": {
+        "write": false
+      },
+      "scheduleYouTubeWindowedLayoutRefresh": {
+        "write": false
+      },
+      "scheduleYouTubeTheaterMode": {
+        "write": false
+      },
+      "setYouTubeTopUiVisible": {
+        "write": false
+      },
+      "syncYouTubeExtrasMode": {
+        "write": false
+      }
+    },
+    "bootstrap": {
+      "displayScopedStorageKey": {
+        "write": false
+      }
+    },
+    "shared": {
+      "getProviderMediaIdentity": {
+        "write": false
+      }
+    }
+  }
+}

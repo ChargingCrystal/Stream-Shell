@@ -347,7 +347,7 @@ function providerSafeModeSettingKey(provider) {
 }
 
 function renderProviderSafeModeSettings(provider) {
-    const label = PROVIDER_NAMES[provider] || provider;
+    const label = (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider;
 
     return settingsPage(
         "Safe mode",
@@ -375,7 +375,7 @@ function renderSettingsSearchResults(provider, query) {
     if (!normalized) {
         return `
             <div class="settings-search-empty">
-                <strong>Search ${PROVIDER_NAMES[provider] || provider}</strong>
+                <strong>Search ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider}</strong>
                 <span>Type a setting, behavior or feature name to jump straight to it.</span>
             </div>
         `;
@@ -429,7 +429,7 @@ function renderSettingsSearch(provider) {
         <section class="settings-group settings-group-page settings-search-page">
             <div class="settings-group-heading">
                 <h2>Search</h2>
-                <p>Find settings for ${PROVIDER_NAMES[provider] || provider} without hunting through every section.</p>
+                <p>Find settings for ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider} without hunting through every section.</p>
             </div>
 
             <div class="settings-search-box">
@@ -443,8 +443,8 @@ function renderSettingsSearch(provider) {
                     type="search"
                     autocomplete="off"
                     spellcheck="false"
-                    placeholder="Search ${PROVIDER_NAMES[provider] || provider} settings…"
-                    aria-label="Search ${PROVIDER_NAMES[provider] || provider} settings"
+                    placeholder="Search ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider} settings…"
+                    aria-label="Search ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider} settings"
                 >
             </div>
 

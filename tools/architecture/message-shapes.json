@@ -1,0 +1,645 @@
+{
+  "continue-watching-write": [
+    {
+      "file": "common/src/provider-api-resume.js",
+      "transport": "runtime",
+      "fields": [
+        "action",
+        "payload"
+      ]
+    },
+    {
+      "file": "media/continue-watching.js",
+      "transport": "runtime",
+      "fields": [
+        "action",
+        "payload"
+      ]
+    }
+  ],
+  "crunchyroll-skip-events": [
+    {
+      "file": "common/src/provider-adapter-crunchyroll.js",
+      "transport": "runtime",
+      "fields": [
+        "episodeId"
+      ]
+    }
+  ],
+  "dashboard-diagnostics": [
+    {
+      "file": "dashboard/src/settings-diagnostics.js",
+      "transport": "runtime",
+      "fields": [
+        "full"
+      ]
+    }
+  ],
+  "dashboard-diagnostics-lite": [
+    {
+      "file": "dashboard/src/settings-diagnostics.js",
+      "transport": "runtime",
+      "fields": [
+        "full"
+      ]
+    }
+  ],
+  "dashboard-diagnostics-repair": [
+    {
+      "file": "dashboard/src/settings-diagnostics.js",
+      "transport": "runtime",
+      "fields": [
+        "action",
+        "provider"
+      ]
+    }
+  ],
+  "dashboard-flight-event": [
+    {
+      "file": "dashboard/src/settings-controls.js",
+      "transport": "runtime",
+      "fields": [
+        "event"
+      ]
+    },
+    {
+      "file": "dashboard/src/settings-runtime.js",
+      "transport": "runtime",
+      "fields": [
+        "event"
+      ]
+    }
+  ],
+  "dashboard-kill-mangayomi": [
+    {
+      "file": "dashboard/src/settings-runtime.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "dashboard-kill-stream-shell": [
+    {
+      "file": "dashboard/src/click-router.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "dashboard-reload-left": [
+    {
+      "file": "dashboard/src/click-router.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "dashboard-settings-visibility": [
+    {
+      "file": "dashboard/src/settings-controls.js",
+      "transport": "runtime",
+      "fields": [
+        "open"
+      ]
+    }
+  ],
+  "dashboard-switch-provider": [
+    {
+      "file": "dashboard/src/now-playing-ui.js",
+      "transport": "runtime",
+      "fields": [
+        "provider"
+      ]
+    },
+    {
+      "file": "dashboard/src/provider-open.js",
+      "transport": "runtime",
+      "fields": [
+        "provider"
+      ]
+    }
+  ],
+  "dashboard-toggle-settings": [
+    {
+      "file": "background/src/titlebar-actions.js",
+      "transport": "runtime",
+      "fields": [
+        "provider"
+      ]
+    }
+  ],
+  "direct-links": [
+    {
+      "file": "media/direct-links.js",
+      "transport": "runtime",
+      "fields": [
+        "action",
+        "payload"
+      ]
+    }
+  ],
+  "get-discord-status": [
+    {
+      "file": "landing/src/orchestrator.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "get-state": [
+    {
+      "file": "common/src/bootstrap-state.js",
+      "transport": "runtime",
+      "fields": []
+    },
+    {
+      "file": "dashboard/src/compact-home-prefix.js",
+      "transport": "runtime",
+      "fields": []
+    },
+    {
+      "file": "dashboard/src/settings-runtime.js",
+      "transport": "runtime",
+      "fields": []
+    },
+    {
+      "file": "dashboard/src/shell-state.js",
+      "transport": "runtime",
+      "fields": []
+    },
+    {
+      "file": "landing/src/orchestrator.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "get-stream-shell-twitch-workspace-context": [
+    {
+      "file": "providers/player/twitch-hud-loader.js",
+      "transport": "runtime",
+      "fields": []
+    },
+    {
+      "file": "providers/player/twitch-utility.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "is-stream-shell-twitch-window": [
+    {
+      "file": "providers/player/twitch-utility.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "is-stream-shell-window": [
+    {
+      "file": "common/src/bootstrap-state.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "landing-mangayomi-direct-search": [
+    {
+      "file": "landing/src/mangayomi-search-handoff.js",
+      "transport": "runtime",
+      "fields": [
+        "itemType",
+        "query"
+      ]
+    }
+  ],
+  "landing-mangayomi-open-result": [
+    {
+      "file": "landing/src/mangayomi-search-handoff.js",
+      "transport": "runtime",
+      "fields": [
+        "resultId"
+      ]
+    }
+  ],
+  "landing-resume-provider": [
+    {
+      "file": "landing/src/library.js",
+      "transport": "runtime",
+      "fields": [
+        "currentTime",
+        "identity",
+        "provider",
+        "url"
+      ]
+    }
+  ],
+  "landing-show-discord": [
+    {
+      "file": "landing/src/orchestrator.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "landing-show-mangayomi": [
+    {
+      "file": "landing/src/mangayomi-search-handoff.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "landing-show-twitch-workspace": [
+    {
+      "file": "landing/src/orchestrator.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "library-storage": [
+    {
+      "file": "media/external-library.js",
+      "transport": "runtime",
+      "fields": [
+        "action",
+        "args",
+        "store"
+      ]
+    },
+    {
+      "file": "media/history.js",
+      "transport": "runtime",
+      "fields": [
+        "action",
+        "args",
+        "store"
+      ]
+    },
+    {
+      "file": "media/watchlist.js",
+      "transport": "runtime",
+      "fields": [
+        "action",
+        "args",
+        "store"
+      ]
+    }
+  ],
+  "open-direct-link": [
+    {
+      "file": "landing/src/fmhy.js",
+      "transport": "runtime",
+      "fields": [
+        "url"
+      ]
+    },
+    {
+      "file": "landing/src/library.js",
+      "transport": "runtime",
+      "fields": [
+        "url"
+      ]
+    }
+  ],
+  "provider-api-self-test-report": [
+    {
+      "file": "common/src/provider-api-self-test.js",
+      "transport": "runtime",
+      "fields": [
+        "provider",
+        "reason",
+        "report"
+      ]
+    }
+  ],
+  "provider-fullscreen-state": [
+    {
+      "file": "providers/player/fullscreen-volume-client.js",
+      "transport": "runtime",
+      "fields": [
+        "active"
+      ]
+    }
+  ],
+  "provider-now-playing-eligible": [
+    {
+      "file": "common/src/now-playing-tracker.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "provider-resource-state": [
+    {
+      "file": "common/src/provider-resource-governor.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "provider-volume-fullscreen-bridge": [
+    {
+      "file": "providers/player/fullscreen-volume-client.js",
+      "transport": "runtime",
+      "fields": [
+        "action"
+      ]
+    }
+  ],
+  "restore-home-layout": [
+    {
+      "file": "landing/src/orchestrator.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "sleep-timer-action": [
+    {
+      "file": "dashboard/src/settings-runtime.js",
+      "transport": "runtime",
+      "fields": [
+        "action"
+      ]
+    }
+  ],
+  "sleep-timer-content-ready": [
+    {
+      "file": "common/src/playback-utilities.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "sleep-timer-ended": [
+    {
+      "file": "common/src/playback-utilities.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "sleep-timer-get": [
+    {
+      "file": "dashboard/src/settings-controls.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "sleep-timer-set": [
+    {
+      "file": "dashboard/src/settings-controls.js",
+      "transport": "runtime",
+      "fields": [
+        "action",
+        "mode",
+        "provider"
+      ]
+    }
+  ],
+  "sleep-timer-state": [
+    {
+      "file": "background/src/06c-sleep-timer.js",
+      "transport": "runtime",
+      "fields": [
+        "session"
+      ]
+    }
+  ],
+  "state-changed": [
+    {
+      "file": "background/src/state-publisher.js",
+      "transport": "runtime",
+      "fields": [
+        "activeProvider",
+        "landingExposed",
+        "leftMode",
+        "rightMode",
+        "twitchTarget",
+        "twitchWorkspace"
+      ]
+    }
+  ],
+  "stream-shell-flight-event": [
+    {
+      "file": "common/src/bootstrap-state.js",
+      "transport": "runtime",
+      "fields": [
+        "event"
+      ]
+    }
+  ],
+  "stream-shell-performance-event": [
+    {
+      "file": "shared/performance-watchdog.js",
+      "transport": "runtime",
+      "fields": [
+        "incident"
+      ]
+    }
+  ],
+  "stream-shell-playback-pause": [
+    {
+      "file": "background/src/02-providers.js",
+      "transport": "tabs",
+      "fields": [
+        "provider",
+        "reason"
+      ]
+    }
+  ],
+  "stream-shell-provider-diagnostics": [
+    {
+      "file": "background/src/13a-dashboard-diagnostics.js",
+      "transport": "tabs",
+      "fields": []
+    },
+    {
+      "file": "dashboard/src/settings-diagnostics.js",
+      "transport": "tabs",
+      "fields": []
+    }
+  ],
+  "stream-shell-provider-repair": [
+    {
+      "file": "background/src/14-repair.js",
+      "transport": "tabs",
+      "fields": [
+        "action"
+      ]
+    }
+  ],
+  "stream-shell-provider-resolve-media-link": [
+    {
+      "file": "background/src/12a-stale-link-resolver.js",
+      "transport": "tabs",
+      "fields": [
+        "fallbackUrl",
+        "identity",
+        "provider"
+      ]
+    }
+  ],
+  "stream-shell-resource-window-state": [
+    {
+      "file": "background/src/10a-resource-governor.js",
+      "transport": "tabs",
+      "fields": [
+        "state"
+      ]
+    },
+    {
+      "file": "background/src/11-playback-state-events.js",
+      "transport": "tabs",
+      "fields": [
+        "state"
+      ]
+    }
+  ],
+  "stream-shell-scrape-subscription": [
+    {
+      "file": "background/src/08-subscriptions.js",
+      "transport": "tabs",
+      "fields": [
+        "provider"
+      ]
+    }
+  ],
+  "stream-shell-sleep-arm": [
+    {
+      "file": "background/src/06c-sleep-timer.js",
+      "transport": "tabs",
+      "fields": [
+        "armed"
+      ]
+    }
+  ],
+  "stream-shell-sleep-pause": [
+    {
+      "file": "background/src/06c-sleep-timer.js",
+      "transport": "tabs",
+      "fields": []
+    }
+  ],
+  "stream-shell-transition-visual": [
+    {
+      "file": "background/src/workspace-admission.js",
+      "transport": "runtime",
+      "fields": [
+        "..."
+      ]
+    }
+  ],
+  "stream-shell-twitch-runtime-diagnostics": [
+    {
+      "file": "background/src/05aa-twitch-workspace-v2.js",
+      "transport": "tabs",
+      "fields": []
+    }
+  ],
+  "stream-shell-twitch-workspace-wake": [
+    {
+      "file": "background/src/05aa-twitch-workspace-v2.js",
+      "transport": "tabs",
+      "fields": []
+    }
+  ],
+  "sync-subscriptions": [
+    {
+      "file": "landing/src/subscriptions.js",
+      "transport": "runtime",
+      "fields": [
+        "providerId"
+      ]
+    }
+  ],
+  "titlebar-render-icon": [
+    {
+      "file": "background/src/06-titlebar.js",
+      "transport": "runtime",
+      "fields": [
+        "path",
+        "target"
+      ]
+    }
+  ],
+  "twitch-disarm-raid-guard": [
+    {
+      "file": "providers/player/twitch-utility.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "twitch-user-interaction": [
+    {
+      "file": "providers/player/twitch-utility.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "twitch-workspace-v2-assign-slot": [
+    {
+      "file": "dashboard/src/shell-state.js",
+      "transport": "runtime",
+      "fields": [
+        "input",
+        "kind",
+        "slotId"
+      ]
+    },
+    {
+      "file": "twitch-workspace/slot.js",
+      "transport": "runtime",
+      "fields": [
+        "input",
+        "kind",
+        "slotId"
+      ]
+    }
+  ],
+  "twitch-workspace-v2-load-automation": [
+    {
+      "file": "providers/player/twitch-utility.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "twitch-workspace-v2-load-hud": [
+    {
+      "file": "providers/player/twitch-hud-loader.js",
+      "transport": "runtime",
+      "fields": []
+    }
+  ],
+  "volume-capture-ended": [
+    {
+      "file": "offscreen/volume-audio.js",
+      "transport": "runtime",
+      "fields": [
+        "source",
+        "tabId"
+      ]
+    }
+  ],
+  "youtube-blocklist-api": [
+    {
+      "file": "dashboard/src/youtube-blocklist-settings.js",
+      "transport": "runtime",
+      "fields": [
+        "...",
+        "action"
+      ]
+    },
+    {
+      "file": "providers/player/youtube-blocklist.js",
+      "transport": "runtime",
+      "fields": [
+        "action"
+      ]
+    }
+  ],
+  "youtube-set-quality": [
+    {
+      "file": "common/src/youtube-quality.js",
+      "transport": "runtime",
+      "fields": [
+        "preferred"
+      ]
+    }
+  ],
+  "youtube-shorts-identity": [
+    {
+      "file": "providers/player/youtube-blocklist.js",
+      "transport": "runtime",
+      "fields": [
+        "videoId"
+      ]
+    }
+  ]
+}

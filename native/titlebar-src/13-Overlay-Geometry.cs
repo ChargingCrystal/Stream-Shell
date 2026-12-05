@@ -13,9 +13,69 @@ using System.Threading;
 // Original v0.20.12 source: lines 6444-6962.
 internal static partial class StreamShellTitlebarHost
 {
+    private static IntPtr LeftChromeTarget { get { return chromeLastTarget; } }
+    private static IntPtr LeftToolbarOwner { get { return leftOwner; } }
+    private static IntPtr RightToolbarOwner { get { return rightOwner; } }
+
+    private static readonly IntPtr HWND_NOTOPMOST = new IntPtr(-2);
+
+    private static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
+
+    private static int mangayomiWideChromeRepairs = 0;
+
+    private static int CountMangayomiWideChromeRepairs()
+    {
+        return Interlocked.CompareExchange(ref mangayomiWideChromeRepairs, 0, 0);
+    }
+
+    private static IntPtr leftOwner = IntPtr.Zero;
+    private static IntPtr rightOwner = IntPtr.Zero;
+
+    private static bool leftPositionLogged;
+    private static bool rightPositionLogged;
+    private static int leftLastX = Int32.MinValue;
+    private static int leftLastY = Int32.MinValue;
+    private static int leftLastWidth = Int32.MinValue;
+    private static int leftLastHeight = Int32.MinValue;
+    private static IntPtr leftLastTarget = IntPtr.Zero;
+    private static int rightLastX = Int32.MinValue;
+    private static int rightLastY = Int32.MinValue;
+    private static int rightLastWidth = Int32.MinValue;
+    private static int rightLastHeight = Int32.MinValue;
+    private static IntPtr rightLastTarget = IntPtr.Zero;
+    private static int chromeLastX = Int32.MinValue;
+    private static int chromeLastY = Int32.MinValue;
+    private static int chromeLastWidth = Int32.MinValue;
+    private static int chromeLastHeight = Int32.MinValue;
+    private static IntPtr chromeLastTarget = IntPtr.Zero;
+    private static bool chromePositionLogged;
+    private static int rightChromeLastX = Int32.MinValue;
+    private static int rightChromeLastY = Int32.MinValue;
+    private static int rightChromeLastWidth = Int32.MinValue;
+    private static int rightChromeLastHeight = Int32.MinValue;
+    private static IntPtr rightChromeLastTarget = IntPtr.Zero;
+    private static bool rightChromePositionLogged;
+    private static int rightBlockerLastX = Int32.MinValue;
+    private static int rightBlockerLastY = Int32.MinValue;
+    private static int rightBlockerLastWidth = Int32.MinValue;
+    private static int rightBlockerLastHeight = Int32.MinValue;
+    private static IntPtr rightBlockerLastTarget = IntPtr.Zero;
+    private static int rightSplitChromeLastX = Int32.MinValue;
+    private static int rightSplitChromeLastY = Int32.MinValue;
+    private static int rightSplitChromeLastWidth = Int32.MinValue;
+    private static int rightSplitChromeLastHeight = Int32.MinValue;
+    private static IntPtr rightSplitChromeLastTarget = IntPtr.Zero;
+    private static bool rightSplitChromePositionLogged;
+    private static int rightSplitBlockerLastX = Int32.MinValue;
+    private static int rightSplitBlockerLastY = Int32.MinValue;
+    private static int rightSplitBlockerLastWidth = Int32.MinValue;
+    private static int rightSplitBlockerLastHeight = Int32.MinValue;
+    private static IntPtr rightSplitBlockerLastTarget = IntPtr.Zero;
+
+
     private static void PositionChromeBackdrop(TargetInfo target)
     {
-        if (leftChromeOverlay == IntPtr.Zero || target == null)
+        if (LeftChromeHandle == IntPtr.Zero || target == null)
         {
             HideChromeBackdrop();
             return;
@@ -25,7 +85,7 @@ internal static partial class StreamShellTitlebarHost
         bool compactLayout;
         lock (StateLock)
         {
-            compactLayout = String.Equals(layoutProfile, "compact", StringComparison.OrdinalIgnoreCase);
+            compactLayout = String.Equals(NativeLayoutProfile, "compact", StringComparison.OrdinalIgnoreCase);
         }
 
         RECT placementRect = GetVisibleChromePlacementRect(target, compactLayout);
@@ -42,28 +102,28 @@ internal static partial class StreamShellTitlebarHost
         // the desktop. This avoids the normal-z dead state seen in 0.14.8-.11.
         bool ownershipChanged = false;
 
-        bool visible = IsWindowVisible(leftChromeOverlay);
+        bool visible = IsWindowVisible(LeftChromeHandle);
         bool placementChanged =
             chromeLastX != x || chromeLastY != y ||
             chromeLastWidth != width || chromeLastHeight != height ||
             chromeLastTarget != target.Handle;
         bool compactZOrderRepair =
             compactLayout &&
-            NeedsCompactZOrderRepair(leftChromeOverlay, target, IntPtr.Zero);
+            NeedsCompactZOrderRepair(LeftChromeHandle, target, IntPtr.Zero);
         bool mangayomiZOrderRepair =
             !compactLayout &&
-            NeedsMangayomiWideChromeZOrderRepair(leftChromeOverlay, target, IntPtr.Zero);
+            NeedsMangayomiWideChromeZOrderRepair(LeftChromeHandle, target, IntPtr.Zero);
 
         if (!visible || placementChanged || ownershipChanged || compactZOrderRepair || mangayomiZOrderRepair)
         {
             bool positioned = SetWindowPos(
-                leftChromeOverlay,
+                LeftChromeHandle,
                 HWND_TOPMOST,
                 x,
                 y,
                 width,
                 height,
-                SWP_NOACTIVATE | SWP_SHOWWINDOW
+                SWP_NOOWNERZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW
             );
             int positionError = positioned ? 0 : Marshal.GetLastWin32Error();
             if (positioned && mangayomiZOrderRepair)
@@ -71,7 +131,7 @@ internal static partial class StreamShellTitlebarHost
                 Interlocked.Increment(ref mangayomiWideChromeRepairs);
             }
 
-            ShowWindow(leftChromeOverlay, SW_SHOWNOACTIVATE);
+            ShowWindow(LeftChromeHandle, SW_SHOWNOACTIVATE);
 
             chromeLastX = x;
             chromeLastY = y;
@@ -93,28 +153,28 @@ internal static partial class StreamShellTitlebarHost
 
         if (placementChanged)
         {
-            InvalidateRect(leftChromeOverlay, IntPtr.Zero, false);
+            InvalidateRect(LeftChromeHandle, IntPtr.Zero, false);
         }
     }
 
     private static void HideChromeBackdrop()
     {
-        if (leftChromeOverlay == IntPtr.Zero)
+        if (LeftChromeHandle == IntPtr.Zero)
         {
             return;
         }
 
-        if (IsWindowVisible(leftChromeOverlay))
+        if (IsWindowVisible(LeftChromeHandle))
         {
-            ShowWindow(leftChromeOverlay, SW_HIDE);
+            ShowWindow(LeftChromeHandle, SW_HIDE);
             SetWindowPos(
-                leftChromeOverlay,
+                LeftChromeHandle,
                 HWND_NOTOPMOST,
                 0,
                 0,
                 0,
                 0,
-                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOOWNERZORDER | SWP_NOACTIVATE
             );
         }
 
@@ -143,9 +203,11 @@ internal static partial class StreamShellTitlebarHost
      * is needed, and the provider colour still comes from leftMode.
      */
 
+    // Passive helper placement must preserve both browser and owner Z-order.
+    // SWP_NOACTIVATE alone does not prevent an owned window from lifting its owner.
     private static void PositionRightChrome(TargetInfo target)
     {
-        if (rightChromeOverlay == IntPtr.Zero || rightCaptionBlockerOverlay == IntPtr.Zero || target == null)
+        if (RightChromeHandle == IntPtr.Zero || RightCaptionBlockerHandle == IntPtr.Zero || target == null)
         {
             HideRightChrome();
             return;
@@ -154,8 +216,8 @@ internal static partial class StreamShellTitlebarHost
         bool ownerChanged = rightChromeLastTarget != target.Handle;
         if (ownerChanged)
         {
-            SetOwner(rightChromeOverlay, target.Handle);
-            SetOwner(rightCaptionBlockerOverlay, target.Handle);
+            SetOwner(RightChromeHandle, target.Handle);
+            SetOwner(RightCaptionBlockerHandle, target.Handle);
         }
 
         int dpi = target.Dpi;
@@ -164,7 +226,7 @@ internal static partial class StreamShellTitlebarHost
         int x = target.Rect.Left;
         int y = target.Rect.Top;
 
-        bool chromeVisible = IsWindowVisible(rightChromeOverlay);
+        bool chromeVisible = IsWindowVisible(RightChromeHandle);
         bool chromeChanged =
             rightChromeLastX != x || rightChromeLastY != y ||
             rightChromeLastWidth != width || rightChromeLastHeight != height ||
@@ -173,16 +235,16 @@ internal static partial class StreamShellTitlebarHost
         if (!chromeVisible || chromeChanged)
         {
             bool positioned = SetWindowPos(
-                rightChromeOverlay,
+                RightChromeHandle,
                 IntPtr.Zero,
                 x,
                 y,
                 width,
                 height,
-                SWP_NOZORDER | SWP_NOZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW
+                SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW
             );
             int positionError = positioned ? 0 : Marshal.GetLastWin32Error();
-            ShowWindow(rightChromeOverlay, SW_SHOWNOACTIVATE);
+            ShowWindow(RightChromeHandle, SW_SHOWNOACTIVATE);
 
             rightChromeLastX = x;
             rightChromeLastY = y;
@@ -204,7 +266,7 @@ internal static partial class StreamShellTitlebarHost
 
         int blockerX = target.CaptionLeft;
         int blockerWidth = Math.Max(Scale(96, dpi), target.Rect.Right - target.CaptionLeft);
-        bool blockerVisible = IsWindowVisible(rightCaptionBlockerOverlay);
+        bool blockerVisible = IsWindowVisible(RightCaptionBlockerHandle);
         bool blockerChanged =
             rightBlockerLastX != blockerX || rightBlockerLastY != y ||
             rightBlockerLastWidth != blockerWidth || rightBlockerLastHeight != height ||
@@ -213,15 +275,15 @@ internal static partial class StreamShellTitlebarHost
         if (!blockerVisible || blockerChanged)
         {
             SetWindowPos(
-                rightCaptionBlockerOverlay,
+                RightCaptionBlockerHandle,
                 IntPtr.Zero,
                 blockerX,
                 y,
                 blockerWidth,
                 height,
-                SWP_NOACTIVATE | SWP_SHOWWINDOW
+                SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW
             );
-            ShowWindow(rightCaptionBlockerOverlay, SW_SHOWNOACTIVATE);
+            ShowWindow(RightCaptionBlockerHandle, SW_SHOWNOACTIVATE);
 
             rightBlockerLastX = blockerX;
             rightBlockerLastY = y;
@@ -232,17 +294,17 @@ internal static partial class StreamShellTitlebarHost
 
         if (chromeChanged)
         {
-            InvalidateRect(rightChromeOverlay, IntPtr.Zero, false);
+            InvalidateRect(RightChromeHandle, IntPtr.Zero, false);
         }
         if (blockerChanged)
         {
-            InvalidateRect(rightCaptionBlockerOverlay, IntPtr.Zero, false);
+            InvalidateRect(RightCaptionBlockerHandle, IntPtr.Zero, false);
         }
     }
 
     private static void PositionRightSplitChrome(TargetInfo target)
     {
-        if (rightSplitChromeOverlay == IntPtr.Zero || rightSplitCaptionBlockerOverlay == IntPtr.Zero || target == null)
+        if (RightSplitChromeHandle == IntPtr.Zero || RightSplitCaptionBlockerHandle == IntPtr.Zero || target == null)
         {
             HideRightSplitChrome();
             return;
@@ -251,8 +313,8 @@ internal static partial class StreamShellTitlebarHost
         bool ownerChanged = rightSplitChromeLastTarget != target.Handle;
         if (ownerChanged)
         {
-            SetOwner(rightSplitChromeOverlay, target.Handle);
-            SetOwner(rightSplitCaptionBlockerOverlay, target.Handle);
+            SetOwner(RightSplitChromeHandle, target.Handle);
+            SetOwner(RightSplitCaptionBlockerHandle, target.Handle);
         }
 
         int dpi = target.Dpi;
@@ -261,7 +323,7 @@ internal static partial class StreamShellTitlebarHost
         int x = target.Rect.Left;
         int y = target.Rect.Top;
 
-        bool chromeVisible = IsWindowVisible(rightSplitChromeOverlay);
+        bool chromeVisible = IsWindowVisible(RightSplitChromeHandle);
         bool chromeChanged =
             rightSplitChromeLastX != x || rightSplitChromeLastY != y ||
             rightSplitChromeLastWidth != width || rightSplitChromeLastHeight != height ||
@@ -270,11 +332,11 @@ internal static partial class StreamShellTitlebarHost
         if (!chromeVisible || chromeChanged)
         {
             bool positioned = SetWindowPos(
-                rightSplitChromeOverlay, IntPtr.Zero, x, y, width, height,
-                SWP_NOZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW
+                RightSplitChromeHandle, IntPtr.Zero, x, y, width, height,
+                SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW
             );
             int positionError = positioned ? 0 : Marshal.GetLastWin32Error();
-            ShowWindow(rightSplitChromeOverlay, SW_SHOWNOACTIVATE);
+            ShowWindow(RightSplitChromeHandle, SW_SHOWNOACTIVATE);
             rightSplitChromeLastX = x;
             rightSplitChromeLastY = y;
             rightSplitChromeLastWidth = width;
@@ -295,7 +357,7 @@ internal static partial class StreamShellTitlebarHost
 
         int blockerX = target.CaptionLeft;
         int blockerWidth = Math.Max(Scale(96, dpi), target.Rect.Right - target.CaptionLeft);
-        bool blockerVisible = IsWindowVisible(rightSplitCaptionBlockerOverlay);
+        bool blockerVisible = IsWindowVisible(RightSplitCaptionBlockerHandle);
         bool blockerChanged =
             rightSplitBlockerLastX != blockerX || rightSplitBlockerLastY != y ||
             rightSplitBlockerLastWidth != blockerWidth || rightSplitBlockerLastHeight != height ||
@@ -304,10 +366,10 @@ internal static partial class StreamShellTitlebarHost
         if (!blockerVisible || blockerChanged)
         {
             SetWindowPos(
-                rightSplitCaptionBlockerOverlay, IntPtr.Zero, blockerX, y, blockerWidth, height,
-                SWP_NOACTIVATE | SWP_SHOWWINDOW
+                RightSplitCaptionBlockerHandle, IntPtr.Zero, blockerX, y, blockerWidth, height,
+                SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW
             );
-            ShowWindow(rightSplitCaptionBlockerOverlay, SW_SHOWNOACTIVATE);
+            ShowWindow(RightSplitCaptionBlockerHandle, SW_SHOWNOACTIVATE);
             rightSplitBlockerLastX = blockerX;
             rightSplitBlockerLastY = y;
             rightSplitBlockerLastWidth = blockerWidth;
@@ -315,13 +377,13 @@ internal static partial class StreamShellTitlebarHost
             rightSplitBlockerLastTarget = target.Handle;
         }
 
-        if (chromeChanged) InvalidateRect(rightSplitChromeOverlay, IntPtr.Zero, false);
-        if (blockerChanged) InvalidateRect(rightSplitCaptionBlockerOverlay, IntPtr.Zero, false);
+        if (chromeChanged) InvalidateRect(RightSplitChromeHandle, IntPtr.Zero, false);
+        if (blockerChanged) InvalidateRect(RightSplitCaptionBlockerHandle, IntPtr.Zero, false);
     }
 
     private static void HideRightSplitChrome()
     {
-        IntPtr[] windows = new IntPtr[] { rightSplitChromeOverlay, rightSplitCaptionBlockerOverlay };
+        IntPtr[] windows = new IntPtr[] { RightSplitChromeHandle, RightSplitCaptionBlockerHandle };
         for (int i = 0; i < windows.Length; i++)
         {
             IntPtr hWnd = windows[i];
@@ -331,7 +393,7 @@ internal static partial class StreamShellTitlebarHost
                 ShowWindow(hWnd, SW_HIDE);
                 SetWindowPos(
                     hWnd, HWND_NOTOPMOST, 0, 0, 0, 0,
-                    SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE
+                    SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE
                 );
             }
         }
@@ -342,7 +404,7 @@ internal static partial class StreamShellTitlebarHost
     private static void HideRightChrome()
     {
         HideRightSplitChrome();
-        IntPtr[] windows = new IntPtr[] { rightChromeOverlay, rightCaptionBlockerOverlay };
+        IntPtr[] windows = new IntPtr[] { RightChromeHandle, RightCaptionBlockerHandle };
         for (int i = 0; i < windows.Length; i++)
         {
             IntPtr hWnd = windows[i];
@@ -357,7 +419,7 @@ internal static partial class StreamShellTitlebarHost
                     0,
                     0,
                     0,
-                    SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE
+                    SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE
                 );
             }
         }
@@ -379,7 +441,7 @@ internal static partial class StreamShellTitlebarHost
         bool compactLayout;
         lock (StateLock)
         {
-            compactLayout = String.Equals(layoutProfile, "compact", StringComparison.OrdinalIgnoreCase);
+            compactLayout = String.Equals(NativeLayoutProfile, "compact", StringComparison.OrdinalIgnoreCase);
         }
         RECT placementRect = GetVisibleChromePlacementRect(target, compactLayout);
 
@@ -389,7 +451,7 @@ internal static partial class StreamShellTitlebarHost
         {
             lock (StateLock)
             {
-                compactDiscord = String.Equals(rightMode, "discord", StringComparison.OrdinalIgnoreCase);
+                compactDiscord = String.Equals(NativeRightMode, "discord", StringComparison.OrdinalIgnoreCase);
             }
         }
         int navWidth = isLeft ? GetLeftOverlayWidth(dpi) : 0;
@@ -443,11 +505,11 @@ internal static partial class StreamShellTitlebarHost
             NeedsCompactZOrderRepair(
                 overlay,
                 target,
-                isLeft ? leftChromeOverlay : IntPtr.Zero
+                isLeft ? LeftChromeHandle : IntPtr.Zero
             );
         bool mangayomiZOrderRepair =
             isLeft && !compactLayout &&
-            NeedsMangayomiWideChromeZOrderRepair(overlay, target, leftChromeOverlay);
+            NeedsMangayomiWideChromeZOrderRepair(overlay, target, LeftChromeHandle);
 
         if (!visible || placementChanged || ownershipChanged || compactZOrderRepair || mangayomiZOrderRepair)
         {
@@ -460,7 +522,7 @@ internal static partial class StreamShellTitlebarHost
                 y,
                 width,
                 height,
-                SWP_NOACTIVATE | SWP_SHOWWINDOW
+                SWP_NOOWNERZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW
             );
             int positionError = positioned ? 0 : Marshal.GetLastWin32Error();
 
@@ -520,7 +582,7 @@ internal static partial class StreamShellTitlebarHost
                 0,
                 0,
                 0,
-                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOOWNERZORDER | SWP_NOACTIVATE
             );
         }
 

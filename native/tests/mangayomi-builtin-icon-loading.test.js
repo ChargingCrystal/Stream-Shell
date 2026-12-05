@@ -6,13 +6,12 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const chrome = read('native/titlebar-src/02-Titlebar-Buttons-And-Paint.cs');
-const host = read('native/StreamShellTitlebarHost.cs');
 const install = read('native/install-titlebar-helper.ps1');
 const status = read('native/titlebar-src/15-Native-ReadLoop-And-Status.cs');
 const preload = chrome.match(/private static void LoadButtonIcons\(\)[\s\S]*?private static void DisposeButtonIcons\(\)/)?.[0];
 assert.ok(preload, 'find real startup IconCache loader');
-assert.match(host, /new ButtonDef\("YT", "youtube", "youtube\.png"/);
-assert.match(host, /new ButtonDef\("CR", "crunchyroll", "crunchyroll\.png"/);
+assert.match(chrome, /new ButtonDef\("YT", "youtube", "youtube\.png"/);
+assert.match(chrome, /new ButtonDef\("CR", "crunchyroll", "crunchyroll\.png"/);
 assert.match(chrome, /case "mangayomi": return new ButtonDef\("MY", id, "mangayomi\.png"/);
 assert.match(preload, /BuiltinProviderButton\("mangayomi"\)/,
   'the pinned Mangayomi icon must enter ButtonIcons at startup, just like five default providers');

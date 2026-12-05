@@ -1,0 +1,144 @@
+import fs from "node:fs";
+import path from "node:path";
+import { contracts, read, root } from "./lib.mjs";
+
+export const runtimeProtocolPath = "docs/RUNTIME-PROTOCOLS.md";
+export const boundaries = JSON.parse(read("tools/architecture/protocol-contracts.json"));
+
+export function checkProtocolAnchors() {
+    const errors = [];
+    for (const { name, sources, tests } of boundaries) {
+        for (const [file, anchors] of Object.entries(sources)) {
+            if (!fs.existsSync(path.join(root, file))) {
+                errors.push(`${name}: missing endpoint ${file}`);
+                continue;
+            }
+            const source = read(file);
+            for (const anchor of anchors) {
+                if (!source.includes(anchor)) errors.push(`${name}: ${file} no longer contains ${anchor}`);
+            }
+        }
+        for (const file of tests) {
+            if (!fs.existsSync(path.join(root, file))) errors.push(`${name}: missing test ${file}`);
+        }
+    }
+    return errors;
+}
+
+export function browserSources() {
+    const files = new Set(Object.values(contracts.bundles).flatMap(bundle => bundle.files));
+    function visit(folder) {
+        for (const entry of fs.readdirSync(path.join(root, folder), { withFileTypes: true })) {
+            const file = path.posix.join(folder, entry.name);
+            if (entry.isDirectory() && entry.name !== "tests") visit(file);
+            else if (entry.isFile() && file.endsWith(".js")) files.add(file);
+        }
+    }
+    for (const folder of ["offscreen", "popup", "providers", "media", "shared", "subscriptions", "twitch-workspace"]) visit(folder);
+    return [...files].sort();
+}
+
+const receiverNotes = JSON.parse(read("tools/architecture/receiver-notes.json"));
+
+export function checkReceiverNotes(receivers, senders, notes) {
+    const errors = [];
+    for (const name of receivers.keys()) {
+        if (!senders.has(name) && !notes[name]?.trim()) {
+            errors.push(`Review the producer of runtime message ${name} before publishing the inventory.`);
+        }
+    }
+    for (const name of Object.keys(notes)) {
+        if (!receivers.has(name) || senders.has(name)) errors.push(`Stale receiver note for ${name}`);
+    }
+    return errors;
+}
+
+function collectEndpoint(target, key, file) {
+    if (!target.has(key)) target.set(key, new Set());
+    target.get(key).add(file);
+}
+
+export function collectDomEventEndpoints(sources) {
+    const listeners = new Map(), publishers = new Map();
+    for (const [file, source] of sources) {
+        const constants = new Map([...source.matchAll(/\bconst\s+(\w+)\s*=\s*["'](stream-shell-[\w-]+)["']/g)]
+            .map(([, symbol, channel]) => [symbol, channel]));
+        for (const [, call, literal, symbol] of source.matchAll(/\b(new\s+CustomEvent|addEventListener)\s*\(\s*(?:["'](stream-shell-[\w-]+)["']|(\w+))(?=\s*[,)])/g)) {
+            const channel = literal || constants.get(symbol);
+            if (channel) {
+                collectEndpoint(call === "addEventListener" ? listeners : publishers, channel, file);
+            }
+        }
+    }
+    return { listeners, publishers };
+}
+
+export function checkDomEventEndpoints({ listeners, publishers }) {
+    const errors = [];
+    for (const name of listeners.keys()) {
+        if (!publishers.has(name)) errors.push(`DOM event ${name} has no CustomEvent publisher.`);
+    }
+    for (const name of publishers.keys()) {
+        if (!listeners.has(name)) errors.push(`DOM event ${name} has no listener.`);
+    }
+    return errors;
+}
+
+export function renderRuntimeProtocols() {
+    const receivers = new Map(), senders = new Map();
+    const sources = browserSources().map(file => [file, read(file)]);
+    for (const [file, source] of sources) {
+        for (const [, name] of source.matchAll(/(?<!typeof\s)\bmessage\??\.type\s*[!=]==\s*["']([\w-]+)["']/g)) collectEndpoint(receivers, name, file);
+        // Both adapters forward the first argument as the runtime message type.
+        if (file === "popup/popup.js" || file === "providers/player/twitch-workspace-v2.js") {
+            for (const [, name] of source.matchAll(/\bsend\(\s*["']([\w-]+)["']/g)) collectEndpoint(senders, name, file);
+        }
+        for (const [, yes, no] of source.matchAll(/\btype\s*:\s*\w+\s*\?\s*["']([\w-]+)["']\s*:\s*["']([\w-]+)["']/g)) {
+            collectEndpoint(senders, yes, file);
+            collectEndpoint(senders, no, file);
+        }
+        for (const [, name] of source.matchAll(/\btype\s*:\s*["']([\w-]+)["']/g)) collectEndpoint(senders, name, file);
+    }
+    const domEvents = collectDomEventEndpoints(sources);
+    const errors = [
+        ...checkReceiverNotes(receivers, senders, receiverNotes),
+        ...checkDomEventEndpoints(domEvents)
+    ];
+    if (errors.length) throw new Error(errors.join("\n"));
+    const links = files => [...files].map(file => `[${path.posix.basename(file)}](<../${file}>)`).join("<br>");
+    const lines = [
+        "# Runtime protocol inventory",
+        "",
+        "Generated by `node tools/architecture.mjs docs`. This is a source index, not a payload validator.",
+        "It indexes literal `message.type` comparisons and matching object fields in browser sources.",
+        "Dynamic values, differently named envelopes, window messages and native transports need the boundary notes below.",
+        "The quality gate checks [literal sender and field contracts](../tools/architecture/message-shapes.json) and [computed send sites](../tools/architecture/dynamic-messages.json).",
+        "",
+        "Receiver notes explain entries without an identified in-tree browser sender. A test invocation is identified separately.",
+        "",
+        "## Literal message names",
+        "",
+        "| Message type | Source constructing this type | Source comparing this type |",
+        "| --- | --- | --- |",
+    ];
+    for (const [name, files] of [...receivers].sort(([a],[b]) => a.localeCompare(b, "en"))) {
+        lines.push(`| \`${name}\` | ${senders.has(name) ? links(senders.get(name)) : receiverNotes[name]} | ${links(files)} |`);
+    }
+    lines.push("", "## Stream Shell DOM events", "",
+        "The quality gate pairs named CustomEvent constructors with addEventListener calls. The scanner follows literals and local string constants.", "",
+        "| Event name | Publisher | Listener |",
+        "| --- | --- | --- |");
+    for (const [name, files] of [...domEvents.publishers].sort(([a],[b]) => a.localeCompare(b, "en"))) {
+        lines.push(`| \`${name}\` | ${links(files)} | ${links(domEvents.listeners.get(name))} |`);
+    }
+    lines.push("", "## Reviewed boundary contracts", "",
+        "The quality gate checks source anchors and test paths. JavaScript fixtures exercise representative request/reply paths.",
+        "Live provider, Win32 and installed native helper checks are separate.", "");
+    for (const { name, request, reply, sources, tests } of boundaries) {
+        lines.push(`### ${name}`, "", request, "", reply, "",
+            `Endpoints: ${links(Object.keys(sources)).replaceAll("<br>", ", ")}`, "",
+            `Checks: ${links(tests).replaceAll("<br>", ", ")}`, "");
+    }
+    lines.push("See [IPC conventions](IPC-CONVENTIONS.md) and [maintenance progress](TODO_RULED_OUT.txt).", "");
+    return lines.join("\n");
+}

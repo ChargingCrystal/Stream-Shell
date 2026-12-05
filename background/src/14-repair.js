@@ -15,9 +15,9 @@ const STREAM_SHELL_BACKGROUND_REPAIR_ACTIONS = new Set([
 ]);
 
 async function getProviderRepairTarget(provider) {
-    if (!PROVIDERS[provider]) return null;
+    if (!(0, ssBackgroundPorts.providerTargets.getProviderTarget)(provider)) return null;
 
-    const windows = await getProviderWindows();
+    const windows = await (0, ssBackgroundPorts.providers.getProviderWindows)();
     const windowId = Number.isInteger(windows?.[provider])
         ? windows[provider]
         : null;
@@ -57,7 +57,7 @@ async function runStreamShellProviderRepair(provider, action) {
     const normalizedAction = String(action || "");
 
     if (
-        !PROVIDERS[normalizedProvider] ||
+        !(0, ssBackgroundPorts.providerTargets.getProviderTarget)(normalizedProvider) ||
         !STREAM_SHELL_BACKGROUND_REPAIR_ACTIONS.has(normalizedAction)
     ) {
         return { ok: false, error: "Unsupported repair request." };
@@ -68,7 +68,7 @@ async function runStreamShellProviderRepair(provider, action) {
         return { ok: false, error: "Provider window is unavailable." };
     }
 
-    recordFlightEvent({
+    (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "repair",
         action: "dispatch",
@@ -79,7 +79,7 @@ async function runStreamShellProviderRepair(provider, action) {
     if (normalizedAction === "reload-provider") {
         try {
             await chrome.tabs.reload(target.tabId);
-            recordFlightEvent({
+            (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                 source: "background",
                 category: "repair",
                 action: "provider-reloaded",

@@ -13,6 +13,201 @@ using System.Threading;
 // Original v0.20.12 source: lines 2673-3158.
 internal static partial class StreamShellTitlebarHost
 {
+    /*
+     * Browser HWND identity is explicit in both layouts. The extension owns the
+     * chrome.windows IDs and publishes a claim containing profile/side/mode and
+     * a real tab-title fingerprint. Geometry is validation only; it is never an
+     * authorization path by itself.
+     */
+    private static readonly Dictionary<string, IntPtr> CompactSurfaceWindows =
+        new Dictionary<string, IntPtr>(StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, IntPtr> WideSurfaceWindows =
+        new Dictionary<string, IntPtr>(StringComparer.OrdinalIgnoreCase);
+    // Correlate native HWND mappings with Chrome popup incarnation IDs.
+    // Retrying a completed forced claim must NOT exclude its own new HWND.
+    private static readonly Dictionary<string, int> WideTwitchClaimBrowserWindowIds =
+        new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, IntPtr> WideTwitchClusterWindows =
+        new Dictionary<string, IntPtr>(StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, SurfaceClaimState> PendingSurfaceClaims =
+        new Dictionary<string, SurfaceClaimState>(StringComparer.OrdinalIgnoreCase);
+
+    private sealed class SurfaceClaimStatus
+    {
+        public readonly int CompactCount;
+        public readonly int WideCount;
+        public readonly int TwitchClusterCount;
+        public readonly int PendingCount;
+        public readonly string CompactMap;
+        public readonly string WideMap;
+        public readonly string TwitchClusterMap;
+        public readonly string PendingKeys;
+
+        public SurfaceClaimStatus()
+        {
+            lock (StateLock)
+            {
+                CompactCount = CompactSurfaceWindows.Count;
+                WideCount = WideSurfaceWindows.Count;
+                TwitchClusterCount = WideTwitchClusterWindows.Count;
+                PendingCount = PendingSurfaceClaims.Count;
+                CompactMap = FormatClaimedSurfaceMap(CompactSurfaceWindows);
+                WideMap = FormatClaimedSurfaceMap(WideSurfaceWindows);
+                TwitchClusterMap = FormatClaimedSurfaceMap(WideTwitchClusterWindows);
+                PendingKeys = String.Join(";", new List<string>(PendingSurfaceClaims.Keys).ToArray());
+            }
+        }
+    }
+
+    private static string FormatClaimedSurfaceMap(Dictionary<string, IntPtr> windows)
+    {
+        List<string> entries = new List<string>();
+        foreach (KeyValuePair<string, IntPtr> pair in windows)
+            entries.Add(pair.Key + "=0x" + pair.Value.ToInt64().ToString("X"));
+        return String.Join(";", entries.ToArray());
+    }
+
+    private static void CollectClaimedWindowHandles(List<IntPtr> handles)
+    {
+        lock (StateLock)
+        {
+            foreach (IntPtr h in CompactSurfaceWindows.Values) if (!handles.Contains(h)) handles.Add(h);
+            foreach (IntPtr h in WideSurfaceWindows.Values) if (!handles.Contains(h)) handles.Add(h);
+            foreach (IntPtr h in WideTwitchClusterWindows.Values) if (!handles.Contains(h)) handles.Add(h);
+        }
+    }
+
+    private static string GetWideSurfaceKey(string side, string mode)
+    {
+        return (side ?? String.Empty).ToLowerInvariant() + "|" + (mode ?? String.Empty).ToLowerInvariant();
+    }
+
+    private static IntPtr GetCompactSurfaceHandle(string mode)
+    {
+        if (String.IsNullOrWhiteSpace(mode))
+        {
+            return IntPtr.Zero;
+        }
+
+        lock (StateLock)
+        {
+            IntPtr hWnd;
+            if (!CompactSurfaceWindows.TryGetValue(mode, out hWnd))
+            {
+                return IntPtr.Zero;
+            }
+
+            if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
+            {
+                CompactSurfaceWindows.Remove(mode);
+                return IntPtr.Zero;
+            }
+
+            return hWnd;
+        }
+    }
+
+    private static IntPtr GetWideSurfaceHandle(string side, string mode)
+    {
+        if (String.IsNullOrWhiteSpace(side) || String.IsNullOrWhiteSpace(mode))
+        {
+            return IntPtr.Zero;
+        }
+
+        string key = GetWideSurfaceKey(side, mode);
+        lock (StateLock)
+        {
+            IntPtr hWnd;
+            if (!WideSurfaceWindows.TryGetValue(key, out hWnd))
+            {
+                return IntPtr.Zero;
+            }
+
+            if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
+            {
+                WideSurfaceWindows.Remove(key);
+                return IntPtr.Zero;
+            }
+
+            return hWnd;
+        }
+    }
+
+    private static IntPtr GetWideTwitchClusterHandle(string member)
+    {
+        if (String.IsNullOrWhiteSpace(member)) return IntPtr.Zero;
+        lock (StateLock)
+        {
+            IntPtr hWnd;
+            if (!WideTwitchClusterWindows.TryGetValue(member, out hWnd)) return IntPtr.Zero;
+            if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
+            {
+                WideTwitchClusterWindows.Remove(member);
+                WideTwitchClaimBrowserWindowIds.Remove(member);
+                return IntPtr.Zero;
+            }
+            return hWnd;
+        }
+    }
+
+    private static void ResetSurfaceClaims()
+    {
+        lock (StateLock)
+        {
+            PendingSurfaceClaims.Clear();
+            CompactSurfaceWindows.Clear();
+            WideSurfaceWindows.Clear();
+            WideTwitchClusterWindows.Clear();
+            WideTwitchClaimBrowserWindowIds.Clear();
+        }
+    }
+
+    private static void PruneClaimedSurfaceHandles()
+    {
+        lock (StateLock)
+        {
+            List<string> compactKeys = new List<string>();
+            foreach (KeyValuePair<string, IntPtr> pair in CompactSurfaceWindows)
+            {
+                if (pair.Value == IntPtr.Zero || !IsWindow(pair.Value)) compactKeys.Add(pair.Key);
+            }
+            foreach (string key in compactKeys) CompactSurfaceWindows.Remove(key);
+
+            List<string> wideKeys = new List<string>();
+            foreach (KeyValuePair<string, IntPtr> pair in WideSurfaceWindows)
+            {
+                if (pair.Value == IntPtr.Zero || !IsWindow(pair.Value)) wideKeys.Add(pair.Key);
+            }
+            foreach (string key in wideKeys) WideSurfaceWindows.Remove(key);
+
+            List<string> twitchClusterKeys = new List<string>();
+            foreach (KeyValuePair<string, IntPtr> pair in WideTwitchClusterWindows)
+            {
+                if (pair.Value == IntPtr.Zero || !IsWindow(pair.Value)) twitchClusterKeys.Add(pair.Key);
+            }
+            foreach (string key in twitchClusterKeys)
+            {
+                WideTwitchClusterWindows.Remove(key);
+                WideTwitchClaimBrowserWindowIds.Remove(key);
+            }
+
+            string twitchKey = GetWideSurfaceKey("right", "twitch");
+            IntPtr twitchPrimary;
+            if ((!WideSurfaceWindows.TryGetValue(twitchKey, out twitchPrimary) || twitchPrimary == IntPtr.Zero || !IsWindow(twitchPrimary)) &&
+                WideTwitchClusterWindows.Count > 0)
+            {
+                foreach (KeyValuePair<string, IntPtr> pair in WideTwitchClusterWindows)
+                {
+                    if (pair.Value != IntPtr.Zero && IsWindow(pair.Value))
+                    {
+                        WideSurfaceWindows[twitchKey] = pair.Value;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
     private static bool HasPendingSurfaceClaim()
     {
         lock (StateLock)
@@ -499,4 +694,87 @@ internal static partial class StreamShellTitlebarHost
     }
 
 
+    private static bool IsCompactKnownSurfaceHandle(IntPtr hWnd)
+    {
+        if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
+        {
+            return false;
+        }
+
+        lock (StateLock)
+        {
+            foreach (IntPtr known in CompactSurfaceWindows.Values)
+            {
+                if (known == hWnd)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsWideKnownSurfaceHandle(IntPtr hWnd)
+    {
+        if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
+        {
+            return false;
+        }
+
+        lock (StateLock)
+        {
+            foreach (IntPtr known in WideSurfaceWindows.Values)
+            {
+                if (known == hWnd)
+                {
+                    return true;
+                }
+            }
+            foreach (IntPtr known in WideTwitchClusterWindows.Values)
+            {
+                if (known == hWnd)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsHandleReferencedBySurfaceMaps(IntPtr hWnd)
+    {
+        if (hWnd == IntPtr.Zero)
+        {
+            return false;
+        }
+
+        lock (StateLock)
+        {
+            foreach (IntPtr known in CompactSurfaceWindows.Values)
+            {
+                if (known == hWnd) return true;
+            }
+            foreach (IntPtr known in WideSurfaceWindows.Values)
+            {
+                if (known == hWnd) return true;
+            }
+            foreach (IntPtr known in WideTwitchClusterWindows.Values)
+            {
+                if (known == hWnd) return true;
+            }
+        }
+        return false;
+    }
+
+    private static bool IsTwitchClusterClaimedHandle(IntPtr handle)
+    {
+        lock (StateLock) return WideTwitchClusterWindows.ContainsValue(handle);
+    }
+
+    private static List<KeyValuePair<string, IntPtr>> CopyTwitchClusterClaims()
+    {
+        lock (StateLock) return new List<KeyValuePair<string, IntPtr>>(WideTwitchClusterWindows);
+    }
 }

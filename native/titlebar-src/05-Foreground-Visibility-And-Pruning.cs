@@ -13,6 +13,32 @@ using System.Threading;
 // Original v0.20.12 source: lines 3159-3697.
 internal static partial class StreamShellTitlebarHost
 {
+    private static int lastHeartbeatTick = Environment.TickCount;
+    private static bool protocolCompatible = false;
+
+    private static bool IsNativeProtocolCompatible()
+    {
+        lock (StateLock) return protocolCompatible;
+    }
+
+    private static void ReadNativeProtocolLease(out bool compatible, out int heartbeatTick)
+    {
+        lock (StateLock)
+        {
+            compatible = protocolCompatible;
+            heartbeatTick = lastHeartbeatTick;
+        }
+    }
+
+    private static void SetNativeProtocolCompatibility(bool compatible)
+    {
+        lock (StateLock)
+        {
+            protocolCompatible = compatible;
+            if (compatible) TouchHeartbeat();
+        }
+    }
+
     private static bool IsCompactForegroundTarget(TargetInfo target)
     {
         if (target == null || target.Handle == IntPtr.Zero || !IsWindow(target.Handle))
@@ -68,11 +94,7 @@ internal static partial class StreamShellTitlebarHost
     {
         int tick;
         bool compatible;
-        lock (StateLock)
-        {
-            tick = lastHeartbeatTick;
-            compatible = protocolCompatible;
-        }
+        ReadNativeProtocolLease(out compatible, out tick);
 
         uint elapsed = unchecked((uint)(Environment.TickCount - tick));
         return compatible && elapsed <= HEARTBEAT_TIMEOUT_MS;
@@ -129,16 +151,16 @@ internal static partial class StreamShellTitlebarHost
     private static bool IsHelperChromeWindow(IntPtr hWnd)
     {
         return
-            hWnd == controllerWindow ||
-            hWnd == leftChromeOverlay ||
-            hWnd == rightChromeOverlay ||
-            hWnd == rightCaptionBlockerOverlay ||
-            hWnd == rightSplitChromeOverlay ||
-            hWnd == rightSplitCaptionBlockerOverlay ||
-            hWnd == leftOverlay ||
-            hWnd == rightOverlay ||
-            hWnd == leftOwner ||
-            hWnd == rightOwner;
+            hWnd == ControllerHandle ||
+            hWnd == LeftChromeHandle ||
+            hWnd == RightChromeHandle ||
+            hWnd == RightCaptionBlockerHandle ||
+            hWnd == RightSplitChromeHandle ||
+            hWnd == RightSplitCaptionBlockerHandle ||
+            hWnd == LeftToolbarHandle ||
+            hWnd == RightToolbarHandle ||
+            hWnd == LeftToolbarOwner ||
+            hWnd == RightToolbarOwner;
     }
 
     private static bool MeaningfullyOverlapsWideLeftChrome(IntPtr hWnd, TargetInfo leftTarget)
@@ -207,8 +229,6 @@ internal static partial class StreamShellTitlebarHost
             String.Equals(GetProcessName(hWnd), "Mangayomi", StringComparison.OrdinalIgnoreCase);
     }
 
-    private static int mangayomiWideChromeRepairs = 0;
-
     // A native Flutter window may enter a higher Z-band *after* our chrome was
     // positioned. Wide used to repair only on visibility/geometry changes, so
     // Mangayomi could keep covering the toolbar until another provider forced
@@ -221,8 +241,8 @@ internal static partial class StreamShellTitlebarHost
 
         lock (StateLock)
         {
-            if (!String.Equals(leftMode, "mangayomi", StringComparison.OrdinalIgnoreCase) ||
-                !String.Equals(layoutProfile, "wide", StringComparison.OrdinalIgnoreCase))
+            if (!String.Equals(NativeLeftMode, "mangayomi", StringComparison.OrdinalIgnoreCase) ||
+                !String.Equals(NativeLayoutProfile, "wide", StringComparison.OrdinalIgnoreCase))
                 return IntPtr.Zero;
         }
 
@@ -320,26 +340,10 @@ internal static partial class StreamShellTitlebarHost
         bool allowMangayomi;
         lock (StateLock)
         {
-            allowMangayomi = String.Equals(leftMode, "mangayomi", StringComparison.OrdinalIgnoreCase) &&
-                String.Equals(layoutProfile, "wide", StringComparison.OrdinalIgnoreCase);
+            allowMangayomi = String.Equals(NativeLeftMode, "mangayomi", StringComparison.OrdinalIgnoreCase) &&
+                String.Equals(NativeLayoutProfile, "wide", StringComparison.OrdinalIgnoreCase);
         }
         return !HasForeignWindowAboveWideLeftChrome(leftTarget, allowMangayomi);
-    }
-
-    private static bool IsKnownNormalOperaWindow(IntPtr hWnd)
-    {
-        if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
-        {
-            return false;
-        }
-
-        IntPtr root = GetAncestor(hWnd, GA_ROOT);
-        IntPtr candidate = root != IntPtr.Zero ? root : hWnd;
-
-        lock (TaskbarNormalOperaWindows)
-        {
-            return TaskbarNormalOperaWindows.Contains(candidate);
-        }
     }
 
     private static bool ShouldIgnoreYouTubeCompactOperaOccluder(
@@ -359,7 +363,7 @@ internal static partial class StreamShellTitlebarHost
         string currentMode;
         lock (StateLock)
         {
-            currentMode = leftMode;
+            currentMode = NativeLeftMode;
         }
 
         if (!String.Equals(currentMode, "youtube", StringComparison.OrdinalIgnoreCase))
@@ -554,90 +558,8 @@ internal static partial class StreamShellTitlebarHost
 
     private static void PruneStaleSurfaceState()
     {
-        List<IntPtr> staleShellHandles = new List<IntPtr>();
-
-        lock (StateLock)
-        {
-            List<string> compactKeys = new List<string>();
-            foreach (KeyValuePair<string, IntPtr> pair in CompactSurfaceWindows)
-            {
-                if (pair.Value == IntPtr.Zero || !IsWindow(pair.Value)) compactKeys.Add(pair.Key);
-            }
-            foreach (string key in compactKeys) CompactSurfaceWindows.Remove(key);
-
-            List<string> wideKeys = new List<string>();
-            foreach (KeyValuePair<string, IntPtr> pair in WideSurfaceWindows)
-            {
-                if (pair.Value == IntPtr.Zero || !IsWindow(pair.Value)) wideKeys.Add(pair.Key);
-            }
-            foreach (string key in wideKeys) WideSurfaceWindows.Remove(key);
-
-            List<string> twitchClusterKeys = new List<string>();
-            foreach (KeyValuePair<string, IntPtr> pair in WideTwitchClusterWindows)
-            {
-                if (pair.Value == IntPtr.Zero || !IsWindow(pair.Value)) twitchClusterKeys.Add(pair.Key);
-            }
-            foreach (string key in twitchClusterKeys)
-            {
-                WideTwitchClusterWindows.Remove(key);
-                WideTwitchClaimBrowserWindowIds.Remove(key);
-            }
-
-            string twitchKey = GetWideSurfaceKey("right", "twitch");
-            IntPtr twitchPrimary;
-            if ((!WideSurfaceWindows.TryGetValue(twitchKey, out twitchPrimary) || twitchPrimary == IntPtr.Zero || !IsWindow(twitchPrimary)) &&
-                WideTwitchClusterWindows.Count > 0)
-            {
-                foreach (KeyValuePair<string, IntPtr> pair in WideTwitchClusterWindows)
-                {
-                    if (pair.Value != IntPtr.Zero && IsWindow(pair.Value))
-                    {
-                        WideSurfaceWindows[twitchKey] = pair.Value;
-                        break;
-                    }
-                }
-            }
-        }
-
-        lock (TaskbarShellWindows)
-        {
-            foreach (IntPtr hWnd in TaskbarShellWindows)
-            {
-                if (hWnd == IntPtr.Zero || !IsWindow(hWnd)) staleShellHandles.Add(hWnd);
-            }
-            foreach (IntPtr hWnd in staleShellHandles) TaskbarShellWindows.Remove(hWnd);
-        }
-
-        if (staleShellHandles.Count > 0)
-        {
-            lock (PendingTaskbarShellIdentityRetries)
-            {
-                foreach (IntPtr hWnd in staleShellHandles) PendingTaskbarShellIdentityRetries.Remove(hWnd);
-            }
-            lock (TaskbarNormalOperaWindows)
-            {
-                foreach (IntPtr hWnd in staleShellHandles) TaskbarNormalOperaWindows.Remove(hWnd);
-            }
-        }
-
-        List<IntPtr> shellSnapshot;
-        lock (TaskbarShellWindows)
-        {
-            shellSnapshot = new List<IntPtr>(TaskbarShellWindows);
-        }
-
-        List<IntPtr> orphans = new List<IntPtr>();
-        foreach (IntPtr hWnd in shellSnapshot)
-        {
-            if (hWnd != IntPtr.Zero && IsWindow(hWnd) && !IsHandleReferencedBySurfaceMaps(hWnd))
-            {
-                orphans.Add(hWnd);
-            }
-        }
-        foreach (IntPtr hWnd in orphans)
-        {
-            UnregisterShellWindowIfUnreferenced(hWnd, "reconcile-orphan");
-        }
+        PruneClaimedSurfaceHandles();
+        PruneStaleTaskbarWindows();
     }
 
 

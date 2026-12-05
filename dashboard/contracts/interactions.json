@@ -1,0 +1,28 @@
+{
+  "files": [
+    "dashboard/src/click-router.js"
+  ],
+  "exports": {},
+  "imports": {
+    "settings": {
+      "handleSettingsClick": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "activateDashboardNowPlaying": {
+        "write": false
+      }
+    },
+    "providerIdentity": {
+      "hasDashboardProvider": {
+        "write": false
+      }
+    },
+    "discovery": {
+      "openProvider": {
+        "write": false
+      }
+    }
+  }
+}

@@ -79,7 +79,7 @@
             netflixPlayerBridgeReady = true;
             netflixPlayerBridgeLastError = null;
             if (!wasReady) {
-                recordProviderFlightEvent("ready", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("ready", {
                     category: "netflix-bridge",
                     provider: "netflix"
                 });
@@ -96,7 +96,7 @@
         netflixPlayerBridgeReady = true;
         netflixPlayerBridgeLastAckAt = Date.now();
         netflixPlayerBridgeLastError = data.ok === true ? null : String(data.error || "bridge-command-failed");
-        recordProviderFlightEvent(
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)(
             data.ok === true ? "result" : "error",
             {
                 category: "netflix-bridge",
@@ -121,7 +121,7 @@
         const id = `ss-nf-${Date.now().toString(36)}-${(++netflixPlayerBridgeSequence).toString(36)}`;
         const timeout = Math.max(250, Number(timeoutMs) || 900);
 
-        recordProviderFlightEvent("command", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("command", {
             category: "netflix-bridge",
             provider: "netflix",
             detail: { action: String(action || "") }
@@ -131,7 +131,7 @@
             const timer = setTimeout(() => {
                 netflixPlayerBridgePending.delete(id);
                 netflixPlayerBridgeLastError = "bridge-timeout";
-                recordProviderFlightEvent("error", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("error", {
                     category: "netflix-bridge",
                     level: "error",
                     provider: "netflix",
@@ -176,18 +176,11 @@
     }
 
     async function netflixAdapterBridgeSeekTo(seconds) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const value = Number(seconds);
         if (!Number.isFinite(value)) return false;
 
-        const duration = Number.isFinite(video?.duration) && video.duration > 0
-            ? video.duration
-            : null;
-        const safeTarget = Math.max(
-            0,
-            duration ? Math.min(value, Math.max(0, duration - .25)) : value
-        );
-
+        const safeTarget = (0, ssPlayerPorts.shared.clampProviderSeekTarget)(value, video?.duration);
         const response = await sendNetflixPlayerBridgeCommand(
             "seek",
             { milliseconds: Math.round(safeTarget * 1000) },
@@ -197,7 +190,7 @@
     }
 
     async function netflixAdapterBridgeSeekBy(seconds) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const delta = Number(seconds);
         if (!video || !Number.isFinite(delta)) return false;
         return netflixAdapterBridgeSeekTo(Number(video.currentTime || 0) + delta);
@@ -329,7 +322,7 @@
     }
 
     function triggerNetflixAdapterAction(actionName) {
-        if (isProviderSafeModeEnabled("netflix")) return false;
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("netflix")) return false;
 
         const element = findNetflixAdapterAction(actionName, true);
         if (!element) return false;
@@ -337,7 +330,7 @@
         try {
             element.click();
             if (actionName === "skipRecap" || actionName === "skipIntro") {
-                recordProviderFlightEvent("executed", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("executed", {
                     category: "skip",
                     provider: "netflix",
                     detail: { kind: actionName === "skipRecap" ? "recap" : "intro" }
@@ -369,7 +362,7 @@
     function runNetflixAdapterAutomation(settings = netflixEnhancementSettings) {
         syncNetflixAdapterNavigation();
 
-        if (isProviderSafeModeEnabled("netflix")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("netflix")) {
             return false;
         }
 
@@ -400,7 +393,7 @@
 
     function getNetflixAdapterActionState(actionName, enabled) {
         const watchContext = /^\/watch\//i.test(String(location.pathname || ""));
-        const safeMode = isProviderSafeModeEnabled("netflix");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("netflix");
         const buttonPresent = watchContext && Boolean(
             findNetflixAdapterAction(actionName, true)
         );
@@ -420,9 +413,9 @@
             root?.hasAttribute("data-stream-shell-netflix-wallpaper")
         );
         const titleAvailable = Boolean(
-            getNetflixDomProviderTitle()
+            (0, ssPlayerPorts.nowPlaying.getNetflixDomProviderTitle)()
         );
-        const safeMode = isProviderSafeModeEnabled("netflix");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("netflix");
 
         return {
             safeMode,
@@ -462,7 +455,7 @@
     function getNetflixAdapterExtensionCapabilities({ watchContext }) {
         const state = getNetflixAdapterExtensionState();
 
-        const automationCapability = automationState => makeCapability(
+        const automationCapability = automationState => (0, ssPlayerPorts.providerApi.makeCapability)(
             true,
             watchContext,
             automationState.enabled
@@ -471,13 +464,13 @@
         );
 
         return {
-            playerBridge: makeCapability(
+            playerBridge: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.playerBridge.ready,
                 state.playerBridge.ready ? "ready" : "waiting",
                 state.playerBridge.lastError || state.playerBridge.commandPath
             ),
-            titleMetadata: makeCapability(
+            titleMetadata: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.metadata.titleAvailable,
                 state.metadata.titleAvailable ? "ready" : "waiting"
@@ -486,7 +479,7 @@
             skipRecap: automationCapability(state.skipRecap),
             skipIntro: automationCapability(state.skipIntro),
             nextEpisode: automationCapability(state.nextEpisode),
-            wallpaper: makeCapability(
+            wallpaper: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 Boolean(document.documentElement),
                 state.wallpaper.state
@@ -497,7 +490,7 @@
     function createNetflixProviderAdapter(baseAdapter) {
         const extensions = {
             metadata: {
-                getTitle: getNetflixProviderTitle,
+                getTitle: ssPlayerPorts.nowPlaying.getNetflixProviderTitle,
                 getState: () => getNetflixAdapterExtensionState().metadata
             },
             automation: {
@@ -536,7 +529,7 @@
                 toleranceSeconds: 5
             },
             extensions,
-            getTitle: getNetflixProviderTitle,
+            getTitle: ssPlayerPorts.nowPlaying.getNetflixProviderTitle,
             getExtensionState: getNetflixAdapterExtensionState,
             play: netflixAdapterBridgePlay,
             pause: netflixAdapterBridgePause,
@@ -558,7 +551,7 @@
         return adapter;
     }
 
-    registerProviderAdapter(
+    (0, ssPlayerPorts.providerApi.registerProviderAdapter)(
         "netflix",
         createNetflixProviderAdapter
     );

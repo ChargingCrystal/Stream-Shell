@@ -1,0 +1,31 @@
+{
+  "files": [
+    "background/src/10a-resource-governor.js"
+  ],
+  "exports": {
+    "getProviderResourceWindowState": {
+      "kind": "function",
+      "writable": false
+    },
+    "broadcastProviderResourceWindowStates": {
+      "kind": "function",
+      "writable": false
+    },
+    "syncManagedProviderResources": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "providers": {
+      "getProviderWindows": {
+        "write": false
+      }
+    }
+  }
+}

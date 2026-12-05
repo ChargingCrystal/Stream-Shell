@@ -19,8 +19,8 @@
 
     function visualAnarchyReady(provider) {
         if (playbackUtilitySettings.streamShellVisualAnarchy !== true ||
-            isProviderSafeModeEnabled(provider) || document.hidden) return false;
-        const state = getProviderResourceGovernorState();
+            (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider) || document.hidden) return false;
+        const state = (0, ssPlayerPorts.providerApi.getProviderResourceGovernorState)();
         return state?.visible === true && state?.leftMode === provider &&
             state?.minimized !== true && state?.playing === true;
     }
@@ -92,7 +92,7 @@
 
     function executeVisualAnarchy(provider) {
         if (!visualAnarchyReady(provider)) { stopVisualAnarchy(); return; }
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video || video.paused || !video.isConnected) {
             visualAnarchyTimer = setTimeout(() => { visualAnarchyTimer = null; syncVisualAnarchy(provider); }, 5000);
             return;
@@ -185,7 +185,7 @@
 
     function syncVisualAnarchy(provider) {
         if (!visualAnarchyReady(provider)) { stopVisualAnarchy(); return; }
-        if (visualAnarchyActive && (visualAnarchyActive.video !== getPrimaryVideo() ||
+        if (visualAnarchyActive && (visualAnarchyActive.video !== (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)() ||
             !visualAnarchyActive.video.isConnected)) stopVisualAnarchy();
         if (visualAnarchyProvider !== null && visualAnarchyProvider !== provider)
             stopVisualAnarchy();

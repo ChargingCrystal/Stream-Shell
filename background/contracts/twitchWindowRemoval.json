@@ -1,0 +1,39 @@
+{
+  "files": [
+    "background/src/twitch-window-removal.js"
+  ],
+  "exports": {},
+  "imports": {
+    "twitch": {
+      "getTwitchSplitLabRecord": {
+        "write": false
+      },
+      "reconcileClosedTwitchWorkspaceV2Window": {
+        "write": false
+      }
+    },
+    "telemetry": {
+      "recordFlightEvent": {
+        "write": false
+      }
+    },
+    "config": {
+      "TWITCH_SPLIT_LAB_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_WINDOW_STORAGE_KEY": {
+        "write": false
+      }
+    },
+    "dashboard": {
+      "showDashboard": {
+        "write": false
+      }
+    },
+    "stateNotifications": {
+      "broadcastState": {
+        "write": false
+      }
+    }
+  }
+}

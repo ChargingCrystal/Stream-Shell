@@ -3,10 +3,10 @@
         enabled
     ) {
         const effectiveEnabled = Boolean(enabled) &&
-            !isProviderSafeModeEnabled(provider);
+            !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider);
 
         const adapter =
-            getProviderAdapter(
+            (0, ssPlayerPorts.providerApi.getProviderAdapter)(
                 provider
             );
 

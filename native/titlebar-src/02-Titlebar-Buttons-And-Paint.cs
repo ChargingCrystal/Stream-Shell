@@ -13,6 +13,99 @@ using System.Threading;
 // Original v0.20.12 source: lines 1283-2062.
 internal static partial class StreamShellTitlebarHost
 {
+    private static string ReadProviderAccentColor(string mode)
+    {
+        lock (StateLock)
+        {
+            foreach (ButtonDef button in DynamicProviderButtons)
+            {
+                if (String.Equals(button.Action, mode, StringComparison.OrdinalIgnoreCase)
+                    && !String.IsNullOrEmpty(button.AccentColor))
+                    return button.AccentColor;
+            }
+        }
+        return null;
+    }
+
+    private static readonly ButtonDef[] LeftButtons = new ButtonDef[]
+    {
+        // Same icon language as the retired floating navbar / Stream Shell UI.
+        new ButtonDef("H", "landing", "landing.png", 17, 17),
+        new ButtonDef("V", "volume", "volume.png", 18, 18),
+        new ButtonDef("YT", "youtube", "youtube.png", 19, 14),
+        new ButtonDef("N", "netflix", "netflix.png", 12, 20),
+        new ButtonDef("P", "prime", "prime.png", 18, 18),
+        new ButtonDef("D+", "disney", "disney.png", 20, 20),
+        new ButtonDef("CR", "crunchyroll", "crunchyroll.png", 19, 19),
+        new ButtonDef("DB", "dashboard", "dashboard.png", 17, 17),
+        new ButtonDef("S", "settings", "settings.png", 18, 18),
+        new ButtonDef("DC", "discord", "discord.png", 20, 17),
+        new ButtonDef("TW", "twitch", "twitch.png", 20, 20),
+        new ButtonDef("X", "kill", "kill.png", 18, 18)
+    };
+
+    private static readonly ButtonDef[] CompactButtons = new ButtonDef[]
+    {
+        // Compact is one surface. Global actions first, then providers, then
+        // the shell kill switch. Discord remains a Wide-only companion.
+        new ButtonDef("DB", "dashboard", "dashboard.png", 17, 17),
+        new ButtonDef("S", "settings", "settings.png", 18, 18),
+        // Use the exact circular-arrow glyph already used by Wide Dashboard.
+        new ButtonDef("\u21BB", "reload"),
+        new ButtonDef("V", "volume", "volume.png", 18, 18),
+        new ButtonDef("YT", "youtube", "youtube.png", 19, 14),
+        new ButtonDef("N", "netflix", "netflix.png", 12, 20),
+        new ButtonDef("P", "prime", "prime.png", 18, 18),
+        new ButtonDef("D+", "disney", "disney.png", 20, 20),
+        new ButtonDef("CR", "crunchyroll", "crunchyroll.png", 19, 19),
+        new ButtonDef("X", "kill", "kill.png", 18, 18)
+    };
+
+    private static readonly ButtonDef OverflowButton = new ButtonDef("...", "provider-overflow");
+
+    private static readonly ButtonDef[] RightButtons = new ButtonDef[]
+    {
+        new ButtonDef("DB", "dashboard"),
+        new ButtonDef("DC", "discord")
+    };
+
+    private static readonly ButtonDef[] RightDiscordButtons = new ButtonDef[]
+    {
+        new ButtonDef("DB", "dashboard")
+    };
+
+    private static readonly ButtonDef[] RightTwitchButtons = new ButtonDef[]
+    {
+        new ButtonDef("DB", "dashboard"),
+        new ButtonDef("V", "volume-right", "volume.png", 18, 18)
+    };
+
+    private static ButtonDef[] DynamicProviderButtons = new ButtonDef[]
+    {
+        new ButtonDef("YT", "youtube", "youtube.png", 19, 14),
+        new ButtonDef("N", "netflix", "netflix.png", 12, 20),
+        new ButtonDef("P", "prime", "prime.png", 18, 18),
+        new ButtonDef("D+", "disney", "disney.png", 20, 20),
+        new ButtonDef("CR", "crunchyroll", "crunchyroll.png", 19, 19)
+    };
+    private static Dictionary<string, string> ProviderMenuNames =
+        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+    private static int ProviderConfigGeneration = 0;
+
+    private static bool HasNativeTitlebarIcon(string action)
+    {
+        lock (StateLock) return ButtonIcons.ContainsKey(action);
+    }
+
+    private static readonly Dictionary<string, Bitmap> ButtonIcons =
+        new Dictionary<string, Bitmap>(StringComparer.OrdinalIgnoreCase);
+    // Old rasters remain alive until shutdown: native messages arrive on the
+    // reader thread, while the overlay can still be drawing the previous icon.
+    private static readonly List<Bitmap> RetiredDynamicIcons = new List<Bitmap>();
+    private static readonly HashSet<string> DynamicIconActions =
+        new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+
     private static ButtonDef BuiltinProviderButton(string id)
     {
         switch ((id ?? String.Empty).ToLowerInvariant())
@@ -84,15 +177,15 @@ internal static partial class StreamShellTitlebarHost
         string currentRightMode;
         lock (StateLock)
         {
-            compact = String.Equals(layoutProfile, "compact", StringComparison.OrdinalIgnoreCase);
+            compact = String.Equals(NativeLayoutProfile, "compact", StringComparison.OrdinalIgnoreCase);
             providers = DynamicProviderButtons;
-            paneWidth = leftPane.Width;
-            currentRightMode = rightMode;
+            paneWidth = NativeLeftPane.Width;
+            currentRightMode = NativeRightMode;
         }
 
         if (isLeft)
         {
-            return ComposeLeftButtons(compact, providers, paneWidth, GetTargetDpi(leftOwner));
+            return ComposeLeftButtons(compact, providers, paneWidth, GetTargetDpi(LeftToolbarOwner));
         }
         if (compact) return new ButtonDef[0];
         if (String.Equals(currentRightMode, "discord", StringComparison.OrdinalIgnoreCase)) return RightDiscordButtons;
@@ -295,10 +388,10 @@ internal static partial class StreamShellTitlebarHost
                     DynamicProviderButtons = buttons.ToArray();
                     ProviderMenuNames = names;
                     ProviderConfigGeneration = generation;
-                    leftHover = -1;
+                    ResetLeftTitlebarHover();
                     // Force DWM caption/border reapplication even when the same
                     // provider stays open after a live color change.
-                    lock (WindowChromeModes) WindowChromeModes.Clear();
+                    InvalidateAllWindowChromeThemes();
                 }
                 buttonCount = DynamicProviderButtons.Length;
             }
@@ -343,9 +436,9 @@ internal static partial class StreamShellTitlebarHost
         int paneWidth;
         lock (StateLock)
         {
-            compact = String.Equals(layoutProfile, "compact", StringComparison.OrdinalIgnoreCase);
+            compact = String.Equals(NativeLayoutProfile, "compact", StringComparison.OrdinalIgnoreCase);
             providers = DynamicProviderButtons;
-            paneWidth = leftPane.Width;
+            paneWidth = NativeLeftPane.Width;
         }
         ButtonDef[] buttons = ComposeLeftButtons(compact, providers, paneWidth, dpi);
         return MeasureLeftButtons(buttons, dpi, compact);
@@ -366,13 +459,13 @@ internal static partial class StreamShellTitlebarHost
             return -1;
         }
 
-        int dpi = isLeft ? GetTargetDpi(leftOwner) : GetTargetDpi(rightOwner);
+        int dpi = isLeft ? GetTargetDpi(LeftToolbarOwner) : GetTargetDpi(RightToolbarOwner);
         ButtonDef[] buttons = GetOverlayButtons(isLeft);
 
         if (isLeft)
         {
             bool compact;
-            lock (StateLock) { compact = String.Equals(layoutProfile, "compact", StringComparison.OrdinalIgnoreCase); }
+            lock (StateLock) { compact = String.Equals(NativeLayoutProfile, "compact", StringComparison.OrdinalIgnoreCase); }
             int buttonWidth = GetLeftButtonWidth(dpi);
             int gap = GetLeftGap(dpi);
             int dividerMargin = GetLeftDividerMargin(dpi);
@@ -436,7 +529,7 @@ internal static partial class StreamShellTitlebarHost
             }
 
             string mode;
-            lock (StateLock) { mode = leftMode; }
+            lock (StateLock) { mode = NativeLeftMode; }
 
             ChromeTheme theme = GetChromeTheme(mode);
             IntPtr background = CreateSolidBrush(theme.Background);
@@ -447,7 +540,7 @@ internal static partial class StreamShellTitlebarHost
             {
                 int width = Math.Max(1, client.Right - client.Left);
                 int height = Math.Max(1, client.Bottom - client.Top);
-                int dpi = GetTargetDpi(chromeLastTarget);
+                int dpi = GetTargetDpi(LeftChromeTarget);
 
                 RECT title = new RECT();
                 title.Left = Scale(12, dpi);
@@ -491,7 +584,7 @@ internal static partial class StreamShellTitlebarHost
             }
 
             string mode;
-            lock (StateLock) { mode = leftMode; }
+            lock (StateLock) { mode = NativeLeftMode; }
             ChromeTheme theme = GetChromeTheme(mode);
             IntPtr background = CreateSolidBrush(theme.Background);
             FillRect(hdc, ref client, background);
@@ -537,17 +630,17 @@ internal static partial class StreamShellTitlebarHost
             GetClientRect(hWnd, out client);
 
             string currentThemeMode;
-            lock (StateLock) { currentThemeMode = leftMode; }
+            lock (StateLock) { currentThemeMode = NativeLeftMode; }
             ChromeTheme chromeTheme = GetChromeTheme(currentThemeMode);
 
             IntPtr background = CreateSolidBrush(chromeTheme.Background);
             FillRect(hdc, ref client, background);
             DeleteObject(background);
 
-            int dpi = isLeft ? GetTargetDpi(leftOwner) : GetTargetDpi(rightOwner);
+            int dpi = isLeft ? GetTargetDpi(LeftToolbarOwner) : GetTargetDpi(RightToolbarOwner);
             ButtonDef[] buttons = GetOverlayButtons(isLeft);
             int count = buttons.Length;
-            int hover = isLeft ? leftHover : rightHover;
+            int hover = isLeft ? LeftTitlebarHover : RightTitlebarHover;
             int width = Math.Max(1, client.Right - client.Left);
             int height = Math.Max(1, client.Bottom - client.Top);
 
@@ -656,7 +749,7 @@ internal static partial class StreamShellTitlebarHost
                     }
 
                     if (isLeft && i < count - 1 && HasLeftDividerAfter(buttons, i,
-                        String.Equals(layoutProfile, "compact", StringComparison.OrdinalIgnoreCase)))
+                        String.Equals(NativeLayoutProfile, "compact", StringComparison.OrdinalIgnoreCase)))
                     {
                         int dividerMargin = GetLeftDividerMargin(dpi);
                         int dividerWidth = GetLeftDividerWidth(dpi);
@@ -769,39 +862,39 @@ internal static partial class StreamShellTitlebarHost
             if (action == "landing" || action.StartsWith("custom-", StringComparison.OrdinalIgnoreCase) ||
                 action == "youtube" || action == "youtube-music" || action == "netflix" || action == "prime" || action == "disney" || action == "crunchyroll" || action == "mangayomi")
             {
-                return String.Equals(leftMode, action, StringComparison.OrdinalIgnoreCase);
+                return String.Equals(NativeLeftMode, action, StringComparison.OrdinalIgnoreCase);
             }
 
             if (action == "dashboard")
             {
-                return String.Equals(layoutProfile, "compact", StringComparison.OrdinalIgnoreCase)
-                    ? String.Equals(leftMode, "dashboard", StringComparison.OrdinalIgnoreCase)
-                    : String.Equals(rightMode, "dashboard", StringComparison.OrdinalIgnoreCase);
+                return String.Equals(NativeLayoutProfile, "compact", StringComparison.OrdinalIgnoreCase)
+                    ? String.Equals(NativeLeftMode, "dashboard", StringComparison.OrdinalIgnoreCase)
+                    : String.Equals(NativeRightMode, "dashboard", StringComparison.OrdinalIgnoreCase);
             }
 
             if (action == "discord" || action == "twitch")
             {
-                return String.Equals(rightMode, action, StringComparison.OrdinalIgnoreCase);
+                return String.Equals(NativeRightMode, action, StringComparison.OrdinalIgnoreCase);
             }
 
             if (action == "volume-right")
             {
-                return volumeActive && String.Equals(rightMode, "twitch", StringComparison.OrdinalIgnoreCase);
+                return IsNativeVolumeActive && String.Equals(NativeRightMode, "twitch", StringComparison.OrdinalIgnoreCase);
             }
 
             if (action == "settings")
             {
-                return settingsOpen &&
+                return IsNativeSettingsOpen &&
                     (
-                        String.Equals(layoutProfile, "compact", StringComparison.OrdinalIgnoreCase) ||
-                        String.Equals(rightMode, "dashboard", StringComparison.OrdinalIgnoreCase)
+                        String.Equals(NativeLayoutProfile, "compact", StringComparison.OrdinalIgnoreCase) ||
+                        String.Equals(NativeRightMode, "dashboard", StringComparison.OrdinalIgnoreCase)
                     );
             }
 
             if (action == "volume")
             {
-                return volumeActive &&
-                    (leftMode == "youtube" || leftMode == "youtube-music" || leftMode == "netflix" || leftMode == "prime" || leftMode == "disney" || leftMode == "crunchyroll");
+                return IsNativeVolumeActive &&
+                    (NativeLeftMode == "youtube" || NativeLeftMode == "youtube-music" || NativeLeftMode == "netflix" || NativeLeftMode == "prime" || NativeLeftMode == "disney" || NativeLeftMode == "crunchyroll");
             }
         }
 

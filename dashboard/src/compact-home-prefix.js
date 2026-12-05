@@ -25,6 +25,7 @@
         "media/external-library.js",
         "media/anilist-api.js",
         "media/direct-links.js",
+        "shared/continue-progress-rules.js",
         "media/continue-watching.js",
         "media/availability.js",
     ].map(loadCompactHomeScript));

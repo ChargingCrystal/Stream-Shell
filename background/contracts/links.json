@@ -1,0 +1,43 @@
+{
+  "files": [
+    "background/src/12-direct-links.js",
+    "background/src/12a-stale-link-resolver.js"
+  ],
+  "exports": {
+    "requestDirectLinks": {
+      "kind": "function",
+      "writable": false
+    },
+    "saveDirectLinkFromBrowser": {
+      "kind": "function",
+      "writable": false
+    },
+    "openDirectLinkInBrowser": {
+      "kind": "function",
+      "writable": false
+    },
+    "resolveSavedProviderMediaLink": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "isProviderOwnedMediaUrl": {
+        "write": false
+      },
+      "normalizeProviderResumeUrl": {
+        "write": false
+      },
+      "getProviderMediaIdentity": {
+        "write": false
+      },
+      "getResolvableProviderIdentity": {
+        "write": false
+      },
+      "resolveProviderMediaLink": {
+        "write": false
+      }
+    }
+  }
+}

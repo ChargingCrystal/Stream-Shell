@@ -1,0 +1,20 @@
+{
+  "files": [
+    "background/src/state-notifications.js"
+  ],
+  "exports": {
+    "broadcastState": {
+      "kind": "function",
+      "writable": false
+    },
+    "broadcastTwitchWorkspaceV2LaunchState": {
+      "kind": "function",
+      "writable": false
+    },
+    "bindShellStatePublisher": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

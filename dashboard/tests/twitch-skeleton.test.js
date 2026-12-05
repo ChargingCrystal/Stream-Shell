@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.12: cold renderer handoff must show real DOM placeholders but never
  * perform a browser probe or get stuck when the transition completes. */
 const assert = require('node:assert/strict');

@@ -8,7 +8,7 @@
 
 It runs as an unpacked **Chromium Manifest V3 extension**. Optional Windows Native Messaging helpers provide native titlebar controls and desktop-window integration. Streaming still happens on the providers' own websites and through your existing accounts.
 
-**Version 0.22.35** · [Changelog](CHANGELOG.md) · [Release notes](release-notes/) · [Installation](#installation) · [Contributing](CONTRIBUTING.md)
+**Version 0.23.67** · [Changelog](CHANGELOG.md) · [Release notes](release-notes/) · [Installation](#installation) · [Contributing](CONTRIBUTING.md)
 
 ## One workspace, two layouts
 
@@ -102,9 +102,15 @@ The primary supported setup is **Windows with Opera GX**. Other Chromium browser
 
 ### Updating
 
-Replace the extension code, reload it in `opera://extensions`, then reload the Dashboard/Landing and affected provider windows. Reinstall native helpers when the release notes specify native changes.
-
-Keep personal background images and custom artwork in place. Cumulative update ZIPs omit background artwork and are intended to be applied to an existing installation.
+For the **clean source ZIP without assets**, extract into a fresh staging
+directory. Copy your existing `assets/` and any custom PNGs under
+`native/titlebar-icons/custom/` into the extracted folder. Close Stream Shell
+and Opera GX, rename the old extension folder as a backup, and put the
+extracted folder at the original path. Reload in `opera://extensions`.
+Keeping the original path preserves the unpacked extension identity, and
+replacing the tree removes retired files. Verify your settings and library
+before deleting the backup. Reinstall native helpers when the release notes
+specify native source changes.
 
 ### Local artwork
 
@@ -120,27 +126,9 @@ Personal artwork is excluded from Git by the repository's ignore rules. Keep cre
 
 ## Development
 
-| Directory | Responsibility |
-| --- | --- |
-| `background/` | MV3 background worker, window orchestration and native messaging |
-| `dashboard/` | Dashboard, Settings, Diagnostics and Compact Home |
-| `landing/` | Library, search and media presentation |
-| `common/`, `providers/` | Shared browser runtime and provider/player integrations |
-| `shared/`, `media/` | Provider registry, metadata clients and local media stores |
-| `native/`, `integrations/` | Windows helpers and optional desktop integrations |
-| `tools/`, `docs/`, `release-notes/` | Validation, technical documentation and release history |
-
-Source fragments and shipped bundles must stay in sync. Follow the build scripts and `SOURCE-README.txt` files in the relevant directories.
-
-The project validation command requires **Node.js 22+ and Python 3**:
-
-```powershell
-node tools/check-project.mjs
-```
-
-It checks syntax, references, bundle parity and regression tests. Native changes also require Windows compilation and testing. Automated checks do not replace live Opera GX testing against streaming websites.
-
-See [Project structure](docs/PROJECT-STRUCTURE.md), [CI quality](docs/CI-QUALITY.md), [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md).
+Start at [AGENTS.md](AGENTS.md) for the feature and contract lookup, source and
+build commands, and verification. See [Contributing](CONTRIBUTING.md) and
+[Security](SECURITY.md) for project policies.
 
 ## Project status
 

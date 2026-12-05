@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /** v0.20.29: windowed-player display-scoped settings must not regress on rapid storage events. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -120,6 +121,101 @@ function makePage(initial) {
     fallbackPage.change({ [SCOPED]: { newValue: undefined }, [BASE]: { newValue: true } });
     assert.equal(fallbackPage.syncs().at(-1), true);
     assert.equal(fallbackPage.reads(), 1);
+
+    const recovery = makePage({});
+    await recovery.context.startWindowedPlayer();
+    const restore = recovery.context.ssPlayerPorts.windowed.restoreWindowedPlayerSettings;
+    const storage = recovery.context.chrome.storage.local;
+    storage.get = async keys => {
+        assert.deepEqual(Array.from(keys), [BASE, SCOPED, 'windowedOther']);
+        return { [BASE]: true, [SCOPED]: false, windowedOther: 'restored' };
+    };
+    await restore('youtube');
+    assert.deepEqual(recovery.history.slice(-2), [['hydrate', 'restored'], ['sync', 'youtube', false]]);
+
+    // Repair supplies the rebuilt adapter rather than hydrating the old instance.
+    let rebuiltSettings;
+    storage.get = async keys => {
+        assert.deepEqual(Array.from(keys), [BASE, SCOPED, 'rebuiltKey']);
+        return { [BASE]: false, [SCOPED]: true, rebuiltKey: 'profile' };
+    };
+    await restore('youtube', {
+        extensions: { windowedPlayer: {
+            storageKeys: ['rebuiltKey'],
+            hydrate(stored) { rebuiltSettings = stored.rebuiltKey; }
+        }}
+    });
+    assert.equal(rebuiltSettings, 'profile');
+    assert.equal(recovery.syncs().at(-1), true);
+
+    const countBeforeError = recovery.history.length;
+    storage.get = async () => { throw new Error('test storage failure'); };
+    await restore('youtube');
+    assert.equal(recovery.history.length, countBeforeError, 'a read failure must preserve state');
+
+    let finishRead;
+    storage.get = () => new Promise(resolve => { finishRead = resolve; });
+    const slowRestore = restore('youtube');
+    recovery.change({ [SCOPED]: { newValue: true } });
+    finishRead({ [SCOPED]: false, windowedOther: 'stale' });
+    await slowRestore;
+    assert.deepEqual(recovery.history.slice(countBeforeError), [['sync', 'youtube', true]],
+        'an older read must neither hydrate nor overwrite a newer storage event');
+    assert.equal(recovery.listeners.length, 2, 'restoration must not register listeners');
+
+    const toggle = recovery.context.ssPlayerPorts.windowed.toggleWindowedPlayerSetting;
+    const saved = { [BASE]: true };
+    const writes = [];
+    storage.get = async () => ({ ...saved });
+    storage.set = async patch => {
+        writes.push(Object.values(patch)[0]);
+        assert.deepEqual(Object.keys(patch), [SCOPED]);
+        Object.assign(saved, patch);
+    };
+    await Promise.all([toggle('youtube'), toggle('youtube')]);
+    assert.deepEqual(writes, [false, true], 'rapid toggles use the preceding scoped write');
+    assert.equal(saved[BASE], true, 'the legacy setting is preserved');
+
+    storage.get = async () => { throw new Error('test toggle read failure'); };
+    await toggle('youtube');
+    storage.get = async () => ({ ...saved });
+    await toggle('youtube');
+    assert.deepEqual(writes, [false, true, false], 'failed reads must not block later gestures');
+
+    const extrasKey = 'streamShellYoutubeExtrasEnabled';
+    const scopedExtrasKey = `${extrasKey}__16_10`;
+    const extras = makePage({ [extrasKey]: true, [scopedExtrasKey]: false });
+    Object.assign(extras.context, {
+        document: { addEventListener: () => {} },
+        registerProviderAdapter: () => {},
+        setYouTubeThemeMarker: () => {},
+        scheduleYouTubePreferredQuality: () => {},
+        applyYouTubeUploadDate: () => {},
+        restoreYouTubeUploadDate: () => {},
+        runYouTubeAutoLike: () => {},
+        dismissYouTubeContinueWatching: () => {},
+        syncYouTubeLoopSetting: () => {},
+        syncYouTubeCleanupMarkers: () => {}
+    });
+    vm.runInContext(source('provider-adapter-youtube.js'), extras.context);
+    const youtubeAdapter = extras.context.createYouTubeProviderAdapter({});
+    extras.context.getProviderAdapter = () => youtubeAdapter;
+    const extrasEnabled = extras.context.isYouTubeExtrasEnabled;
+    await extras.context.startWindowedPlayer();
+    assert.equal(extrasEnabled(), false, 'a false profile setting wins at startup');
+    extras.change({ [extrasKey]: { newValue: false } });
+    extras.change({ [scopedExtrasKey]: { newValue: true } });
+    assert.equal(extrasEnabled(), true, 'scoped true beats the current false base');
+    extras.change({ [scopedExtrasKey]: { newValue: undefined } });
+    assert.equal(extrasEnabled(), false, 'scoped removal uses the latest base');
+    extras.change({
+        [extrasKey]: { newValue: true },
+        [scopedExtrasKey]: { newValue: false }
+    });
+    assert.equal(extrasEnabled(), false, 'same-batch changes keep scoped precedence');
+    extras.change({ [scopedExtrasKey]: { newValue: undefined } });
+    assert.equal(extrasEnabled(), true);
+    assert.equal(extras.reads(), 1, 'YouTube extra changes reuse cached settings without storage reads');
 
     console.log('PASS windowed-player scoped storage: atomic overrides, fallback, no delayed reads, one owner');
 })().catch(error => { console.error(error); process.exitCode = 1; });

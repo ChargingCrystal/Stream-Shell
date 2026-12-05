@@ -25,9 +25,124 @@
         "media/external-library.js",
         "media/anilist-api.js",
         "media/direct-links.js",
+        "shared/continue-progress-rules.js",
         "media/continue-watching.js",
         "media/availability.js",
     ].map(loadCompactHomeScript));
+
+/* Generated internal ports. Edit tools/architecture/contracts.json, not this output. */
+const ssLandingPorts = Object.freeze({
+"shared": Object.freeze(Object.defineProperties(Object.create(null), {
+"defaultStreamShellProviderRegistry": {get: () => defaultStreamShellProviderRegistry},
+"streamShellSubscriptionEntries": {get: () => streamShellSubscriptionEntries},
+"STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY": {get: () => STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY},
+"STREAM_SHELL_PROVIDER_REGISTRY_KEY": {get: () => STREAM_SHELL_PROVIDER_REGISTRY_KEY},
+"normalizeStreamShellProviderRegistry": {get: () => normalizeStreamShellProviderRegistry},
+"streamShellProviderAccentRgb": {get: () => streamShellProviderAccentRgb},
+"streamShellProviderBackgroundPaths": {get: () => streamShellProviderBackgroundPaths},
+"streamShellPersistentBackgroundProvider": {get: () => streamShellPersistentBackgroundProvider},
+"STREAM_SHELL_FINANCE_CONFIG_KEY": {get: () => STREAM_SHELL_FINANCE_CONFIG_KEY},
+"clampSubscriptionFinanceCents": {get: () => clampSubscriptionFinanceCents},
+"updateSubscriptionFinanceItem": {get: () => updateSubscriptionFinanceItem},
+"isStreamShellBuiltinProvider": {get: () => isStreamShellBuiltinProvider},
+"isStreamShellNativeProvider": {get: () => isStreamShellNativeProvider}
+})),
+"state": Object.freeze(Object.defineProperties(Object.create(null), {
+"readLandingProviderName": {get: () => readLandingProviderName},
+"readLandingMediaTypeName": {get: () => readLandingMediaTypeName}
+})),
+"subscriptions": Object.freeze(Object.defineProperties(Object.create(null), {
+"loadSubscriptionState": {get: () => loadSubscriptionState}
+})),
+"finance": Object.freeze(Object.defineProperties(Object.create(null), {
+
+})),
+"view": Object.freeze(Object.defineProperties(Object.create(null), {
+"createElement": {get: () => createElement},
+"getMediaKey": {get: () => getMediaKey},
+"createRefreshIcon": {get: () => createRefreshIcon},
+"formatDateTime": {get: () => formatDateTime},
+"formatReleaseDate": {get: () => formatReleaseDate},
+"createBookmarkIcon": {get: () => createBookmarkIcon},
+"openPanel": {get: () => openPanel},
+"closePanel": {get: () => closePanel},
+"getSortedWatchlistItems": {get: () => getSortedWatchlistItems},
+"renderPanelMessage": {get: () => renderPanelMessage},
+"loadWatchlistSortPreference": {get: () => loadWatchlistSortPreference},
+"readLandingPanelMode": {get: () => readLandingPanelMode},
+"isLandingPanelVisible": {get: () => isLandingPanelVisible},
+"readWatchlistSortMode": {get: () => readWatchlistSortMode},
+"onWatchlistSortChange": {get: () => onWatchlistSortChange},
+"replaceMediaPanelBody": {get: () => replaceMediaPanelBody},
+"prependMediaPanelBody": {get: () => prependMediaPanelBody},
+"replaceMediaPanelSubtitle": {get: () => replaceMediaPanelSubtitle},
+"onMediaPanelClick": {get: () => onMediaPanelClick},
+"findMediaPanelRow": {get: () => findMediaPanelRow},
+"syncMediaPanelSelection": {get: () => syncMediaPanelSelection},
+"bindLandingNavigation": {get: () => bindLandingNavigation},
+"updateLandingWatchlistCount": {get: () => updateLandingWatchlistCount},
+"readLandingSearchQuery": {get: () => readLandingSearchQuery},
+"syncLandingSearchClear": {get: () => syncLandingSearchClear},
+"writeLandingSearchQuery": {get: () => writeLandingSearchQuery},
+"setLandingSearchPrompt": {get: () => setLandingSearchPrompt},
+"focusLandingSearchInput": {get: () => focusLandingSearchInput}
+})),
+"discovery": Object.freeze(Object.defineProperties(Object.create(null), {
+"setMediaSearchSource": {get: () => setMediaSearchSource},
+"streamShellRenderUnifiedResults": {get: () => streamShellRenderUnifiedResults},
+"scheduleSearch": {get: () => scheduleSearch},
+"clearSearch": {get: () => clearSearch},
+"renderTokenSetup": {get: () => renderTokenSetup},
+"findSearchMedia": {get: () => findSearchMedia},
+"getSearchGeneration": {get: () => getSearchGeneration}
+})),
+"cards": Object.freeze(Object.defineProperties(Object.create(null), {
+"streamShellAniListCover": {get: () => streamShellAniListCover},
+"streamShellAniListMeta": {get: () => streamShellAniListMeta},
+"streamShellAniListDetails": {get: () => streamShellAniListDetails},
+"streamShellMangayomiSearchButton": {get: () => streamShellMangayomiSearchButton},
+"createMediaItem": {get: () => createMediaItem},
+"loadAvailabilityIntoRow": {get: () => loadAvailabilityIntoRow}
+})),
+"mediaMatching": Object.freeze(Object.defineProperties(Object.create(null), {
+"streamShellMediaTitleKey": {get: () => streamShellMediaTitleKey},
+"streamShellMediaYear": {get: () => streamShellMediaYear},
+"streamShellLinkMediaEntries": {get: () => streamShellLinkMediaEntries}
+})),
+"library": Object.freeze(Object.defineProperties(Object.create(null), {
+"refreshWatchlistCache": {get: () => refreshWatchlistCache},
+"showWatchlist": {get: () => showWatchlist},
+"isSaved": {get: () => isSaved},
+"streamShellLinkedMediaRow": {get: () => streamShellLinkedMediaRow},
+"showContinueWatching": {get: () => showContinueWatching},
+"showRecent": {get: () => showRecent},
+"showDirectLinks": {get: () => showDirectLinks},
+"importWatchlistFile": {get: () => importWatchlistFile},
+"exportWatchlist": {get: () => exportWatchlist},
+"removeWatchlistItem": {get: () => removeWatchlistItem},
+"resumeContinueWatching": {get: () => resumeContinueWatching},
+"removeContinueWatching": {get: () => removeContinueWatching},
+"openDirectLink": {get: () => openDirectLink},
+"removeDirectLink": {get: () => removeDirectLink},
+"refreshDirectLinkCache": {get: () => refreshDirectLinkCache},
+"refreshContinueWatchingCache": {get: () => refreshContinueWatchingCache},
+"refreshRecentCache": {get: () => refreshRecentCache},
+"streamShellEnrichAniListMedia": {get: () => streamShellEnrichAniListMedia},
+"findSavedLandingMedia": {get: () => findSavedLandingMedia},
+"toggleSavedSearchMedia": {get: () => toggleSavedSearchMedia}
+})),
+"selection": Object.freeze(Object.defineProperties(Object.create(null), {
+"loadSelectedMediaState": {get: () => loadSelectedMediaState},
+"isLandingMediaSelected": {get: () => isLandingMediaSelected},
+"syncLandingMediaSelection": {get: () => syncLandingMediaSelection},
+"clearLandingMediaSelection": {get: () => clearLandingMediaSelection},
+"refreshLandingSelectedAvailability": {get: () => refreshLandingSelectedAvailability},
+"selectLandingMedia": {get: () => selectLandingMedia}
+})),
+"bootstrap": Object.freeze(Object.defineProperties(Object.create(null), {
+
+}))
+});
 const PROVIDERS =
     new Set([
         "youtube",
@@ -68,9 +183,15 @@ const PROVIDER_NAMES = {
 };
 
 
+function readLandingMediaTypeName(type) {
+    return Object.hasOwn(MEDIA_TYPE_NAMES, type) ? MEDIA_TYPE_NAMES[type] : type;
+}
+
+function readLandingProviderName(provider) {
+    return Object.hasOwn(PROVIDER_NAMES, provider) ? PROVIDER_NAMES[provider] : provider;
+}
 const SUBSCRIPTION_STORAGE_KEY =
     "streamShellSubscriptions";
-
 
 const SUBSCRIPTION_STATUS_LABELS = {
     active:
@@ -92,256 +213,21 @@ const SUBSCRIPTION_STATUS_LABELS = {
         "UNKNOWN"
 };
 
-
-const WATCHLIST_SORT_KEY =
-    "streamShellWatchlistSort";
-
-
-const PENDING_LANDING_PANEL_KEY =
-    "streamShellPendingLandingPanel";
-
-
-const VALID_WATCHLIST_SORTS =
-    new Set([
-        "added-desc",
-        "added-asc",
-        "title-asc",
-        "title-desc",
-        "release-desc",
-        "release-asc"
-    ]);
-
-
-const panorama =
-    document.getElementById(
-        "panorama-background"
-    );
-
-
 const subscriptionSyncButton =
     document.getElementById(
         "subscription-sync"
     );
-
 
 const subscriptionSyncMeta =
     document.getElementById(
         "subscription-sync-meta"
     );
 
-
-const subscriptionItems =
-    new Map(
-        Array.from(
-            document.querySelectorAll(
-                "[data-subscription-provider]"
-            )
-        ).map(
-            element => [
-                element.dataset.subscriptionProvider,
-                element
-            ]
-        )
-    );
-
-
-const watchlistToggle =
-    document.getElementById(
-        "watchlist-toggle"
-    );
-
-
-const watchlistCount =
-    document.getElementById(
-        "watchlist-count"
-    );
-
-
-const watchlistTab =
-    document.getElementById(
-        "watchlist-tab"
-    );
-
-
-const continueTab =
-    document.getElementById(
-        "continue-tab"
-    );
-
-
-const recentTab =
-    document.getElementById(
-        "recent-tab"
-    );
-
-
-const directTab =
-    document.getElementById(
-        "direct-tab"
-    );
-
-
-const libraryHeaderControls =
-    document.getElementById(
-        "library-header-controls"
-    );
-
-
-const searchHeaderTitle =
-    document.getElementById(
-        "search-header-title"
-    );
-
-
-const watchlistImportButton =
-    document.getElementById(
-        "watchlist-import"
-    );
-
-
-const watchlistExportButton =
-    document.getElementById(
-        "watchlist-export"
-    );
-
-
-const watchlistImportInput =
-    document.getElementById(
-        "watchlist-import-input"
-    );
-
-
-const watchlistSortWrapper =
-    document.getElementById(
-        "watchlist-sort-wrapper"
-    );
-
-
-const watchlistSort =
-    document.getElementById(
-        "watchlist-sort"
-    );
-
-
-const searchControl =
-    document.getElementById(
-        "search-control"
-    );
-
-
-const mediaSearchInput =
-    document.getElementById(
-        "media-search-input"
-    );
-
-
-const mediaSearchClear =
-    document.getElementById(
-        "media-search-clear"
-    );
-
-
-const mediaPanel =
-    document.getElementById(
-        "media-panel"
-    );
-
-
-const mediaPanelSubtitle =
-    document.getElementById(
-        "media-panel-subtitle"
-    );
-
-
-const mediaPanelBody =
-    document.getElementById(
-        "media-panel-body"
-    );
-
-
-const mediaPanelClose =
-    document.getElementById(
-        "media-panel-close"
-    );
-
-
-const tmdbTokenButton =
-    document.getElementById(
-        "tmdb-token-button"
-    );
-
-
-const restoreHomeLayoutButton =
-    document.getElementById(
-        "restore-home-layout"
-    );
-
-
-const discordButton =
-    document.getElementById(
-        "discord"
-    );
-
-const twitchUtility =
-    document.getElementById(
-        "twitch-utility"
-    );
-
-const twitchOpenButton =
-    document.getElementById(
-        "twitch-open"
-    );
-
-let activePanel =
-    null;
-
-
-let lastLibraryPanel =
-    "watchlist";
-
-
-let watchlistItems =
-    [];
-
-
-let continueWatchingItems =
-    [];
-
-
-let recentItems =
-    [];
-
-
-let directLinkItems =
-    [];
-
-
-let watchlistSortMode =
-    "added-desc";
-
-
-let searchResults =
-    [];
-
-
-let searchTimer =
-    null;
-
-
-let searchGeneration =
-    0;
-
-
-let selectedMediaKey =
-    null;
-
-
 /*
  * Registry-driven subscriptions: configuration is separate from scraped data.
  */
 let landingSubscriptionConfig = {};
-let landingSubscriptionRegistry = defaultStreamShellProviderRegistry();
-let landingSubscriptionState = {};
+let landingSubscriptionRegistry = (0, ssLandingPorts.shared.defaultStreamShellProviderRegistry)();
 function getSubscriptionStatus(value) {
     return Object.prototype.hasOwnProperty.call(SUBSCRIPTION_STATUS_LABELS,value) ? value : "unknown";
 }
@@ -351,14 +237,13 @@ function formatSubscriptionSyncTime(timestamp) {
 }
 function renderSubscriptionState(state) {
     if (!subscriptionSyncMeta) return;
-    landingSubscriptionState = state || {};
     const grid = document.querySelector(".subscription-grid");
     if (!grid) return;
-    const entries = streamShellSubscriptionEntries(landingSubscriptionRegistry,landingSubscriptionConfig);
+    const entries = (0, ssLandingPorts.shared.streamShellSubscriptionEntries)(landingSubscriptionRegistry,landingSubscriptionConfig);
     const visible = entries.filter(p=>p.visible);
     const effective = visible.map(p=>({...p, status:p.mode==="auto" ?
         getSubscriptionStatus(state?.items?.[p.id]?.status) : p.status}));
-    grid.replaceChildren(); subscriptionItems.clear();
+    grid.replaceChildren();
     for (const p of effective) {
         const data = p.mode==="auto" ? (state?.items?.[p.id] || {}) : {
             status:p.status,renewal:p.date,dateKind:p.dateKind
@@ -380,7 +265,7 @@ function renderSubscriptionState(state) {
         date.textContent=data.billingSource && data.renewal ? data.billingSource+" · "+data.renewal :
             data.billingSource || data.renewal ||
             (p.status==="verify"?"Verify":p.status==="signin"?"Sign in":p.status==="unknown"?"No data":"—");
-        row.append(icon,name,status,date);grid.append(row);subscriptionItems.set(p.id,row);
+        row.append(icon,name,status,date);grid.append(row);
     }
     if(!visible.length)grid.textContent="Choose subscriptions in Settings → General → Subscriptions.";
     subscriptionSyncMeta.textContent=formatSubscriptionSyncTime(state?.updatedAt);
@@ -390,14 +275,22 @@ function renderSubscriptionState(state) {
 async function loadSubscriptionState() {
     if (!subscriptionSyncMeta) return;
     const stored=await chrome.storage.local.get([SUBSCRIPTION_STORAGE_KEY,
-        STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY,STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
-    landingSubscriptionConfig=stored[STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY] || {};
-    landingSubscriptionRegistry=normalizeStreamShellProviderRegistry(stored[STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
+        ssLandingPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY,ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
+    landingSubscriptionConfig=stored[ssLandingPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY] || {};
+    landingSubscriptionRegistry=(0, ssLandingPorts.shared.normalizeStreamShellProviderRegistry)(stored[ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
     renderSubscriptionState(stored[SUBSCRIPTION_STORAGE_KEY]);
 }
-chrome.storage.onChanged.addListener((changes,area)=>{
-    if(area==="local" && (changes[STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY] ||
-        changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY])) loadSubscriptionState().catch(()=>{});
+subscriptionSyncButton?.addEventListener("click", () => syncSubscriptions().catch(() => {}));
+
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local") return;
+    if (changes[ssLandingPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY] ||
+        changes[ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]) {
+        loadSubscriptionState().catch(() => {});
+    }
+    if (changes[SUBSCRIPTION_STORAGE_KEY]) {
+        renderSubscriptionState(changes[SUBSCRIPTION_STORAGE_KEY].newValue);
+    }
 });
 async function syncSubscriptions(providerId=null) {
     if(!subscriptionSyncButton || !subscriptionSyncMeta)return;
@@ -411,6 +304,176 @@ async function syncSubscriptions(providerId=null) {
     } catch(error) {subscriptionSyncMeta.textContent="Sync failed";subscriptionSyncMeta.title=error.message;}
     finally {subscriptionSyncButton.classList.remove("syncing");subscriptionSyncButton.disabled=false;}
 }
+const watchlistToggle = document.getElementById("watchlist-toggle");
+const watchlistCount = document.getElementById("watchlist-count");
+const libraryHeaderControls = document.getElementById("library-header-controls");
+const searchHeaderTitle = document.getElementById("search-header-title");
+const searchControl = document.getElementById("search-control");
+const mediaSearchInput = document.getElementById("media-search-input");
+const mediaSearchClear = document.getElementById("media-search-clear");
+const mediaPanelClose = document.getElementById("media-panel-close");
+
+const libraryTabs = {
+    watchlist: document.getElementById("watchlist-tab"),
+    continue: document.getElementById("continue-tab"),
+    recent: document.getElementById("recent-tab"),
+    direct: document.getElementById("direct-tab")
+};
+
+function bindLandingNavigation({ openLibraryPanel, onSearchInput, onSearchFocus, onClearSearch }) {
+    watchlistToggle.addEventListener("click", () => {
+        if (isLandingPanelVisible() && Object.hasOwn(libraryTabs, activePanel)) {
+            closePanel();
+        } else {
+            openLibraryPanel(lastLibraryPanel);
+        }
+    });
+    for (const [mode, tab] of Object.entries(libraryTabs)) {
+        tab.addEventListener("click", () => openLibraryPanel(mode));
+    }
+    mediaSearchInput.addEventListener("focus", () => {
+        if (!isLandingPanelVisible() || activePanel !== "search") onSearchFocus();
+    });
+    mediaSearchInput.addEventListener("input", onSearchInput);
+    mediaSearchClear.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        onClearSearch();
+    });
+    mediaPanelClose.addEventListener("click", closePanel);
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && isLandingPanelVisible()) closePanel();
+    });
+}
+
+function updateLandingWatchlistCount(count) {
+    watchlistCount.textContent = String(count);
+}
+
+function readLandingSearchQuery() {
+    return mediaSearchInput.value.trim();
+}
+
+function syncLandingSearchClear() {
+    const empty = readLandingSearchQuery().length === 0;
+    mediaSearchClear.hidden = empty;
+    mediaSearchClear.setAttribute("aria-hidden", String(empty));
+}
+
+function writeLandingSearchQuery(query) {
+    mediaSearchInput.value = query;
+    syncLandingSearchClear();
+}
+
+function setLandingSearchPrompt(prompt) {
+    mediaSearchInput.placeholder = prompt;
+    mediaSearchInput.setAttribute("aria-label", prompt);
+}
+
+function focusLandingSearchInput() {
+    mediaSearchInput.focus();
+}
+
+const mediaPanelSubtitle =
+    document.getElementById(
+        "media-panel-subtitle"
+    );
+
+const mediaPanelBody =
+    document.getElementById(
+        "media-panel-body"
+    );
+
+function replaceMediaPanelBody(...content) {
+    mediaPanelBody.replaceChildren(...content);
+}
+
+function prependMediaPanelBody(content) {
+    mediaPanelBody.prepend(content);
+}
+
+function replaceMediaPanelSubtitle(...content) {
+    mediaPanelSubtitle.replaceChildren(...content);
+}
+
+function onMediaPanelClick(handler) {
+    mediaPanelBody.addEventListener("click", handler);
+}
+
+function findMediaPanelRow(key) {
+    return mediaPanelBody.querySelector(`.media-item[data-media-key="${CSS.escape(key)}"]`);
+}
+
+function syncMediaPanelSelection(key) {
+    if (key == null) {
+        for (const row of mediaPanelBody.querySelectorAll(".media-item.selected")) {
+            row.classList.remove("selected");
+        }
+        return;
+    }
+    for (const row of mediaPanelBody.querySelectorAll(".media-item")) {
+        row.classList.toggle("selected", row.dataset.mediaKey === key);
+    }
+}
+
+const WATCHLIST_SORT_KEY =
+    "streamShellWatchlistSort";
+
+const VALID_WATCHLIST_SORTS =
+    new Set([
+        "added-desc",
+        "added-asc",
+        "title-asc",
+        "title-desc",
+        "release-desc",
+        "release-asc"
+    ]);
+
+const watchlistSortWrapper =
+    document.getElementById(
+        "watchlist-sort-wrapper"
+    );
+
+const watchlistSort =
+    document.getElementById(
+        "watchlist-sort"
+    );
+
+let watchlistSortMode =
+    "added-desc";
+
+let watchlistSortRevision = 0;
+
+const mediaPanel =
+    document.getElementById(
+        "media-panel"
+    );
+
+let activePanel =
+    null;
+
+let lastLibraryPanel =
+    "watchlist";
+
+function readLandingPanelMode() {
+    return activePanel;
+}
+
+function isLandingPanelVisible() {
+    return !mediaPanel.hidden;
+}
+
+function readWatchlistSortMode() {
+    return watchlistSortMode;
+}
+
+function onWatchlistSortChange(onChange) {
+    watchlistSort.addEventListener("change", async () => {
+        await saveWatchlistSortPreference(watchlistSort.value);
+        await onChange();
+    });
+}
+
 /*
  * ============================================================
  * HELPERS
@@ -677,10 +740,8 @@ function getReleaseSortValue(
 }
 
 
-function getSortedWatchlistItems() {
-    const items = [
-        ...watchlistItems
-    ];
+function getSortedWatchlistItems(watchlistItems) {
+    const items = [...watchlistItems];
 
 
     switch (
@@ -869,115 +930,27 @@ function renderPanelMessage(
 
 
 function updatePanelControls() {
-    const libraryOpen =
-        !mediaPanel.hidden &&
-        (
-            activePanel ===
-                "watchlist" ||
-            activePanel ===
-                "continue" ||
-            activePanel ===
-                "recent" ||
-            activePanel ===
-                "direct"
-        );
+    const libraryOpen = isLandingPanelVisible() && Object.hasOwn(libraryTabs, activePanel);
+    const searchOpen = isLandingPanelVisible() && activePanel === "search";
 
+    watchlistToggle.classList.toggle("active", libraryOpen);
+    searchControl.classList.toggle("active", searchOpen);
+    watchlistToggle.setAttribute("aria-expanded", String(libraryOpen));
+    libraryHeaderControls.hidden = !libraryOpen;
+    searchHeaderTitle.hidden = !searchOpen;
+    watchlistSortWrapper.hidden = activePanel !== "watchlist" || mediaPanel.hidden;
 
-    const searchOpen =
-        !mediaPanel.hidden &&
-        activePanel ===
-            "search";
-
-
-    watchlistToggle.classList.toggle(
-        "active",
-        libraryOpen
-    );
-
-
-    searchControl.classList.toggle(
-        "active",
-        searchOpen
-    );
-
-
-    watchlistToggle.setAttribute(
-        "aria-expanded",
-        String(
-            libraryOpen
-        )
-    );
-
-
-    libraryHeaderControls.hidden =
-        !libraryOpen;
-
-
-    searchHeaderTitle.hidden =
-        !searchOpen;
-
-
-    watchlistSortWrapper.hidden =
-        activePanel !==
-            "watchlist" ||
-        mediaPanel.hidden;
-
-
-    watchlistTab.classList.toggle(
-        "active",
-        activePanel ===
-            "watchlist"
-    );
-
-
-    continueTab.classList.toggle(
-        "active",
-        activePanel ===
-            "continue"
-    );
-
-
-    recentTab.classList.toggle(
-        "active",
-        activePanel ===
-            "recent"
-    );
-
-
-    directTab.classList.toggle(
-        "active",
-        activePanel ===
-            "direct"
-    );
+    for (const [mode, tab] of Object.entries(libraryTabs)) {
+        tab.classList.toggle("active", mode === activePanel);
+    }
 }
 
-
-function openPanel(
-    mode
-) {
-    activePanel =
-        mode;
-
-
-    if (
-        mode ===
-            "watchlist" ||
-        mode ===
-            "continue" ||
-        mode ===
-            "recent" ||
-        mode ===
-            "direct"
-    ) {
-        lastLibraryPanel =
-            mode;
-    }
-
-
-    mediaPanel.hidden =
-        false;
-
-
+function openPanel(mode) {
+    activePanel = mode;
+    const libraryView = Object.hasOwn(libraryTabs, mode);
+    mediaPanel.dataset.libraryView = String(libraryView);
+    if (libraryView) lastLibraryPanel = mode;
+    mediaPanel.hidden = false;
     updatePanelControls();
 }
 
@@ -1002,16 +975,16 @@ function closePanel() {
  */
 
 async function loadWatchlistSortPreference() {
+    const revision = watchlistSortRevision;
     const stored =
         await chrome.storage.local.get(
             WATCHLIST_SORT_KEY
         );
 
 
-    const value =
-        stored[
-            WATCHLIST_SORT_KEY
-        ];
+    if (revision !== watchlistSortRevision) return;
+
+    const value = stored[WATCHLIST_SORT_KEY];
 
 
     if (
@@ -1041,9 +1014,8 @@ async function saveWatchlistSortPreference(
     }
 
 
-    watchlistSortMode =
-        value;
-
+    watchlistSortRevision += 1;
+    watchlistSortMode = value;
 
     watchlistSort.value =
         value;
@@ -1066,29 +1038,25 @@ async function renderTokenSetup(
     afterSave = null
 ) {
 
-    mediaPanelSubtitle.textContent =
-        "Save your Read Access Token once";
-
-
-    mediaPanelBody.replaceChildren();
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)("Save your Read Access Token once");
 
 
     const wrapper =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-setup"
         );
 
 
     const card =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-setup-card"
         );
 
 
     const title =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-setup-title",
             "TMDB Read Access Token"
@@ -1096,7 +1064,7 @@ async function renderTokenSetup(
 
 
     const text =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-setup-text",
             "Stream Shell uses TMDB for titles, metadata and JustWatch streaming availability. The token is stored locally in chrome.storage."
@@ -1104,14 +1072,14 @@ async function renderTokenSetup(
 
 
     const row =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-input-row"
         );
 
 
     const input =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "input",
             "tmdb-token-input"
         );
@@ -1130,7 +1098,7 @@ async function renderTokenSetup(
 
 
     const saveButton =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "tmdb-token-save",
             "Save"
@@ -1142,7 +1110,7 @@ async function renderTokenSetup(
 
 
     const status =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-setup-status"
         );
@@ -1167,7 +1135,7 @@ async function renderTokenSetup(
     );
 
 
-    mediaPanelBody.appendChild(
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(
         wrapper
     );
 
@@ -1298,7 +1266,7 @@ function renderProviderState(
         !availability
     ) {
         container.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-loading",
                 "Checking streaming providers..."
@@ -1314,7 +1282,7 @@ function renderProviderState(
         "token"
     ) {
         container.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-error",
                 "TMDB access required"
@@ -1329,7 +1297,7 @@ function renderProviderState(
         availability.error
     ) {
         container.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-error",
                 "Availability could not be loaded"
@@ -1346,7 +1314,7 @@ function renderProviderState(
             0
     ) {
         container.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-none",
                 "No current provider found"
@@ -1362,14 +1330,14 @@ function renderProviderState(
         of availability.providers
     ) {
         const chip =
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-chip"
             );
 
 
         chip.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-chip-name",
                 provider.name
@@ -1382,7 +1350,7 @@ function renderProviderState(
             0
         ) {
             chip.appendChild(
-                createElement(
+                (0, ssLandingPorts.view.createElement)(
                     "span",
                     "provider-chip-mode",
                     provider
@@ -1403,7 +1371,7 @@ function renderProviderState(
 async function loadAvailabilityIntoRow(
     row,
     media,
-    generation = null,
+    isCurrent = null,
     force = false
 ) {
     const providerContainer =
@@ -1454,10 +1422,7 @@ async function loadAvailabilityIntoRow(
 
 
         if (
-            generation !==
-                null &&
-            generation !==
-                searchGeneration
+            isCurrent && !isCurrent()
         ) {
             return null;
         }
@@ -1480,21 +1445,9 @@ async function loadAvailabilityIntoRow(
             availability;
 
 
-        if (
-            force &&
-            selectedMediaKey ===
-                getMediaKey(
-                    media
-                )
-        ) {
-            await window
-                .StreamShellAvailability
-                .selectMedia(
-                    media,
-                    availability
-                );
+        if (force) {
+            await (0, ssLandingPorts.selection.refreshLandingSelectedAvailability)(media, availability);
         }
-
 
         return availability;
 
@@ -1507,10 +1460,7 @@ async function loadAvailabilityIntoRow(
 
 
         if (
-            generation !==
-                null &&
-            generation !==
-                searchGeneration
+            isCurrent && !isCurrent()
         ) {
             return null;
         }
@@ -1570,17 +1520,17 @@ function createMediaItem(
         addedAt = null,
         openedAt = null,
         openedProvider = "",
-        generation = null
+        isCurrent = null
     }
 ) {
     const key =
-        getMediaKey(
+        (0, ssLandingPorts.view.getMediaKey)(
             media
         );
 
 
     const row =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "article",
             "media-item"
         );
@@ -1592,8 +1542,7 @@ function createMediaItem(
 
     row.classList.toggle(
         "selected",
-        key ===
-            selectedMediaKey
+        (0, ssLandingPorts.selection.isLandingMediaSelected)(key)
     );
 
 
@@ -1602,7 +1551,7 @@ function createMediaItem(
      */
 
     const refresh =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "media-item-refresh"
         );
@@ -1627,7 +1576,7 @@ function createMediaItem(
 
 
     refresh.appendChild(
-        createRefreshIcon()
+        (0, ssLandingPorts.view.createRefreshIcon)()
     );
 
 
@@ -1636,7 +1585,7 @@ function createMediaItem(
      */
 
     const main =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "media-item-main"
         );
@@ -1651,32 +1600,29 @@ function createMediaItem(
 
 
     const titleRow =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-title-row"
         );
 
 
     titleRow.append(
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "span",
             "media-item-title",
             media.title
         ),
 
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "span",
             "media-item-type",
-            MEDIA_TYPE_NAMES[
-                media.mediaType
-            ] ||
-            media.mediaType
+            (0, ssLandingPorts.state.readLandingMediaTypeName)(media.mediaType)
         )
     );
 
 
     const meta =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-meta"
         );
@@ -1687,10 +1633,10 @@ function createMediaItem(
         "watchlist"
     ) {
         meta.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "",
-                `Added ${formatDateTime(
+                `Added ${(0, ssLandingPorts.view.formatDateTime)(
                     addedAt
                 )}`
             )
@@ -1702,10 +1648,10 @@ function createMediaItem(
             media.year
         ) {
             meta.appendChild(
-                createElement(
+                (0, ssLandingPorts.view.createElement)(
                     "span",
                     "",
-                    `Released ${formatReleaseDate(
+                    `Released ${(0, ssLandingPorts.view.formatReleaseDate)(
                         media
                     )}`
                 )
@@ -1717,10 +1663,10 @@ function createMediaItem(
         "recent"
     ) {
         meta.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "",
-                `Opened ${formatDateTime(
+                `Opened ${(0, ssLandingPorts.view.formatDateTime)(
                     openedAt
                 )}`
             )
@@ -1731,14 +1677,11 @@ function createMediaItem(
             openedProvider
         ) {
             meta.appendChild(
-                createElement(
+                (0, ssLandingPorts.view.createElement)(
                     "span",
                     "",
                     `via ${
-                        PROVIDER_NAMES[
-                            openedProvider
-                        ] ||
-                        openedProvider
+                        (0, ssLandingPorts.state.readLandingProviderName)(openedProvider)
                     }`
                 )
             );
@@ -1750,10 +1693,10 @@ function createMediaItem(
             media.year
         ) {
             meta.appendChild(
-                createElement(
+                (0, ssLandingPorts.view.createElement)(
                     "span",
                     "",
-                    `Released ${formatReleaseDate(
+                    `Released ${(0, ssLandingPorts.view.formatReleaseDate)(
                         media
                     )}`
                 )
@@ -1763,10 +1706,10 @@ function createMediaItem(
     } else {
 
         meta.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "",
-                `Released ${formatReleaseDate(
+                `Released ${(0, ssLandingPorts.view.formatReleaseDate)(
                     media
                 )}`
             )
@@ -1781,7 +1724,7 @@ function createMediaItem(
                 0
         ) {
             meta.appendChild(
-                createElement(
+                (0, ssLandingPorts.view.createElement)(
                     "span",
                     "",
                     `TMDB ${media.rating.toFixed(
@@ -1805,7 +1748,7 @@ function createMediaItem(
             media.title
     ) {
         main.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "div",
                 "media-item-original",
                 media.originalTitle
@@ -1815,7 +1758,7 @@ function createMediaItem(
 
 
     const providers =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-providers"
         );
@@ -1831,7 +1774,7 @@ function createMediaItem(
      */
 
     const actions =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-actions"
         );
@@ -1842,7 +1785,7 @@ function createMediaItem(
         "search"
     ) {
         const bookmark =
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "button",
                 `media-item-action${
                     saved
@@ -1867,7 +1810,7 @@ function createMediaItem(
 
 
         bookmark.appendChild(
-            createBookmarkIcon()
+            (0, ssLandingPorts.view.createBookmarkIcon)()
         );
 
 
@@ -1880,7 +1823,7 @@ function createMediaItem(
         "watchlist"
     ) {
         const remove =
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "button",
                 "media-item-action remove",
                 "×"
@@ -1915,7 +1858,7 @@ function createMediaItem(
     loadAvailabilityIntoRow(
         row,
         media,
-        generation
+        isCurrent
     );
 
 
@@ -1956,8 +1899,8 @@ async function streamShellCopyMangayomiTitle(title) {
 function streamShellRenderMangayomiSourceResults(data) {
     if (!data?.ok || !Array.isArray(data.sources)) return;
     // This is a normal Search-panel view, never a floating window.
-    openPanel("search");
-    mediaPanelSubtitle.textContent = `${data.scannedCount ?? data.sources.length}/${data.sourceCount ?? data.sources.length} Mangayomi sources · ${data.sources.reduce((n, s) => n + (s.hits?.length || 0), 0)} results`;
+    (0, ssLandingPorts.view.openPanel)("search");
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)(`${data.scannedCount ?? data.sources.length}/${data.sourceCount ?? data.sources.length} Mangayomi sources · ${data.sources.reduce((n, s) => n + (s.hits?.length || 0), 0)} results`);
     const root = document.createElement("div");
     root.className = "ss-mangayomi-results";
     const heading = document.createElement("div");
@@ -1967,10 +1910,7 @@ function streamShellRenderMangayomiSourceResults(data) {
     const back = document.createElement("button");
     back.type = "button";
     back.textContent = "← Back to search";
-    back.addEventListener("click", () => {
-        if (typeof scheduleSearch === "function") scheduleSearch(true);
-        else closePanel();
-    });
+    back.dataset.returnToMediaSearch = "true";
     heading.append(title, back);
     root.append(heading);
     const normalize = value => String(value || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -2043,12 +1983,12 @@ function streamShellRenderMangayomiSourceResults(data) {
                 const backButton = document.createElement("button");
                 backButton.type = "button";
                 backButton.textContent = "← Results";
-                backButton.addEventListener("click", () => mediaPanelBody.replaceChildren(root));
+                backButton.addEventListener("click", () => (0, ssLandingPorts.view.replaceMediaPanelBody)(root));
                 const actions = document.createElement("div");
                 actions.className = "ss-mangayomi-selected-actions";
                 actions.append(copy, open, backButton);
                 selected.append(chosen, sourceName, notice, actions);
-                mediaPanelBody.replaceChildren(selected);
+                (0, ssLandingPorts.view.replaceMediaPanelBody)(selected);
                 // A chosen source opens immediately. Keep this detail view only
                 // as a safe fallback if the old fork cannot handle /v1/open.
                 if (!open.disabled) open.click();
@@ -2062,7 +2002,7 @@ function streamShellRenderMangayomiSourceResults(data) {
         note.textContent = "Some sources were skipped by the bridge safety limit.";
         root.append(note);
     }
-    mediaPanelBody.replaceChildren(root);
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(root);
 }
 
 async function streamShellHandoffMangayomiSearch(title, mediaType, switchOnly = false) {
@@ -2100,7 +2040,7 @@ async function streamShellHandoffMangayomiSearch(title, mediaType, switchOnly = 
 function streamShellMangayomiSearchButton(title, mediaType) {
     const query = streamShellMangayomiSearchTitle(title, mediaType);
     if (!query) return null;
-    const button = createElement("button", "media-item-action ss-mangayomi-search", "⌕");
+    const button = (0, ssLandingPorts.view.createElement)("button", "media-item-action ss-mangayomi-search", "⌕");
     button.type = "button";
     button.title = `Search Mangayomi sources for “${query}” in Stream Shell. Shift+click: copy title and switch to Mangayomi.`;
     button.setAttribute("aria-label", `Search Mangayomi sources for ${query} in Stream Shell; Shift+click copies the title and switches to Mangayomi`);
@@ -2113,21 +2053,77 @@ function streamShellMangayomiSearchButton(title, mediaType) {
     return button;
 }
 
+// Conservative, non-destructive joins. TMDB + AniList IDs are kept intact:
+// only a same-year, same-title Anime/TV (or Anime movie/Movie) is shown once.
+// Never merge manga/novels into a show, or uncertain/reused/remake titles.
+function streamShellMediaTitleKey(title) {
+    return String(title || "").normalize("NFKC").toLocaleLowerCase("en")
+        .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+function streamShellMediaYear(item) {
+    const year = Number(item?.year || String(item?.releaseDate || "").slice(0,4));
+    return Number.isInteger(year) && year >= 1900 && year <= 2100 ? year : null;
+}
+function streamShellMediaLinkKeys(item, type) {
+    const year = streamShellMediaYear(item);
+    if (!year) return [];
+    const titles = [item.title, item.originalTitle, item.nativeTitle]
+        .map(streamShellMediaTitleKey).filter(Boolean);
+    return [...new Set(titles)].map(title => `${type}:${year}:${title}`);
+}
+function streamShellLinkMediaEntries(tmdbItems, externalItems) {
+    const tmdbRows = tmdbItems.map(media => ({kind:"tmdb",media}));
+    const nativeRows = externalItems.map(media => ({kind:"external",media}));
+    const index = new Map();
+    for (let i=0; i<tmdbItems.length; i++) {
+        const tmdb = tmdbItems[i];
+        for (const key of streamShellMediaLinkKeys(tmdb, tmdb.mediaType)) {
+            if (!index.has(key)) index.set(key,new Set());
+            index.get(key).add(i);
+        }
+    }
+    const candidates = new Map();
+    const usedTmdb = new Map();
+    for (let i=0; i<externalItems.length; i++) {
+        const external = externalItems[i];
+        if (external.source !== "anilist" || external.mediaType !== "anime" ||
+            !Number.isInteger(external.anilistId)) continue;
+        const type = String(external.format || "").toUpperCase() === "MOVIE" ? "movie" : "tv";
+        const matches = new Set();
+        for (const key of streamShellMediaLinkKeys(external, type))
+            for (const match of index.get(key) || []) matches.add(match);
+        if (matches.size !== 1) continue; // ambiguous title: do not guess
+        const match = [...matches][0];
+        candidates.set(i,match);
+        usedTmdb.set(match,(usedTmdb.get(match) || 0)+1);
+    }
+    const paired = new Set();
+    for (const [externalIndex,tmdbIndex] of candidates) {
+        if (usedTmdb.get(tmdbIndex) !== 1) continue;
+        const external = externalItems[externalIndex];
+        tmdbRows[tmdbIndex] = {kind:"linked",media:tmdbItems[tmdbIndex],anilist:external};
+        paired.add(externalIndex);
+    }
+    return [...tmdbRows,...nativeRows.filter((_,i)=>!paired.has(i))];
+}
 /*
  * ============================================================
  * CACHES
  * ============================================================
  */
 
+let watchlistItems = [];
+let continueWatchingItems = [];
+let recentItems = [];
+let directLinkItems = [];
 let streamShellExternalLibraryCount = 0;
 function updateWatchlistCount() {
-    watchlistCount.textContent =
-        String(
-            watchlistItems.length +
-            streamShellExternalLibraryCount +
-            continueWatchingItems.length +
-            directLinkItems.length
-        );
+    (0, ssLandingPorts.view.updateLandingWatchlistCount)(
+        watchlistItems.length +
+        streamShellExternalLibraryCount +
+        continueWatchingItems.length +
+        directLinkItems.length
+    );
 }
 
 
@@ -2141,7 +2137,7 @@ async function refreshWatchlistCache() {
     // Only count distinct displayed titles; paired TMDB/AniList records
     // remain separate in storage but must count as one Library entry.
     const externalItems = await window.StreamShellExternalLibrary.getAll();
-    streamShellExternalLibraryCount = streamShellLinkLibraryEntries(watchlistItems,externalItems).length - watchlistItems.length;
+    streamShellExternalLibraryCount = (0, ssLandingPorts.mediaMatching.streamShellLinkMediaEntries)(watchlistItems,externalItems).length - watchlistItems.length;
     updateWatchlistCount();
 }
 
@@ -2181,21 +2177,7 @@ function findWatchlistMedia(
 ) {
     return watchlistItems.find(
         item =>
-            getMediaKey(
-                item
-            ) ===
-            key
-    ) ||
-    null;
-}
-
-
-function findSearchMedia(
-    key
-) {
-    return searchResults.find(
-        item =>
-            getMediaKey(
+            (0, ssLandingPorts.view.getMediaKey)(
                 item
             ) ===
             key
@@ -2209,7 +2191,7 @@ function findRecentMedia(
 ) {
     return recentItems.find(
         item =>
-            getMediaKey(
+            (0, ssLandingPorts.view.getMediaKey)(
                 item
             ) ===
             key
@@ -2218,20 +2200,8 @@ function findRecentMedia(
 }
 
 
-function findVisibleMedia(
-    key
-) {
-    return (
-        findSearchMedia(
-            key
-        ) ||
-        findWatchlistMedia(
-            key
-        ) ||
-        findRecentMedia(
-            key
-        )
-    );
+function findSavedLandingMedia(key) {
+    return findWatchlistMedia(key) || findRecentMedia(key);
 }
 
 
@@ -2239,14 +2209,14 @@ function isSaved(
     media
 ) {
     const key =
-        getMediaKey(
+        (0, ssLandingPorts.view.getMediaKey)(
             media
         );
 
 
     return watchlistItems.some(
         item =>
-            getMediaKey(
+            (0, ssLandingPorts.view.getMediaKey)(
                 item
             ) ===
             key
@@ -2273,12 +2243,12 @@ function streamShellLibraryMatchesType(row) {
 }
 
 function streamShellLibraryToolbar() {
-    const host = createElement("div", "ss-library-controls");
-    const filters = createElement("div", "ss-library-filters ss-library-filter-inline");
+    const host = (0, ssLandingPorts.view.createElement)("div", "ss-library-controls");
+    const filters = (0, ssLandingPorts.view.createElement)("div", "ss-library-filters ss-library-filter-inline");
     filters.setAttribute("role", "group");
     filters.setAttribute("aria-label", "Filter library by media types (multiple allowed)");
     for (const [type, label] of streamShellLibraryFilterTypes) {
-        const button = createElement("button", "ss-library-filter", label);
+        const button = (0, ssLandingPorts.view.createElement)("button", "ss-library-filter", label);
         button.type = "button";
         const selected = streamShellLibrarySelectedTypes.has(type);
         button.classList.toggle("selected", selected);
@@ -2298,23 +2268,19 @@ function streamShellLibraryToolbar() {
     const selectedType = streamShellLibrarySelectedTypes.size === 1
         ? [...streamShellLibrarySelectedTypes][0] : null;
     if (selectedType && manualTypes[selectedType]) {
-        const form = createElement("form", "ss-library-add");
-        const title = createElement("input", "ss-library-title", "");
+        const form = (0, ssLandingPorts.view.createElement)("form", "ss-library-add");
+        const title = (0, ssLandingPorts.view.createElement)("input", "ss-library-title", "");
         title.type = "text";
         title.placeholder = `Add ${manualTypes[selectedType].toLowerCase()} title…`;
         title.required = true;
         title.maxLength = 240;
         title.setAttribute("aria-label", `${manualTypes[selectedType]} title`);
-        const add = createElement("button", "ss-library-add-button", "+ Add");
+        const add = (0, ssLandingPorts.view.createElement)("button", "ss-library-add-button", "+ Add");
         add.type = "submit";
-        const find = createElement("button", "ss-library-add-button ss-library-find", "Find on AniList");
+        const find = (0, ssLandingPorts.view.createElement)("button", "ss-library-add-button ss-library-find", "Find on AniList");
         find.type = "button";
         find.title = "Find metadata and cover on AniList";
-        find.addEventListener("click", () => {
-            if (title.value.trim()) mediaSearchInput.value = title.value.trim();
-            setMediaSearchSource("anilist");
-            mediaSearchInput.focus();
-        });
+        find.dataset.findLibraryMetadata = "true";
         form.append(title, find, add);
         form.addEventListener("submit", async event => {
             event.preventDefault();
@@ -2334,25 +2300,25 @@ function streamShellLibraryToolbar() {
 
 function streamShellExternalMediaRow(media) {
     const enriched = media.source === "anilist" && Number.isInteger(media.anilistId);
-    const row = createElement("article", "media-item ss-library-native-item" + (enriched ? " ss-library-anilist" : ""));
+    const row = (0, ssLandingPorts.view.createElement)("article", "media-item ss-library-native-item" + (enriched ? " ss-library-anilist" : ""));
     if (enriched) {
-        const cover = streamShellAniListCover(media, "ss-anilist-cover") ||
-            createElement("div", "ss-anilist-cover ss-anilist-cover-empty", "◈");
+        const cover = (0, ssLandingPorts.cards.streamShellAniListCover)(media, "ss-anilist-cover") ||
+            (0, ssLandingPorts.view.createElement)("div", "ss-anilist-cover ss-anilist-cover-empty", "◈");
         row.appendChild(cover);
     }
-    const main = createElement("div", "media-item-main");
-    const heading = createElement("div", "media-item-title-row");
-    heading.append(createElement("span", "media-item-title", media.title),
-        createElement("span", "media-item-type", media.mediaType));
-    main.append(heading, createElement("div", "media-item-meta", enriched
-        ? streamShellAniListMeta(media,media.addedAt)
+    const main = (0, ssLandingPorts.view.createElement)("div", "media-item-main");
+    const heading = (0, ssLandingPorts.view.createElement)("div", "media-item-title-row");
+    heading.append((0, ssLandingPorts.view.createElement)("span", "media-item-title", media.title),
+        (0, ssLandingPorts.view.createElement)("span", "media-item-type", media.mediaType));
+    main.append(heading, (0, ssLandingPorts.view.createElement)("div", "media-item-meta", enriched
+        ? (0, ssLandingPorts.cards.streamShellAniListMeta)(media,media.addedAt)
         : "Manually saved · Mangayomi"));
-    const actions = createElement("div", "media-item-actions");
-    const search = streamShellMangayomiSearchButton(media.title, media.mediaType);
+    const actions = (0, ssLandingPorts.view.createElement)("div", "media-item-actions");
+    const search = (0, ssLandingPorts.cards.streamShellMangayomiSearchButton)(media.title, media.mediaType);
     if (enriched) {
-        const details = createElement("button", "media-item-action", "ⓘ");
+        const details = (0, ssLandingPorts.view.createElement)("button", "media-item-action", "ⓘ");
         details.type = "button"; details.title = "Show AniList metadata";
-        const panel = streamShellAniListDetails(media);
+        const panel = (0, ssLandingPorts.cards.streamShellAniListDetails)(media);
         panel.hidden = true;
         details.setAttribute("aria-expanded", "false");
         details.addEventListener("click", () => {
@@ -2362,7 +2328,7 @@ function streamShellExternalMediaRow(media) {
         main.appendChild(panel);
         actions.appendChild(details);
     }
-    const remove = createElement("button", "media-item-action remove", "×");
+    const remove = (0, ssLandingPorts.view.createElement)("button", "media-item-action remove", "×");
     remove.type = "button"; remove.title = "Remove from local Library";
     remove.addEventListener("click", async () => {
         await window.StreamShellExternalLibrary.remove(media.id);
@@ -2373,64 +2339,11 @@ function streamShellExternalMediaRow(media) {
     row.append(main, actions);
     return row;
 }
-// Conservative, non-destructive joins. TMDB + AniList IDs are kept intact:
-// only a same-year, same-title Anime/TV (or Anime movie/Movie) is shown once.
-// Never merge manga/novels into a show, or uncertain/reused/remake titles.
-function streamShellLibraryTitleKey(title) {
-    return String(title || "").normalize("NFKC").toLocaleLowerCase("en")
-        .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-}
-function streamShellLibraryYear(item) {
-    const year = Number(item?.year || String(item?.releaseDate || "").slice(0,4));
-    return Number.isInteger(year) && year >= 1900 && year <= 2100 ? year : null;
-}
-function streamShellLibraryLinkKeys(item, type) {
-    const year = streamShellLibraryYear(item);
-    if (!year) return [];
-    const titles = [item.title, item.originalTitle, item.nativeTitle]
-        .map(streamShellLibraryTitleKey).filter(Boolean);
-    return [...new Set(titles)].map(title => `${type}:${year}:${title}`);
-}
-function streamShellLinkLibraryEntries(tmdbItems, externalItems) {
-    const tmdbRows = tmdbItems.map(media => ({kind:"tmdb",media}));
-    const nativeRows = externalItems.map(media => ({kind:"external",media}));
-    const index = new Map();
-    for (let i=0; i<tmdbItems.length; i++) {
-        const tmdb = tmdbItems[i];
-        for (const key of streamShellLibraryLinkKeys(tmdb, tmdb.mediaType)) {
-            if (!index.has(key)) index.set(key,new Set());
-            index.get(key).add(i);
-        }
-    }
-    const candidates = new Map();
-    const usedTmdb = new Map();
-    for (let i=0; i<externalItems.length; i++) {
-        const external = externalItems[i];
-        if (external.source !== "anilist" || external.mediaType !== "anime" ||
-            !Number.isInteger(external.anilistId)) continue;
-        const type = String(external.format || "").toUpperCase() === "MOVIE" ? "movie" : "tv";
-        const matches = new Set();
-        for (const key of streamShellLibraryLinkKeys(external, type))
-            for (const match of index.get(key) || []) matches.add(match);
-        if (matches.size !== 1) continue; // ambiguous title: do not guess
-        const match = [...matches][0];
-        candidates.set(i,match);
-        usedTmdb.set(match,(usedTmdb.get(match) || 0)+1);
-    }
-    const paired = new Set();
-    for (const [externalIndex,tmdbIndex] of candidates) {
-        if (usedTmdb.get(tmdbIndex) !== 1) continue;
-        const external = externalItems[externalIndex];
-        tmdbRows[tmdbIndex] = {kind:"linked",media:tmdbItems[tmdbIndex],anilist:external};
-        paired.add(externalIndex);
-    }
-    return [...tmdbRows,...nativeRows.filter((_,i)=>!paired.has(i))];
-}
 function streamShellSortedLibrary(tmdbItems,externalItems) {
-    const mode = watchlistSort.value || "added-desc";
-    const out = streamShellLinkLibraryEntries(tmdbItems,externalItems);
+    const mode = (0, ssLandingPorts.view.readWatchlistSortMode)();
+    const out = (0, ssLandingPorts.mediaMatching.streamShellLinkMediaEntries)(tmdbItems,externalItems);
     const title = row => String(row.media.title || "");
-    const year = row => streamShellLibraryYear(row.media) || 0;
+    const year = row => (0, ssLandingPorts.mediaMatching.streamShellMediaYear)(row.media) || 0;
     // Preserve the original TMDB addition date when AniList enriches it.
     const date = row => Number(row.media.addedAt) || 0;
     out.sort((a,b) => {
@@ -2445,10 +2358,10 @@ function streamShellSortedLibrary(tmdbItems,externalItems) {
 
 function streamShellLinkedMediaRow(tmdb, anilist, options = {mode:"watchlist",saved:true,addedAt:tmdb.addedAt}) {
     // Reuse the TMDB card, including selection and JustWatch availability.
-    const row = createMediaItem(tmdb,options);
+    const row = (0, ssLandingPorts.cards.createMediaItem)(tmdb,options);
     row.classList.add("ss-library-linked");
-    const cover = streamShellAniListCover(anilist,"ss-anilist-cover") ||
-        createElement("div","ss-anilist-cover ss-anilist-cover-empty","◈");
+    const cover = (0, ssLandingPorts.cards.streamShellAniListCover)(anilist,"ss-anilist-cover") ||
+        (0, ssLandingPorts.view.createElement)("div","ss-anilist-cover ss-anilist-cover-empty","◈");
     const main = row.querySelector(".media-item-main");
     row.insertBefore(cover,main);
     const type = main.querySelector(".media-item-type");
@@ -2457,20 +2370,20 @@ function streamShellLinkedMediaRow(tmdb, anilist, options = {mode:"watchlist",sa
     if (meta) {
         const stats = ["TMDB + AniList",anilist.episodes ? `${anilist.episodes} episodes` : null,
             anilist.score != null ? `AniList ${anilist.score}%` : null].filter(Boolean);
-        meta.appendChild(createElement("span","ss-library-linked-meta",stats.join(" · ")));
+        meta.appendChild((0, ssLandingPorts.view.createElement)("span","ss-library-linked-meta",stats.join(" · ")));
     }
     const actions = row.querySelector(".media-item-actions");
-    const details = createElement("button","media-item-action","ⓘ");
+    const details = (0, ssLandingPorts.view.createElement)("button","media-item-action","ⓘ");
     details.type = "button";
     details.title = "AniList metadata";
     details.setAttribute("aria-expanded","false");
-    const panel = streamShellAniListDetails(anilist);
+    const panel = (0, ssLandingPorts.cards.streamShellAniListDetails)(anilist);
     panel.hidden = true;
     details.addEventListener("click",() => {
         panel.hidden = !panel.hidden;
         details.setAttribute("aria-expanded",String(!panel.hidden));
     });
-    const mangayomi = streamShellMangayomiSearchButton(anilist.title, "anime");
+    const mangayomi = (0, ssLandingPorts.cards.streamShellMangayomiSearchButton)(anilist.title, "anime");
     actions.prepend(details);
     if (mangayomi) actions.prepend(mangayomi);
     row.appendChild(panel);
@@ -2482,7 +2395,7 @@ async function showWatchlist(
     customSubtitle =
         null
 ) {
-    openPanel(
+    (0, ssLandingPorts.view.openPanel)(
         "watchlist"
     );
 
@@ -2491,26 +2404,26 @@ async function showWatchlist(
     // the old "Saved locally…" subtitle while opening the Library.
     const toolbar = streamShellLibraryToolbar();
     const filters = toolbar.firstElementChild;
-    mediaPanelSubtitle.replaceChildren(filters);
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)(filters);
 
     await refreshWatchlistCache();
     const externalItems = await window.StreamShellExternalLibrary.getAll();
-    const tmdbItems = getSortedWatchlistItems();
+    const tmdbItems = (0, ssLandingPorts.view.getSortedWatchlistItems)(watchlistItems);
     const nativeItems = externalItems;
     const visibleRows = streamShellSortedLibrary(tmdbItems,nativeItems)
         .filter(streamShellLibraryMatchesType);
     const manualAdd = Array.from(toolbar.children).find(el => el.classList?.contains("ss-library-add"));
 
     if (!visibleRows.length) {
-        renderPanelMessage("No titles in the selected types",
+        (0, ssLandingPorts.view.renderPanelMessage)("No titles in the selected types",
             "Select another type above, or deselect all types to show everything.", { icon: "♡" });
-        if (manualAdd) mediaPanelBody.prepend(manualAdd);
+        if (manualAdd) (0, ssLandingPorts.view.prependMediaPanelBody)(manualAdd);
         return;
     }
 
 
     const list =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-list"
         );
@@ -2520,10 +2433,10 @@ async function showWatchlist(
         list.appendChild(row.kind === "linked"
             ? streamShellLinkedMediaRow(row.media,row.anilist)
             : row.kind === "tmdb"
-                ? createMediaItem(row.media, {mode:"watchlist", saved:true, addedAt:row.media.addedAt})
+                ? (0, ssLandingPorts.cards.createMediaItem)(row.media, {mode:"watchlist", saved:true, addedAt:row.media.addedAt})
                 : streamShellExternalMediaRow(row.media));
     }
-    mediaPanelBody.replaceChildren(...(manualAdd ? [manualAdd] : []), list);
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(...(manualAdd ? [manualAdd] : []), list);
 }
 
 
@@ -2548,12 +2461,12 @@ function formatPlaybackTime(seconds) {
 
 
 function createContinueWatchingItem(item) {
-    const row = createElement("article", "media-item continue-watching-item");
+    const row = (0, ssLandingPorts.view.createElement)("article", "media-item continue-watching-item");
 
-    const providerIcon = createElement("button", "continue-provider-icon");
+    const providerIcon = (0, ssLandingPorts.view.createElement)("button", "continue-provider-icon");
     providerIcon.type = "button";
     providerIcon.dataset.resumeContinue = item.id;
-    providerIcon.title = `Resume on ${PROVIDER_NAMES[item.provider] || item.provider}`;
+    providerIcon.title = `Resume on ${(0, ssLandingPorts.state.readLandingProviderName)(item.provider)}`;
 
     const image = document.createElement("img");
     image.src = `../assets/providers/icons/${item.provider}.svg`;
@@ -2561,33 +2474,33 @@ function createContinueWatchingItem(item) {
     image.setAttribute("aria-hidden", "true");
     providerIcon.appendChild(image);
 
-    const main = createElement("button", "media-item-main continue-watching-main");
+    const main = (0, ssLandingPorts.view.createElement)("button", "media-item-main continue-watching-main");
     main.type = "button";
     main.dataset.resumeContinue = item.id;
 
-    const titleRow = createElement("div", "media-item-title-row");
+    const titleRow = (0, ssLandingPorts.view.createElement)("div", "media-item-title-row");
     titleRow.append(
-        createElement("span", "media-item-title", item.title),
-        createElement("span", "media-item-type", PROVIDER_NAMES[item.provider] || item.provider)
+        (0, ssLandingPorts.view.createElement)("span", "media-item-title", item.title),
+        (0, ssLandingPorts.view.createElement)("span", "media-item-type", (0, ssLandingPorts.state.readLandingProviderName)(item.provider))
     );
 
     const progress = Number(item.progressPercent);
-    const meta = createElement("div", "media-item-meta");
+    const meta = (0, ssLandingPorts.view.createElement)("div", "media-item-meta");
     meta.append(
-        createElement("span", "", `${Number.isFinite(progress) ? progress.toFixed(1) : "—"}% watched`),
-        createElement("span", "", `${formatPlaybackTime(item.currentTime)} / ${formatPlaybackTime(item.duration)}`),
-        createElement("span", "", `Updated ${formatDateTime(item.updatedAt)}`)
+        (0, ssLandingPorts.view.createElement)("span", "", `${Number.isFinite(progress) ? progress.toFixed(1) : "—"}% watched`),
+        (0, ssLandingPorts.view.createElement)("span", "", `${formatPlaybackTime(item.currentTime)} / ${formatPlaybackTime(item.duration)}`),
+        (0, ssLandingPorts.view.createElement)("span", "", `Updated ${(0, ssLandingPorts.view.formatDateTime)(item.updatedAt)}`)
     );
 
-    const track = createElement("div", "continue-progress-track");
-    const fill = createElement("div", "continue-progress-fill");
+    const track = (0, ssLandingPorts.view.createElement)("div", "continue-progress-track");
+    const fill = (0, ssLandingPorts.view.createElement)("div", "continue-progress-fill");
     fill.style.width = `${Number.isFinite(progress) ? Math.max(0, Math.min(100, progress)) : 0}%`;
     track.appendChild(fill);
 
     main.append(titleRow, meta, track);
 
-    const actions = createElement("div", "media-item-actions");
-    const remove = createElement("button", "media-item-action remove", "×");
+    const actions = (0, ssLandingPorts.view.createElement)("div", "media-item-actions");
+    const remove = (0, ssLandingPorts.view.createElement)("button", "media-item-action remove", "×");
     remove.type = "button";
     remove.dataset.removeContinue = item.id;
     remove.title = "Remove from Continue Watching";
@@ -2598,15 +2511,9 @@ function createContinueWatchingItem(item) {
 }
 
 
-async function renderContinueWatchingSubtitle(completePercent) {
-    const policy = await window.StreamShellContinueWatching.getPolicy();
-    const accentStorage = await chrome.storage.local.get(STREAM_SHELL_PROVIDER_REGISTRY_KEY);
-    const accentRegistry = normalizeStreamShellProviderRegistry(accentStorage[STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
-    mediaPanelSubtitle.replaceChildren();
-    mediaPanelSubtitle.append(
-        document.createTextNode("Include progress from ")
-    );
-
+async function renderContinueWatchingSubtitle(completePercent, policy) {
+    const accentStorage = await chrome.storage.local.get(ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY);
+    const accentRegistry = (0, ssLandingPorts.shared.normalizeStreamShellProviderRegistry)(accentStorage[ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
     const minimum = document.createElement("input");
     minimum.type = "number"; minimum.className = "continue-complete-percent-input";
     minimum.min = "0"; minimum.max = String(completePercent - 1); minimum.step = "1";
@@ -2616,7 +2523,6 @@ async function renderContinueWatchingSubtitle(completePercent) {
         await window.StreamShellContinueWatching.setPolicy({minPercent:Number(minimum.value)});
         await showContinueWatching();
     });
-    mediaPanelSubtitle.append(minimum, document.createTextNode("% to "));
     const input = document.createElement("input");
     input.type = "number";
     input.className = "continue-complete-percent-input";
@@ -2657,40 +2563,41 @@ async function renderContinueWatchingSubtitle(completePercent) {
         await showContinueWatching();
     });
 
-    mediaPanelSubtitle.append(
-        input,
-        document.createTextNode("%")
-    );
-    const providers = createElement("div", "continue-provider-switches");
+    const providers = (0, ssLandingPorts.view.createElement)("div", "continue-provider-switches");
     for (const [id, name] of [["youtube","YouTube"],["netflix","Netflix"],["prime","Prime Video"],["disney","Disney+"],["crunchyroll","Crunchyroll"]]) {
-        const label = createElement("label", "ss-search-merge-toggle");
-        const wrap = createElement("span", "settings-switch");
-        wrap.style.setProperty("--settings-accent-rgb",streamShellProviderAccentRgb(id,accentRegistry));
+        const label = (0, ssLandingPorts.view.createElement)("label", "ss-search-merge-toggle");
+        const wrap = (0, ssLandingPorts.view.createElement)("span", "settings-switch");
+        wrap.style.setProperty("--settings-accent-rgb",(0, ssLandingPorts.shared.streamShellProviderAccentRgb)(id,accentRegistry));
         const toggle = document.createElement("input");toggle.type="checkbox";toggle.setAttribute("role","switch");
         toggle.checked = !policy.disabledProviders.includes(id);
         toggle.addEventListener("change", async () => {
-            const current = await window.StreamShellContinueWatching.getPolicy();
-            const disabled = new Set(current.disabledProviders);
-            if (toggle.checked) disabled.delete(id); else disabled.add(id);
-            await window.StreamShellContinueWatching.setPolicy({disabledProviders:[...disabled]});
+            await window.StreamShellContinueWatching.setProviderEnabled(id, toggle.checked);
         });
         const track = document.createElement("span");track.setAttribute("aria-hidden","true");
         wrap.append(toggle,track);label.append(wrap,document.createTextNode(name));providers.append(label);
     }
     providers.title = "Automatically add progress from these providers. Existing entries remain when disabled.";
-    mediaPanelSubtitle.append(providers);
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)(
+        document.createTextNode("Include progress from "),
+        minimum,
+        document.createTextNode("% to "),
+        input,
+        document.createTextNode("%"),
+        providers
+    );
 }
 
 
 async function showContinueWatching() {
-    openPanel("continue");
+    (0, ssLandingPorts.view.openPanel)("continue");
 
-    const completePercent = await window.StreamShellContinueWatching.getCompletePercent();
-    await renderContinueWatchingSubtitle(completePercent);
-    await refreshContinueWatchingCache();
+    const { completePercent, policy, items } = await window.StreamShellContinueWatching.getSnapshot();
+    await renderContinueWatchingSubtitle(completePercent, policy);
+    continueWatchingItems = items;
+    updateWatchlistCount();
 
     if (continueWatchingItems.length === 0) {
-        renderPanelMessage(
+        (0, ssLandingPorts.view.renderPanelMessage)(
             "Nothing waiting to resume",
             `Titles appear here automatically while you watch through Stream Shell and disappear at ${completePercent}%.`,
             { icon: "▶" }
@@ -2698,11 +2605,11 @@ async function showContinueWatching() {
         return;
     }
 
-    const list = createElement("div", "media-list");
+    const list = (0, ssLandingPorts.view.createElement)("div", "media-list");
     for (const item of continueWatchingItems) {
         list.appendChild(createContinueWatchingItem(item));
     }
-    mediaPanelBody.replaceChildren(list);
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(list);
 }
 
 
@@ -2737,13 +2644,12 @@ async function removeContinueWatching(id) {
  */
 
 async function showRecent() {
-    openPanel(
+    (0, ssLandingPorts.view.openPanel)(
         "recent"
     );
 
 
-    mediaPanelSubtitle.textContent =
-        "Last 10 titles opened through Stream Shell";
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)("Last 10 titles opened through Stream Shell");
 
 
     await refreshRecentCache();
@@ -2753,7 +2659,7 @@ async function showRecent() {
         recentItems.length ===
         0
     ) {
-        renderPanelMessage(
+        (0, ssLandingPorts.view.renderPanelMessage)(
             "Nothing opened yet",
             "Titles appear here after Stream Shell opens them through one of the providers.",
             {
@@ -2768,7 +2674,7 @@ async function showRecent() {
 
 
     const list =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-list"
         );
@@ -2779,7 +2685,7 @@ async function showRecent() {
         of recentItems
     ) {
         list.appendChild(
-            createMediaItem(
+            (0, ssLandingPorts.cards.createMediaItem)(
                 media,
                 {
                     mode:
@@ -2796,7 +2702,7 @@ async function showRecent() {
     }
 
 
-    mediaPanelBody.replaceChildren(
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(
         list
     );
 }
@@ -2812,14 +2718,14 @@ function createDirectLinkItem(
     item
 ) {
     const row =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "article",
             "media-item direct-link-item"
         );
 
 
     const launch =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "direct-link-launch",
             "↗"
@@ -2839,27 +2745,27 @@ function createDirectLinkItem(
 
 
     const main =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-main direct-link-main"
         );
 
 
     const titleRow =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-title-row"
         );
 
 
     titleRow.append(
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "span",
             "media-item-title",
             item.title
         ),
 
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "span",
             "media-item-type",
             "Direct"
@@ -2868,17 +2774,17 @@ function createDirectLinkItem(
 
 
     const meta =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-meta"
         );
 
 
     meta.appendChild(
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "span",
             "",
-            `Saved ${formatDateTime(
+            `Saved ${(0, ssLandingPorts.view.formatDateTime)(
                 item.savedAt
             )}`
         )
@@ -2889,7 +2795,7 @@ function createDirectLinkItem(
         item.host
     ) {
         meta.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "",
                 item.host
@@ -2899,7 +2805,7 @@ function createDirectLinkItem(
 
 
     const link =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "direct-link-url",
             item.url
@@ -2926,14 +2832,14 @@ function createDirectLinkItem(
 
 
     const actions =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-item-actions"
         );
 
 
     const remove =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "media-item-action remove",
             "×"
@@ -2969,13 +2875,12 @@ function createDirectLinkItem(
 
 
 async function showDirectLinks() {
-    openPanel(
+    (0, ssLandingPorts.view.openPanel)(
         "direct"
     );
 
 
-    mediaPanelSubtitle.textContent =
-        "Saved from Opera · opens outside Stream Shell";
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)("Saved from Opera · opens outside Stream Shell");
 
 
     await refreshDirectLinkCache();
@@ -2985,7 +2890,7 @@ async function showDirectLinks() {
         directLinkItems.length ===
         0
     ) {
-        renderPanelMessage(
+        (0, ssLandingPorts.view.renderPanelMessage)(
             "No direct links saved",
             "Use the Stream Shell extension button in Opera and choose ‘Save current page’. Direct links are stored locally with the Watchlist.",
             {
@@ -3000,7 +2905,7 @@ async function showDirectLinks() {
 
 
     const list =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-list"
         );
@@ -3018,7 +2923,7 @@ async function showDirectLinks() {
     }
 
 
-    mediaPanelBody.replaceChildren(
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(
         list
     );
 }
@@ -3085,50 +2990,22 @@ async function removeWatchlistItem(
 
 
     const external = await window.StreamShellExternalLibrary.getAll();
-    const linked = streamShellLinkLibraryEntries(watchlistItems, external)
+    const linked = (0, ssLandingPorts.mediaMatching.streamShellLinkMediaEntries)(watchlistItems, external)
         .find(row => row.kind === "linked" && row.media === media);
-    if (linked) await window.StreamShellExternalLibrary.remove(linked.anilist.id);
-
-    await window
-        .StreamShellWatchlist
-        .remove(
-            media
-        );
-
-
-    if (
-        selectedMediaKey ===
-        key
-    ) {
-        selectedMediaKey =
-            null;
-
-
-        await window
-            .StreamShellAvailability
-            .clearSelectedMedia();
+    if (linked) {
+        await window.StreamShellWatchlist.removeLinked(media, linked.anilist.id);
+    } else {
+        await window.StreamShellWatchlist.remove(media);
     }
 
 
+    await (0, ssLandingPorts.selection.clearLandingMediaSelection)(key);
     await showWatchlist();
 }
 
 
-async function toggleWatchlistForSearch(
-    key
-) {
-    const media =
-        findSearchMedia(
-            key
-        );
-
-
-    if (
-        !media
-    ) {
-        return;
-    }
-
+async function toggleSavedSearchMedia(media) {
+    if (!media) return false;
 
     const savedNow = await window
         .StreamShellWatchlist
@@ -3137,16 +3014,8 @@ async function toggleWatchlistForSearch(
         );
     if (savedNow) void streamShellEnrichTmdbMedia(media);
 
-
     await refreshWatchlistCache();
-
-
-    if (
-        activePanel ===
-        "search"
-    ) {
-        await streamShellRenderUnifiedResults(mediaSearchInput.value.trim(), searchGeneration);
-    }
+    return true;
 }
 
 
@@ -3167,11 +3036,11 @@ function streamShellAutoLinkFormat(anilist) {
 
 function streamShellAutoLinkMatches(tmdb, anilist) {
     if (!tmdb || !anilist || tmdb.mediaType !== streamShellAutoLinkFormat(anilist)) return false;
-    const tmdbYear = streamShellLibraryYear(tmdb);
-    const anilistYear = streamShellLibraryYear(anilist);
+    const tmdbYear = (0, ssLandingPorts.mediaMatching.streamShellMediaYear)(tmdb);
+    const anilistYear = (0, ssLandingPorts.mediaMatching.streamShellMediaYear)(anilist);
     if (!tmdbYear || !anilistYear || tmdbYear !== anilistYear) return false;
     const names = item => new Set([item.title,item.originalTitle,item.nativeTitle]
-        .map(streamShellLibraryTitleKey).filter(Boolean));
+        .map(ssLandingPorts.mediaMatching.streamShellMediaTitleKey).filter(Boolean));
     const left = names(tmdb), right = names(anilist);
     return [...left].some(name => right.has(name));
 }
@@ -3193,8 +3062,8 @@ function streamShellAutoLinkQueries(media) {
     const out = [];
     for (const name of [media.title,media.originalTitle,media.nativeTitle]) {
         const value = String(name || "").trim().slice(0,120);
-        const key = streamShellLibraryTitleKey(value);
-        if (value.length >= 2 && key && !out.some(other => streamShellLibraryTitleKey(other) === key))
+        const key = (0, ssLandingPorts.mediaMatching.streamShellMediaTitleKey)(value);
+        if (value.length >= 2 && key && !out.some(other => (0, ssLandingPorts.mediaMatching.streamShellMediaTitleKey)(other) === key))
             out.push(value);
     }
     return out.slice(0,2); // Max two names; do not launch open-ended source scans.
@@ -3221,7 +3090,7 @@ async function streamShellAutoLinkFindAniList(tmdb) {
 
 async function streamShellAutoLinkRefresh() {
     await refreshWatchlistCache();
-    if (activePanel === "watchlist" && !mediaPanel.hidden) await showWatchlist();
+    if ((0, ssLandingPorts.view.readLandingPanelMode)() === "watchlist" && (0, ssLandingPorts.view.isLandingPanelVisible)()) await showWatchlist();
 }
 
 function streamShellAutoLinkRun(key, action) {
@@ -3467,20 +3336,20 @@ function streamShellSearchFmhyIndex(resources, rawQuery, options = {}) {
 }
 
 function streamShellFmhyFacets(summary = "") {
-    const host = createElement("div", "ss-search-filter-bar ss-fmhy-facets");
-    const summaryText = createElement("div", "ss-search-filter-summary", summary);
+    const host = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-bar ss-fmhy-facets");
+    const summaryText = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-summary", summary);
     host.appendChild(summaryText);
     for (const [name, values, selected] of [
         ["Area", STREAM_SHELL_FMHY_AREAS, streamShellFmhySelectedAreas],
         ["Kind", STREAM_SHELL_FMHY_KINDS, streamShellFmhySelectedKinds]
     ]) {
-        const line = createElement("div", "ss-search-filter-line");
-        line.appendChild(createElement("span", "ss-search-filter-label", name));
-        const filters = createElement("div", "ss-search-filter-chips");
+        const line = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-line");
+        line.appendChild((0, ssLandingPorts.view.createElement)("span", "ss-search-filter-label", name));
+        const filters = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-chips");
         filters.setAttribute("role", "group");
         filters.setAttribute("aria-label", `FMHY ${name.toLowerCase()} filters (multiple allowed)`);
         for (const [type, label] of values) {
-            const chip = createElement("button", "ss-library-filter", label);
+            const chip = (0, ssLandingPorts.view.createElement)("button", "ss-library-filter", label);
             chip.type = "button";
             if (name === "Area") chip.title = `Browse ${label} resources (clears search term)`;
             chip.classList.toggle("selected", selected.has(type));
@@ -3491,14 +3360,11 @@ function streamShellFmhyFacets(summary = "") {
                 // Areas double as discovery searches: selecting Gaming should
                 // browse Gaming picks, not silently retain a previous TMDB query.
                 // Typing *afterwards* still refines the selected categories.
-                if (name === "Area" && mediaSearchInput.value.trim()) {
-                    mediaSearchInput.value = "";
-                    if (typeof mediaSearchClear !== "undefined" && mediaSearchClear) {
-                        mediaSearchClear.hidden = true;
-                        mediaSearchClear.setAttribute("aria-hidden", "true");
-                    }
+                let q = (0, ssLandingPorts.view.readLandingSearchQuery)();
+                if (name === "Area" && q) {
+                    q = "";
+                    (0, ssLandingPorts.view.writeLandingSearchQuery)(q);
                 }
-                const q = mediaSearchInput.value.trim();
                 fmhyDisplayedLimit = STREAM_SHELL_FMHY_PAGE_SIZE;
                 if ((q.length >= 2 || streamShellFmhyIsBrowsing(q)) && fmhyResourceCache)
                     renderFmhyResults(streamShellSearchFmhyIndex(fmhyResourceCache, q), searchGeneration);
@@ -3515,12 +3381,12 @@ function streamShellFmhyFacets(summary = "") {
 }
 function streamShellFmhySubtitle(summary) {
     if (mediaSearchSource?.value !== "fmhy") return;
-    mediaPanelSubtitle.replaceChildren(streamShellFmhyFacets(summary));
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)(streamShellFmhyFacets(summary));
 }
 
 function renderFmhyResults(results, generation) {
     if (generation !== searchGeneration) return;
-    const browsing = streamShellFmhyIsBrowsing(mediaSearchInput.value.trim());
+    const browsing = streamShellFmhyIsBrowsing((0, ssLandingPorts.view.readLandingSearchQuery)());
     const labels = [...streamShellFmhySelectedAreas].map(id =>
         STREAM_SHELL_FMHY_AREAS.find(([area]) => area === id)?.[1] || id);
     const selectionLabel = browsing ? `${labels.length ? labels.join(" + ") : "Selected resource types"} · ` : "";
@@ -3528,17 +3394,17 @@ function renderFmhyResults(results, generation) {
         ? "Limited offline excerpt (live FMHY unavailable)"
         : `Live FMHY directory (${fmhyLoadedAreas}/${fmhyAllAreas} areas loaded)`}`);
     if (!results.length) {
-        renderPanelMessage("No matching resources", browsing
+        (0, ssLandingPorts.view.renderPanelMessage)("No matching resources", browsing
             ? "No entries in these categories. Try another Area or Kind. FMHY community picks appear first where available."
             : "FMHY indexes resource websites, not individual media titles. Try another term or select an Area to browse without text.", {icon: "⌕"});
         return;
     }
-    const list = createElement("div", "media-list fmhy-results");
+    const list = (0, ssLandingPorts.view.createElement)("div", "media-list fmhy-results");
     for (const item of results.slice(0, fmhyDisplayedLimit)) {
         // Match the existing three-column Direct Link row: launch | details | actions.
         // Without the launch column, the title falls into the 34px icon slot.
-        const row = createElement("article", "media-item direct-link-item fmhy-result");
-        const open = createElement("button", "direct-link-launch", "↗");
+        const row = (0, ssLandingPorts.view.createElement)("article", "media-item direct-link-item fmhy-result");
+        const open = (0, ssLandingPorts.view.createElement)("button", "direct-link-launch", "↗");
         open.type = "button";
         open.title = `Open ${item.title} in Opera`;
         open.setAttribute("aria-label", open.title);
@@ -3552,24 +3418,24 @@ function renderFmhyResults(results, generation) {
         };
         open.addEventListener("click", openResource);
 
-        const main = createElement("div", "media-item-main direct-link-main");
-        const heading = createElement("div", "media-item-title-row");
+        const main = (0, ssLandingPorts.view.createElement)("div", "media-item-main direct-link-main");
+        const heading = (0, ssLandingPorts.view.createElement)("div", "media-item-title-row");
         heading.append(
-            createElement("span", "media-item-title", item.title),
-            createElement("span", "media-item-type", STREAM_SHELL_FMHY_KINDS.find(([kind]) => kind === item.kind)?.[1] || item.category)
+            (0, ssLandingPorts.view.createElement)("span", "media-item-title", item.title),
+            (0, ssLandingPorts.view.createElement)("span", "media-item-type", STREAM_SHELL_FMHY_KINDS.find(([kind]) => kind === item.kind)?.[1] || item.category)
         );
         main.append(heading);
-        const meta = createElement("div", "media-item-meta");
+        const meta = (0, ssLandingPorts.view.createElement)("div", "media-item-meta");
         meta.append(
-            createElement("span", "", `${STREAM_SHELL_FMHY_AREAS.find(([id]) => id === item.category)?.[1] || item.category} · ${item.section}${item.recommended ? " · ★ FMHY pick" : ""}`),
-            createElement("span", "", new URL(item.url).hostname)
+            (0, ssLandingPorts.view.createElement)("span", "", `${STREAM_SHELL_FMHY_AREAS.find(([id]) => id === item.category)?.[1] || item.category} · ${item.section}${item.recommended ? " · ★ FMHY pick" : ""}`),
+            (0, ssLandingPorts.view.createElement)("span", "", new URL(item.url).hostname)
         );
         main.append(meta);
         if (item.description) {
-            main.append(createElement("div", "fmhy-result-description", item.description));
+            main.append((0, ssLandingPorts.view.createElement)("div", "fmhy-result-description", item.description));
         }
-        const actions = createElement("div", "media-item-actions");
-        const save = createElement("button", "media-item-action", "♡");
+        const actions = (0, ssLandingPorts.view.createElement)("div", "media-item-actions");
+        const save = (0, ssLandingPorts.view.createElement)("button", "media-item-action", "♡");
         save.type = "button";
         save.title = "Save to Direct links";
         save.setAttribute("aria-label", save.title);
@@ -3586,7 +3452,7 @@ function renderFmhyResults(results, generation) {
         list.appendChild(row);
     }
     if (results.length > fmhyDisplayedLimit) {
-        const more = createElement("button", "ss-fmhy-load-more", `Show more · ${results.length - fmhyDisplayedLimit} remaining`);
+        const more = (0, ssLandingPorts.view.createElement)("button", "ss-fmhy-load-more", `Show more · ${results.length - fmhyDisplayedLimit} remaining`);
         more.type = "button";
         more.addEventListener("click", () => {
             fmhyDisplayedLimit += STREAM_SHELL_FMHY_PAGE_SIZE;
@@ -3594,7 +3460,7 @@ function renderFmhyResults(results, generation) {
         });
         list.appendChild(more);
     }
-    mediaPanelBody.replaceChildren(list);
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(list);
 }
 /* AniList search results use the same neutral Stream Shell card vocabulary.
  * Covers and metadata are public; saving stores them in the independent local
@@ -3617,38 +3483,38 @@ function streamShellAniListMeta(media, addedAt = null) {
         media.year || null,
         media.episodes ? `${media.episodes} episodes` : media.chapters ? `${media.chapters} chapters` : null,
         media.score != null ? `AniList ${media.score}%` : null,
-        addedAt ? `Added ${formatDateTime(addedAt)}` : null
+        addedAt ? `Added ${(0, ssLandingPorts.view.formatDateTime)(addedAt)}` : null
     ].filter(Boolean);
     return parts.join(" · ");
 }
 
 function streamShellAniListDetails(media) {
-    const container = createElement("div", "ss-anilist-details");
-    if (media.description) container.appendChild(createElement("p", "ss-anilist-description", media.description));
-    if (media.genres?.length) container.appendChild(createElement("p", "ss-anilist-genres", media.genres.join(" · ")));
+    const container = (0, ssLandingPorts.view.createElement)("div", "ss-anilist-details");
+    if (media.description) container.appendChild((0, ssLandingPorts.view.createElement)("p", "ss-anilist-description", media.description));
+    if (media.genres?.length) container.appendChild((0, ssLandingPorts.view.createElement)("p", "ss-anilist-genres", media.genres.join(" · ")));
     if (media.originalTitle || media.nativeTitle)
-        container.appendChild(createElement("p", "ss-anilist-alt", [media.originalTitle,media.nativeTitle].filter(Boolean).join(" · ")));
+        container.appendChild((0, ssLandingPorts.view.createElement)("p", "ss-anilist-alt", [media.originalTitle,media.nativeTitle].filter(Boolean).join(" · ")));
     return container;
 }
 
 function streamShellAniListResultCard(media, saved, generation) {
-    const row = createElement("article", "media-item ss-anilist-row");
-    const cover = streamShellAniListCover(media, "ss-anilist-cover") || createElement("div", "ss-anilist-cover ss-anilist-cover-empty", "◈");
-    const main = createElement("div", "media-item-main");
-    const heading = createElement("div", "media-item-title-row");
-    heading.append(createElement("span", "media-item-title", media.title),
-        createElement("span", "media-item-type", media.mediaType));
-    main.append(heading, createElement("div", "media-item-meta", streamShellAniListMeta(media)));
-    const actions = createElement("div", "media-item-actions");
-    const save = createElement("button", "media-item-action ss-anilist-save", saved ? "✓" : "+");
+    const row = (0, ssLandingPorts.view.createElement)("article", "media-item ss-anilist-row");
+    const cover = (0, ssLandingPorts.cards.streamShellAniListCover)(media, "ss-anilist-cover") || (0, ssLandingPorts.view.createElement)("div", "ss-anilist-cover ss-anilist-cover-empty", "◈");
+    const main = (0, ssLandingPorts.view.createElement)("div", "media-item-main");
+    const heading = (0, ssLandingPorts.view.createElement)("div", "media-item-title-row");
+    heading.append((0, ssLandingPorts.view.createElement)("span", "media-item-title", media.title),
+        (0, ssLandingPorts.view.createElement)("span", "media-item-type", media.mediaType));
+    main.append(heading, (0, ssLandingPorts.view.createElement)("div", "media-item-meta", (0, ssLandingPorts.cards.streamShellAniListMeta)(media)));
+    const actions = (0, ssLandingPorts.view.createElement)("div", "media-item-actions");
+    const save = (0, ssLandingPorts.view.createElement)("button", "media-item-action ss-anilist-save", saved ? "✓" : "+");
     save.type = "button";
     save.disabled = saved;
     save.title = saved ? "Already in Library" : "Save to Stream Shell Library";
     save.setAttribute("aria-label", save.title);
-    const details = createElement("button", "media-item-action", "ⓘ");
+    const details = (0, ssLandingPorts.view.createElement)("button", "media-item-action", "ⓘ");
     details.type = "button"; details.title = "Show title details";
     details.setAttribute("aria-expanded", "false");
-    const detailPanel = streamShellAniListDetails(media);
+    const detailPanel = (0, ssLandingPorts.cards.streamShellAniListDetails)(media);
     detailPanel.hidden = true;
     details.addEventListener("click", () => {
         detailPanel.hidden = !detailPanel.hidden;
@@ -3665,10 +3531,10 @@ function streamShellAniListResultCard(media, saved, generation) {
             try { enriched = await window.StreamShellAniList.details(media); }
             catch (error) { console.warn("AniList detail lookup unavailable, saving search data",error); }
             await window.StreamShellExternalLibrary.upsertAniList(enriched);
-            void streamShellEnrichAniListMedia(enriched);
+            void (0, ssLandingPorts.library.streamShellEnrichAniListMedia)(enriched);
             save.textContent = "✓";
             save.title = "Saved in Library";
-            await refreshWatchlistCache();
+            await (0, ssLandingPorts.library.refreshWatchlistCache)();
         } catch (error) {
             save.disabled = false;
             save.textContent = "+";
@@ -3676,7 +3542,7 @@ function streamShellAniListResultCard(media, saved, generation) {
             console.error("AniList save failed", error);
         }
     });
-    const mangayomi = streamShellMangayomiSearchButton(media.title, media.mediaType);
+    const mangayomi = (0, ssLandingPorts.cards.streamShellMangayomiSearchButton)(media.title, media.mediaType);
     if (mangayomi) actions.appendChild(mangayomi);
     actions.append(details, save);
     row.append(cover, main, actions, detailPanel);
@@ -3691,19 +3557,32 @@ async function renderAniListResults(entries, generation) {
     const visible = entries.filter(item => streamShellSearchMatchesType(item, "anilist"));
     streamShellSearchTypeSubtitle("anilist", `${visible.length} of ${entries.length} AniList results · metadata only`);
     if (!visible.length) {
-        renderPanelMessage("No AniList results for the selected types", "Select another type or try the English, Romaji or original title.",{icon:"⌕"});
+        (0, ssLandingPorts.view.renderPanelMessage)("No AniList results for the selected types", "Select another type or try the English, Romaji or original title.",{icon:"⌕"});
         return;
     }
-    const list = createElement("div", "media-list");
+    const list = (0, ssLandingPorts.view.createElement)("div", "media-list");
     for (const item of visible)
         list.appendChild(streamShellAniListResultCard(item,ids.has(`${item.mediaType}:${item.anilistId}`),generation));
-    mediaPanelBody.replaceChildren(list);
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(list);
 }
 /*
  * ============================================================
  * SEARCH
  * ============================================================
  */
+
+let searchResults = [];
+let searchTimer = null;
+let searchGeneration = 0;
+
+function getSearchGeneration() {
+    return searchGeneration;
+}
+
+function findSearchMedia(key) {
+    const item = searchResults.find(media => (0, ssLandingPorts.view.getMediaKey)(media) === key);
+    return item ? structuredClone(item) : null;
+}
 
 const mediaSearchSource = document.getElementById("media-search-source");
 const mediaSourceTabs = {
@@ -3721,9 +3600,9 @@ let streamShellSevenSeasAcknowledged = false;
 let streamShellMergedSearch = false;
 chrome.storage.local.get("streamShellMergedSearch").then(stored => {
     streamShellMergedSearch = stored.streamShellMergedSearch === true;
-    if (activePanel === "search" && mediaSearchSource?.value === "tmdb") {
+    if ((0, ssLandingPorts.view.readLandingPanelMode)() === "search" && mediaSearchSource?.value === "tmdb") {
         if (streamShellSearchResultCache.tmdb || streamShellSearchResultCache.anilist)
-            void streamShellRenderUnifiedResults(mediaSearchInput.value.trim(), searchGeneration);
+            void streamShellRenderUnifiedResults((0, ssLandingPorts.view.readLandingSearchQuery)(), searchGeneration);
         else showSearchHint();
     }
 }).catch(() => {});
@@ -3733,30 +3612,30 @@ function streamShellSearchMatchesType(item, source) {
 }
 function streamShellSearchTypeSubtitle(source, summary) {
     if (mediaSearchSource?.value !== "tmdb") return;
-    const host = createElement("div", "ss-search-filter-bar");
-    const top = createElement("div", "ss-search-header-options");
-    const mergeLabel = createElement("label", "ss-search-merge-toggle");
+    const host = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-bar");
+    const top = (0, ssLandingPorts.view.createElement)("div", "ss-search-header-options");
+    const mergeLabel = (0, ssLandingPorts.view.createElement)("label", "ss-search-merge-toggle");
     const merge = document.createElement("input"); merge.type = "checkbox"; merge.checked = streamShellMergedSearch;
     merge.addEventListener("change", () => {
         streamShellMergedSearch = merge.checked;
         void chrome.storage.local.set({streamShellMergedSearch});
-        const query = mediaSearchInput.value.trim();
+        const query = (0, ssLandingPorts.view.readLandingSearchQuery)();
         if (streamShellSearchResultCache.tmdb?.query === query || streamShellSearchResultCache.anilist?.query === query)
             void streamShellRenderUnifiedResults(query, searchGeneration);
         else showSearchHint();
     });
-    const switchWrap = createElement("span", "settings-switch");
+    const switchWrap = (0, ssLandingPorts.view.createElement)("span", "settings-switch");
     merge.setAttribute("role", "switch");
     const track = document.createElement("span"); track.setAttribute("aria-hidden", "true");
     switchWrap.append(merge, track);
     mergeLabel.append(switchWrap, document.createTextNode("Merged search"));
-    top.append(mergeLabel, createElement("div", "ss-search-filter-summary", summary));
+    top.append(mergeLabel, (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-summary", summary));
     host.appendChild(top);
-    const filters = createElement("div", "ss-search-filter-chips");
+    const filters = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-chips");
     filters.setAttribute("role", "group");
     filters.setAttribute("aria-label", "Search media types (multiple allowed)");
     for (const [type, label] of streamShellSearchFilterTypes.tmdb) {
-        const chip = createElement("button", "ss-library-filter", label);
+        const chip = (0, ssLandingPorts.view.createElement)("button", "ss-library-filter", label);
         chip.type = "button";
         const active = streamShellSearchSelectedTypes.tmdb.has(type);
         chip.classList.toggle("selected", active);
@@ -3765,7 +3644,7 @@ function streamShellSearchTypeSubtitle(source, summary) {
             const selected = streamShellSearchSelectedTypes.tmdb;
             if (selected.has(type)) selected.delete(type); else selected.add(type);
             if (mediaSearchSource?.value !== "tmdb") return;
-            const query = mediaSearchInput.value.trim();
+            const query = (0, ssLandingPorts.view.readLandingSearchQuery)();
             if (streamShellSearchResultCache.tmdb?.query === query ||
                 streamShellSearchResultCache.anilist?.query === query) {
                 void streamShellRenderUnifiedResults(query, searchGeneration).catch(console.error);
@@ -3774,7 +3653,7 @@ function streamShellSearchTypeSubtitle(source, summary) {
         filters.appendChild(chip);
     }
     host.appendChild(filters);
-    mediaPanelSubtitle.replaceChildren(host);
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)(host);
 }
 function streamShellSetSevenSeasSearchAccess(enabled) {
     streamShellSevenSeasAcknowledged = enabled === true;
@@ -3802,9 +3681,8 @@ function setMediaSearchSource(source) {
     if (!mediaSearchSource || !mediaSourceTabs[source]) return;
     if (source === "fmhy" && !streamShellSevenSeasAcknowledged) return;
     mediaSearchSource.value = source;
-    mediaSearchInput.placeholder = source === "fmhy" ? "Search resources..." :
-        "Search movies, series, anime, manga and novels...";
-    mediaSearchInput.setAttribute("aria-label", mediaSearchInput.placeholder);
+    (0, ssLandingPorts.view.setLandingSearchPrompt)(source === "fmhy" ? "Search resources..." :
+        "Search movies, series, anime, manga and novels...");
     for (const [kind, tab] of Object.entries(mediaSourceTabs)) {
         if (!tab) continue;
         const selected = kind === source;
@@ -3819,11 +3697,11 @@ for (const [kind, tab] of Object.entries(mediaSourceTabs)) {
 function showSearchHint() {
     if (mediaSearchSource?.value === "fmhy") {
         streamShellFmhySubtitle("Select an Area to discover resources, or enter a keyword.");
-        renderPanelMessage("Discover FMHY resources",
+        (0, ssLandingPorts.view.renderPanelMessage)("Discover FMHY resources",
             "Choose a category like Gaming or enter a search term. Community picks are listed first.", {icon:"⌕"});
     } else {
         streamShellSearchTypeSubtitle("tmdb", "TMDB · movies and series · AniList · anime, manga and novels");
-        renderPanelMessage("What do you want to watch?",
+        (0, ssLandingPorts.view.renderPanelMessage)("What do you want to watch?",
             "Search all five media types together, or select the types you want above.", {icon:"⌕"});
     }
 }
@@ -3841,7 +3719,7 @@ function renderSearchResults(
         visible.length ===
         0
     ) {
-        renderPanelMessage(
+        (0, ssLandingPorts.view.renderPanelMessage)(
             "No results",
             "No matching movies or series for the selected types.",
             {
@@ -3856,7 +3734,7 @@ function renderSearchResults(
 
 
     const list =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-list"
         );
@@ -3867,25 +3745,25 @@ function renderSearchResults(
         of visible
     ) {
         list.appendChild(
-            createMediaItem(
+            (0, ssLandingPorts.cards.createMediaItem)(
                 media,
                 {
                     mode:
                         "search",
 
                     saved:
-                        isSaved(
+                        (0, ssLandingPorts.library.isSaved)(
                             media
                         ),
 
-                    generation
+                    isCurrent: () => generation === searchGeneration
                 }
             )
         );
     }
 
 
-    mediaPanelBody.replaceChildren(
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(
         list
     );
 }
@@ -3903,26 +3781,26 @@ async function streamShellRenderUnifiedResults(query, generation, warning = "") 
     const anime = anilist.filter(item => streamShellSearchMatchesType(item, "anilist"));
     streamShellSearchTypeSubtitle("tmdb", `${movies.length} TMDB · ${anime.length} AniList${warning ? " · " + warning : ""}`);
     if (!movies.length && !anime.length) {
-        renderPanelMessage("No results", warning || "Try other media types or another title.", {icon:"⌕"});
+        (0, ssLandingPorts.view.renderPanelMessage)("No results", warning || "Try other media types or another title.", {icon:"⌕"});
         return;
     }
-    const list = createElement("div", "media-list ss-unified-results");
+    const list = (0, ssLandingPorts.view.createElement)("div", "media-list ss-unified-results");
     if (streamShellMergedSearch) {
         const current = await window.StreamShellExternalLibrary.getAll();
         if (generation !== searchGeneration || renderEpoch !== streamShellUnifiedRenderEpoch || mediaSearchSource?.value !== "tmdb") return;
         const savedIds = new Set(current.filter(item => item.source === "anilist").map(item => `${item.mediaType}:${item.anilistId}`));
-        for (const row of streamShellLinkLibraryEntries(movies, anime.map(item => ({...item, source:"anilist"})))) {
-            if (row.kind === "linked") list.appendChild(streamShellLinkedMediaRow(row.media,row.anilist,{mode:"search",saved:isSaved(row.media),generation}));
-            else if (row.kind === "tmdb") list.appendChild(createMediaItem(row.media,{mode:"search",saved:isSaved(row.media),generation}));
+        for (const row of (0, ssLandingPorts.mediaMatching.streamShellLinkMediaEntries)(movies, anime.map(item => ({...item, source:"anilist"})))) {
+            if (row.kind === "linked") list.appendChild((0, ssLandingPorts.library.streamShellLinkedMediaRow)(row.media,row.anilist,{mode:"search",saved:(0, ssLandingPorts.library.isSaved)(row.media),isCurrent: () => generation === searchGeneration}));
+            else if (row.kind === "tmdb") list.appendChild((0, ssLandingPorts.cards.createMediaItem)(row.media,{mode:"search",saved:(0, ssLandingPorts.library.isSaved)(row.media),isCurrent: () => generation === searchGeneration}));
             else list.appendChild(streamShellAniListResultCard(row.media,savedIds.has(`${row.media.mediaType}:${row.media.anilistId}`),generation));
         }
-        mediaPanelBody.replaceChildren(list);
+        (0, ssLandingPorts.view.replaceMediaPanelBody)(list);
         return;
     }
     if (movies.length) {
-        list.appendChild(createElement("div", "ss-search-result-section", `TMDB · Movies & Series (${movies.length})`));
-        for (const item of movies) list.appendChild(createMediaItem(item, {
-            mode:"search", saved:isSaved(item), generation
+        list.appendChild((0, ssLandingPorts.view.createElement)("div", "ss-search-result-section", `TMDB · Movies & Series (${movies.length})`));
+        for (const item of movies) list.appendChild((0, ssLandingPorts.cards.createMediaItem)(item, {
+            mode:"search", saved:(0, ssLandingPorts.library.isSaved)(item), isCurrent: () => generation === searchGeneration
         }));
     }
     if (anime.length) {
@@ -3932,12 +3810,12 @@ async function streamShellRenderUnifiedResults(query, generation, warning = "") 
             renderEpoch !== streamShellUnifiedRenderEpoch) return;
         const ids = new Set(current.filter(item => item.source === "anilist")
             .map(item => `${item.mediaType}:${item.anilistId}`));
-        list.appendChild(createElement("div", "ss-search-result-section", `AniList · Anime, Manga & Novels (${anime.length})`));
+        list.appendChild((0, ssLandingPorts.view.createElement)("div", "ss-search-result-section", `AniList · Anime, Manga & Novels (${anime.length})`));
         for (const item of anime) list.appendChild(streamShellAniListResultCard(item,
             ids.has(`${item.mediaType}:${item.anilistId}`), generation));
     }
     if (renderEpoch !== streamShellUnifiedRenderEpoch) return;
-    mediaPanelBody.replaceChildren(list);
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(list);
 }
 async function runSearch(query, generation) {
     if (mediaSearchSource?.value === "fmhy") {
@@ -3951,7 +3829,7 @@ async function runSearch(query, generation) {
                 }
             }
             streamShellFmhySubtitle("Loading FMHY areas…");
-            renderPanelMessage("Loading FMHY…", "Fetching directory resources for discovery.", {icon:"⌕"});
+            (0, ssLandingPorts.view.renderPanelMessage)("Loading FMHY…", "Fetching directory resources for discovery.", {icon:"⌕"});
             const entries = await streamShellFetchFmhyResources();
             if (generation !== searchGeneration || mediaSearchSource?.value !== "fmhy") return;
             fmhyDisplayedLimit = STREAM_SHELL_FMHY_PAGE_SIZE;
@@ -3959,13 +3837,13 @@ async function runSearch(query, generation) {
         } catch (error) {
             if (generation === searchGeneration && mediaSearchSource?.value === "fmhy") {
                 console.error("FMHY search failed", error);
-                renderPanelMessage("FMHY unavailable", String(error?.message || error).slice(0,180), {icon:"×",error:true});
+                (0, ssLandingPorts.view.renderPanelMessage)("FMHY unavailable", String(error?.message || error).slice(0,180), {icon:"×",error:true});
             }
         }
         return;
     }
     streamShellSearchTypeSubtitle("tmdb", "Searching TMDB + AniList…");
-    renderPanelMessage("Searching…", `Finding “${query}” across both media catalogues.`, {icon:"⌕"});
+    (0, ssLandingPorts.view.renderPanelMessage)("Searching…", `Finding “${query}” across both media catalogues.`, {icon:"⌕"});
     // Each index is independent. A missing TMDB token must not block AniList.
     const tasks = [
         (async () => {
@@ -3982,7 +3860,7 @@ async function runSearch(query, generation) {
     streamShellSearchResultCache.tmdb = {query, items:tmdb};
     streamShellSearchResultCache.anilist = {query, items:anilist};
     searchResults = tmdb;
-    try { await refreshWatchlistCache(); } catch (error) { console.warn("Watchlist refresh failed", error); }
+    try { await (0, ssLandingPorts.library.refreshWatchlistCache)(); } catch (error) { console.warn("Watchlist refresh failed", error); }
     if (generation !== searchGeneration || mediaSearchSource?.value !== "tmdb") return;
     const failed = settled.map((r,i) => r.status === "rejected" ? (i ? "AniList unavailable" :
         /token/i.test(String(r.reason?.message || r.reason)) ? "TMDB token needed" : "TMDB unavailable") : null).filter(Boolean);
@@ -3993,22 +3871,16 @@ function scheduleSearch(
     immediate =
         false
 ) {
-    openPanel(
+    (0, ssLandingPorts.view.openPanel)(
         "search"
     );
 
 
     const query =
-        mediaSearchInput
-            .value
-            .trim();
+        (0, ssLandingPorts.view.readLandingSearchQuery)();
 
 
-    mediaSearchClear.hidden =
-        query.length ===
-        0;
-    mediaSearchClear.setAttribute("aria-hidden", String(query.length === 0));
-
+    (0, ssLandingPorts.view.syncLandingSearchClear)();
 
     clearTimeout(
         searchTimer
@@ -4067,25 +3939,12 @@ async function clearSearch() {
         [];
 
 
-    selectedMediaKey =
-        null;
+    (0, ssLandingPorts.view.writeLandingSearchQuery)("");
+
+    await (0, ssLandingPorts.selection.clearLandingMediaSelection)();
 
 
-    mediaSearchInput.value =
-        "";
-
-
-    mediaSearchClear.hidden =
-        true;
-    mediaSearchClear.setAttribute("aria-hidden", "true");
-
-
-    await window
-        .StreamShellAvailability
-        .clearSelectedMedia();
-
-
-    openPanel(
+    (0, ssLandingPorts.view.openPanel)(
         "search"
     );
 
@@ -4093,9 +3952,31 @@ async function clearSearch() {
     showSearchHint();
 
 
-    mediaSearchInput.focus();
+    (0, ssLandingPorts.view.focusLandingSearchInput)();
 }
 
+
+let selectedMediaKey = null;
+
+function isLandingMediaSelected(key) {
+    return selectedMediaKey === key;
+}
+
+function syncLandingMediaSelection(media) {
+    selectedMediaKey = media ? (0, ssLandingPorts.view.getMediaKey)(media) : null;
+}
+
+async function clearLandingMediaSelection(expectedKey = selectedMediaKey) {
+    if (!isLandingMediaSelected(expectedKey)) return;
+    selectedMediaKey = null;
+    await window.StreamShellAvailability.clearSelectedMedia();
+}
+
+async function refreshLandingSelectedAvailability(media, availability) {
+    const key = (0, ssLandingPorts.view.getMediaKey)(media);
+    if (!isLandingMediaSelected(key)) return;
+    await window.StreamShellAvailability.selectMedia(media, availability);
+}
 
 /*
  * ============================================================
@@ -4103,9 +3984,7 @@ async function clearSearch() {
  * ============================================================
  */
 
-async function selectMediaByKey(
-    key
-) {
+async function selectLandingMedia(key, media) {
     /*
      * ============================================================
      * DESELECT CURRENT MEDIA
@@ -4115,40 +3994,14 @@ async function selectMediaByKey(
      * selection completely.
      */
 
-    if (
-        selectedMediaKey ===
-        key
-    ) {
-        selectedMediaKey =
-            null;
+    if (isLandingMediaSelected(key)) {
+        await clearLandingMediaSelection();
 
-
-        await window
-            .StreamShellAvailability
-            .clearSelectedMedia();
-
-
-        mediaPanelBody
-            .querySelectorAll(
-                ".media-item.selected"
-            )
-            .forEach(
-                item => {
-                    item.classList.remove(
-                        "selected"
-                    );
-                }
-            );
+        (0, ssLandingPorts.view.syncMediaPanelSelection)(null);
 
 
         return;
     }
-
-
-    const media =
-        findVisibleMedia(
-            key
-        );
 
 
     if (
@@ -4159,11 +4012,7 @@ async function selectMediaByKey(
 
 
     const row =
-        mediaPanelBody.querySelector(
-            `.media-item[data-media-key="${CSS.escape(
-                key
-            )}"]`
-        );
+        (0, ssLandingPorts.view.findMediaPanelRow)(key);
 
 
     let availability =
@@ -4207,8 +4056,7 @@ async function selectMediaByKey(
     }
 
 
-    selectedMediaKey =
-        key;
+    selectedMediaKey = key;
 
 
     await window
@@ -4219,59 +4067,7 @@ async function selectMediaByKey(
         );
 
 
-    mediaPanelBody
-        .querySelectorAll(
-            ".media-item"
-        )
-        .forEach(
-            item => {
-                item.classList.toggle(
-                    "selected",
-
-                    item.dataset.mediaKey ===
-                        key
-                );
-            }
-        );
-}
-
-
-/*
- * ============================================================
- * MANUAL REFRESH
- * ============================================================
- */
-
-async function refreshMediaAvailability(
-    key,
-    button
-) {
-    const media =
-        findVisibleMedia(
-            key
-        );
-
-
-    const row =
-        button.closest(
-            ".media-item"
-        );
-
-
-    if (
-        !media ||
-        !row
-    ) {
-        return;
-    }
-
-
-    await loadAvailabilityIntoRow(
-        row,
-        media,
-        null,
-        true
-    );
+    (0, ssLandingPorts.view.syncMediaPanelSelection)(key);
 }
 
 
@@ -4282,33 +4078,10 @@ async function refreshMediaAvailability(
  */
 
 async function loadSelectedMediaState() {
-    const key =
-        window
-            .StreamShellAvailability
-            .SELECTED_MEDIA_KEY;
-
-
-    const stored =
-        await chrome.storage.local.get(
-            key
-        );
-
-
-    const media =
-        stored[
-            key
-        ];
-
-
-    selectedMediaKey =
-        media
-            ? getMediaKey(
-                media
-            )
-            : null;
+    const key = window.StreamShellAvailability.SELECTED_MEDIA_KEY;
+    const stored = await chrome.storage.local.get(key);
+    syncLandingMediaSelection(stored[key]);
 }
-
-
 /*
  * ============================================================
  * WATCHLIST EXPORT / IMPORT
@@ -4487,245 +4260,102 @@ async function importWatchlistFile(
     }
 
 
-    const [
-        beforeTitles,
-        beforeLinks,
-        beforeContinue
-    ] =
-        await Promise.all([
-            window
-                .StreamShellWatchlist
-                .getAll(),
-            window
-                .StreamShellDirectLinks
-                .getAll(),
-            window
-                .StreamShellContinueWatching
-                .getAll()
-        ]);
-
-
-    await Promise.all([
-        window
-            .StreamShellWatchlist
-            .merge(
-                Array.isArray(
-                    items
-                )
-                    ? items
-                    : []
-            ),
-        window
-            .StreamShellDirectLinks
-            .merge(
-                directLinks
-            ),
-        window
-            .StreamShellContinueWatching
-            .merge(
-                continueWatching
-            ),
-        window.StreamShellExternalLibrary.merge(externalMedia)
+    const emptyResult = { added: 0 };
+    const watchlistItems = Array.isArray(items) ? items : [];
+    const { watchlistAdded, externalAdded } = watchlistItems.length || externalMedia.length
+        ? await window.StreamShellWatchlist.mergeTitles(watchlistItems, externalMedia)
+        : { watchlistAdded: 0, externalAdded: 0 };
+    const [linkImport, continueImport] = await Promise.allSettled([
+        directLinks.length ? window.StreamShellDirectLinks.importEntries(directLinks) : emptyResult,
+        continueWatching.length ? window.StreamShellContinueWatching.importEntries(continueWatching) : emptyResult
     ]);
-
-
-    const [
-        afterTitles,
-        afterLinks,
-        afterContinue
-    ] =
-        await Promise.all([
-            window
-                .StreamShellWatchlist
-                .getAll(),
-            window
-                .StreamShellDirectLinks
-                .getAll(),
-            window
-                .StreamShellContinueWatching
-                .getAll()
-        ]);
-
-
-    const addedTitles =
-        Math.max(
-            0,
-            afterTitles.length -
-            beforeTitles.length
-        );
-
-
-    const addedLinks =
-        Math.max(
-            0,
-            afterLinks.length -
-            beforeLinks.length
-        );
-
-
-    const addedContinue =
-        Math.max(
-            0,
-            afterContinue.length -
-            beforeContinue.length
-        );
-
+    const addedLinks = linkImport.status === "fulfilled" ? linkImport.value.added : 0;
+    const addedContinue = continueImport.status === "fulfilled" ? continueImport.value.added : 0;
 
     await Promise.all([
         refreshDirectLinkCache(),
         refreshContinueWatchingCache()
     ]);
 
+    const failures = [];
+    if (linkImport.status === "rejected") failures.push("Direct Links");
+    if (continueImport.status === "rejected") failures.push("Continue Watching");
 
-    await showWatchlist(
-        `Imported ${addedTitles} ${
-            addedTitles ===
-                1
-                ? "title"
-                : "titles"
-        } · ${addedLinks} ${
-            addedLinks ===
-                1
-                ? "direct link"
-                : "direct links"
-        } · ${addedContinue} continue`
-    );
+    const summary = `Imported ${watchlistAdded} Watchlist · ${externalAdded} External Library · ${addedLinks} ${addedLinks === 1 ? "direct link" : "direct links"} · ${addedContinue} continue`;
+    await showWatchlist(failures.length
+        ? `${summary}. Import failed for ${failures.join(" and ")}.`
+        : summary);
 }
-
-
 /*
  * ============================================================
  * EVENTS
  * ============================================================
  */
 
-subscriptionSyncButton?.addEventListener(
-    "click",
-    () => {
-        syncSubscriptions()
-            .catch(
-                () => {}
-            );
-    }
-);
+const PENDING_LANDING_PANEL_KEY =
+    "streamShellPendingLandingPanel";
 
+const panorama =
+    document.getElementById(
+        "panorama-background"
+    );
 
-watchlistToggle.addEventListener(
-    "click",
-    () => {
-        const libraryOpen =
-            !mediaPanel.hidden &&
-            (
-                activePanel ===
-                    "watchlist" ||
-                activePanel ===
-                    "continue" ||
-                activePanel ===
-                    "recent" ||
-                activePanel ===
-                    "direct"
-            );
+const tmdbTokenButton =
+    document.getElementById(
+        "tmdb-token-button"
+    );
 
+const restoreHomeLayoutButton =
+    document.getElementById(
+        "restore-home-layout"
+    );
 
-        if (
-            libraryOpen
-        ) {
-            closePanel();
+const discordButton =
+    document.getElementById(
+        "discord"
+    );
 
-            return;
-        }
+const twitchUtility =
+    document.getElementById(
+        "twitch-utility"
+    );
 
+const twitchOpenButton =
+    document.getElementById(
+        "twitch-open"
+    );
 
-        const openLastLibraryPanel =
-            lastLibraryPanel ===
-                "continue"
-                ? showContinueWatching
-                : lastLibraryPanel ===
-                    "recent"
-                    ? showRecent
-                    : lastLibraryPanel ===
-                        "direct"
-                        ? showDirectLinks
-                        : showWatchlist;
+const watchlistImportButton =
+    document.getElementById(
+        "watchlist-import"
+    );
 
+const watchlistExportButton =
+    document.getElementById(
+        "watchlist-export"
+    );
 
-        openLastLibraryPanel()
-            .catch(
-                error => {
-                    console.error(
-                        "Watchlist failed:",
-                        error
-                    );
-                }
-            );
-    }
-);
+const watchlistImportInput =
+    document.getElementById(
+        "watchlist-import-input"
+    );
 
+const landingLibraryOpeners = {
+    watchlist: ssLandingPorts.library.showWatchlist,
+    continue: ssLandingPorts.library.showContinueWatching,
+    recent: ssLandingPorts.library.showRecent,
+    direct: ssLandingPorts.library.showDirectLinks
+};
 
-watchlistTab.addEventListener(
-    "click",
-    () => {
-        showWatchlist()
-            .catch(
-                error => {
-                    console.error(
-                        "Watchlist failed:",
-                        error
-                    );
-                }
-            );
-    }
-);
-
-
-continueTab.addEventListener(
-    "click",
-    () => {
-        showContinueWatching()
-            .catch(
-                error => {
-                    console.error(
-                        "Continue Watching failed:",
-                        error
-                    );
-                }
-            );
-    }
-);
-
-
-recentTab.addEventListener(
-    "click",
-    () => {
-        showRecent()
-            .catch(
-                error => {
-                    console.error(
-                        "Recent list failed:",
-                        error
-                    );
-                }
-            );
-    }
-);
-
-
-
-directTab.addEventListener(
-    "click",
-    () => {
-        showDirectLinks()
-            .catch(
-                error => {
-                    console.error(
-                        "Direct links failed:",
-                        error
-                    );
-                }
-            );
-    }
-);
-
+(0, ssLandingPorts.view.bindLandingNavigation)({
+    openLibraryPanel: mode => {
+        const open = landingLibraryOpeners[mode];
+        open().catch(error => console.error("Library view failed:", mode, error));
+    },
+    onSearchFocus: () => (0, ssLandingPorts.discovery.scheduleSearch)(true),
+    onSearchInput: () => (0, ssLandingPorts.discovery.scheduleSearch)(),
+    onClearSearch: () => (0, ssLandingPorts.discovery.clearSearch)().catch(() => {})
+});
 
 watchlistImportButton.addEventListener(
     "click",
@@ -4754,8 +4384,12 @@ watchlistImportInput.addEventListener(
         }
 
 
+        const importButton = watchlistImportButton;
+        if (importButton.disabled) return;
+        importButton.disabled = true;
+
         try {
-            await importWatchlistFile(
+            await (0, ssLandingPorts.library.importWatchlistFile)(
                 file
             );
 
@@ -4767,14 +4401,14 @@ watchlistImportInput.addEventListener(
             );
 
 
-            openPanel(
+            (0, ssLandingPorts.view.openPanel)(
                 "watchlist"
             );
 
 
-            renderPanelMessage(
+            (0, ssLandingPorts.view.renderPanelMessage)(
                 "Import failed",
-                "The selected file is not a valid Stream Shell Watchlist export.",
+                "Check the backup format and try importing again.",
                 {
                     icon:
                         "×",
@@ -4783,6 +4417,8 @@ watchlistImportInput.addEventListener(
                         true
                 }
             );
+        } finally {
+            importButton.disabled = false;
         }
     }
 );
@@ -4791,7 +4427,7 @@ watchlistImportInput.addEventListener(
 watchlistExportButton.addEventListener(
     "click",
     () => {
-        exportWatchlist()
+        (0, ssLandingPorts.library.exportWatchlist)()
             .catch(
                 error => {
                     console.error(
@@ -4804,69 +4440,12 @@ watchlistExportButton.addEventListener(
 );
 
 
-watchlistSort.addEventListener(
-    "change",
-    async () => {
-        await saveWatchlistSortPreference(
-            watchlistSort.value
-        );
-
-
-        if (
-            activePanel ===
-                "watchlist" &&
-            !mediaPanel.hidden
-        ) {
-            await showWatchlist();
-        }
+(0, ssLandingPorts.view.onWatchlistSortChange)(async () => {
+    if ((0, ssLandingPorts.view.readLandingPanelMode)() === "watchlist" &&
+        (0, ssLandingPorts.view.isLandingPanelVisible)()) {
+        await (0, ssLandingPorts.library.showWatchlist)();
     }
-);
-
-
-mediaSearchInput.addEventListener(
-    "focus",
-    () => {
-        if (
-            activePanel !==
-                "search" ||
-            mediaPanel.hidden
-        ) {
-            scheduleSearch(
-                true
-            );
-        }
-    }
-);
-
-
-mediaSearchInput.addEventListener(
-    "input",
-    () => {
-        scheduleSearch();
-    }
-);
-
-
-mediaSearchClear.addEventListener(
-    "click",
-    event => {
-        event.preventDefault();
-
-        event.stopPropagation();
-
-
-        clearSearch()
-            .catch(
-                () => {}
-            );
-    }
-);
-
-
-mediaPanelClose.addEventListener(
-    "click",
-    closePanel
-);
+});
 
 
 async function refreshDiscordButtonFromNative() {
@@ -5064,14 +4643,14 @@ restoreHomeLayoutButton.addEventListener(
 tmdbTokenButton.addEventListener(
     "click",
     () => {
-        openPanel(
+        (0, ssLandingPorts.view.openPanel)(
             "search"
         );
 
 
-        renderTokenSetup(
+        (0, ssLandingPorts.discovery.renderTokenSetup)(
             () => {
-                scheduleSearch(
+                (0, ssLandingPorts.discovery.scheduleSearch)(
                     true
                 );
             }
@@ -5080,8 +4659,23 @@ tmdbTokenButton.addEventListener(
 );
 
 
-mediaPanelBody.addEventListener(
-    "click",
+function findVisibleMedia(key) {
+    return (0, ssLandingPorts.discovery.findSearchMedia)(key) ||
+        (0, ssLandingPorts.library.findSavedLandingMedia)(key);
+}
+
+async function toggleWatchlistForSearch(key) {
+    const media = (0, ssLandingPorts.discovery.findSearchMedia)(key);
+    const changed = await (0, ssLandingPorts.library.toggleSavedSearchMedia)(media);
+    if (changed && (0, ssLandingPorts.view.readLandingPanelMode)() === "search") {
+        await (0, ssLandingPorts.discovery.streamShellRenderUnifiedResults)(
+            (0, ssLandingPorts.view.readLandingSearchQuery)(),
+            (0, ssLandingPorts.discovery.getSearchGeneration)()
+        );
+    }
+}
+
+(0, ssLandingPorts.view.onMediaPanelClick)(
     event => {
         const button =
             event.target.closest(
@@ -5096,15 +4690,28 @@ mediaPanelBody.addEventListener(
         }
 
 
+        if (button.dataset.returnToMediaSearch) {
+            (0, ssLandingPorts.discovery.scheduleSearch)(true);
+            return;
+        }
+
+        if (button.dataset.findLibraryMetadata) {
+            const query = button.closest("form")?.querySelector(".ss-library-title")?.value.trim();
+            if (query) (0, ssLandingPorts.view.writeLandingSearchQuery)(query);
+            (0, ssLandingPorts.discovery.setMediaSearchSource)("anilist");
+            (0, ssLandingPorts.view.focusLandingSearchInput)();
+            return;
+        }
+
         if (
             button.dataset
                 .refreshAvailability
         ) {
-            refreshMediaAvailability(
-                button.dataset
-                    .refreshAvailability,
-                button
-            )
+            const key = button.dataset.refreshAvailability;
+            const media = findVisibleMedia(key);
+            const row = button.closest(".media-item");
+            if (!media || !row) return;
+            (0, ssLandingPorts.cards.loadAvailabilityIntoRow)(row, media, null, true)
                 .catch(
                     () => {}
                 );
@@ -5118,10 +4725,9 @@ mediaPanelBody.addEventListener(
             button.dataset
                 .selectMedia
         ) {
-            selectMediaByKey(
-                button.dataset
-                    .selectMedia
-            )
+            const key = button.dataset.selectMedia;
+            const media = findVisibleMedia(key);
+            (0, ssLandingPorts.selection.selectLandingMedia)(key, media)
                 .catch(
                     () => {}
                 );
@@ -5152,7 +4758,7 @@ mediaPanelBody.addEventListener(
             button.dataset
                 .removeWatchlist
         ) {
-            removeWatchlistItem(
+            (0, ssLandingPorts.library.removeWatchlistItem)(
                 button.dataset
                     .removeWatchlist
             )
@@ -5169,7 +4775,7 @@ mediaPanelBody.addEventListener(
             button.dataset
                 .resumeContinue
         ) {
-            resumeContinueWatching(
+            (0, ssLandingPorts.library.resumeContinueWatching)(
                 button.dataset
                     .resumeContinue
             )
@@ -5191,7 +4797,7 @@ mediaPanelBody.addEventListener(
             button.dataset
                 .removeContinue
         ) {
-            removeContinueWatching(
+            (0, ssLandingPorts.library.removeContinueWatching)(
                 button.dataset
                     .removeContinue
             )
@@ -5208,7 +4814,7 @@ mediaPanelBody.addEventListener(
             button.dataset
                 .openDirectLink
         ) {
-            openDirectLink(
+            (0, ssLandingPorts.library.openDirectLink)(
                 button.dataset
                     .openDirectLink
             )
@@ -5230,27 +4836,13 @@ mediaPanelBody.addEventListener(
             button.dataset
                 .removeDirectLink
         ) {
-            removeDirectLink(
+            (0, ssLandingPorts.library.removeDirectLink)(
                 button.dataset
                     .removeDirectLink
             )
                 .catch(
                     () => {}
                 );
-        }
-    }
-);
-
-
-document.addEventListener(
-    "keydown",
-    event => {
-        if (
-            event.key ===
-                "Escape" &&
-            !mediaPanel.hidden
-        ) {
-            closePanel();
         }
     }
 );
@@ -5285,23 +4877,10 @@ chrome.storage.onChanged.addListener(
                 PENDING_LANDING_PANEL_KEY
             );
 
-            showDirectLinks()
+            (0, ssLandingPorts.library.showDirectLinks)()
                 .catch(
                     () => {}
                 );
-        }
-
-
-        if (
-            changes[
-                SUBSCRIPTION_STORAGE_KEY
-            ]
-        ) {
-            renderSubscriptionState(
-                changes[
-                    SUBSCRIPTION_STORAGE_KEY
-                ].newValue
-            );
         }
 
 
@@ -5312,15 +4891,15 @@ chrome.storage.onChanged.addListener(
                     .STORAGE_KEY
             ]
         ) {
-            refreshWatchlistCache()
+            (0, ssLandingPorts.library.refreshWatchlistCache)()
                 .then(
                     () => {
                         if (
-                            activePanel ===
+                            (0, ssLandingPorts.view.readLandingPanelMode)() ===
                                 "watchlist" &&
-                            !mediaPanel.hidden
+                            (0, ssLandingPorts.view.isLandingPanelVisible)()
                         ) {
-                            showWatchlist();
+                            (0, ssLandingPorts.library.showWatchlist)();
                         }
                     }
                 )
@@ -5337,15 +4916,15 @@ chrome.storage.onChanged.addListener(
                     .STORAGE_KEY
             ]
         ) {
-            refreshDirectLinkCache()
+            (0, ssLandingPorts.library.refreshDirectLinkCache)()
                 .then(
                     () => {
                         if (
-                            activePanel ===
+                            (0, ssLandingPorts.view.readLandingPanelMode)() ===
                                 "direct" &&
-                            !mediaPanel.hidden
+                            (0, ssLandingPorts.view.isLandingPanelVisible)()
                         ) {
-                            showDirectLinks();
+                            (0, ssLandingPorts.library.showDirectLinks)();
                         }
                     }
                 )
@@ -5362,15 +4941,15 @@ chrome.storage.onChanged.addListener(
                     .STORAGE_KEY
             ]
         ) {
-            refreshContinueWatchingCache()
+            (0, ssLandingPorts.library.refreshContinueWatchingCache)()
                 .then(
                     () => {
                         if (
-                            activePanel ===
+                            (0, ssLandingPorts.view.readLandingPanelMode)() ===
                                 "continue" &&
-                            !mediaPanel.hidden
+                            (0, ssLandingPorts.view.isLandingPanelVisible)()
                         ) {
-                            showContinueWatching();
+                            (0, ssLandingPorts.library.showContinueWatching)();
                         }
                     }
                 )
@@ -5388,11 +4967,11 @@ chrome.storage.onChanged.addListener(
             ]
         ) {
             if (
-                activePanel ===
+                (0, ssLandingPorts.view.readLandingPanelMode)() ===
                     "recent" &&
-                !mediaPanel.hidden
+                (0, ssLandingPorts.view.isLandingPanelVisible)()
             ) {
-                showRecent()
+                (0, ssLandingPorts.library.showRecent)()
                     .catch(
                         () => {}
                     );
@@ -5415,12 +4994,7 @@ chrome.storage.onChanged.addListener(
                 ].newValue;
 
 
-            selectedMediaKey =
-                media
-                    ? getMediaKey(
-                        media
-                    )
-                    : null;
+            (0, ssLandingPorts.selection.syncLandingMediaSelection)(media);
         }
     }
 );
@@ -5433,13 +5007,13 @@ chrome.storage.onChanged.addListener(
  */
 
 Promise.all([
-    loadSubscriptionState(),
-    refreshWatchlistCache(),
-    refreshDirectLinkCache(),
-    refreshContinueWatchingCache(),
-    refreshRecentCache(),
-    loadSelectedMediaState(),
-    loadWatchlistSortPreference()
+    (0, ssLandingPorts.subscriptions.loadSubscriptionState)(),
+    (0, ssLandingPorts.library.refreshWatchlistCache)(),
+    (0, ssLandingPorts.library.refreshDirectLinkCache)(),
+    (0, ssLandingPorts.library.refreshContinueWatchingCache)(),
+    (0, ssLandingPorts.library.refreshRecentCache)(),
+    (0, ssLandingPorts.selection.loadSelectedMediaState)(),
+    (0, ssLandingPorts.view.loadWatchlistSortPreference)()
 ])
     .then(
         async () => {
@@ -5459,7 +5033,7 @@ Promise.all([
                     PENDING_LANDING_PANEL_KEY
                 );
 
-                await showDirectLinks();
+                await (0, ssLandingPorts.library.showDirectLinks)();
             }
         }
     )
@@ -5502,32 +5076,32 @@ chrome.runtime.onMessage.addListener(
  * Landing used to reject custom IDs and silently display Netflix instead.
  * Registry updates may arrive while Landing is already open; repaint in place.
  */
-let landingProviderRegistry = defaultStreamShellProviderRegistry();
+let landingProviderRegistry = (0, ssLandingPorts.shared.defaultStreamShellProviderRegistry)();
 let lastLandingShellState = null;
 let landingProviderRegistryUpdated = false;
 
-chrome.storage.local.get(STREAM_SHELL_PROVIDER_REGISTRY_KEY).then(stored => {
+chrome.storage.local.get(ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY).then(stored => {
     if (landingProviderRegistryUpdated) return; // A newer onChanged event won the race.
-    landingProviderRegistry = normalizeStreamShellProviderRegistry(
-        stored[STREAM_SHELL_PROVIDER_REGISTRY_KEY]
+    landingProviderRegistry = (0, ssLandingPorts.shared.normalizeStreamShellProviderRegistry)(
+        stored[ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]
     );
     if (lastLandingShellState) renderState(lastLandingShellState);
 }).catch(() => {});
 
 chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "local" || !changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY]) return;
+    if (area !== "local" || !changes[ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]) return;
     landingProviderRegistryUpdated = true;
-    landingProviderRegistry = normalizeStreamShellProviderRegistry(
-        changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY].newValue
+    landingProviderRegistry = (0, ssLandingPorts.shared.normalizeStreamShellProviderRegistry)(
+        changes[ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY].newValue
     );
     if (lastLandingShellState) renderState(lastLandingShellState);
 });
 
 function landingProviderBackground(provider, variant) {
-    const recognized = STREAM_SHELL_BUILTIN_IDS.has(provider) ||
-        STREAM_SHELL_NATIVE_APP_IDS.has(provider) ||
+    const recognized = ssLandingPorts.shared.isStreamShellBuiltinProvider(provider) ||
+        ssLandingPorts.shared.isStreamShellNativeProvider(provider) ||
         landingProviderRegistry.providers.some(p => p.id === provider);
-    const paths = streamShellProviderBackgroundPaths(provider, variant, landingProviderRegistry);
+    const paths = (0, ssLandingPorts.shared.streamShellProviderBackgroundPaths)(provider, variant, landingProviderRegistry);
     const neutral = "radial-gradient(ellipse at 77% 20%, rgba(70, 79, 104, .21), transparent 62%), linear-gradient(135deg, #0b0e17, #03050a)";
     return {
         provider: recognized ? provider : "netflix",
@@ -5547,7 +5121,7 @@ function renderState(
     lastLandingShellState = state;
     const backgroundVariant = document.body.dataset.layoutProfile === "compact"
         ? "compact" : "wide";
-    const background = landingProviderBackground(streamShellPersistentBackgroundProvider(state, landingProviderRegistry), backgroundVariant);
+    const background = landingProviderBackground((0, ssLandingPorts.shared.streamShellPersistentBackgroundProvider)(state, landingProviderRegistry), backgroundVariant);
     document.body.dataset.provider = background.provider;
 
 
@@ -5586,5 +5160,5 @@ function renderState(
     panorama.style.backgroundImage = background.image;
 }
     // Compact Home owns a persistent media region; Watchlist is the default view.
-    try { await showWatchlist(); } catch {}
+    try { await (0, ssLandingPorts.library.showWatchlist)(); } catch {}
 })();

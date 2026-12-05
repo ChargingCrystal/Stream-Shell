@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -6,6 +7,7 @@ const source = fs.readFileSync(path.join(__dirname, '../../providers/player/twit
 const end = source.indexOf('    function resetMarblesBurst(');
 const context = {window:{__streamShellTwitchCoreV1:{isAlive:()=>true,getRaidProtectionEnabled:()=>false,getSlotId:()=>1}}};
 vm.createContext(context);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../../providers/player/twitch-error-recovery.js'), 'utf8'), context);
 vm.runInContext(source.slice(0,end) + '\n globalThis.probe = {parse: parseViewerCount, range: marblesRange, set: values => Object.assign(settings, values)};})();',context);
 const range = kind => Array.from(context.probe.range(kind));
 assert.deepEqual(range('delay'), [1000,4000]);

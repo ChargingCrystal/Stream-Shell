@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Compact 16:9 / 16:10 alignment and shared Landing runtime contract. */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -26,8 +27,8 @@ assert.match(native, /providers\s*=\s*DynamicProviderButtons/);
 assert.match(native, /ComposeLeftButtons\(compact, providers, paneWidth/);
 const source = read('landing/src/subscriptions.js');
 const context = vm.createContext({
-    subscriptionSyncMeta: null, subscriptionSyncButton: null,
-    SUBSCRIPTION_STORAGE_KEY: 'unused', chrome: { storage: { onChanged: {addListener() {}}, local: { get() { throw Error('compact must not load subscriptions'); } } } }
+    document: { getElementById: () => null },
+    chrome: { storage: { onChanged: {addListener() {}}, local: { get() { throw Error('compact must not load subscriptions'); } } } }
 });
 vm.runInContext(read('shared/provider-registry-core.js'), context);
 vm.runInContext(source, context);

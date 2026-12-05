@@ -13,6 +13,17 @@ using System.Threading;
 // Original v0.20.12 source: lines 5745-6028.
 internal static partial class StreamShellTitlebarHost
 {
+    private static string pendingFocusSide = String.Empty;
+
+    private static void RequestNativeFocus(string side)
+    {
+        if (!side.Equals("left", StringComparison.OrdinalIgnoreCase) &&
+            !side.Equals("right", StringComparison.OrdinalIgnoreCase)) return;
+
+        lock (StateLock) pendingFocusSide = side.ToLowerInvariant();
+        if (ControllerHandle != IntPtr.Zero) PostMessage(ControllerHandle, WM_APP_FOCUS, IntPtr.Zero, IntPtr.Zero);
+    }
+
     private static byte ShortcutKeyCode(string token)
     {
         if (String.IsNullOrWhiteSpace(token))
@@ -114,9 +125,9 @@ internal static partial class StreamShellTitlebarHost
 
         lock (StateLock)
         {
-            mode = leftMode;
-            shortcut = volumeShortcut;
-            target = leftOwner;
+            mode = NativeLeftMode;
+            shortcut = NativeVolumeShortcut;
+            target = LeftToolbarOwner;
         }
 
         bool providerMode =
@@ -143,11 +154,11 @@ internal static partial class StreamShellTitlebarHost
             PaneBounds pane;
             lock (StateLock)
             {
-                pane = new PaneBounds(leftPane.Left, leftPane.Top, leftPane.Width, leftPane.Height);
+                pane = new PaneBounds(NativeLeftPane.Left, NativeLeftPane.Top, NativeLeftPane.Width, NativeLeftPane.Height);
             }
 
             string profile;
-            lock (StateLock) { profile = layoutProfile; }
+            lock (StateLock) { profile = NativeLayoutProfile; }
             TargetInfo found = String.Equals(profile, "compact", StringComparison.OrdinalIgnoreCase)
                 ? FindCompactSurfaceTarget(pane, mode)
                 : FindWideSurfaceTarget(pane, "left", mode);
@@ -184,9 +195,9 @@ internal static partial class StreamShellTitlebarHost
 
         lock (StateLock)
         {
-            mode = rightMode;
-            shortcut = volumeShortcut;
-            target = rightOwner;
+            mode = NativeRightMode;
+            shortcut = NativeVolumeShortcut;
+            target = RightToolbarOwner;
         }
 
         if (!String.Equals(mode, "twitch", StringComparison.OrdinalIgnoreCase))
@@ -206,7 +217,7 @@ internal static partial class StreamShellTitlebarHost
             PaneBounds pane;
             lock (StateLock)
             {
-                pane = new PaneBounds(rightPane.Left, rightPane.Top, rightPane.Width, rightPane.Height);
+                pane = new PaneBounds(NativeRightPane.Left, NativeRightPane.Top, NativeRightPane.Width, NativeRightPane.Height);
             }
 
             TargetInfo found = FindWideSurfaceTarget(pane, "right", "twitch");
@@ -241,8 +252,8 @@ internal static partial class StreamShellTitlebarHost
             side = pendingFocusSide;
             pendingFocusSide = String.Empty;
             pane = String.Equals(side, "right", StringComparison.OrdinalIgnoreCase)
-                ? new PaneBounds(rightPane.Left, rightPane.Top, rightPane.Width, rightPane.Height)
-                : new PaneBounds(leftPane.Left, leftPane.Top, leftPane.Width, leftPane.Height);
+                ? new PaneBounds(NativeRightPane.Left, NativeRightPane.Top, NativeRightPane.Width, NativeRightPane.Height)
+                : new PaneBounds(NativeLeftPane.Left, NativeLeftPane.Top, NativeLeftPane.Width, NativeLeftPane.Height);
         }
 
         if (!String.Equals(side, "left", StringComparison.OrdinalIgnoreCase) &&
@@ -263,9 +274,9 @@ internal static partial class StreamShellTitlebarHost
         string currentRightMode;
         lock (StateLock)
         {
-            profile = layoutProfile;
-            currentLeftMode = leftMode;
-            currentRightMode = rightMode;
+            profile = NativeLayoutProfile;
+            currentLeftMode = NativeLeftMode;
+            currentRightMode = NativeRightMode;
         }
 
         bool compact = String.Equals(profile, "compact", StringComparison.OrdinalIgnoreCase);
@@ -294,7 +305,7 @@ internal static partial class StreamShellTitlebarHost
         ShowWindow(target.Handle, SW_RESTORE);
         bool focused = SetForegroundWindow(target.Handle);
         LogDiagnostic("focus " + side + ": hwnd=0x" + target.Handle.ToInt64().ToString("X") + " ok=" + focused);
-        PostMessage(controllerWindow, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
+        PostMessage(ControllerHandle, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
     }
 
 }

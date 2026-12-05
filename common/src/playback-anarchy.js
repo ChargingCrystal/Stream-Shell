@@ -25,13 +25,13 @@
     }
 
     function playbackAnarchyEnabled(provider) {
-        return !isProviderSafeModeEnabled(provider) &&
+        return !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider) &&
             playbackUtilitySettings.streamShellPlaybackAnarchy === true;
     }
 
     function subtitleAnarchyEnabled(provider) {
-        return !isProviderSafeModeEnabled(provider) &&
-            shouldProviderResourceRunVisualWork() &&
+        return !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider) &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceRunVisualWork)() &&
             SUBTITLE_OVERRIDE_PROVIDERS.has(provider) &&
             playbackUtilitySettings.streamShellSubtitleAnarchy === true;
     }
@@ -56,7 +56,7 @@
             return;
         }
 
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video) {
             playbackAnarchyState = null;
             return;
@@ -81,7 +81,7 @@
         if (provider === "netflix") {
             try {
                 Promise.resolve(
-                    getProviderAdapter(provider)?.setPlaybackRate?.(clampedRate)
+                    (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider)?.setPlaybackRate?.(clampedRate)
                 ).catch(() => {});
             } catch {
             }
@@ -105,7 +105,7 @@
 
     function ensurePlaybackAnarchyTimer(provider) {
         const configured = playbackAnarchyEnabled(provider);
-        const resourceState = getProviderResourceGovernorState();
+        const resourceState = (0, ssPlayerPorts.providerApi.getProviderResourceGovernorState)();
         const enabled = configured && resourceState.playing === true;
 
         if (enabled && !playbackAnarchyTimer) {
@@ -225,27 +225,14 @@
     }
 
     function dvdAnarchyEnabled(provider) {
-        return !isProviderSafeModeEnabled(provider) &&
+        return !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider) &&
             playbackUtilitySettings.streamShellDvdAnarchy === true;
     }
 
     function dvdAnarchyShouldRun(provider) {
         if (!dvdAnarchyEnabled(provider)) return false;
 
-        /*
-         * This runs from requestAnimationFrame, so use the governor's live
-         * core state directly instead of building the Diagnostics workload
-         * snapshot on every frame. Governor changes still call
-         * syncPlaybackUtilities immediately.
-         */
-        const state = providerResourceGovernorState ||
-            computeProviderResourceGovernorState("dvd-anarchy");
-
-        return Boolean(
-            state.visible === true &&
-            state.leftMode === provider &&
-            state.minimized !== true
-        );
+        return (0, ssPlayerPorts.providerApi.shouldProviderResourceRunDvdAnarchy)(provider);
     }
 
     function destroyDvdAnarchy() {

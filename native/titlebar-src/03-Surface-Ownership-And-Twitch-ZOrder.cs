@@ -13,6 +13,8 @@ using System.Threading;
 // Original v0.20.12 source: lines 2063-2672.
 internal static partial class StreamShellTitlebarHost
 {
+    private static string twitchPaneFullscreenMember = String.Empty;
+
     private static bool ShouldSuppressChromeForSpanningForeground(
         string currentVisibility,
         PaneBounds left,
@@ -31,17 +33,10 @@ internal static partial class StreamShellTitlebarHost
             return false;
         }
 
-        bool knownShellWindow;
-        lock (TaskbarShellWindows)
-        {
-            knownShellWindow = TaskbarShellWindows.Contains(foreground);
-        }
+        bool knownShellWindow = IsRegisteredTaskbarShellWindow(foreground);
         if (!knownShellWindow)
         {
-            lock (AltTabManagedWindows)
-            {
-                knownShellWindow = AltTabManagedWindows.Contains(foreground);
-            }
+            knownShellWindow = IsManagedAltTabWindow(foreground);
         }
 
         if (!knownShellWindow &&
@@ -155,79 +150,6 @@ internal static partial class StreamShellTitlebarHost
         return false;
     }
 
-    private static string GetWideSurfaceKey(string side, string mode)
-    {
-        return (side ?? String.Empty).ToLowerInvariant() + "|" + (mode ?? String.Empty).ToLowerInvariant();
-    }
-
-    private static IntPtr GetCompactSurfaceHandle(string mode)
-    {
-        if (String.IsNullOrWhiteSpace(mode))
-        {
-            return IntPtr.Zero;
-        }
-
-        lock (StateLock)
-        {
-            IntPtr hWnd;
-            if (!CompactSurfaceWindows.TryGetValue(mode, out hWnd))
-            {
-                return IntPtr.Zero;
-            }
-
-            if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
-            {
-                CompactSurfaceWindows.Remove(mode);
-                return IntPtr.Zero;
-            }
-
-            return hWnd;
-        }
-    }
-
-    private static IntPtr GetWideSurfaceHandle(string side, string mode)
-    {
-        if (String.IsNullOrWhiteSpace(side) || String.IsNullOrWhiteSpace(mode))
-        {
-            return IntPtr.Zero;
-        }
-
-        string key = GetWideSurfaceKey(side, mode);
-        lock (StateLock)
-        {
-            IntPtr hWnd;
-            if (!WideSurfaceWindows.TryGetValue(key, out hWnd))
-            {
-                return IntPtr.Zero;
-            }
-
-            if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
-            {
-                WideSurfaceWindows.Remove(key);
-                return IntPtr.Zero;
-            }
-
-            return hWnd;
-        }
-    }
-
-    private static IntPtr GetWideTwitchClusterHandle(string member)
-    {
-        if (String.IsNullOrWhiteSpace(member)) return IntPtr.Zero;
-        lock (StateLock)
-        {
-            IntPtr hWnd;
-            if (!WideTwitchClusterWindows.TryGetValue(member, out hWnd)) return IntPtr.Zero;
-            if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
-            {
-                WideTwitchClusterWindows.Remove(member);
-                WideTwitchClaimBrowserWindowIds.Remove(member);
-                return IntPtr.Zero;
-            }
-            return hWnd;
-        }
-    }
-
     private static void RaiseWideTwitchClusterOnce(string selectedMember)
     {
         // HWND claims and focus/wake callbacks can arrive long after the user
@@ -236,12 +158,20 @@ internal static partial class StreamShellTitlebarHost
         // above the surface currently selected in the right titlebar.
         lock (StateLock)
         {
-            if (!String.Equals(layoutProfile, "wide", StringComparison.OrdinalIgnoreCase) ||
-                !String.Equals(rightMode, "twitch", StringComparison.OrdinalIgnoreCase))
+            if (!String.Equals(NativeLayoutProfile, "wide", StringComparison.OrdinalIgnoreCase) ||
+                !String.Equals(NativeRightMode, "twitch", StringComparison.OrdinalIgnoreCase))
             {
                 return;
             }
         }
+
+        // Claims and queued raise commands are asynchronous. NOACTIVATE alone
+        // still raises the owned browser group over other applications.
+        IntPtr foreground = GetForegroundWindow();
+        if (foreground == IntPtr.Zero) return;
+        IntPtr foregroundRoot = GetAncestor(foreground, GA_ROOT);
+        if (foregroundRoot == IntPtr.Zero) foregroundRoot = foreground;
+        if (!IsExplicitShellSurfaceHandle(foregroundRoot)) return;
 
         string selected = (selectedMember ?? String.Empty).Trim().ToLowerInvariant();
 
@@ -319,6 +249,7 @@ internal static partial class StreamShellTitlebarHost
         {
             IntPtr hWnd = GetWideTwitchClusterHandle(member);
             if (hWnd == IntPtr.Zero || !IsWindow(hWnd) || !IsWindowVisible(hWnd) || IsIconic(hWnd)) continue;
+            if (GetForegroundWindow() != foreground) return;
             SetWindowPos(
                 hWnd,
                 HWND_TOP,
@@ -387,8 +318,8 @@ internal static partial class StreamShellTitlebarHost
 
         lock (StateLock)
         {
-            if (!String.Equals(layoutProfile, "wide", StringComparison.OrdinalIgnoreCase) ||
-                !String.Equals(rightMode, requestedMode, StringComparison.OrdinalIgnoreCase))
+            if (!String.Equals(NativeLayoutProfile, "wide", StringComparison.OrdinalIgnoreCase) ||
+                !String.Equals(NativeRightMode, requestedMode, StringComparison.OrdinalIgnoreCase))
                 return;
         }
 
@@ -458,9 +389,9 @@ internal static partial class StreamShellTitlebarHost
             " pane=" + pane.Left + "," + pane.Top + " " + pane.Width + "x" + pane.Height
         );
 
-        if (controllerWindow != IntPtr.Zero)
+        if (ControllerHandle != IntPtr.Zero)
         {
-            PostMessage(controllerWindow, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
+            PostMessage(ControllerHandle, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
         }
     }
 
@@ -468,23 +399,12 @@ internal static partial class StreamShellTitlebarHost
     {
         if (hWnd == IntPtr.Zero || !IsWindow(hWnd)) return false;
         if (GetWideSurfaceHandle("right", "twitch") == hWnd) return true;
-        lock (StateLock)
-        {
-            foreach (IntPtr known in WideTwitchClusterWindows.Values)
-            {
-                if (known == hWnd) return true;
-            }
-        }
-        return false;
+        return IsTwitchClusterClaimedHandle(hWnd);
     }
 
     private static List<TargetInfo> GetWideTwitchClusterTargets()
     {
-        List<KeyValuePair<string, IntPtr>> entries;
-        lock (StateLock)
-        {
-            entries = new List<KeyValuePair<string, IntPtr>>(WideTwitchClusterWindows);
-        }
+        List<KeyValuePair<string, IntPtr>> entries = CopyTwitchClusterClaims();
         entries.Sort(delegate(KeyValuePair<string, IntPtr> a, KeyValuePair<string, IntPtr> b)
         {
             return StringComparer.OrdinalIgnoreCase.Compare(a.Key, b.Key);
@@ -505,55 +425,6 @@ internal static partial class StreamShellTitlebarHost
         return targets;
     }
 
-    private static bool IsCompactKnownSurfaceHandle(IntPtr hWnd)
-    {
-        if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
-        {
-            return false;
-        }
-
-        lock (StateLock)
-        {
-            foreach (IntPtr known in CompactSurfaceWindows.Values)
-            {
-                if (known == hWnd)
-                {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
-
-    private static bool IsWideKnownSurfaceHandle(IntPtr hWnd)
-    {
-        if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
-        {
-            return false;
-        }
-
-        lock (StateLock)
-        {
-            foreach (IntPtr known in WideSurfaceWindows.Values)
-            {
-                if (known == hWnd)
-                {
-                    return true;
-                }
-            }
-            foreach (IntPtr known in WideTwitchClusterWindows.Values)
-            {
-                if (known == hWnd)
-                {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
-
     private static bool IsExplicitShellSurfaceHandle(IntPtr hWnd)
     {
         if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
@@ -564,31 +435,6 @@ internal static partial class StreamShellTitlebarHost
         IntPtr root = GetAncestor(hWnd, GA_ROOT);
         IntPtr candidate = root != IntPtr.Zero ? root : hWnd;
         return IsCompactKnownSurfaceHandle(candidate) || IsWideKnownSurfaceHandle(candidate);
-    }
-
-    private static bool IsHandleReferencedBySurfaceMaps(IntPtr hWnd)
-    {
-        if (hWnd == IntPtr.Zero)
-        {
-            return false;
-        }
-
-        lock (StateLock)
-        {
-            foreach (IntPtr known in CompactSurfaceWindows.Values)
-            {
-                if (known == hWnd) return true;
-            }
-            foreach (IntPtr known in WideSurfaceWindows.Values)
-            {
-                if (known == hWnd) return true;
-            }
-            foreach (IntPtr known in WideTwitchClusterWindows.Values)
-            {
-                if (known == hWnd) return true;
-            }
-        }
-        return false;
     }
 
     private static TargetInfo FindCompactSurfaceTarget(PaneBounds pane, string mode)

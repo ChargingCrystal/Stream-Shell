@@ -115,7 +115,7 @@
             120
     ) {
         if (
-            !shouldProviderResourceObserveDom()
+            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
         ) {
             clearYouTubeUtilityDomTimer();
             return;
@@ -145,7 +145,7 @@
 
 
                     if (
-                        !shouldProviderResourceObserveDom()
+                        !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                     ) {
                         youtubeUtilityPendingWork.clear();
                         return;
@@ -302,7 +302,7 @@
                 new MutationObserver(
                     mutations => {
                         if (
-                            !shouldProviderResourceObserveDom()
+                            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                         ) {
                             return;
                         }
@@ -372,10 +372,10 @@
         if (
             typeof MutationObserver !==
                 "function" ||
-            isProviderSafeModeEnabled(
+            (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(
                 "youtube"
             ) ||
-            !shouldProviderResourceObserveDom()
+            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
         ) {
             disconnectYouTubeRuntimeObservers();
             return false;
@@ -410,7 +410,7 @@
 
 
         if (
-            !shouldProviderResourceObserveDom()
+            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
         ) {
             return;
         }
@@ -441,7 +441,7 @@
                         if (
                             generation !==
                                 youtubeUtilitySettleGeneration ||
-                            !shouldProviderResourceObserveDom()
+                            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                         ) {
                             return;
                         }
@@ -484,7 +484,7 @@
         scheduleYouTubeNavigationSettle();
 
 
-        providerApiNotifyExtensionChange(
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)(
             "youtubeUtilities",
             {
                 reason:

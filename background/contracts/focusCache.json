@@ -1,0 +1,41 @@
+{
+  "files": [
+    "background/src/focus-cache.js"
+  ],
+  "exports": {
+    "readCachedRendererWindowIds": {
+      "kind": "function",
+      "writable": false
+    },
+    "readCachedFocusDiagnostics": {
+      "kind": "function",
+      "writable": false
+    },
+    "shellWideFocusCacheReady": {
+      "kind": "value",
+      "writable": false
+    },
+    "readWideFocusCache": {
+      "kind": "function",
+      "writable": false
+    },
+    "shellWideFocusVisibility": {
+      "kind": "value",
+      "writable": false
+    },
+    "updateWideFocusVisibility": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "config": {
+      "TWITCH_WINDOW_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_WORKSPACE_V2_STORAGE_KEY": {
+        "write": false
+      }
+    }
+  }
+}

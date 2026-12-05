@@ -25,7 +25,7 @@
          * monkey-patching History or observing Crunchyroll's entire DOM.
          */
         crunchyrollWindowedNavigationTimer =
-            createProviderResourceLoop(
+            (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
                 "crunchyroll-windowed-navigation",
                 () => {
                     const nextPath =

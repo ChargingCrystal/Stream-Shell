@@ -1,0 +1,20 @@
+{
+  "files": [
+    "landing/src/media-matching.js"
+  ],
+  "exports": {
+    "streamShellMediaTitleKey": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellMediaYear": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellLinkMediaEntries": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

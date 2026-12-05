@@ -1,0 +1,38 @@
+{
+  "files": [
+    "background/src/00b-display-profile.js"
+  ],
+  "exports": {
+    "refreshStreamShellDisplayProfile": {
+      "kind": "function",
+      "writable": false
+    },
+    "getStreamShellDisplayProfile": {
+      "kind": "function",
+      "writable": false
+    },
+    "getCachedStreamShellDisplayMode": {
+      "kind": "function",
+      "writable": false
+    },
+    "getCachedStreamShellDisplayProfile": {
+      "kind": "function",
+      "writable": false
+    },
+    "LEFT": {
+      "kind": "value",
+      "writable": false
+    },
+    "RIGHT": {
+      "kind": "value",
+      "writable": false
+    }
+  },
+  "imports": {
+    "telemetry": {
+      "recordFlightEvent": {
+        "write": false
+      }
+    }
+  }
+}

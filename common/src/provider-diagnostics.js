@@ -13,15 +13,15 @@
     }
 
     async function getProviderDiagnosticSnapshot() {
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         const videos = [...document.querySelectorAll("video")];
-        const video = getPrimaryVideo() || videos[0] || null;
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)() || videos[0] || null;
         const currentTime = video && Number.isFinite(video.currentTime) ? video.currentTime : null;
         const duration = video && Number.isFinite(video.duration) && video.duration > 0 ? video.duration : null;
-        const adapter = getProviderAdapter(provider);
+        const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider);
         const capabilities = adapter?.getCapabilities?.() || { common: {}, extensions: {} };
         const extensionState = adapter?.getExtensionState?.() || null;
-        const selfTest = getProviderApiSelfTest(provider);
+        const selfTest = (0, ssPlayerPorts.providerApi.getProviderApiSelfTest)(provider);
         const resumeKey = provider
             ? `streamShellPendingResume_${provider}`
             : null;
@@ -67,10 +67,10 @@
                 },
                 capabilities,
                 extensionState,
-                safeMode: getProviderSafeModeState(provider),
-                resourceGovernor: getProviderResourceGovernorState(),
+                safeMode: (0, ssPlayerPorts.safeModeState.getProviderSafeModeState)(provider),
+                resourceGovernor: (0, ssPlayerPorts.providerApi.getProviderResourceGovernorState)(),
                 youtubeRuntime: provider === "youtube"
-                    ? getYouTubeRuntimeDiagnosticState()
+                    ? (0, ssPlayerPorts.youtube.getYouTubeRuntimeDiagnosticState)()
                     : null,
                 selfTest,
                 repair

@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -23,14 +24,20 @@ const ui = {URL,Date,console,setTimeout,clearTimeout,
   mediaSearchInput:{value:'previous TMDB movie',setAttribute:()=>{}},
   mediaSearchClear:{hidden:false,setAttribute:()=>{}},
   mediaPanelSubtitle:new Node('div'),mediaPanelBody:new Node('div'),
-  mediaSearchSource:doc['media-search-source'],searchGeneration:1,searchTimer:null,searchResults:[],
+  mediaSearchSource:doc['media-search-source'],
   renderPanelMessage:()=>{},openPanel:()=>{},
-  chrome:{runtime:{sendMessage:async()=>({ok:true})}},
+  chrome:{storage:{local:{get:async()=>({})}},runtime:{sendMessage:async()=>({ok:true})}},
   window:{StreamShellDirectLinks:{merge:async()=>true}}
 };
 const ctx=vm.createContext(ui);
+ctx.readLandingSearchQuery = () => ctx.mediaSearchInput.value.trim();
+ctx.syncLandingSearchClear = () => { ctx.mediaSearchClear.hidden = !ctx.readLandingSearchQuery(); };
+ctx.writeLandingSearchQuery = query => { ctx.mediaSearchInput.value = query; ctx.syncLandingSearchClear(); };
+ctx.replaceMediaPanelBody = (...content) => ctx.mediaPanelBody.replaceChildren(...content);
+ctx.replaceMediaPanelSubtitle = (...content) => ctx.mediaPanelSubtitle.replaceChildren(...content);
 vm.runInContext(source,ctx);
 vm.runInContext(search,ctx);
+vm.runInContext('searchGeneration = 1', ctx);
 ctx.rows=[
   {title:'Unmarked Fixes',url:'https://fix.example/',category:'gaming',section:'Gaming Tools',description:'Fix games',kind:'tool',recommended:false},
   {title:'Recommended Game Wiki',url:'https://wiki.example/',category:'gaming',section:'Gaming Tools',description:'Game fixes',kind:'tool',recommended:true},

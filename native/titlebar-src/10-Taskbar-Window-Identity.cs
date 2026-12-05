@@ -13,6 +13,85 @@ using System.Threading;
 // Original v0.20.12 source: lines 5114-5744.
 internal static partial class StreamShellTitlebarHost
 {
+    private static readonly Guid IPropertyStoreGuid =
+        new Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99");
+
+    private static readonly Guid AppUserModelFormatId =
+        new Guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3");
+
+    private static readonly PROPERTYKEY PKEY_AppUserModel_ID =
+        new PROPERTYKEY(AppUserModelFormatId, 5);
+
+    private static readonly PROPERTYKEY PKEY_AppUserModel_RelaunchIconResource =
+        new PROPERTYKEY(AppUserModelFormatId, 3);
+
+    private static string operaDefaultAppId = null;
+    private static readonly HashSet<IntPtr> TaskbarNormalOperaWindows = new HashSet<IntPtr>();
+
+    private static void LoadOperaDefaultAppIdHint()
+    {
+        try
+        {
+            string path = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "opera-appid.txt"
+            );
+
+            if (!File.Exists(path))
+            {
+                LogDiagnostic("opera appid hint unavailable");
+                return;
+            }
+
+            string value = File.ReadAllText(path, Encoding.ASCII).Trim();
+            if (String.IsNullOrWhiteSpace(value) ||
+                String.Equals(value, STREAM_SHELL_APP_ID, StringComparison.Ordinal))
+            {
+                LogDiagnostic("opera appid hint empty/invalid");
+                return;
+            }
+
+            operaDefaultAppId = value;
+            LogDiagnostic("opera appid hint loaded=" + operaDefaultAppId);
+        }
+        catch (Exception ex)
+        {
+            LogDiagnostic("opera appid hint read failed: " + ex.GetType().Name + ": " + ex.Message);
+        }
+    }
+
+    private static void RemoveNormalOperaTaskbarWindows(IEnumerable<IntPtr> handles)
+    {
+        lock (TaskbarNormalOperaWindows)
+        {
+            foreach (IntPtr handle in handles) TaskbarNormalOperaWindows.Remove(handle);
+        }
+    }
+
+    private static void RemoveNormalOperaTaskbarWindow(IntPtr handle)
+    {
+        lock (TaskbarNormalOperaWindows) TaskbarNormalOperaWindows.Remove(handle);
+    }
+
+    private static readonly Dictionary<IntPtr, OriginalTaskbarIdentity> OriginalTaskbarIdentities =
+        new Dictionary<IntPtr, OriginalTaskbarIdentity>();
+
+    private static bool IsKnownNormalOperaWindow(IntPtr hWnd)
+    {
+        if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
+        {
+            return false;
+        }
+
+        IntPtr root = GetAncestor(hWnd, GA_ROOT);
+        IntPtr candidate = root != IntPtr.Zero ? root : hWnd;
+
+        lock (TaskbarNormalOperaWindows)
+        {
+            return TaskbarNormalOperaWindows.Contains(candidate);
+        }
+    }
+
     private static void CleanupStaleStreamShellTaskbarIdentities()
     {
         int cleared = 0;
@@ -35,25 +114,9 @@ internal static partial class StreamShellTitlebarHost
                 {
                     cleared++;
 
-                    try
-                    {
-                        if (taskbarList != null)
-                        {
-                            taskbarList.SetOverlayIcon(hWnd, IntPtr.Zero, "Opera GX");
-                        }
-                    }
-                    catch { }
+                    ClearTaskbarOverlay(hWnd, "Opera GX");
 
-                    try
-                    {
-                        uint value = DWMWA_COLOR_DEFAULT;
-                        DwmSetWindowAttribute(hWnd, DWMWA_CAPTION_COLOR, ref value, sizeof(uint));
-                        value = DWMWA_COLOR_DEFAULT;
-                        DwmSetWindowAttribute(hWnd, DWMWA_BORDER_COLOR, ref value, sizeof(uint));
-                        value = DWMWA_COLOR_DEFAULT;
-                        DwmSetWindowAttribute(hWnd, DWMWA_TEXT_COLOR, ref value, sizeof(uint));
-                    }
-                    catch { }
+                    RestoreDefaultWindowChromeAttributes(hWnd);
                 }
 
                 return true;
@@ -235,16 +298,7 @@ internal static partial class StreamShellTitlebarHost
             return;
         }
 
-        bool wasShell;
-        lock (TaskbarShellWindows)
-        {
-            wasShell = TaskbarShellWindows.Remove(hWnd);
-        }
-
-        lock (PendingTaskbarShellIdentityRetries)
-        {
-            PendingTaskbarShellIdentityRetries.Remove(hWnd);
-        }
+        bool wasShell = TakeTaskbarRegistrationForNormalWindow(hWnd);
 
         if (wasShell)
         {
@@ -525,62 +579,6 @@ internal static partial class StreamShellTitlebarHost
         }
     }
 
-    private static void ApplyTaskbarOverlayToKnownWindows(string mode)
-    {
-        List<IntPtr> dead = new List<IntPtr>();
-        lock (TaskbarShellWindows)
-        {
-            foreach (IntPtr hWnd in TaskbarShellWindows)
-            {
-                if (!IsWindow(hWnd))
-                {
-                    dead.Add(hWnd);
-                    continue;
-                }
-                ApplyTaskbarOverlay(hWnd, mode);
-            }
-
-            foreach (IntPtr hWnd in dead)
-            {
-                TaskbarShellWindows.Remove(hWnd);
-            }
-        }
-    }
-
-    private static void ApplyTaskbarOverlay(IntPtr hWnd, string mode)
-    {
-        if (taskbarList == null || hWnd == IntPtr.Zero || !IsWindow(hWnd))
-        {
-            return;
-        }
-
-        try
-        {
-            Icon icon = null;
-            string description = "Stream Shell";
-            if (!String.IsNullOrWhiteSpace(mode) && TaskbarOverlayIcons.TryGetValue(mode, out icon))
-            {
-                description = "Stream Shell - " + mode;
-            }
-
-            int hr = taskbarList.SetOverlayIcon(
-                hWnd,
-                icon != null ? icon.Handle : IntPtr.Zero,
-                description
-            );
-
-            LogDiagnostic(
-                "taskbar overlay hwnd=0x" + hWnd.ToInt64().ToString("X") +
-                " mode=" + (mode ?? "none") +
-                " hr=0x" + hr.ToString("X8")
-            );
-        }
-        catch (Exception ex)
-        {
-            LogDiagnostic("taskbar overlay exception: " + ex.GetType().Name + ": " + ex.Message);
-        }
-    }
-
     private static void DisposeTaskbarIntegration()
     {
         int restored = 0;
@@ -598,10 +596,7 @@ internal static partial class StreamShellTitlebarHost
                 continue;
             }
 
-            if (taskbarList != null)
-            {
-                try { taskbarList.SetOverlayIcon(hWnd, IntPtr.Zero, "Stream Shell"); } catch { }
-            }
+            ClearTaskbarOverlay(hWnd, "Stream Shell");
 
             if (RestoreOriginalTaskbarIdentity(hWnd))
             {
@@ -611,27 +606,7 @@ internal static partial class StreamShellTitlebarHost
 
         LogDiagnostic("taskbar identity restore count=" + restored);
 
-        foreach (Icon icon in TaskbarOverlayIcons.Values)
-        {
-            try { icon.Dispose(); } catch { }
-        }
-        TaskbarOverlayIcons.Clear();
-
-        if (taskbarList != null && Marshal.IsComObject(taskbarList))
-        {
-            try { Marshal.FinalReleaseComObject(taskbarList); } catch { }
-        }
-        taskbarList = null;
-
-        lock (TaskbarShellWindows)
-        {
-            TaskbarShellWindows.Clear();
-        }
-
-        lock (PendingTaskbarShellIdentityRetries)
-        {
-            PendingTaskbarShellIdentityRetries.Clear();
-        }
+        ReleaseTaskbarRegistrations();
 
         lock (TaskbarNormalOperaWindows)
         {

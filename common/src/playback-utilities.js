@@ -3,19 +3,19 @@
             return;
         }
 
-        if (isProviderSafeModeEnabled(provider)) {
-            clearGenericSubtitleSafeModeState();
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider)) {
+            clearPlaybackSubtitlePresentation();
             ensureSubtitleAnarchyTimers(provider);
             return;
         }
 
-        const adapterSync = getProviderAdapter(provider)
+        const adapterSync = (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider)
             ?.extensions
             ?.subtitleStyling
             ?.sync;
 
         if (typeof adapterSync === "function") {
-            adapterSync(playbackUtilitySettings);
+            adapterSync();
             return;
         }
 
@@ -24,10 +24,9 @@
             return;
         }
 
+        const preferences = getPlaybackSubtitlePreferences(provider);
         const anarchy = subtitleAnarchyEnabled(provider);
-        const enabled = anarchy || playbackUtilitySettings[
-            `streamShellSubtitleOverride_${provider}`
-        ] === true;
+        const enabled = anarchy || preferences.overrideEnabled;
 
         root.toggleAttribute(
             "data-stream-shell-subtitle-override",
@@ -44,9 +43,7 @@
                 "--stream-shell-subtitle-scale",
                 String(
                     normalizeSubtitleScale(
-                        playbackUtilitySettings[
-                            `streamShellSubtitleScale_${provider}`
-                        ]
+                        preferences.scale
                     )
                 )
             );
@@ -54,20 +51,16 @@
             root.style.setProperty(
                 "--stream-shell-subtitle-color",
                 normalizeSubtitleColor(
-                    playbackUtilitySettings[
-                        `streamShellSubtitleColor_${provider}`
-                    ]
+                    preferences.color
                 )
             );
         }
 
         const font = String(
-            playbackUtilitySettings[
-                `streamShellSubtitleFont_${provider}`
-            ] || "default"
+            preferences.font || "default"
         );
 
-        const stack = SUBTITLE_FONT_STACKS[font];
+        const stack = getSubtitleFontStack(font);
 
         root.toggleAttribute(
             "data-stream-shell-subtitle-font-override",
@@ -91,13 +84,13 @@
 
         if (
             playbackAnarchyEnabled(provider) &&
-            getProviderResourceGovernorState().playing === true
+            (0, ssPlayerPorts.providerApi.getProviderResourceGovernorState)().playing === true
         ) {
             return;
         }
 
-        const adapter = getProviderAdapter(provider);
-        const video = getPrimaryVideo();
+        const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider);
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!adapter || !video) {
             return;
         }
@@ -147,7 +140,7 @@
             return false;
         }
 
-        const adapterTargetCheck = getProviderAdapter(provider)
+        const adapterTargetCheck = (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider)
             ?.extensions
             ?.windowedPlayer
             ?.matchesTarget;
@@ -169,10 +162,10 @@
 
     async function handleWindowedDoubleClick(provider, event) {
         if (
-            isProviderSafeModeEnabled(provider) ||
-            !WINDOWED_PLAYER_PROVIDERS.has(provider) ||
+            (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider) ||
+            !(0, ssPlayerPorts.windowed.supportsWindowedPlayer)(provider) ||
             !windowedDoubleClickEnabled(provider) ||
-            !isWindowedPlayerWatchContext(provider) ||
+            !(0, ssPlayerPorts.windowed.isWindowedPlayerWatchContext)(provider) ||
             !doubleClickTargetsPlayer(provider, event.target)
         ) {
             return;
@@ -181,25 +174,7 @@
         event.preventDefault();
         event.stopImmediatePropagation();
 
-        const storageKey = getWindowedPlayerStorageKey(provider);
-        const scopedStorageKey = displayScopedStorageKey(storageKey);
-
-        try {
-            const stored = await chrome.storage.local.get([
-                storageKey,
-                scopedStorageKey
-            ]);
-            const current = readDisplayScopedSetting(
-                stored,
-                storageKey,
-                false
-            ) === true;
-
-            await chrome.storage.local.set({
-                [scopedStorageKey]: !current
-            });
-        } catch {
-        }
+        await (0, ssPlayerPorts.windowed.toggleWindowedPlayerSetting)(provider);
     }
 
     function handleSleepTimerEnded(event) {
@@ -208,7 +183,7 @@
         const media = event.target;
         if (!(media instanceof HTMLMediaElement)) return;
 
-        const primary = getPrimaryVideo();
+        const primary = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (primary && media !== primary) return;
 
         sleepTimerEndArmed = false;
@@ -221,7 +196,7 @@
 
     chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         if (message?.type === "stream-shell-playback-pause") {
-            const adapter = getProviderAdapter();
+            const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)();
 
             Promise.resolve()
                 .then(() => adapter?.pause?.())
@@ -247,7 +222,7 @@
         }
 
         if (message?.type === "stream-shell-sleep-pause") {
-            const adapter = getProviderAdapter();
+            const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)();
             if (adapter) {
                 try { adapter.pause(); } catch {}
             }
@@ -255,9 +230,9 @@
     });
 
     async function startPlaybackUtilities() {
-        if (!PLAYBACK_UTILITY_PROVIDERS.includes(getCurrentProvider())) return;
-        return startProviderFeatureOnce(`playback-utilities:${getCurrentProvider()}`, async () => {
-        const provider = getCurrentProvider();
+        if (!PLAYBACK_UTILITY_PROVIDERS.includes((0, ssPlayerPorts.nowPlaying.getCurrentProvider)())) return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`playback-utilities:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, async () => {
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
 
         if (!provider || !PLAYBACK_UTILITY_PROVIDERS.includes(provider)) {
             return;
@@ -284,7 +259,7 @@
 
                 let relevant = false;
 
-                const scopedDoubleClickKey = displayScopedStorageKey(
+                const scopedDoubleClickKey = (0, ssPlayerPorts.bootstrap.displayScopedStorageKey)(
                     `streamShellDoubleClickWindowed_${provider}`
                 );
 
@@ -318,7 +293,7 @@
             }
         );
 
-        if (WINDOWED_PLAYER_PROVIDERS.has(provider)) {
+        if ((0, ssPlayerPorts.windowed.supportsWindowedPlayer)(provider)) {
             document.addEventListener(
                 "dblclick",
                 event => {
@@ -353,14 +328,14 @@
             true
         );
 
-        playbackUtilityTimer = createProviderResourceLoop(
+        playbackUtilityTimer = (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
             `playback-utilities-${provider}`,
             () => syncPlaybackUtilities(provider),
             1200,
             "poll"
         );
 
-        onProviderResourceGovernorChange(() => {
+        (0, ssPlayerPorts.providerApi.onProviderResourceGovernorChange)(() => {
             syncPlaybackUtilities(provider);
         });
         });

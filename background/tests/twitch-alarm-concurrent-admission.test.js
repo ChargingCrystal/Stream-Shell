@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.35: maintenance alarm sync runs concurrently with Twitch popup startup,
    but is finished before the transition is announced. */
 const assert = require('node:assert/strict');
@@ -9,7 +10,7 @@ const start = source.indexOf('async function syncTwitchWorkspaceV2StreamRefreshA
 const end = source.indexOf('async function handleTwitchWorkspaceV2StreamRefreshAlarm(', start);
 assert.ok(start >= 0 && end > start);
 const showStart = source.indexOf('async function _showTwitchWorkspaceV2(');
-const showEnd = source.indexOf('async function assignTwitchWorkspaceV2Slot(', showStart);
+const showEnd = source.indexOf('function assignTwitchWorkspaceV2Slot(', showStart);
 assert.ok(showStart >= 0 && showEnd > showStart);
 const showSource = source.slice(showStart, showEnd);
 assert.ok(showSource.indexOf('const refreshAlarmsTask =') < showSource.indexOf('"twitch:sync-titlebar"'));
@@ -85,9 +86,9 @@ const slots = Object.fromEntries(ids.map(id => [id, {
         chrome:{storage:{local:{get:async()=>({rightMode:'dashboard'}),set:async()=>{}}}},
         hideDiscordForDashboard:async()=>{}, migrateIntoTwitchWorkspaceV2:async()=>record,
         isTwitchDropsUrl:()=>false, TWITCH_DROPS_URL:'https://www.twitch.tv/drops/inventory',
-        assignTwitchWorkspaceV2Slot:async()=>record,
+        _assignTwitchWorkspaceV2Slot:async()=>record,
         isTwitchWorkspaceV2ColdStart:async()=>true,
-        setTwitchWorkspaceV2Record:async v=>v,
+        updateTwitchWorkspaceV2Record:async change=>change(record),
         syncConnectedTitlebarNative:async()=>{milestones.push('native');},
         raiseTwitchWorkspaceV2:async v=>{milestones.push('raise');return v;},
         scheduleTwitchWorkspaceV2Claims:()=>{}, scheduleTwitchWorkspaceV2SurfaceWake:()=>{},

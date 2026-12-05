@@ -1,0 +1,49 @@
+{
+  "files": [
+    "common/src/now-playing-tracker.js"
+  ],
+  "exports": {
+    "startNowPlayingTracking": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "providerApi": {
+      "getProviderAdapter": {
+        "write": false
+      },
+      "startProviderFeatureOnce": {
+        "write": false
+      },
+      "isContinueWatchingComplete": {
+        "write": false
+      },
+      "updateContinueWatching": {
+        "write": false
+      },
+      "createProviderResourceLoop": {
+        "write": false
+      },
+      "providerApiOn": {
+        "write": false
+      }
+    },
+    "shared": {
+      "getProviderMediaIdentity": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "getCurrentProvider": {
+        "write": false
+      },
+      "getPrimaryVideo": {
+        "write": false
+      },
+      "getPlaybackSnapshot": {
+        "write": false
+      }
+    }
+  }
+}

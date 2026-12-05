@@ -1,10 +1,11 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
 const root = path.join(__dirname, '../..');
-const source = fs.readFileSync(path.join(root, 'background/src/05-mangayomi.js'), 'utf8');
+const source = fs.readFileSync(path.join(root, 'background/src/mangayomi-native.js'), 'utf8') + "\n" + fs.readFileSync(path.join(root, 'background/src/05-mangayomi.js'), 'utf8');
 const core = fs.readFileSync(path.join(root, 'shared/provider-registry-core.js'), 'utf8');
 
 function createHarness({mode = 'wide', rightMode = 'dashboard', previouslyMinimized = false, nativeFails = false} = {}) {

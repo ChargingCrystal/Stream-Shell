@@ -1,0 +1,133 @@
+{
+  "files": [
+    "background/src/13a-dashboard-diagnostics.js",
+    "background/src/14-repair.js"
+  ],
+  "exports": {
+    "runStreamShellProviderRepair": {
+      "kind": "function",
+      "writable": false
+    },
+    "getCachedDashboardDiagnostics": {
+      "kind": "function",
+      "writable": false
+    },
+    "getDashboardDiagnostics": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "focusCache": {
+      "readCachedFocusDiagnostics": {
+        "write": false
+      },
+      "shellWideFocusCacheReady": {
+        "write": false
+      },
+      "shellWideFocusVisibility": {
+        "write": false
+      }
+    },
+    "providerTargets": {
+      "listProviderTargetIds": {
+        "write": false
+      },
+      "getProviderTarget": {
+        "write": false
+      }
+    },
+    "twitch": {
+      "TWITCH_WORKSPACE_V2_SLOT_IDS": {
+        "write": false
+      },
+      "getTwitchWorkspaceV2ClaimSnapshot": {
+        "write": false
+      },
+      "TWITCH_WORKSPACE_V2_VERSION": {
+        "write": false
+      },
+      "getTwitchSplitLabDiagnostics": {
+        "write": false
+      },
+      "getTwitchWorkspaceV2Diagnostics": {
+        "write": false
+      }
+    },
+    "titlebar": {
+      "getTitlebarDiagnosticsSnapshot": {
+        "write": false
+      },
+      "getTitlebarVisibilityMode": {
+        "write": false
+      }
+    },
+    "display": {
+      "getCachedStreamShellDisplayProfile": {
+        "write": false
+      },
+      "getStreamShellDisplayProfile": {
+        "write": false
+      }
+    },
+    "telemetry": {
+      "readCachedFlightRecorderSnapshot": {
+        "write": false
+      },
+      "getFlightRecorderSnapshot": {
+        "write": false
+      },
+      "recordFlightEvent": {
+        "write": false
+      }
+    },
+    "events": {
+      "shellWideFocusEventCount": {
+        "write": false
+      },
+      "shellWideFocusLastId": {
+        "write": false
+      },
+      "shellWindowEventPendingCount": {
+        "write": false
+      },
+      "shellWindowEventRunning": {
+        "write": false
+      }
+    },
+    "admission": {
+      "streamShellTransitionActive": {
+        "write": false
+      },
+      "streamShellTransitionWaiters": {
+        "write": false
+      },
+      "streamShellLastRendererLaunchKind": {
+        "write": false
+      },
+      "streamShellLastRendererLaunchFinishedAt": {
+        "write": false
+      }
+    },
+    "selfTest": {
+      "STREAM_SHELL_SELF_TEST_KEY": {
+        "write": false
+      }
+    },
+    "discord": {
+      "getDiscordNativeStatus": {
+        "write": false
+      }
+    },
+    "audio": {
+      "getVolumeCaptureSession": {
+        "write": false
+      }
+    },
+    "providers": {
+      "getProviderWindows": {
+        "write": false
+      }
+    }
+  }
+}

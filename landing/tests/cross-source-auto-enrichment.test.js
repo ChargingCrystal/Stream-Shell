@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.21.13: saving either source automatically finds the other only on a
  * unique anime/TV or anime-movie/movie identity; no incorrect mutations. */
 const assert=require('node:assert/strict');
@@ -24,12 +25,13 @@ const animeStore={
     upsertAniList:async m=>{if(!animeSaved.some(x=>x.anilistId===m.anilistId))animeSaved.push({...m,source:'anilist'});log.push('anime-add')}
 };
 const context=vm.createContext({
-    watchlistSort:{value:'added-desc'}, console:{debug(){}},
+    readWatchlistSortMode:()=> 'added-desc', console:{debug(){}},
     window:{StreamShellWatchlist:tmdbStore,StreamShellExternalLibrary:animeStore,
         StreamShellMediaApi:{hasToken:async()=>allowedToken,searchMedia:q=>tmdbSearch(q)},
         StreamShellAniList:{searchAnime:q=>animeSearch(q),details:async item=>item}},
-    refreshWatchlistCache:async()=>{},activePanel:'search',mediaPanel:{hidden:true},showWatchlist:async()=>{},
+    refreshWatchlistCache:async()=>{},readLandingPanelMode:()=> 'search',isLandingPanelVisible:()=> false,showWatchlist:async()=>{},
 });
+vm.runInContext(read('landing/src/media-matching.js'),context);
 vm.runInContext(read('landing/src/library.js'),context);
 vm.runInContext(read('landing/src/cross-source.js'),context);
 const match=vm.runInContext('streamShellAutoLinkMatches',context);
@@ -88,9 +90,11 @@ assert.equal(unique([tv,{...tv,id:112}],anime,'tmdb'),null,'multiple titles ambi
 
     // App does not rewrite existing TMDB items, or backfill manga and novels as TV.
     assert.match(read('landing/src/library.js'), /if \(savedNow\) void streamShellEnrichTmdbMedia\(media\)/);
-    assert.match(read('landing/src/anilist.js'), /void streamShellEnrichAniListMedia\(enriched\)/);
+    assert.match(read('landing/src/anilist.js'), /void \(0, ssLandingPorts\.library\.streamShellEnrichAniListMedia\)\(enriched\)/);
     assert.match(read('media/anilist-api.js'), /async function searchAnime\(query\)/);
-    for(const build of ['landing/build-landing.ps1','dashboard/build-dashboard.ps1'])
-        assert.match(read(build),/"cross-source\.js"/);
+    const { contracts: { bundles } } = await import('../../tools/architecture/lib.mjs');
+    for (const id of ['landing', 'compact']) {
+        assert.ok(bundles[id].files.includes('landing/src/cross-source.js'), id);
+    }
     console.log('Conservative cross-source auto enrichment: both save paths, ambiguity, removal, token fallback PASS');
 })().catch(error=>{console.error(error);process.exitCode=1});

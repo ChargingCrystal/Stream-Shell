@@ -23,12 +23,11 @@
 
 const TWITCH_WORKSPACE_V2_VERSION = 7;
 const TWITCH_WORKSPACE_V2_LIFECYCLE = "direct-final-geometry-4slot+persistent-controllers+caption-overlap-20+chatless-audio+acknowledged-claims+z-order-repair+surface-wake+pane-fullscreen";
-const TWITCH_WORKSPACE_V2_SLOT_IDS = ["a", "b", "c", "d"];
+const TWITCH_WORKSPACE_V2_SLOT_IDS = Object.freeze(["a", "b", "c", "d"]);
 const TWITCH_WORKSPACE_V2_STREAM_REFRESH_ALARM_PREFIX = "streamShellTwitchWorkspaceStreamRefresh:";
 const TWITCH_WORKSPACE_V2_STREAM_REFRESH_MINUTES = 60;
 const TWITCH_WORKSPACE_V2_STREAM_REFRESH_STAGGER_MINUTES = 3;
 const TWITCH_WORKSPACE_V2_STREAM_REFRESH_DEFER_MINUTES = 10;
-const TWITCH_WORKSPACE_V2_CAPTION_OVERLAP = 20;
 const TWITCH_WORKSPACE_V2_PANE_CAPTION_FALLBACK = 34;
 const twitchWorkspaceV2NativeCaptionHeights = new Map();
 
@@ -62,7 +61,7 @@ function trackTwitchWorkspaceV2TopLevelCommit(details) {
         twitchWorkspaceV2NavigationAudit.delete(twitchWorkspaceV2NavigationAudit.keys().next().value);
     }
     if (transition === "reload") {
-        recordFlightEvent({source:"background", category:"twitch-workspace-v2",
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({source:"background", category:"twitch-workspace-v2",
             action:"document-reloaded", provider:"twitch", detail:{tabId:details.tabId}}).catch(() => {});
     }
     return true;
@@ -113,27 +112,9 @@ function twitchWorkspaceV2EmptySlot(id) {
     };
 }
 
-function getTwitchWorkspaceV2Rects() {
-    const leftWidth = Math.floor(RIGHT.width / 2);
-    const rightWidth = RIGHT.width - leftWidth;
-    const topHeight = Math.floor(RIGHT.height / 2);
-    const bottomHeight = RIGHT.height - topHeight;
-    const overlap = Math.min(TWITCH_WORKSPACE_V2_CAPTION_OVERLAP, Math.max(0, topHeight - 1));
-    const upperHeight = topHeight + overlap;
-    const lowerTop = RIGHT.top + topHeight - overlap;
-    const lowerHeight = bottomHeight + overlap;
-
-    return {
-        a: { left: RIGHT.left, top: RIGHT.top, width: leftWidth, height: upperHeight },
-        b: { left: RIGHT.left + leftWidth, top: RIGHT.top, width: rightWidth, height: upperHeight },
-        c: { left: RIGHT.left, top: lowerTop, width: leftWidth, height: lowerHeight },
-        d: { left: RIGHT.left + leftWidth, top: lowerTop, width: rightWidth, height: lowerHeight }
-    };
-}
-
 function twitchWorkspaceV2ControllerUrl(slotId) {
     const id = TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId) ? slotId : "a";
-    return `${TWITCH_WORKSPACE_SLOT_URL}?slot=${encodeURIComponent(id)}`;
+    return `${ssBackgroundPorts.config.TWITCH_WORKSPACE_SLOT_URL}?slot=${encodeURIComponent(id)}`;
 }
 
 function twitchWorkspaceV2StreamRefreshAlarmName(slotId) {
@@ -177,7 +158,7 @@ async function handleTwitchWorkspaceV2StreamRefreshAlarm(alarm) {
     if (!name.startsWith(TWITCH_WORKSPACE_V2_STREAM_REFRESH_ALARM_PREFIX)) return;
 
     const slotId = name.slice(TWITCH_WORKSPACE_V2_STREAM_REFRESH_ALARM_PREFIX.length);
-    if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId) || shuttingDown) return;
+    if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId) || ssBackgroundPorts.admission.shuttingDown) return;
 
     const record = await getTwitchWorkspaceV2Record();
     const slot = record?.slots?.[slotId];
@@ -205,7 +186,7 @@ async function handleTwitchWorkspaceV2StreamRefreshAlarm(alarm) {
     await chrome.tabs.reload(tab.id).catch(() => {});
     await chrome.tabs.update(tab.id, { autoDiscardable: false }).catch(() => {});
 
-    await recordFlightEvent({
+    await (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "twitch-workspace-v2",
         action: "maintenance-reload",
@@ -217,7 +198,7 @@ async function handleTwitchWorkspaceV2StreamRefreshAlarm(alarm) {
 function isTwitchWorkspaceV2ControllerUrl(url) {
     try {
         const parsed = new URL(String(url || ""));
-        const base = new URL(TWITCH_WORKSPACE_SLOT_URL);
+        const base = new URL(ssBackgroundPorts.config.TWITCH_WORKSPACE_SLOT_URL);
         return parsed.origin === base.origin && parsed.pathname === base.pathname;
     } catch {
         return false;
@@ -276,89 +257,80 @@ function normalizeTwitchWorkspaceV2Input(input, preferredKind = null) {
     }
 }
 
+async function readTwitchWorkspaceV2Record() {
+    const key = ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY;
+    const { [key]: record } = await chrome.storage.local.get(key);
+    return record && typeof record === "object" ? record : null;
+}
+
+function isLegacyTwitchWorkspaceV2Record(record) {
+    return Number.isInteger(record?.version) && record.version >= 1 && record.version <= 6;
+}
+
 async function getTwitchWorkspaceV2Record() {
     try {
-        const stored = await chrome.storage.local.get(TWITCH_WORKSPACE_V2_STORAGE_KEY);
-        const record = stored[TWITCH_WORKSPACE_V2_STORAGE_KEY];
-        if (!record || typeof record !== "object") return null;
-
-        if (record.version === TWITCH_WORKSPACE_V2_VERSION) return record;
-
-        /* 0.19.10 adds only transient pane-fullscreen state. Keep every live
-         * v6 A-D window exactly where it is; no recreation or navigation is
-         * needed for this schema step. */
-        if (record.version === 6) {
-            const upgraded = {
-                ...record,
-                version: TWITCH_WORKSPACE_V2_VERSION,
-                lifecycle: TWITCH_WORKSPACE_V2_LIFECYCLE,
-                paneFullscreenSlot: null,
-                updatedAt: Date.now()
-            };
-            await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: upgraded });
-            return upgraded;
-        }
-
-        /*
-         * 0.19.6 is the last geometry calibration pass for this compositor:
-         * every cell is born at 960x560 on the 3840x1080 Wide reference,
-         * producing a 40px shared middle seam (20px from each row). The old
-         * standalone chat drawer is retired because it competed with B/D for
-         * z-order. Slot-level browser mute becomes persistent workspace state.
-         *
-         * Recreate legacy slot windows once instead of resizing GPU-backed
-         * Twitch surfaces in place. Preserve the currently observed browser
-         * mute state when available, then close any legacy chat window.
-         */
-        if (Number.isInteger(record.version) && record.version >= 1 && record.version <= 5) {
-            const retiredIds = [];
-            const slots = { ...record.slots };
-
-            for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
-                const previous = record.slots?.[id] || twitchWorkspaceV2EmptySlot(id);
-                const liveWindow = await getTwitchWorkspaceV2Window(previous.windowId);
-                const liveTab = liveWindow?.tabs?.find(candidate => candidate.active) || liveWindow?.tabs?.[0] || null;
-                const observedMuted = typeof liveTab?.mutedInfo?.muted === "boolean"
-                    ? liveTab.mutedInfo.muted
-                    : null;
-                const audioMuted = typeof previous.audioMuted === "boolean"
-                    ? previous.audioMuted
-                    : (observedMuted ?? true);
-
-                if (Number.isInteger(previous.windowId)) retiredIds.push(previous.windowId);
-                slots[id] = {
-                    ...previous,
-                    audioMuted,
-                    windowId: null,
-                    tabId: null,
-                    updatedAt: Date.now()
-                };
-            }
-
-            const legacyChatId = Number.isInteger(record.chat?.windowId)
-                ? record.chat.windowId
-                : null;
-            const upgraded = {
-                ...record,
-                version: TWITCH_WORKSPACE_V2_VERSION,
-                lifecycle: "direct-final-geometry-4slot+persistent-controllers+caption-overlap-20+chatless-audio",
-                slots,
-                chat: null,
-                updatedAt: Date.now()
-            };
-            await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: upgraded });
-
-            for (const windowId of retiredIds) {
-                await safelyRemoveWindow(windowId);
-            }
-            if (Number.isInteger(legacyChatId)) await safelyRemoveWindow(legacyChatId);
-            return upgraded;
-        }
-
-        return null;
+        const record = await readTwitchWorkspaceV2Record();
+        if (record?.version === TWITCH_WORKSPACE_V2_VERSION) return record;
+        return isLegacyTwitchWorkspaceV2Record(record) ? await migrateLegacyTwitchWorkspaceV2Record(record) : null;
     } catch {
         return null;
     }
+}
+
+let twitchWorkspaceV2LegacyMigration = null;
+
+function migrateLegacyTwitchWorkspaceV2Record(record) {
+    twitchWorkspaceV2LegacyMigration ??= upgradeLegacyTwitchWorkspaceV2Record(record).finally(() => {
+        twitchWorkspaceV2LegacyMigration = null;
+    });
+    return twitchWorkspaceV2LegacyMigration;
+}
+
+async function upgradeLegacyTwitchWorkspaceV2Record(record) {
+    const retiredIds = new Set();
+    let upgraded = { ...record, version: TWITCH_WORKSPACE_V2_VERSION, lifecycle: TWITCH_WORKSPACE_V2_LIFECYCLE };
+    if (record.version === 6) {
+        // v6 already has the current grid. Keep its browser window and tab IDs.
+        upgraded.paneFullscreenSlot = null;
+    } else {
+        // Older grids need new windows. Read mute state before detaching the old IDs.
+        const slots = { ...record.slots };
+        for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
+            const previous = record.slots?.[id] || twitchWorkspaceV2EmptySlot(id);
+            const liveWindow = await getTwitchWorkspaceV2Window(previous.windowId);
+            const liveTab = liveWindow?.tabs?.find(candidate => candidate.active) || liveWindow?.tabs?.[0];
+            const observedMuted = liveTab?.mutedInfo?.muted;
+            const audioMuted = typeof previous.audioMuted === "boolean" ? previous.audioMuted
+                : (typeof observedMuted === "boolean" ? observedMuted : true);
+            if (Number.isInteger(previous.windowId)) retiredIds.add(previous.windowId);
+            slots[id] = { ...previous, audioMuted, windowId: null, tabId: null, updatedAt: Date.now() };
+        }
+        if (Number.isInteger(record.chat?.windowId)) retiredIds.add(record.chat.windowId);
+        upgraded = {
+            ...upgraded,
+            lifecycle: "direct-final-geometry-4slot+persistent-controllers+caption-overlap-20+chatless-audio",
+            slots,
+            chat: null
+        };
+    }
+
+    const committed = await queueTwitchWorkspaceV2RecordWrite(async () => {
+        const current = await readTwitchWorkspaceV2Record();
+        if (current?.version !== record.version) {
+            return { record: current?.version === TWITCH_WORKSPACE_V2_VERSION ? current : null, migrated: false };
+        }
+        const next = { ...upgraded, updatedAt: Date.now() };
+        await writeTwitchWorkspaceV2Record(next);
+        return { record: next, migrated: true };
+    });
+    if (committed.migrated) {
+        await Promise.allSettled([...retiredIds].map(id => (0, ssBackgroundPorts.windows.safelyRemoveWindow)(id)));
+    }
+    return committed.record;
+}
+
+function writeTwitchWorkspaceV2Record(record) {
+    return chrome.storage.local.set({ [ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
 }
 
 async function setTwitchWorkspaceV2Record(record, broadcast = true) {
@@ -368,13 +340,80 @@ async function setTwitchWorkspaceV2Record(record, broadcast = true) {
         lifecycle: TWITCH_WORKSPACE_V2_LIFECYCLE,
         updatedAt: Date.now()
     };
-    await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: next });
-    if (broadcast) await broadcastState().catch(() => {});
+    await writeTwitchWorkspaceV2Record(next);
+    if (broadcast) await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
     return next;
 }
 
+// Keep each queued read and write together. Browser window and tab work stays outside.
+let twitchWorkspaceV2RecordQueue = Promise.resolve();
+
+function queueTwitchWorkspaceV2RecordWrite(operation) {
+    const result = twitchWorkspaceV2RecordQueue.then(operation);
+    twitchWorkspaceV2RecordQueue = result.catch(() => {});
+    return result;
+}
+
+async function withTwitchWorkspaceV2RecordWrite(operation) {
+    const result = await queueTwitchWorkspaceV2RecordWrite(async () => {
+        const current = await readTwitchWorkspaceV2Record();
+        if (isLegacyTwitchWorkspaceV2Record(current)) return { legacy: current };
+        return { value: await operation(current?.version === TWITCH_WORKSPACE_V2_VERSION ? current : null) };
+    });
+    if (!result.legacy) return result.value;
+
+    // Migration takes the same queue to commit. Release it before awaiting migration.
+    await migrateLegacyTwitchWorkspaceV2Record(result.legacy);
+    return queueTwitchWorkspaceV2RecordWrite(async () => {
+        const current = await readTwitchWorkspaceV2Record();
+        return operation(current?.version === TWITCH_WORKSPACE_V2_VERSION ? current : null);
+    });
+}
+
+function updateTwitchWorkspaceV2Record(change) {
+    return withTwitchWorkspaceV2RecordWrite(async current => {
+        if (!current || ssBackgroundPorts.admission.shuttingDown) return null;
+        const next = change(current);
+        return next && next !== current ? setTwitchWorkspaceV2Record(next, false) : next;
+    });
+}
+
+let twitchWorkspaceV2PendingFocus = null;
+let twitchWorkspaceV2FocusWriteRunning = false;
+
+function rememberTwitchWorkspaceV2Focus(slotId, windowId) {
+    twitchWorkspaceV2PendingFocus = { slotId, windowId };
+    if (twitchWorkspaceV2FocusWriteRunning) return;
+    twitchWorkspaceV2FocusWriteRunning = true;
+    void persistTwitchWorkspaceV2Focus();
+}
+
+async function persistTwitchWorkspaceV2Focus() {
+    try {
+        const key = ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY;
+        while (twitchWorkspaceV2PendingFocus && !ssBackgroundPorts.admission.shuttingDown) {
+            const { slotId, windowId } = twitchWorkspaceV2PendingFocus;
+            twitchWorkspaceV2PendingFocus = null;
+            try {
+                await queueTwitchWorkspaceV2RecordWrite(async () => {
+                    if (ssBackgroundPorts.admission.shuttingDown || twitchWorkspaceV2PendingFocus) return;
+                    // Passive focus must not trigger schema migration or replay a cached record.
+                    const { [key]: record } = await chrome.storage.local.get(key);
+                    if (ssBackgroundPorts.admission.shuttingDown || twitchWorkspaceV2PendingFocus ||
+                        record?.version !== TWITCH_WORKSPACE_V2_VERSION ||
+                        record.slots?.[slotId]?.windowId !== windowId || record.selectedSlot === slotId) return;
+                    await setTwitchWorkspaceV2Record({ ...record, selectedSlot: slotId }, false);
+                });
+            } catch { /* Explicit navigation can still select the slot. */ }
+        }
+    } finally {
+        twitchWorkspaceV2PendingFocus = null;
+        twitchWorkspaceV2FocusWriteRunning = false;
+    }
+}
+
 async function createInitialTwitchWorkspaceV2Record() {
-    const last = (await getTwitchLastContentUrl()) || TWITCH_HOME_URL;
+    const last = (await getTwitchLastContentUrl()) || ssBackgroundPorts.config.TWITCH_HOME_URL;
     const slots = {};
     for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) slots[id] = twitchWorkspaceV2EmptySlot(id);
 
@@ -389,7 +428,7 @@ async function createInitialTwitchWorkspaceV2Record() {
         ...slots.b,
         kind: "page",
         kindSource: "auto",
-        url: TWITCH_DROPS_URL,
+        url: ssBackgroundPorts.config.TWITCH_DROPS_URL,
         label: "Drops"
     };
 
@@ -415,13 +454,15 @@ async function migrateIntoTwitchWorkspaceV2() {
     await closeTwitchSplitLab().catch(() => {});
     await closeManagedTwitchWindowForSplitLab().catch(() => {});
 
-    record = await createInitialTwitchWorkspaceV2Record();
-    await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
-    return record;
+    const initial = await createInitialTwitchWorkspaceV2Record();
+    return withTwitchWorkspaceV2RecordWrite(current => {
+        if (ssBackgroundPorts.admission.shuttingDown) throw new Error("Stream Shell is shutting down.");
+        return current || setTwitchWorkspaceV2Record(initial, false);
+    });
 }
 
 async function isTwitchWorkspaceV2WindowId(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return false;
 
@@ -429,14 +470,14 @@ async function isTwitchWorkspaceV2WindowId(windowId) {
 }
 
 async function isTwitchWorkspaceV2ContentWindowId(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return false;
     return TWITCH_WORKSPACE_V2_SLOT_IDS.some(id => record.slots?.[id]?.windowId === windowId);
 }
 
 async function getTwitchWorkspaceV2AudioPolicy(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return null;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return null;
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return null;
     const slotId = getTwitchWorkspaceV2SlotByWindowId(record, windowId);
@@ -520,19 +561,23 @@ async function ensureTwitchWorkspaceV2Slot(record, slotId, focused = false) {
 
         const tabId = Number.isInteger(tab?.id) ? tab.id : slot.tabId;
         if (slot.tabId !== tabId) {
-            const next = {
-                ...record,
-                slots: {
-                    ...record.slots,
-                    [slotId]: { ...slot, tabId, updatedAt: Date.now() }
-                }
-            };
-            return { record: await setTwitchWorkspaceV2Record(next, false), window: existing };
+            const next = await updateTwitchWorkspaceV2Record(current => {
+                const liveSlot = current.slots?.[slotId];
+                if (!liveSlot || liveSlot.windowId !== existing.id) return null;
+                return {
+                    ...current,
+                    slots: {
+                        ...current.slots,
+                        [slotId]: { ...liveSlot, tabId, updatedAt: Date.now() }
+                    }
+                };
+            });
+            return { record: next || record, window: next ? existing : null };
         }
         return { record, window: existing };
     }
 
-    const rect = getTwitchWorkspaceV2Rects()[slotId];
+    const rect = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)()[slotId];
     const win = await createTwitchWorkspaceV2Popup(desiredUrl, rect, focused);
     const tab = win.tabs?.find(candidate => candidate.active) || win.tabs?.[0] || null;
     if (Number.isInteger(tab?.id)) {
@@ -541,25 +586,36 @@ async function ensureTwitchWorkspaceV2Slot(record, slotId, focused = false) {
         await chrome.tabs.update(tab.id, tabPatch).catch(() => {});
     }
 
-    // The old browser window may have closed while its HWND was still alive
-    // in the native mapping. A new chrome.windows ID must NOT receive a blind
-    // native claim renewal for that previous HWND.
+    const next = await updateTwitchWorkspaceV2Record(current => {
+        const liveSlot = current.slots?.[slotId];
+        if (!liveSlot || liveSlot.windowId !== slot.windowId ||
+            liveSlot.url !== slot.url || liveSlot.kind !== slot.kind) return null;
+        return {
+            ...current,
+            slots: {
+                ...current.slots,
+                [slotId]: {
+                    ...liveSlot,
+                    windowId: win.id,
+                    tabId: Number.isInteger(tab?.id) ? tab.id : null,
+                    createdAt: liveSlot.createdAt || Date.now(),
+                    updatedAt: Date.now()
+                }
+            }
+        };
+    }).catch(async error => {
+        await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(win.id);
+        throw error;
+    });
+    if (!next) {
+        await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(win.id);
+        return { record: (await getTwitchWorkspaceV2Record()) || record, window: null };
+    }
+
+    // A replacement Chromium window must acquire its own native HWND mapping.
     resetTwitchWorkspaceV2ClaimCache(slot.windowId);
     twitchWorkspaceV2ForceRebindIds.add(win.id);
-    const next = {
-        ...record,
-        slots: {
-            ...record.slots,
-            [slotId]: {
-                ...slot,
-                windowId: win.id,
-                tabId: Number.isInteger(tab?.id) ? tab.id : null,
-                createdAt: slot.createdAt || Date.now(),
-                updatedAt: Date.now()
-            }
-        }
-    };
-    return { record: await setTwitchWorkspaceV2Record(next, false), window: win };
+    return { record: next, window: win };
 }
 
 /* A native claim is NOT a completed mapping until the helper acknowledges it.
@@ -573,6 +629,26 @@ const twitchWorkspaceV2ForceRebindIds = new Set();
 const TWITCH_WORKSPACE_V2_CLAIM_RETRY_MS = 9000;
 let twitchWorkspaceV2ClaimGeneration = 0;
 let twitchWorkspaceV2ClaimAuditRunning = false;
+
+/** Read-only diagnostic projection. No storage, IPC, timers or window actions.
+ * @param {number} windowId Chromium window ID (not a native HWND).
+ * @returns {Readonly<object>|null} Detached current claim summary, or null.
+ */
+function getTwitchWorkspaceV2ClaimSnapshot(windowId) {
+    if (!Number.isInteger(windowId)) return null;
+    const claim = twitchWorkspaceV2ClaimStates.get(windowId);
+    if (!claim) return null;
+    const now = Date.now();
+    return Object.freeze({
+        phase: claim.phase,
+        member: claim.member,
+        attempts: claim.attempts,
+        sentAgoMs: Math.max(0, now - claim.sentAt),
+        acknowledgedAgoMs: claim.acknowledgedAt
+            ? Math.max(0, now - claim.acknowledgedAt) : null,
+        forceRebindPending: twitchWorkspaceV2ForceRebindIds.has(windowId)
+    });
+}
 
 function resetTwitchWorkspaceV2ClaimCache(windowId = null) {
     if (Number.isInteger(windowId)) {
@@ -608,17 +684,17 @@ function invalidateTwitchWorkspaceV2Claim(message) {
 }
 
 async function claimTwitchWorkspaceV2WindowById(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return false;
     const member = getTwitchWorkspaceV2SlotByWindowId(record, windowId);
     if (!member) return false;
-    const rect = getTwitchWorkspaceV2Rects()[member];
+    const rect = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)()[member];
     return claimTwitchWorkspaceV2Window(windowId, member, rect);
 }
 
 async function claimTwitchWorkspaceV2Window(windowId, member, rect) {
-    if (shuttingDown || !Number.isInteger(windowId) || !rect) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId) || !rect) return false;
     const pending = twitchWorkspaceV2ClaimRequests.get(windowId);
     if (pending) return pending;
     const task = postTwitchWorkspaceV2WindowClaim(windowId, member, rect);
@@ -636,8 +712,8 @@ async function postTwitchWorkspaceV2WindowClaim(windowId, member, rect) {
     const prior = twitchWorkspaceV2ClaimStates.get(windowId);
     const forceRebind = twitchWorkspaceV2ForceRebindIds.has(windowId);
     if (!forceRebind && prior?.member === member && prior.phase === "confirmed") return true;
-    if (!titlebarPort) await ensureTitlebarNative();
-    if (!titlebarPort || !titlebarProtocolReady) return false;
+    if (!(0, ssBackgroundPorts.titlebar.isTitlebarConnected)()) await (0, ssBackgroundPorts.titlebar.ensureTitlebarNative)();
+    if (!(0, ssBackgroundPorts.titlebar.isTitlebarTwitchCommandReady)()) return false;
 
     try {
         const win = await chrome.windows.get(windowId, { populate: true });
@@ -654,22 +730,10 @@ async function postTwitchWorkspaceV2WindowClaim(windowId, member, rect) {
             return false;
         }
 
-        const port = titlebarPort;
-        port.postMessage({
-            type: "claim",
-            protocolVersion: TITLEBAR_PROTOCOL_VERSION,
-            layoutProfile: "wide",
-            side: "right",
-            mode: "twitch",
-            member,
-            titleHint,
-            forceRebind,
-            browserWindowId: windowId,
-            left: rect.left,
-            top: rect.top,
-            width: rect.width,
-            height: rect.height
-        });
+        const sent = (0, ssBackgroundPorts.titlebar.postTitlebarTwitchWindowClaim)(
+            member, titleHint, rect, {browserWindowId: windowId, forceRebind}
+        );
+        if (!sent) return false;
         twitchWorkspaceV2ClaimStates.set(windowId, {
             member, phase: "pending", sentAt: now, titleHint,
             attempts: (prior?.attempts || 0) + 1
@@ -682,7 +746,7 @@ async function postTwitchWorkspaceV2WindowClaim(windowId, member, rect) {
 
 function scheduleTwitchWorkspaceV2Claims(record) {
     const generation = ++twitchWorkspaceV2ClaimGeneration;
-    const rects = getTwitchWorkspaceV2Rects();
+    const rects = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)();
     const members = TWITCH_WORKSPACE_V2_SLOT_IDS
         .map(member => ({ member, windowId: record?.slots?.[member]?.windowId, rect: rects[member] }))
         .filter(entry => Number.isInteger(entry.windowId));
@@ -691,7 +755,7 @@ function scheduleTwitchWorkspaceV2Claims(record) {
      * subsequently recovered by the slow titlebar heartbeat audit. */
     for (const delay of [0, 700, 1800]) {
         setTimeout(() => {
-            if (shuttingDown || generation !== twitchWorkspaceV2ClaimGeneration) return;
+            if (ssBackgroundPorts.admission.shuttingDown || generation !== twitchWorkspaceV2ClaimGeneration) return;
             Promise.all(members.map(entry =>
                 claimTwitchWorkspaceV2Window(entry.windowId, entry.member, entry.rect)
                     .catch(() => false)
@@ -704,23 +768,19 @@ function scheduleTwitchWorkspaceV2Claims(record) {
  * helper restart or a failed claim. Audit only when Twitch is the visible right
  * surface, at the existing 10-second reconciliation cadence. */
 async function reconcileTwitchWorkspaceV2Claims() {
-    if (shuttingDown || !titlebarPort || !titlebarProtocolReady || twitchWorkspaceV2ClaimAuditRunning) return;
+    if (twitchWorkspaceV2ClaimAuditRunning || !(0, ssBackgroundPorts.titlebar.isTitlebarTwitchCommandReady)()) return;
     twitchWorkspaceV2ClaimAuditRunning = true;
     try {
-        const stored = await chrome.storage.local.get(["rightMode", TWITCH_WORKSPACE_V2_STORAGE_KEY]);
+        const stored = await chrome.storage.local.get(["rightMode", ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY]);
         if (stored.rightMode !== "twitch") return;
-        const record = stored[TWITCH_WORKSPACE_V2_STORAGE_KEY];
+        const record = stored[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
         if (!record || record.version !== TWITCH_WORKSPACE_V2_VERSION) return;
 
         /* Native status is authoritative about *presence* of a member, not
          * about the identity of a particular chrome.windows ID. Never treat
          * a status entry as a positive acknowledgement for a new window. */
-        const status = titlebarLastNativeStatus;
-        const nativeMembers = status?.event === "status" && status.heartbeatFresh === true
-            ? new Set(String(status.twitchClusterMap || "")
-                .split(";").map(entry => entry.split("=")[0].toLowerCase()).filter(Boolean))
-            : null;
-        const rects = getTwitchWorkspaceV2Rects();
+        const nativeMembers = (0, ssBackgroundPorts.titlebar.getFreshTitlebarTwitchMemberIds)();
+        const rects = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)();
         const jobs = [];
         for (const member of TWITCH_WORKSPACE_V2_SLOT_IDS) {
             const windowId = record.slots?.[member]?.windowId;
@@ -738,39 +798,14 @@ async function reconcileTwitchWorkspaceV2Claims() {
 }
 
 function raiseTwitchWorkspaceV2NativeCluster(preferredSlot = null) {
-    if (shuttingDown || !titlebarPort || !titlebarProtocolReady) return;
-    try {
-        titlebarPort.postMessage({
-            type: "raise-twitch-cluster",
-            protocolVersion: TITLEBAR_PROTOCOL_VERSION,
-            selectedMember: TWITCH_WORKSPACE_V2_SLOT_IDS.includes(preferredSlot)
-                ? preferredSlot
-                : "a"
-        });
-    } catch {
-        /* Native z-order is a best-effort enhancement. */
-    }
+    const member = TWITCH_WORKSPACE_V2_SLOT_IDS.includes(preferredSlot) ? preferredSlot : "a";
+    (0, ssBackgroundPorts.titlebar.postTitlebarTwitchClusterRaise)(member);
 }
 
 async function setTwitchWorkspaceV2NativePaneFullscreen(slotId, enabled, rect) {
-    if (shuttingDown || !TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId) || !rect) return false;
-    if (!titlebarPort) await ensureTitlebarNative();
-    if (!titlebarPort || !titlebarProtocolReady) return false;
-    try {
-        titlebarPort.postMessage({
-            type: "set-twitch-pane-fullscreen",
-            protocolVersion: TITLEBAR_PROTOCOL_VERSION,
-            member: slotId,
-            enabled: enabled === true,
-            left: rect.left,
-            top: rect.top,
-            width: rect.width,
-            height: rect.height
-        });
-        return true;
-    } catch {
-        return false;
-    }
+    if (ssBackgroundPorts.admission.shuttingDown || !TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId) || !rect) return false;
+    if (!(0, ssBackgroundPorts.titlebar.isTitlebarConnected)()) await (0, ssBackgroundPorts.titlebar.ensureTitlebarNative)();
+    return (0, ssBackgroundPorts.titlebar.postTitlebarTwitchPaneFullscreen)(slotId, enabled, rect);
 }
 
 async function applyTwitchWorkspaceV2PaneFullscreenGeometry(record, slotId) {
@@ -791,13 +826,13 @@ async function applyTwitchWorkspaceV2PaneFullscreenGeometry(record, slotId) {
      * ownership and never mutates this HWND's geometry. */
     const caption = getTwitchWorkspaceV2PaneCaptionOverscan(slotId);
     const paneRect = {
-        left: RIGHT.left,
-        top: RIGHT.top - caption,
-        width: RIGHT.width,
-        height: RIGHT.height + caption
+        left: ssBackgroundPorts.display.RIGHT.left,
+        top: ssBackgroundPorts.display.RIGHT.top - caption,
+        width: ssBackgroundPorts.display.RIGHT.width,
+        height: ssBackgroundPorts.display.RIGHT.height + caption
     };
 
-    await setTwitchWorkspaceV2NativePaneFullscreen(slotId, true, RIGHT).catch(() => false);
+    await setTwitchWorkspaceV2NativePaneFullscreen(slotId, true, ssBackgroundPorts.display.RIGHT).catch(() => false);
     const patch = {
         state: "normal",
         left: paneRect.left,
@@ -830,7 +865,7 @@ async function restoreTwitchWorkspaceV2GridGeometry(record, slotId, focused = tr
     if (!record || !TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) return false;
     const slot = record.slots?.[slotId];
     const windowId = slot?.windowId;
-    const rect = getTwitchWorkspaceV2Rects()[slotId];
+    const rect = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)()[slotId];
     if (!Number.isInteger(windowId) || !rect) return false;
 
     /* Browser API owns both halves of the transition. Do not ask the native
@@ -882,7 +917,7 @@ async function raiseTwitchWorkspaceV2(record, preferredSlot = null) {
      * focus carousel was visible to Windows/Opera and was the main source of
      * compositor/titlebar thrash in 0.19.1. */
     for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
-        if (shuttingDown) break;
+        if (ssBackgroundPorts.admission.shuttingDown) break;
         const previousWindowId = next.slots?.[id]?.windowId;
         const ensured = await ensureTwitchWorkspaceV2Slot(next, id, false);
         next = ensured.record;
@@ -899,8 +934,8 @@ async function raiseTwitchWorkspaceV2(record, preferredSlot = null) {
         }
     }
     if (newPopups > 0) {
-        streamShellRendererColdUntil = Date.now() + STREAM_SHELL_RENDERER_WARM_AFTER_MS;
-        recordFlightEvent({
+        (0, ssBackgroundPorts.admission.markStreamShellRendererCold)();
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
             category: 'twitch-workspace-v2', action: 'staggered-popup-startup',
             detail: { newPopups, spacingMs: TWITCH_WORKSPACE_V2_COLD_SLOT_SPACING_MS }
         }).catch(() => {});
@@ -920,12 +955,29 @@ async function raiseTwitchWorkspaceV2(record, preferredSlot = null) {
         await chrome.windows.update(selected.windowId, { focused: true }).catch(() => {});
     }
     if (fullscreenId && selected?.id === fullscreenId) {
-        await setTwitchWorkspaceV2NativePaneFullscreen(fullscreenId, true, RIGHT).catch(() => false);
+        await setTwitchWorkspaceV2NativePaneFullscreen(fullscreenId, true, ssBackgroundPorts.display.RIGHT).catch(() => false);
     }
     raiseTwitchWorkspaceV2NativeCluster(selected?.id || focusId || "a");
 
     return next;
 }
+
+async function focusTwitchWorkspaceV2Slot(slotId) {
+    if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) throw new Error("Invalid Twitch workspace slot.");
+    const targetId = await withTwitchWorkspaceV2RecordWrite(async record => {
+        const windowId = record?.slots?.[slotId]?.windowId;
+        if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return null;
+        if (record.selectedSlot !== slotId) {
+            await setTwitchWorkspaceV2Record({ ...record, selectedSlot: slotId }, false);
+        }
+        return windowId;
+    });
+    if (targetId === null) return false;
+    await chrome.windows.update(targetId, { focused: true }).catch(() => {});
+    raiseTwitchWorkspaceV2NativeCluster(slotId);
+    return true;
+}
+
 
 async function raiseExistingTwitchWorkspaceV2(preferredSlot = null) {
     const record = await getTwitchWorkspaceV2Record();
@@ -941,7 +993,7 @@ async function raiseExistingTwitchWorkspaceV2(preferredSlot = null) {
 }
 
 function pulseTwitchWorkspaceV2Tabs(record) {
-    if (shuttingDown || !record) return;
+    if (ssBackgroundPorts.admission.shuttingDown || !record) return;
     const tabIds = new Set();
     for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
         const tabId = record.slots?.[id]?.tabId;
@@ -962,11 +1014,11 @@ function scheduleTwitchWorkspaceV2SurfaceWake(record, preferredSlot, coldStart =
 
     for (const delay of delays) {
         setTimeout(() => {
-            if (shuttingDown || (!coldStart && generation !== twitchWorkspaceV2WakeGeneration)) return;
-            chrome.storage.local.get(["rightMode", TWITCH_WORKSPACE_V2_STORAGE_KEY])
+            if (ssBackgroundPorts.admission.shuttingDown || (!coldStart && generation !== twitchWorkspaceV2WakeGeneration)) return;
+            chrome.storage.local.get(["rightMode", ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY])
                 .then(state => {
                     if (state.rightMode !== "twitch") return;
-                    const current = state[TWITCH_WORKSPACE_V2_STORAGE_KEY];
+                    const current = state[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
                     if (!current || current.version !== TWITCH_WORKSPACE_V2_VERSION) return;
                     /* On a cold launch claims can finish after the selected A window
                      * has already taken foreground. One final no-activate cluster raise
@@ -991,33 +1043,33 @@ async function isTwitchWorkspaceV2ColdStart(record) {
 }
 
 function showTwitchWorkspaceV2(target = "workspace") {
-    return runStreamShellWindowTransition(
+    return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)(
         `twitch:${target}`,
         () => _showTwitchWorkspaceV2(target)
     );
 }
 
 async function _showTwitchWorkspaceV2(target = "workspace") {
-    if (shuttingDown) return null;
-    const profile = await getStreamShellDisplayProfile().catch(() => null);
+    if (ssBackgroundPorts.admission.shuttingDown) return null;
+    const profile = await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null);
     if (profile?.mode === "compact") {
         throw new Error("Twitch Workspace is available from the Wide Landing layout.");
     }
 
-    await measureShellWindowStep("twitch:ensure-dashboard", () => ensureDashboardWindow());
+    await (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:ensure-dashboard", () => (0, ssBackgroundPorts.dashboardSurface.ensureDashboardWindow)());
     const surfaceBeforeShow = await chrome.storage.local.get("rightMode").catch(() => ({}));
     if (surfaceBeforeShow.rightMode === "discord") {
-        await hideDiscordForDashboard();
+        await (0, ssBackgroundPorts.discordNative.hideDiscordForDashboard)();
     }
 
-    let record = await measureShellWindowStep("twitch:load-workspace", () => migrateIntoTwitchWorkspaceV2());
+    let record = await (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:load-workspace", () => migrateIntoTwitchWorkspaceV2());
     let preferredSlot = record.selectedSlot || "a";
 
     if (target === "drops") {
         preferredSlot = TWITCH_WORKSPACE_V2_SLOT_IDS.find(id => isTwitchDropsUrl(record.slots?.[id]?.url)) || "b";
         const current = record.slots?.[preferredSlot];
         if (!current || current.kind === "empty") {
-            record = await assignTwitchWorkspaceV2Slot(preferredSlot, TWITCH_DROPS_URL, "page", false);
+            record = await _assignTwitchWorkspaceV2Slot(preferredSlot, ssBackgroundPorts.config.TWITCH_DROPS_URL, "page", false);
         }
     } else if (target === "resume") {
         preferredSlot = record.slots?.a?.kind !== "empty" ? "a" : (record.selectedSlot || "a");
@@ -1032,13 +1084,13 @@ async function _showTwitchWorkspaceV2(target = "workspace") {
     // scheduled even after a previous session left stale slot IDs behind.
     const coldStart = await isTwitchWorkspaceV2ColdStart(record);
 
-    record = {
-        ...record,
+    record = await updateTwitchWorkspaceV2Record(current => ({
+        ...current,
         selectedSlot: preferredSlot,
-        activationCount: Number(record.activationCount || 0) + 1,
+        activationCount: Number(current.activationCount || 0) + 1,
         lastActivatedAt: Date.now()
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
+    }));
+    if (!record) return null;
 
     await chrome.storage.local.set({
         rightMode: "twitch",
@@ -1049,19 +1101,19 @@ async function _showTwitchWorkspaceV2(target = "workspace") {
     // HWND claims or UI paint. Overlap their browser-API reads with native sync
     // and A-D window creation; still await completion before announcing success.
     // Do not move CSS, compositor wake, or the already stable 1.25s stagger.
-    const refreshAlarmsTask = measureShellWindowStep("twitch:refresh-alarms", () =>
+    const refreshAlarmsTask = (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:refresh-alarms", () =>
         syncTwitchWorkspaceV2StreamRefreshAlarms(record).catch(() => {}));
 
     // The helper now refuses Twitch cluster raises while Dashboard is active.
     // Synchronize intent before trying to raise A-D on a deliberate transition.
-    await measureShellWindowStep("twitch:sync-titlebar", () => syncConnectedTitlebarNative().catch(() => {}));
+    await (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:sync-titlebar", () => (0, ssBackgroundPorts.titlebar.syncConnectedTitlebarNative)().catch(() => {}));
 
-    record = await measureShellWindowStep("twitch:raise-workspace", () => raiseTwitchWorkspaceV2(record, preferredSlot));
+    record = await (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:raise-workspace", () => raiseTwitchWorkspaceV2(record, preferredSlot));
     scheduleTwitchWorkspaceV2Claims(record);
     scheduleTwitchWorkspaceV2SurfaceWake(record, preferredSlot, coldStart);
     await refreshAlarmsTask;
 
-    await recordFlightEvent({
+    await (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "twitch-workspace-v2",
         action: "shown",
@@ -1081,11 +1133,18 @@ async function _showTwitchWorkspaceV2(target = "workspace") {
      * the native titlebar synchronized above. Send a lightweight UI event only;
      * leave full broadcastState() for regular state reconciliation and explicit
      * updates, never for the critical Twitch launch path. */
-    await measureShellWindowStep("twitch:notify-ui", () => broadcastTwitchWorkspaceV2LaunchState(record));
+    await (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:notify-ui", () => (0, ssBackgroundPorts.stateNotifications.broadcastTwitchWorkspaceV2LaunchState)(record));
     return twitchWorkspaceV2SummaryFromRecord(record);
 }
 
-async function assignTwitchWorkspaceV2Slot(slotId, input, preferredKind = null, makeVisible = true) {
+function assignTwitchWorkspaceV2Slot(slotId, input, preferredKind = null, makeVisible = true) {
+    return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)(
+        "twitch-slot:assign",
+        () => _assignTwitchWorkspaceV2Slot(slotId, input, preferredKind, makeVisible)
+    );
+}
+
+async function _assignTwitchWorkspaceV2Slot(slotId, input, preferredKind = null, makeVisible = true) {
     if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) throw new Error("Invalid Twitch workspace slot.");
     const normalized = normalizeTwitchWorkspaceV2Input(input, preferredKind);
     if (!normalized) throw new Error("Enter a Twitch channel name or twitch.tv URL.");
@@ -1116,25 +1175,29 @@ async function assignTwitchWorkspaceV2Slot(slotId, input, preferredKind = null, 
     }
 
     const label = normalized.channel || (isTwitchDropsUrl(normalized.url) ? "Drops" : new URL(normalized.url).pathname || "Twitch");
-    record = {
-        ...record,
-        selectedSlot: slotId,
-        slots: {
-            ...record.slots,
-            [slotId]: {
-                ...current,
-                id: slotId,
-                kind: normalized.kind,
-                kindSource: normalized.kindSource,
-                url: normalized.url,
-                label,
-                windowId,
-                tabId,
-                updatedAt: Date.now()
+    record = await updateTwitchWorkspaceV2Record(latest => {
+        const slot = latest.slots?.[slotId];
+        if (!slot || slot.windowId !== current.windowId) return null;
+        return {
+            ...latest,
+            selectedSlot: slotId,
+            slots: {
+                ...latest.slots,
+                [slotId]: {
+                    ...slot,
+                    id: slotId,
+                    kind: normalized.kind,
+                    kindSource: normalized.kindSource,
+                    url: normalized.url,
+                    label,
+                    windowId,
+                    tabId,
+                    updatedAt: Date.now()
+                }
             }
-        }
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
+        };
+    });
+    if (!record) throw new Error("Twitch workspace slot changed during assignment.");
 
     const ensured = await ensureTwitchWorkspaceV2Slot(record, slotId, false);
     record = ensured.record;
@@ -1147,39 +1210,48 @@ async function assignTwitchWorkspaceV2Slot(slotId, input, preferredKind = null, 
     }
     scheduleTwitchWorkspaceV2Claims(record);
     await syncTwitchWorkspaceV2StreamRefreshAlarms(record).catch(() => {});
-    await broadcastState().catch(() => {});
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
     return record;
 }
 
-async function clearTwitchWorkspaceV2Slot(slotId) {
+function clearTwitchWorkspaceV2Slot(slotId) {
+    return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)(
+        "twitch-slot:clear",
+        () => _clearTwitchWorkspaceV2Slot(slotId)
+    );
+}
+
+async function _clearTwitchWorkspaceV2Slot(slotId) {
     if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) return false;
     let record = await getTwitchWorkspaceV2Record();
     if (!record) return false;
 
     const slot = record.slots?.[slotId] || twitchWorkspaceV2EmptySlot(slotId);
-    if (record.paneFullscreenSlot === slotId) {
-        record = { ...record, paneFullscreenSlot: null, updatedAt: Date.now() };
-        await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
-        await restoreTwitchWorkspaceV2GridGeometry(record, slotId, true).catch(() => false);
-    }
     const liveWindow = await getTwitchWorkspaceV2Window(slot.windowId);
     const tab = liveWindow?.tabs?.find(candidate => candidate.active) || liveWindow?.tabs?.[0] || null;
 
-    const empty = {
-        ...twitchWorkspaceV2EmptySlot(slotId),
-        audioMuted: slot.audioMuted !== false,
-        raidProtectionEnabled: slot.raidProtectionEnabled === true,
-        windowId: Number.isInteger(liveWindow?.id) ? liveWindow.id : null,
-        tabId: Number.isInteger(tab?.id) ? tab.id : null,
-        createdAt: slot.createdAt || Date.now()
-    };
-
-    record = {
-        ...record,
-        selectedSlot: record.selectedSlot === slotId ? "a" : record.selectedSlot,
-        slots: { ...record.slots, [slotId]: empty }
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
+    let restoreGrid = false;
+    record = await updateTwitchWorkspaceV2Record(current => {
+        const latestSlot = current.slots?.[slotId];
+        if (!latestSlot || latestSlot.windowId !== slot.windowId) return null;
+        restoreGrid = current.paneFullscreenSlot === slotId;
+        const empty = {
+            ...twitchWorkspaceV2EmptySlot(slotId),
+            audioMuted: latestSlot.audioMuted !== false,
+            raidProtectionEnabled: latestSlot.raidProtectionEnabled === true,
+            windowId: Number.isInteger(liveWindow?.id) ? liveWindow.id : null,
+            tabId: Number.isInteger(tab?.id) ? tab.id : null,
+            createdAt: latestSlot.createdAt || Date.now()
+        };
+        return {
+            ...current,
+            paneFullscreenSlot: restoreGrid ? null : current.paneFullscreenSlot,
+            selectedSlot: current.selectedSlot === slotId ? "a" : current.selectedSlot,
+            slots: { ...current.slots, [slotId]: empty }
+        };
+    });
+    if (!record) return false;
+    if (restoreGrid) await restoreTwitchWorkspaceV2GridGeometry(record, slotId, true).catch(() => false);
 
     if (Number.isInteger(tab?.id)) {
         await chrome.tabs.update(tab.id, {
@@ -1198,31 +1270,33 @@ async function clearTwitchWorkspaceV2Slot(slotId) {
     }
     raiseTwitchWorkspaceV2NativeCluster(slotId);
     await syncTwitchWorkspaceV2StreamRefreshAlarms(record).catch(() => {});
-    await broadcastState().catch(() => {});
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
     return true;
+}
+
+function updateTwitchWorkspaceV2SlotPreference(slotId, preference) {
+    return withTwitchWorkspaceV2RecordWrite(async record => {
+        if (!record) throw new Error("Twitch Workspace is not initialized.");
+
+        const slot = record.slots?.[slotId];
+        if (!slot) throw new Error("Twitch workspace slot is missing.");
+
+        const nextSlot = { ...slot, ...preference, updatedAt: Date.now() };
+        await setTwitchWorkspaceV2Record({
+            ...record,
+            slots: { ...record.slots, [slotId]: nextSlot }
+        }, false);
+        return nextSlot;
+    });
 }
 
 async function setTwitchWorkspaceV2SlotMuted(slotId, muted) {
     if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) {
         throw new Error("Invalid Twitch workspace slot.");
     }
-    let record = await getTwitchWorkspaceV2Record();
-    if (!record) throw new Error("Twitch Workspace is not initialized.");
-
     const desired = muted === true;
-    const slot = record.slots?.[slotId];
-    if (!slot) throw new Error("Twitch workspace slot is missing.");
-
-    record = {
-        ...record,
-        slots: {
-            ...record.slots,
-            [slotId]: { ...slot, audioMuted: desired, updatedAt: Date.now() }
-        }
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
-
-    const tab = await getTwitchWorkspaceV2SlotTab(record.slots[slotId]);
+    const slot = await updateTwitchWorkspaceV2SlotPreference(slotId, { audioMuted: desired });
+    const tab = await getTwitchWorkspaceV2SlotTab(slot);
     if (Number.isInteger(tab?.id)) {
         await chrome.tabs.update(tab.id, { muted: desired, autoDiscardable: false }).catch(() => {});
     }
@@ -1234,24 +1308,11 @@ async function setTwitchWorkspaceV2SlotRaidProtection(slotId, enabled) {
         throw new Error("Invalid Twitch workspace slot.");
     }
 
-    let record = await getTwitchWorkspaceV2Record();
-    if (!record) throw new Error("Twitch Workspace is not initialized.");
-
-    const slot = record.slots?.[slotId];
-    if (!slot) throw new Error("Twitch workspace slot is missing.");
-
     const desired = enabled === true;
-    record = {
-        ...record,
-        slots: {
-            ...record.slots,
-            [slotId]: { ...slot, raidProtectionEnabled: desired, updatedAt: Date.now() }
-        }
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
+    const slot = await updateTwitchWorkspaceV2SlotPreference(slotId, { raidProtectionEnabled: desired });
 
     if (!desired) {
-        const tab = await getTwitchWorkspaceV2SlotTab(record.slots[slotId]);
+        const tab = await getTwitchWorkspaceV2SlotTab(slot);
         if (Number.isInteger(tab?.id)) {
             await disarmTwitchRaidGuard(tab).catch(() => {});
         }
@@ -1271,7 +1332,14 @@ async function reloadTwitchWorkspaceV2Slot(slotId) {
     return true;
 }
 
-async function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
+function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
+    return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)(
+        "twitch-slot:fullscreen",
+        () => _toggleTwitchWorkspaceV2PaneFullscreen(slotId)
+    );
+}
+
+async function _toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
     if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) throw new Error("Invalid Twitch workspace slot.");
     let record = await getTwitchWorkspaceV2Record();
     if (!record) throw new Error("Twitch Workspace is not initialized.");
@@ -1285,8 +1353,9 @@ async function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
     if (currentFullscreen) {
         const previous = record.slots?.[currentFullscreen];
         const previousWindowId = previous?.windowId;
-        record = { ...record, paneFullscreenSlot: null, updatedAt: Date.now() };
-        await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
+        record = await updateTwitchWorkspaceV2Record(current =>
+            current.paneFullscreenSlot === currentFullscreen ? { ...current, paneFullscreenSlot: null } : current);
+        if (!record) throw new Error("Twitch Workspace is not available.");
         if (Number.isInteger(previousWindowId)) {
             await restoreTwitchWorkspaceV2GridGeometry(
                 record,
@@ -1297,7 +1366,7 @@ async function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
 
         if (currentFullscreen === slotId) {
             raiseTwitchWorkspaceV2NativeCluster(slotId);
-            await broadcastState().catch(() => {});
+            await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
             return { fullscreen: false, slotId };
         }
     }
@@ -1305,13 +1374,11 @@ async function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
     const slot = record.slots?.[slotId];
     if (!slot || !Number.isInteger(slot.windowId)) throw new Error("Twitch workspace slot has no live window.");
 
-    record = {
-        ...record,
-        selectedSlot: slotId,
-        paneFullscreenSlot: slotId,
-        updatedAt: Date.now()
-    };
-    await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
+    record = await updateTwitchWorkspaceV2Record(current => {
+        if (current.slots?.[slotId]?.windowId !== slot.windowId) return null;
+        return { ...current, selectedSlot: slotId, paneFullscreenSlot: slotId };
+    });
+    if (!record) throw new Error("Twitch workspace slot changed during fullscreen.");
 
     /* Storage changes make Stream slots expose their normal Page chrome before
      * the window grows. The persisted kind itself is untouched, so leaving
@@ -1319,8 +1386,36 @@ async function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
     await new Promise(resolve => setTimeout(resolve, 70));
     await applyTwitchWorkspaceV2PaneFullscreenGeometry(record, slotId);
     raiseTwitchWorkspaceV2NativeCluster(slotId);
-    await broadcastState().catch(() => {});
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
     return { fullscreen: true, slotId };
+}
+
+// Optional modules are attached only to verified slots in the requesting document.
+async function loadTwitchWorkspaceV2Content(sender, kind) {
+    const automation = kind === "automation";
+    if (!automation && kind !== "hud") {
+        return { ok: false, error: "Unknown Twitch content module." };
+    }
+    const tab = sender.tab;
+    if (!Number.isInteger(tab?.id) || !Number.isInteger(tab?.windowId) ||
+        sender.frameId !== 0 || !isTwitchUrl(tab.url) || (automation && !sender.documentId)) {
+        return { ok: false, error: automation ? "Invalid Twitch automation sender." : "Invalid Twitch HUD sender." };
+    }
+    const context = await getTwitchWorkspaceV2Context(tab.windowId);
+    if (!context?.managed || context.role !== "slot" ||
+        !TWITCH_WORKSPACE_V2_SLOT_IDS.includes(context.slotId)) {
+        return { ok: false, error: "Not a managed Twitch V2 slot." };
+    }
+
+    // Keep the existing top-frame fallback for HUD hosts without documentId.
+    const target = sender.documentId
+        ? { tabId: tab.id, documentIds: [sender.documentId] }
+        : { tabId: tab.id, frameIds: [0] };
+    const files = automation
+        ? ["providers/player/twitch-error-recovery.js", "providers/player/twitch-automation.js"]
+        : ["providers/player/twitch-workspace-v2.js"];
+    await chrome.scripting.executeScript({ target, files });
+    return { ok: true };
 }
 
 async function getTwitchWorkspaceV2Context(windowId) {
@@ -1347,7 +1442,7 @@ async function getTwitchWorkspaceV2Context(windowId) {
         url: slot.url,
         channel: twitchWorkspaceV2ChannelFromUrl(slot.url),
         muted,
-        raidControlVisible: await getTwitchSetting("streamShellTwitchPreventRaids", true),
+        raidControlVisible: await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchPreventRaids", true),
         raidProtectionEnabled: slot.raidProtectionEnabled === true,
         selected: record.selectedSlot === slotId,
         slots: TWITCH_WORKSPACE_V2_SLOT_IDS.map(id => ({
@@ -1378,30 +1473,48 @@ async function syncTwitchWorkspaceV2Location(tab) {
     const url = String(tab.url || tab.pendingUrl || "");
     if (!isTwitchUrl(url)) return false;
 
-    let record = await getTwitchWorkspaceV2Record();
-    if (!record) return false;
-    const slotId = getTwitchWorkspaceV2SlotByWindowId(record, tab.windowId);
-    if (!slotId) return false;
-    const slot = record.slots[slotId];
-    if (!slot) return false;
+    let changed = false;
+    let raidRecovery = null;
+    const record = await updateTwitchWorkspaceV2Record(current => {
+        const slotId = getTwitchWorkspaceV2SlotByWindowId(current, tab.windowId);
+        if (!slotId) return null;
+        const slot = current.slots[slotId];
 
-    // Twitch annotates some automatic raid destinations with ?referrer=raid.
-    // Only that positive signal may trigger restoration of the pre-raid slot.
-    // Unmarked Twitch links, UI navigation, and explicit slot edits remain free.
-    if (slot.raidProtectionEnabled === true &&
-        isExplicitTwitchRaidReferral(url) &&
-        isTwitchUrl(slot.url) && !isExplicitTwitchRaidReferral(slot.url) &&
-        twitchWorkspaceV2ChannelFromUrl(slot.url) &&
-        twitchWorkspaceV2ChannelFromUrl(slot.url) !== twitchWorkspaceV2ChannelFromUrl(url)) {
+        // Only a tagged Twitch raid may trigger restoration of the previous channel.
+        if (slot.raidProtectionEnabled === true &&
+            isExplicitTwitchRaidReferral(url) &&
+            isTwitchUrl(slot.url) && !isExplicitTwitchRaidReferral(slot.url) &&
+            twitchWorkspaceV2ChannelFromUrl(slot.url) &&
+            twitchWorkspaceV2ChannelFromUrl(slot.url) !== twitchWorkspaceV2ChannelFromUrl(url)) {
+            raidRecovery = { slotId, url: slot.url };
+            return current;
+        }
+
+        const kind = slot.kindSource === "explicit" && (slot.kind === "stream" || slot.kind === "page")
+            ? slot.kind
+            : inferTwitchWorkspaceV2Kind(url);
+        const label = twitchWorkspaceV2ChannelFromUrl(url) || (isTwitchDropsUrl(url) ? "Drops" : "Twitch Page");
+        if (slot.url === url && slot.kind === kind && slot.tabId === tab.id && slot.label === label) return current;
+
+        changed = true;
+        return {
+            ...current,
+            slots: {
+                ...current.slots,
+                [slotId]: { ...slot, url, kind, label, tabId: tab.id, updatedAt: Date.now() }
+            }
+        };
+    });
+    if (raidRecovery) {
         const previous = twitchWorkspaceV2RaidRedirectRecoveries.get(tab.id);
         if (previous?.url === url && Date.now() - previous.at < 10000) return true;
         twitchWorkspaceV2RaidRedirectRecoveries.set(tab.id, { url, at: Date.now() });
         try {
-            await chrome.tabs.update(tab.id, { url: slot.url });
-            void recordFlightEvent({
+            await chrome.tabs.update(tab.id, { url: raidRecovery.url });
+            void (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                 source: "background", category: "twitch-raid-guard",
                 action: "tagged-raid-redirect-recovered", provider: "twitch",
-                detail: { slotId, evidence: "referrer=raid" }
+                detail: { slotId: raidRecovery.slotId, evidence: "referrer=raid" }
             }).catch(() => {});
             return true;
         } catch {
@@ -1409,28 +1522,7 @@ async function syncTwitchWorkspaceV2Location(tab) {
             return false;
         }
     }
-
-    const kind = slot.kindSource === "explicit" && (slot.kind === "stream" || slot.kind === "page")
-        ? slot.kind
-        : inferTwitchWorkspaceV2Kind(url);
-    const label = twitchWorkspaceV2ChannelFromUrl(url) || (isTwitchDropsUrl(url) ? "Drops" : "Twitch Page");
-    if (slot.url === url && slot.kind === kind && slot.tabId === tab.id && slot.label === label) return true;
-
-    record = {
-        ...record,
-        slots: {
-            ...record.slots,
-            [slotId]: {
-                ...slot,
-                url,
-                kind,
-                label,
-                tabId: tab.id,
-                updatedAt: Date.now()
-            }
-        }
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
+    if (!changed) return !!record;
     await syncTwitchWorkspaceV2StreamRefreshAlarms(record).catch(() => {});
     if (!isTwitchDropsUrl(url)) await rememberTwitchContentUrl(url);
     return true;
@@ -1440,79 +1532,71 @@ async function reconcileClosedTwitchWorkspaceV2Window(windowId) {
     if (!Number.isInteger(windowId)) return;
     resetTwitchWorkspaceV2ClaimCache(windowId);
     twitchWorkspaceV2ForceRebindIds.delete(windowId);
-    let record = await getTwitchWorkspaceV2Record();
-    if (!record) return;
-
-    const slotId = getTwitchWorkspaceV2SlotByWindowId(record, windowId);
-    if (!slotId) return;
-    // Distinguish native claim loss from Opera actually closing a popup.
-    // A closed slot is rebuilt on the next deliberate Twitch activation;
-    // never launch a new browser window as a side effect of onRemoved.
-    void recordFlightEvent({
+    const removed = await withTwitchWorkspaceV2RecordWrite(async record => {
+        const slotId = getTwitchWorkspaceV2SlotByWindowId(record, windowId);
+        if (!slotId) return null;
+        const slot = record.slots[slotId];
+        // Rebuild only on the next deliberate Twitch activation.
+        await setTwitchWorkspaceV2Record({
+            ...record,
+            paneFullscreenSlot: record.paneFullscreenSlot === slotId ? null : record.paneFullscreenSlot,
+            slots: {
+                ...record.slots,
+                [slotId]: { ...slot, windowId: null, tabId: null, updatedAt: Date.now() }
+            }
+        }, false);
+        return { slotId, windowId, previousTabId: slot.tabId ?? null };
+    });
+    if (!removed) return;
+    void (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: 'background', category: 'twitch-workspace-v2',
         action: 'slot-window-removed', level: 'warn',
-        detail: { slotId, windowId, previousTabId: record.slots?.[slotId]?.tabId ?? null }
+        detail: removed
     }).catch(() => {});
-    record = {
-        ...record,
-        paneFullscreenSlot: record.paneFullscreenSlot === slotId ? null : record.paneFullscreenSlot,
-        slots: {
-            ...record.slots,
-            [slotId]: { ...record.slots[slotId], windowId: null, tabId: null, updatedAt: Date.now() }
-        }
-    };
-    await setTwitchWorkspaceV2Record(record);
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
 }
 
 async function deactivateTwitchWorkspaceV2(options = {}) {
     const forceMinimize = options.forceMinimize === true;
-    const keepActive = await getTwitchSetting("streamShellTwitchKeepActive", true);
+    const keepActive = await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchKeepActive", true);
     if (!forceMinimize && keepActive) return;
 
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return;
     for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
         if (Number.isInteger(record.slots?.[id]?.windowId)) {
-            await safelyMinimizeWindow(record.slots[id].windowId);
+            await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(record.slots[id].windowId);
         }
     }
 }
 
 async function closeTwitchWorkspaceV2Windows(preserveDefinition = true) {
-    let record = await getTwitchWorkspaceV2Record();
-    if (!record) return;
+    const windowIds = await withTwitchWorkspaceV2RecordWrite(async record => {
+        if (!record) return [];
 
-    const windowIds = TWITCH_WORKSPACE_V2_SLOT_IDS
-        .map(id => record.slots?.[id]?.windowId)
-        .filter(Number.isInteger);
-    if (Number.isInteger(record.chat?.windowId)) windowIds.push(record.chat.windowId);
+        const ids = TWITCH_WORKSPACE_V2_SLOT_IDS
+            .map(id => record.slots?.[id]?.windowId)
+            .filter(Number.isInteger);
+        if (Number.isInteger(record.chat?.windowId)) ids.push(record.chat.windowId);
 
-    /* Detach runtime ids first. During shutdown onRemoved is suppressed, and this
-     * lets all physical windows close concurrently instead of serially waiting
-     * for four independent Opera teardown round-trips. */
-    if (!preserveDefinition) {
-        await chrome.storage.local.remove(TWITCH_WORKSPACE_V2_STORAGE_KEY);
-    } else {
-        const slots = {};
-        for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
-            slots[id] = { ...record.slots[id], windowId: null, tabId: null, updatedAt: Date.now() };
+        // Detach persisted IDs before closing the windows outside the write queue.
+        if (!preserveDefinition) {
+            await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY);
+        } else {
+            const slots = {};
+            for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
+                slots[id] = { ...record.slots[id], windowId: null, tabId: null, updatedAt: Date.now() };
+            }
+            await setTwitchWorkspaceV2Record({ ...record, paneFullscreenSlot: null, slots, chat: null }, false);
         }
-        record = {
-            ...record,
-            lifecycle: TWITCH_WORKSPACE_V2_LIFECYCLE,
-            paneFullscreenSlot: null,
-            slots,
-            chat: null,
-            updatedAt: Date.now()
-        };
-        await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
-    }
+        return ids;
+    });
 
     for (const windowId of windowIds) {
         resetTwitchWorkspaceV2ClaimCache(windowId);
         twitchWorkspaceV2ForceRebindIds.delete(windowId);
     }
-    await Promise.allSettled(windowIds.map(windowId => safelyRemoveWindow(windowId)));
+    await Promise.allSettled(windowIds.map(windowId => (0, ssBackgroundPorts.windows.safelyRemoveWindow)(windowId)));
 }
 
 function twitchWorkspaceV2SummaryFromRecord(record) {
@@ -1545,7 +1629,7 @@ async function getTwitchWorkspaceV2Summary() {
 async function getTwitchWorkspaceV2Diagnostics() {
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return { active: false, version: TWITCH_WORKSPACE_V2_VERSION, windows: [] };
-    const rects = getTwitchWorkspaceV2Rects();
+    const rects = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)();
     const windows = [];
 
     for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
@@ -1645,11 +1729,8 @@ async function getTwitchWorkspaceV2Diagnostics() {
         updatedAt: record.updatedAt,
         selectedSlot: record.selectedSlot,
         activationCount: Number(record.activationCount || 0),
-        nativeClusterMembers: Number.isInteger(titlebarLastNativeStatus?.twitchClusterMembers)
-            ? titlebarLastNativeStatus.twitchClusterMembers
-            : null,
-        nativeClusterMap: titlebarLastNativeStatus?.twitchClusterMap || null,
-        layout: { rightPane: { ...RIGHT }, ...rects },
+        ...(0, ssBackgroundPorts.titlebar.getTitlebarTwitchClusterDiagnostics)(),
+        layout: { rightPane: { ...ssBackgroundPorts.display.RIGHT }, ...rects },
         windows
     };
 }

@@ -1,0 +1,62 @@
+{
+  "files": [
+    "background/src/titlebar-actions.js"
+  ],
+  "exports": {},
+  "imports": {
+    "display": {
+      "getCachedStreamShellDisplayMode": {
+        "write": false
+      }
+    },
+    "dashboard": {
+      "showDashboard": {
+        "write": false
+      }
+    },
+    "landing": {
+      "showLanding": {
+        "write": false
+      },
+      "reloadLeft": {
+        "write": false
+      }
+    },
+    "providerTargets": {
+      "getProviderTarget": {
+        "write": false
+      },
+      "refreshStreamShellProviderTargets": {
+        "write": false
+      }
+    },
+    "providerSelection": {
+      "switchProvider": {
+        "write": false
+      }
+    },
+    "titlebar": {
+      "requestTitlebarFocus": {
+        "write": false
+      },
+      "bindTitlebarActionHandler": {
+        "write": false
+      }
+    },
+    "discord": {
+      "showDiscord": {
+        "write": false
+      }
+    },
+    "twitch": {
+      "showTwitch": {
+        "write": false
+      }
+    },
+    "shutdown": {
+      "killStreamShell": {
+        "write": false
+      }
+    }
+  }
+}

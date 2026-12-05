@@ -13,6 +13,45 @@ using System.Threading;
 // Original v0.20.12 source: lines 856-1282.
 internal static partial class StreamShellTitlebarHost
 {
+    private static bool IsHostShuttingDown { get { return shuttingDown; } }
+    private static int LeftTitlebarHover { get { return leftHover; } }
+    private static int RightTitlebarHover { get { return rightHover; } }
+    private static IntPtr ControllerHandle { get { return controllerWindow; } }
+    private static IntPtr LeftChromeHandle { get { return leftChromeOverlay; } }
+    private static IntPtr LeftToolbarHandle { get { return leftOverlay; } }
+    private static IntPtr RightCaptionBlockerHandle { get { return rightCaptionBlockerOverlay; } }
+    private static IntPtr RightChromeHandle { get { return rightChromeOverlay; } }
+    private static IntPtr RightToolbarHandle { get { return rightOverlay; } }
+    private static IntPtr RightSplitCaptionBlockerHandle { get { return rightSplitCaptionBlockerOverlay; } }
+    private static IntPtr RightSplitChromeHandle { get { return rightSplitChromeOverlay; } }
+
+    private static readonly IntPtr DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 = new IntPtr(-4);
+
+    private static readonly IntPtr HWND_MESSAGE = new IntPtr(-3);
+
+    private static readonly WndProcDelegate WindowProcDelegate = WindowProc;
+
+    private static IntPtr controllerWindow = IntPtr.Zero;
+    private static IntPtr leftChromeOverlay = IntPtr.Zero;
+    private static IntPtr rightChromeOverlay = IntPtr.Zero;
+    private static IntPtr rightCaptionBlockerOverlay = IntPtr.Zero;
+    private static IntPtr rightSplitChromeOverlay = IntPtr.Zero;
+    private static IntPtr rightSplitCaptionBlockerOverlay = IntPtr.Zero;
+    private static IntPtr leftOverlay = IntPtr.Zero;
+    private static IntPtr rightOverlay = IntPtr.Zero;
+    private static uint mainThreadId;
+    private static int leftHover = -1;
+    private static int rightHover = -1;
+    private static bool leftTracking;
+    private static bool rightTracking;
+
+    private static void ResetLeftTitlebarHover()
+    {
+        leftHover = -1;
+    }
+
+    private static volatile bool shuttingDown;
+
     public static int Main(string[] args)
     {
         if (args != null && args.Length > 0 && args[0] == "--diagnostic-dump")
@@ -125,21 +164,44 @@ internal static partial class StreamShellTitlebarHost
                 DispatchMessage(ref msg);
             }
 
-            shuttingDown = true;
-            PerformanceLifecycle("host-cleanup");
-            CleanupWindows();
-            PerformanceLifecycle("host-stop");
-            PerformanceStop.Set();
             return 0;
         }
         catch (Exception ex)
         {
             PerformanceLifecycle("host-fatal");
             LogNativeFailure("host-fatal", ex);
+            return 10;
+        }
+        finally
+        {
+            shuttingDown = true;
+            PerformanceLifecycle("host-cleanup");
             try { CleanupWindows(); }
             catch (Exception cleanup) { LogNativeFailure("host-cleanup", cleanup); }
-            PerformanceStop.Set();
-            return 10;
+            finally
+            {
+                StopPerformanceWatchdog();
+                PerformanceLifecycle("host-stop");
+            }
+        }
+    }
+
+    private static void RequestHostShutdown()
+    {
+        if (shuttingDown) return;
+        shuttingDown = true;
+
+        // The reader can end while the UI thread is blocked in GetMessage.
+        // Post to this host's own message loop even if its controller vanished.
+        if (GetCurrentThreadId() == mainThreadId)
+        {
+            PostQuitMessage(0);
+        }
+        else if (!PostThreadMessage(mainThreadId, WM_QUIT, UIntPtr.Zero, IntPtr.Zero))
+        {
+            IntPtr controller = controllerWindow;
+            if (controller != IntPtr.Zero)
+                PostMessage(controller, WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
         }
     }
 
@@ -231,8 +293,7 @@ internal static partial class StreamShellTitlebarHost
             }
             if (hWnd == controllerWindow && (msg == WM_CLOSE || msg == WM_DESTROY))
             {
-                shuttingDown = true;
-                PostQuitMessage(0);
+                RequestHostShutdown();
             }
             return IntPtr.Zero;
         }
@@ -244,13 +305,13 @@ internal static partial class StreamShellTitlebarHost
         {
             if (msg == WM_TIMER || msg == WM_APP_SYNC)
             {
-                SafeSyncOverlays();
+                if (!shuttingDown) SafeSyncOverlays();
                 return IntPtr.Zero;
             }
 
             if (msg == WM_APP_FOCUS)
             {
-                try { FocusRequestedPane(); }
+                try { if (!shuttingDown) FocusRequestedPane(); }
                 catch (Exception ex) { LogNativeFailure("window-focus", ex); }
                 return IntPtr.Zero;
             }
@@ -258,25 +319,15 @@ internal static partial class StreamShellTitlebarHost
             if (msg == WM_CLOSE)
             {
                 PerformanceLifecycle("controller-close");
-                shuttingDown = true;
-                KillTimer(hWnd, new UIntPtr(1));
-                DestroyWindow(hWnd);
+                RequestHostShutdown();
                 return IntPtr.Zero;
             }
 
             if (msg == WM_DESTROY)
             {
                 PerformanceLifecycle("controller-destroy");
-                shuttingDown = true;
                 controllerWindow = IntPtr.Zero;
-                CleanupOverlay(ref leftChromeOverlay);
-                CleanupOverlay(ref rightChromeOverlay);
-                CleanupOverlay(ref rightCaptionBlockerOverlay);
-                CleanupOverlay(ref rightSplitChromeOverlay);
-                CleanupOverlay(ref rightSplitCaptionBlockerOverlay);
-                CleanupOverlay(ref leftOverlay);
-                CleanupOverlay(ref rightOverlay);
-                PostQuitMessage(0);
+                RequestHostShutdown();
                 return IntPtr.Zero;
             }
 
@@ -491,4 +542,38 @@ internal static partial class StreamShellTitlebarHost
         TrackMouseEvent(ref track);
     }
 
+    private static void CleanupWindows()
+    {
+        ResetSurfaceClaims();
+        SetNativeProtocolCompatibility(false);
+
+        CleanupOverlay(ref leftChromeOverlay);
+        CleanupOverlay(ref rightChromeOverlay);
+        CleanupOverlay(ref rightCaptionBlockerOverlay);
+        CleanupOverlay(ref rightSplitChromeOverlay);
+        CleanupOverlay(ref rightSplitCaptionBlockerOverlay);
+        CleanupOverlay(ref leftOverlay);
+        CleanupOverlay(ref rightOverlay);
+        ResetWindowChromeThemes();
+        DisposeAltTabIntegration();
+        DisposeTaskbarIntegration();
+        DisposeButtonIcons();
+
+        if (controllerWindow != IntPtr.Zero)
+        {
+            KillTimer(controllerWindow, new UIntPtr(1));
+            try { DestroyWindow(controllerWindow); } catch { }
+            controllerWindow = IntPtr.Zero;
+        }
+    }
+
+    private static void CleanupOverlay(ref IntPtr overlay)
+    {
+        if (overlay != IntPtr.Zero)
+        {
+            try { ShowWindow(overlay, SW_HIDE); } catch { }
+            try { DestroyWindow(overlay); } catch { }
+            overlay = IntPtr.Zero;
+        }
+    }
 }

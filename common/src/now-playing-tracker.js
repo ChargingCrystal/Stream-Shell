@@ -1,8 +1,11 @@
+    const NOW_PLAYING_KEY_PREFIX =
+        "streamShellNowPlaying_";
+
     async function extractNowPlaying(
         provider
     ) {
         const adapter =
-            getProviderAdapter(
+            (0, ssPlayerPorts.providerApi.getProviderAdapter)(
                 provider
             );
 
@@ -20,10 +23,10 @@
 
 
     function startNowPlayingTracking() {
-        if (!getCurrentProvider() || !getProviderAdapter(getCurrentProvider())) return;
-        return startProviderFeatureOnce(`now-playing-tracking:${getCurrentProvider()}`, () => {
+        if (!(0, ssPlayerPorts.nowPlaying.getCurrentProvider)() || !(0, ssPlayerPorts.providerApi.getProviderAdapter)((0, ssPlayerPorts.nowPlaying.getCurrentProvider)())) return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`now-playing-tracking:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, () => {
         const provider =
-            getCurrentProvider();
+            (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
 
 
         if (
@@ -34,7 +37,7 @@
 
 
         const providerAdapter =
-            getProviderAdapter(
+            (0, ssPlayerPorts.providerApi.getProviderAdapter)(
                 provider
             );
 
@@ -131,7 +134,7 @@
                 lastStableWatchIdentity ===
                     watchIdentity &&
                 Boolean(
-                    getPrimaryVideo()
+                    (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)()
                 );
 
 
@@ -141,7 +144,7 @@
                         ...lastStableMedia,
                         url:
                             window.location.href,
-                        ...getPlaybackSnapshot()
+                        ...(0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)()
                     }
                     : eligible
                         ? await extractNowPlaying(
@@ -194,11 +197,11 @@
                  * state/progress needs to be refreshed.
                  */
                 const playback =
-                    getPlaybackSnapshot();
+                    (0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)();
 
 
                 if (
-                    getPrimaryVideo()
+                    (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)()
                 ) {
                     media = {
                         ...lastStableMedia,
@@ -272,7 +275,7 @@
 
                 const continueIdentity =
                     media.identity ||
-                    getProviderMediaIdentity(
+                    (0, ssPlayerPorts.shared.getProviderMediaIdentity)(
                         provider,
                         media.url
                     );
@@ -285,8 +288,7 @@
 
 
                 const completionChanged =
-                    progressPercent >=
-                        continueWatchingCompletePercent &&
+                    (0, ssPlayerPorts.providerApi.isContinueWatchingComplete)(progressPercent) &&
                     continueIdentity !==
                         lastContinueIdentity;
 
@@ -304,7 +306,7 @@
                         continueIdentity;
 
 
-                    updateContinueWatching(
+                    (0, ssPlayerPorts.providerApi.updateContinueWatching)(
                         media
                     ).catch(
                         () => {}
@@ -393,7 +395,7 @@
         publish();
 
 
-        createProviderResourceLoop(
+        (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
             `now-playing-${provider}`,
             publish,
             1500,
@@ -412,7 +414,7 @@
             };
 
 
-        providerApiOn(
+        (0, ssPlayerPorts.providerApi.providerApiOn)(
             "continuethresholdchange",
             () => {
                 forcePublish(true);
@@ -420,7 +422,7 @@
         );
 
 
-        providerApiOn(
+        (0, ssPlayerPorts.providerApi.providerApiOn)(
             "statechange",
             event => {
                 const reason =

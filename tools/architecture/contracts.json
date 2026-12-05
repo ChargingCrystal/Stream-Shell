@@ -1,0 +1,592 @@
+{
+  "version": 1,
+  "bundles": {
+    "background": {
+      "output": "background.js",
+      "root": "ssBackgroundPorts",
+      "files": [
+        "shared/provider-registry-core.js",
+        "shared/resume-utils.js",
+        "shared/continue-progress-rules.js",
+        "shared/youtube-blocklist-core.js",
+        "background/src/00-provider-targets.js",
+        "background/src/config.js",
+        "background/src/workspace-admission.js",
+        "background/src/00-config-home.js",
+        "background/src/00a-flight-recorder.js",
+        "background/src/00b-display-profile.js",
+        "background/src/01-window-utils.js",
+        "background/src/provider-selection.js",
+        "background/src/02-providers.js",
+        "background/src/landing-surface.js",
+        "background/src/03-landing-window.js",
+        "background/src/dashboard-surface.js",
+        "background/src/04-dashboard-window.js",
+        "background/src/05-discord-native.js",
+        "background/src/05-discord.js",
+        "background/src/mangayomi-native.js",
+        "background/src/05-mangayomi.js",
+        "background/src/twitch-settings.js",
+        "background/src/05a-twitch.js",
+        "background/src/twitch-geometry.js",
+        "background/src/05aa-twitch-workspace-v2.js",
+        "background/src/twitch-window-removal.js",
+        "background/src/06-titlebar.js",
+        "background/src/06a-volume-capture.js",
+        "background/src/06b-crunchyroll-skip-events.js",
+        "background/src/06c-sleep-timer.js",
+        "background/src/07-shutdown.js",
+        "background/src/08-subscriptions.js",
+        "background/src/08a-continue-watching.js",
+        "background/src/09-message-helpers.js",
+        "background/src/09-message-router.js",
+        "background/src/09a-youtube-blocklist-api.js",
+        "background/src/09b-youtube-shorts-resolver.js",
+        "background/src/10-window-visibility.js",
+        "background/src/10a-resource-governor.js",
+        "background/src/focus-cache.js",
+        "background/src/state-notifications.js",
+        "background/src/state-publisher.js",
+        "background/src/11-playback-state-events.js",
+        "background/src/12-direct-links.js",
+        "background/src/library-watchlist.js",
+        "background/src/library-external-library.js",
+        "background/src/library-history.js",
+        "background/src/library-storage.js",
+        "background/src/12a-stale-link-resolver.js",
+        "background/src/13-self-test.js",
+        "background/src/13a-dashboard-diagnostics.js",
+        "background/src/14-repair.js",
+        "background/src/titlebar-twitch-lifecycle.js",
+        "background/src/titlebar-actions.js"
+      ],
+      "modules": {
+        "shared": {
+          "$ref": "background/contracts/shared.json"
+        },
+        "providerTargets": {
+          "$ref": "background/contracts/providerTargets.json"
+        },
+        "workspace": {
+          "$ref": "background/contracts/workspace.json"
+        },
+        "telemetry": {
+          "$ref": "background/contracts/telemetry.json"
+        },
+        "display": {
+          "$ref": "background/contracts/display.json"
+        },
+        "windows": {
+          "$ref": "background/contracts/windows.json"
+        },
+        "providers": {
+          "$ref": "background/contracts/providers.json"
+        },
+        "landing": {
+          "$ref": "background/contracts/landing.json"
+        },
+        "dashboard": {
+          "$ref": "background/contracts/dashboard.json"
+        },
+        "discordNative": {
+          "$ref": "background/contracts/discordNative.json"
+        },
+        "discord": {
+          "$ref": "background/contracts/discord.json"
+        },
+        "mangayomi": {
+          "$ref": "background/contracts/mangayomi.json"
+        },
+        "twitch": {
+          "$ref": "background/contracts/twitch.json"
+        },
+        "titlebar": {
+          "$ref": "background/contracts/titlebar.json"
+        },
+        "audio": {
+          "$ref": "background/contracts/audio.json"
+        },
+        "skip": {
+          "$ref": "background/contracts/skip.json"
+        },
+        "sleep": {
+          "$ref": "background/contracts/sleep.json"
+        },
+        "shutdown": {
+          "$ref": "background/contracts/shutdown.json"
+        },
+        "subscriptions": {
+          "$ref": "background/contracts/subscriptions.json"
+        },
+        "gateway": {
+          "$ref": "background/contracts/gateway.json"
+        },
+        "filters": {
+          "$ref": "background/contracts/filters.json"
+        },
+        "shorts": {
+          "$ref": "background/contracts/shorts.json"
+        },
+        "visibility": {
+          "$ref": "background/contracts/visibility.json"
+        },
+        "resources": {
+          "$ref": "background/contracts/resources.json"
+        },
+        "events": {
+          "$ref": "background/contracts/events.json"
+        },
+        "links": {
+          "$ref": "background/contracts/links.json"
+        },
+        "libraryStorage": {
+          "$ref": "background/contracts/libraryStorage.json"
+        },
+        "selfTest": {
+          "$ref": "background/contracts/selfTest.json"
+        },
+        "health": {
+          "$ref": "background/contracts/health.json"
+        },
+        "continueStore": {
+          "$ref": "background/contracts/continueStore.json"
+        },
+        "config": {
+          "$ref": "background/contracts/config.json"
+        },
+        "admission": {
+          "$ref": "background/contracts/admission.json"
+        },
+        "focusCache": {
+          "$ref": "background/contracts/focusCache.json"
+        },
+        "titlebarActions": {
+          "$ref": "background/contracts/titlebarActions.json"
+        },
+        "landingSurface": {
+          "$ref": "background/contracts/landingSurface.json"
+        },
+        "dashboardSurface": {
+          "$ref": "background/contracts/dashboardSurface.json"
+        },
+        "mangayomiNative": {
+          "$ref": "background/contracts/mangayomiNative.json"
+        },
+        "providerSelection": {
+          "$ref": "background/contracts/providerSelection.json"
+        },
+        "stateNotifications": {
+          "$ref": "background/contracts/stateNotifications.json"
+        },
+        "statePublisher": {
+          "$ref": "background/contracts/statePublisher.json"
+        },
+        "twitchSettings": {
+          "$ref": "background/contracts/twitchSettings.json"
+        },
+        "twitchWindowRemoval": {
+          "$ref": "background/contracts/twitchWindowRemoval.json"
+        },
+        "twitchGeometry": {
+          "$ref": "background/contracts/twitchGeometry.json"
+        },
+        "titlebarTwitchLifecycle": {
+          "$ref": "background/contracts/titlebarTwitchLifecycle.json"
+        }
+      },
+      "ambient": [
+        "AbortController",
+        "Array",
+        "Boolean",
+        "Date",
+        "Error",
+        "JSON",
+        "Map",
+        "Math",
+        "Number",
+        "Object",
+        "Promise",
+        "Set",
+        "String",
+        "structuredClone",
+        "TextDecoder",
+        "TextEncoder",
+        "URL",
+        "Uint8Array",
+        "btoa",
+        "chrome",
+        "clearInterval",
+        "clearTimeout",
+        "console",
+        "crypto",
+        "document",
+        "encodeURIComponent",
+        "fetch",
+        "globalThis",
+        "location",
+        "parseInt",
+        "performance",
+        "setInterval",
+        "setTimeout",
+        "undefined"
+      ]
+    },
+    "dashboard": {
+      "output": "dashboard/dashboard.js",
+      "root": "ssDashboardPorts",
+      "files": [
+        "shared/provider-registry-core.js",
+        "shared/subscription-finance-store.js",
+        "dashboard/src/state.js",
+        "dashboard/src/provider-identity.js",
+        "dashboard/src/provider-registry.js",
+        "dashboard/src/provider-settings.js",
+        "dashboard/src/provider-layout-settings.js",
+        "dashboard/src/subscription-settings.js",
+        "dashboard/src/contextual-motion.js",
+        "dashboard/src/now-playing-ui.js",
+        "dashboard/src/now-playing-artwork.js",
+        "dashboard/src/now-playing-progress.js",
+        "dashboard/src/now-playing-render.js",
+        "dashboard/src/clock.js",
+        "dashboard/src/svg-helpers.js",
+        "dashboard/src/availability.js",
+        "dashboard/src/provider-search.js",
+        "dashboard/src/provider-open.js",
+        "dashboard/src/selected-media.js",
+        "dashboard/src/settings-config.js",
+        "dashboard/src/settings-storage.js",
+        "dashboard/src/settings-controls.js",
+        "dashboard/src/settings-diagnostics.js",
+        "dashboard/src/settings-provider-pages.js",
+        "dashboard/src/youtube-blocklist-settings.js",
+        "dashboard/src/settings-page-notes.js",
+        "dashboard/src/settings-subscriptions.js",
+        "dashboard/src/settings-runtime.js",
+        "dashboard/src/click-router.js",
+        "dashboard/src/compact-home-loader.js",
+        "dashboard/src/shell-state.js"
+      ],
+      "modules": {
+        "shared": {
+          "$ref": "dashboard/contracts/shared.json"
+        },
+        "state": {
+          "$ref": "dashboard/contracts/state.json"
+        },
+        "providers": {
+          "$ref": "dashboard/contracts/providers.json"
+        },
+        "subscriptions": {
+          "$ref": "dashboard/contracts/subscriptions.json"
+        },
+        "shell": {
+          "$ref": "dashboard/contracts/shell.json"
+        },
+        "nowPlaying": {
+          "$ref": "dashboard/contracts/nowPlaying.json"
+        },
+        "discovery": {
+          "$ref": "dashboard/contracts/discovery.json"
+        },
+        "settings": {
+          "$ref": "dashboard/contracts/settings.json"
+        },
+        "providerIdentity": {
+          "$ref": "dashboard/contracts/providerIdentity.json"
+        },
+        "presentation": {
+          "$ref": "dashboard/contracts/presentation.json"
+        },
+        "interactions": {
+          "$ref": "dashboard/contracts/interactions.json"
+        }
+      },
+      "ambient": [
+        "Array",
+        "Blob",
+        "Boolean",
+        "Date",
+        "Error",
+        "Event",
+        "Intl",
+        "JSON",
+        "Map",
+        "Math",
+        "Number",
+        "Object",
+        "Promise",
+        "ResizeObserver",
+        "Set",
+        "String",
+        "URL",
+        "chrome",
+        "clearInterval",
+        "clearTimeout",
+        "console",
+        "crypto",
+        "document",
+        "encodeURIComponent",
+        "globalThis",
+        "navigator",
+        "parseInt",
+        "performance",
+        "requestAnimationFrame",
+        "setInterval",
+        "setTimeout",
+        "undefined",
+        "window"
+      ]
+    },
+    "landing": {
+      "output": "landing/landing.js",
+      "root": "ssLandingPorts",
+      "files": [
+        "shared/provider-registry-core.js",
+        "shared/subscription-finance-store.js",
+        "landing/src/state.js",
+        "landing/src/subscriptions.js",
+        "landing/src/finance.js",
+        "landing/src/media-ui.js",
+        "landing/src/token.js",
+        "landing/src/availability.js",
+        "landing/src/media-items.js",
+        "landing/src/mangayomi-search-handoff.js",
+        "landing/src/media-matching.js",
+        "landing/src/library.js",
+        "landing/src/cross-source.js",
+        "landing/src/fmhy.js",
+        "landing/src/anilist-card-parts.js",
+        "landing/src/anilist.js",
+        "landing/src/search.js",
+        "landing/src/selection.js",
+        "landing/src/watchlist-transfer.js",
+        "landing/src/orchestrator.js"
+      ],
+      "modules": {
+        "shared": {
+          "$ref": "landing/contracts/shared.json"
+        },
+        "state": {
+          "$ref": "landing/contracts/state.json"
+        },
+        "subscriptions": {
+          "$ref": "landing/contracts/subscriptions.json"
+        },
+        "finance": {
+          "$ref": "landing/contracts/finance.json"
+        },
+        "view": {
+          "$ref": "landing/contracts/view.json"
+        },
+        "discovery": {
+          "$ref": "landing/contracts/discovery.json"
+        },
+        "cards": {
+          "$ref": "landing/contracts/cards.json"
+        },
+        "mediaMatching": {
+          "$ref": "landing/contracts/mediaMatching.json"
+        },
+        "library": {
+          "$ref": "landing/contracts/library.json"
+        },
+        "selection": {
+          "$ref": "landing/contracts/selection.json"
+        },
+        "bootstrap": {
+          "$ref": "landing/contracts/bootstrap.json"
+        }
+      },
+      "ambient": [
+        "AbortController",
+        "Array",
+        "Blob",
+        "Boolean",
+        "CSS",
+        "Date",
+        "Error",
+        "Intl",
+        "JSON",
+        "Map",
+        "Math",
+        "Number",
+        "Object",
+        "Promise",
+        "Set",
+        "String",
+        "structuredClone",
+        "TextDecoder",
+        "TextEncoder",
+        "URL",
+        "Uint8Array",
+        "atob",
+        "btoa",
+        "chrome",
+        "clearTimeout",
+        "console",
+        "document",
+        "fetch",
+        "globalThis",
+        "navigator",
+        "parseInt",
+        "setTimeout",
+        "undefined",
+        "window"
+      ]
+    },
+    "common": {
+      "output": "common/shell.js",
+      "root": "ssPlayerPorts",
+      "files": [
+        "common/src/bootstrap-state.js",
+        "shared/resume-utils.js",
+        "shared/continue-progress-rules.js",
+        "common/src/provider-seek.js",
+        "common/src/now-playing-base.js",
+        "common/src/now-playing-netflix.js",
+        "common/src/now-playing-playback.js",
+        "common/src/now-playing-providers.js",
+        "common/src/provider-api-core.js",
+        "common/src/provider-safe-mode-state.js",
+        "common/src/provider-safe-mode.js",
+        "common/src/provider-resource-governor.js",
+        "common/src/provider-api-self-test.js",
+        "common/src/provider-api-resume.js",
+        "common/src/provider-api-start.js",
+        "common/src/now-playing-tracker.js",
+        "common/src/windowed-player-core.js",
+        "common/src/windowed-player-youtube.js",
+        "common/src/windowed-player-crunchyroll.js",
+        "common/src/windowed-player-sync.js",
+        "common/src/playback-utilities-core.js",
+        "common/src/playback-anarchy.js",
+        "common/src/visual-anarchy.js",
+        "common/src/playback-utilities.js",
+        "common/src/provider-adapter-disney.js",
+        "common/src/netflix-enhancements.js",
+        "common/src/provider-adapter-netflix.js",
+        "common/src/crunchyroll-enhancements.js",
+        "common/src/provider-adapter-crunchyroll.js",
+        "common/src/prime-enhancements.js",
+        "common/src/provider-adapter-prime.js",
+        "common/src/youtube-utilities-base.js",
+        "common/src/youtube-quality.js",
+        "common/src/youtube-upload-date.js",
+        "common/src/youtube-auto-like.js",
+        "common/src/youtube-shorts-like-icon.js",
+        "common/src/youtube-loop-keep-playing.js",
+        "common/src/youtube-runtime.js",
+        "common/src/youtube-utilities-start.js",
+        "common/src/provider-adapter-youtube.js",
+        "common/src/provider-repair.js",
+        "common/src/provider-diagnostics.js",
+        "common/src/windowed-player-start.js",
+        "common/src/start.js"
+      ],
+      "wrapped": true,
+      "modules": {
+        "bootstrap": {
+          "$ref": "common/contracts/bootstrap.json"
+        },
+        "startup": {
+          "$ref": "common/contracts/startup.json"
+        },
+        "shared": {
+          "$ref": "common/contracts/shared.json"
+        },
+        "nowPlaying": {
+          "$ref": "common/contracts/nowPlaying.json"
+        },
+        "providerApi": {
+          "$ref": "common/contracts/providerApi.json"
+        },
+        "windowed": {
+          "$ref": "common/contracts/windowed.json"
+        },
+        "playback": {
+          "$ref": "common/contracts/playback.json"
+        },
+        "disney": {
+          "$ref": "common/contracts/disney.json"
+        },
+        "netflix": {
+          "$ref": "common/contracts/netflix.json"
+        },
+        "crunchyroll": {
+          "$ref": "common/contracts/crunchyroll.json"
+        },
+        "prime": {
+          "$ref": "common/contracts/prime.json"
+        },
+        "youtube": {
+          "$ref": "common/contracts/youtube.json"
+        },
+        "health": {
+          "$ref": "common/contracts/health.json"
+        },
+        "tracking": {
+          "$ref": "common/contracts/tracking.json"
+        },
+        "safeModeState": {
+          "$ref": "common/contracts/safeModeState.json"
+        },
+        "safeMode": {
+          "$ref": "common/contracts/safeMode.json"
+        }
+      },
+      "ambient": [
+        "Array",
+        "Boolean",
+        "CSS",
+        "Date",
+        "Element",
+        "Event",
+        "HTMLMediaElement",
+        "Intl",
+        "JSON",
+        "Map",
+        "Math",
+        "MutationObserver",
+        "NaN",
+        "Number",
+        "Object",
+        "Promise",
+        "Set",
+        "String",
+        "TypeError",
+        "URL",
+        "WeakMap",
+        "cancelAnimationFrame",
+        "chrome",
+        "clearInterval",
+        "clearTimeout",
+        "console",
+        "document",
+        "encodeURIComponent",
+        "getComputedStyle",
+        "location",
+        "performance",
+        "requestAnimationFrame",
+        "setInterval",
+        "setTimeout",
+        "undefined",
+        "window",
+        "Error"
+      ]
+    },
+    "compact": {
+      "output": "dashboard/compact-home.js",
+      "root": "ssLandingPorts",
+      "prefix": "dashboard/src/compact-home-prefix.js",
+      "suffix": "dashboard/src/compact-home-suffix.js",
+      "exclude": [
+        "shared/provider-registry-core.js",
+        "shared/subscription-finance-store.js",
+        "landing/src/finance.js"
+      ],
+      "reuse": "landing",
+      "wrapped": true
+    }
+  }
+}

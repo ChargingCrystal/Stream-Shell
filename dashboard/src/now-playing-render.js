@@ -1,9 +1,20 @@
+const nowPlayingByProvider = {};
+let startupNowPlayingChanges = new Set();
+
+function readDashboardNowPlaying(provider) {
+    const media = nowPlayingByProvider[provider];
+    if (!media) return null;
+    const { currentTime, duration, playbackState, updatedAt } = media;
+    return { currentTime, duration, playbackState, updatedAt };
+}
+
 function renderNowPlaying() {
+    const leftMode = (0, ssDashboardPorts.state.readDashboardLeftMode)();
     const provider =
-        PROVIDERS.has(
-            currentLeftMode
+        (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(
+            leftMode
         )
-            ? currentLeftMode
+            ? leftMode
             : null;
 
 
@@ -21,7 +32,7 @@ function renderNowPlaying() {
     if (
         !media?.title
     ) {
-        setContextualControlVisible(
+        (0, ssDashboardPorts.presentation.setContextualControlVisible)(
             nowPlayingSlot,
             nowPlayingPanel,
             false
@@ -154,7 +165,7 @@ function renderNowPlaying() {
         );
 
 
-    setContextualControlVisible(
+    (0, ssDashboardPorts.presentation.setContextualControlVisible)(
         nowPlayingSlot,
         nowPlayingPanel,
         true
@@ -174,7 +185,7 @@ function renderNowPlaying() {
         nowPlayingSettingsButton
     ) {
         const providerName =
-            PROVIDER_NAMES[provider] ||
+            (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) ||
             provider;
 
 
@@ -204,9 +215,7 @@ function renderNowPlaying() {
 
 
     nowPlayingPanel.title =
-        `Return to ${PROVIDER_NAMES[
-            provider
-        ] || provider}`;
+        `Return to ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider}`;
 
 
     const displayTitle =
@@ -287,41 +296,37 @@ function renderNowPlaying() {
     refreshNowPlayingMarquee();
 }
 
-async function loadNowPlaying() {
-    const keys =
-        Object.values(
-            NOW_PLAYING_KEYS
-        );
-
-
-    const stored =
-        await chrome.storage.local.get(
-            keys
-        );
-
-
-    nowPlayingByProvider =
-        {};
-
-
-    for (
-        const [provider, key]
-        of Object.entries(
-            NOW_PLAYING_KEYS
-        )
-    ) {
-        if (
-            stored[key]?.title
-        ) {
-            nowPlayingByProvider[provider] =
-                stored[key];
-        }
-    }
-
-
-    renderNowPlaying();
+function updateNowPlayingEntry(provider, value) {
+    if (value?.title) nowPlayingByProvider[provider] = value;
+    else delete nowPlayingByProvider[provider];
 }
 
+function handleNowPlayingStorageChanges(changes, areaName) {
+    if (areaName !== "local") return;
+    let changed = false;
+    for (const [provider, key] of Object.entries(ssDashboardPorts.providerIdentity.NOW_PLAYING_KEYS)) {
+        if (!Object.hasOwn(changes, key)) continue;
+        startupNowPlayingChanges?.add(provider);
+        updateNowPlayingEntry(provider, changes[key].newValue);
+        changed = true;
+    }
+    if (changed) renderNowPlaying();
+}
+
+async function loadNowPlaying() {
+    const providerKeys = Object.entries(ssDashboardPorts.providerIdentity.NOW_PLAYING_KEYS);
+    try {
+        const stored = await chrome.storage.local.get(providerKeys.map(([, key]) => key));
+        for (const [provider, key] of providerKeys) {
+            if (!startupNowPlayingChanges.has(provider)) updateNowPlayingEntry(provider, stored[key]);
+        }
+        renderNowPlaying();
+    } finally {
+        startupNowPlayingChanges = null;
+    }
+}
+
+chrome.storage.onChanged.addListener(handleNowPlayingStorageChanges);
 
 syncNowPlayingWidth();
 

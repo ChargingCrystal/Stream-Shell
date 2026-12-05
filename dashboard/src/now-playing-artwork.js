@@ -1,3 +1,12 @@
+const nowPlayingTmdbMatches =
+    new Map();
+
+const nowPlayingArtworkFallbacks =
+    new Map();
+
+const failedNowPlayingArtworkSources =
+    new Set();
+
 function normalizeNowPlayingArtworkQuery(
     rawTitle
 ) {
@@ -97,23 +106,11 @@ async function resolveNowPlayingTmdbMatch(
     const promise =
         (async () => {
             try {
-                const api =
-                    window.StreamShellMediaApi;
-
-
-                if (
-                    !api ||
-                    !await api.hasToken()
-                ) {
+                if (!await window.StreamShellMediaApi?.hasToken()) {
                     return null;
                 }
 
-
-                const results =
-                    await api.searchMedia(
-                        query
-                    );
-
+                const results = await window.StreamShellMediaApi.searchMedia(query);
 
                 if (
                     !Array.isArray(
@@ -324,7 +321,7 @@ async function applyNowPlayingRating(
     nowPlayingPanel?.classList.remove("has-rating");
 
     const match = await resolveNowPlayingTmdbMatch(provider, rawTitle);
-    const currentProvider = currentLeftMode;
+    const currentProvider = (0, ssDashboardPorts.state.readDashboardLeftMode)();
     const currentRawTitle = String(
         nowPlayingByProvider[currentProvider]?.title || ""
     ).trim();
@@ -375,7 +372,7 @@ function applyNowPlayingArtwork(
 
     const identityIsCurrent =
         () =>
-            currentLeftMode ===
+            (0, ssDashboardPorts.state.readDashboardLeftMode)() ===
                 provider &&
             `${provider}|${String(
                 nowPlayingByProvider[

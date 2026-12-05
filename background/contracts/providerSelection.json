@@ -1,0 +1,28 @@
+{
+  "files": [
+    "background/src/provider-selection.js"
+  ],
+  "exports": {
+    "switchProvider": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "admission": {
+      "runStreamShellWindowTransition": {
+        "write": false
+      }
+    },
+    "mangayomi": {
+      "showMangayomi": {
+        "write": false
+      }
+    },
+    "providers": {
+      "switchBrowserProvider": {
+        "write": false
+      }
+    }
+  }
+}

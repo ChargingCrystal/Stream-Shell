@@ -26,7 +26,7 @@
             at: Date.now()
         };
 
-        recordProviderFlightEvent(ok === true ? "completed" : "failed", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)(ok === true ? "completed" : "failed", {
             category: "repair",
             level: ok === true ? "info" : "error",
             provider,
@@ -39,117 +39,45 @@
         return providerRepairLastResult;
     }
 
-    async function hydratePlaybackRepairSettings(provider) {
-        const keys = playbackUtilityKeysForProvider(provider);
-        if (!keys.length) return;
-
-        try {
-            const stored = await chrome.storage.local.get(keys);
-            for (const key of keys) {
-                playbackUtilitySettings[key] = stored[key] === undefined
-                    ? playbackUtilityDefaults[key]
-                    : stored[key];
-            }
-        } catch {
-        }
-    }
-
     async function hydrateProviderFeatureRepairSettings(provider) {
         try {
-            if (provider === "youtube") {
-                const stored = await chrome.storage.local.get(
-                    Object.keys(YOUTUBE_UTILITY_DEFAULTS)
-                );
-                youtubeUtilitySettings = {
-                    ...YOUTUBE_UTILITY_DEFAULTS,
-                    ...stored
-                };
-                return;
-            }
-
-            if (provider === "netflix") {
-                const stored = await chrome.storage.local.get(
-                    Object.keys(NETFLIX_ENHANCEMENT_DEFAULTS)
-                );
-                netflixEnhancementSettings = {
-                    ...NETFLIX_ENHANCEMENT_DEFAULTS,
-                    ...stored
-                };
-                return;
-            }
-
-            if (provider === "prime") {
-                const stored = await chrome.storage.local.get(
-                    Object.keys(PRIME_SETTINGS_DEFAULTS)
-                );
-                primeSettings = {
-                    ...PRIME_SETTINGS_DEFAULTS,
-                    ...stored
-                };
-                return;
-            }
-
-            if (provider === "crunchyroll") {
-                const stored = await chrome.storage.local.get(
-                    Object.keys(CRUNCHYROLL_ENHANCEMENT_DEFAULTS)
-                );
-                crunchyrollEnhancementSettings = {
-                    ...CRUNCHYROLL_ENHANCEMENT_DEFAULTS,
-                    ...stored
-                };
+            switch (provider) {
+                case "youtube":
+                    await (0, ssPlayerPorts.youtube.reloadYouTubeUtilitySettings)();
+                    break;
+                case "netflix":
+                    await (0, ssPlayerPorts.netflix.reloadNetflixEnhancementSettings)();
+                    break;
+                case "prime":
+                    await (0, ssPlayerPorts.prime.reloadPrimeSettings)();
+                    break;
+                case "crunchyroll":
+                    await (0, ssPlayerPorts.crunchyroll.reloadCrunchyrollEnhancementSettings)();
+                    break;
             }
         } catch {
+            // A storage read failure leaves the provider settings in memory.
         }
-    }
-
-    async function resyncWindowedPlayerRepairState(provider, adapter) {
-        if (!WINDOWED_PLAYER_PROVIDERS.has(provider)) return false;
-
-        const storageKey = getWindowedPlayerStorageKey(provider);
-        const extension = adapter?.extensions?.windowedPlayer || null;
-        const storageKeys = [
-            storageKey,
-            ...(Array.isArray(extension?.storageKeys)
-                ? extension.storageKeys
-                : [])
-        ];
-
-        let stored = {};
-        try {
-            stored = await chrome.storage.local.get(storageKeys);
-        } catch {
-        }
-
-        try {
-            extension?.hydrate?.(stored);
-        } catch {
-        }
-
-        syncWindowedPlayerMode(
-            provider,
-            stored[storageKey] === true
-        );
-        return true;
     }
 
     async function applyProviderRepairState(provider, adapter) {
-        startManagedMarkerGuard();
-        await resyncWindowedPlayerRepairState(provider, adapter);
+        (0, ssPlayerPorts.bootstrap.startManagedMarkerGuard)();
+        await (0, ssPlayerPorts.windowed.restoreWindowedPlayerSettings)(provider, adapter);
 
         try {
-            syncPlaybackUtilities(provider);
+            (0, ssPlayerPorts.playback.syncPlaybackUtilities)(provider);
         } catch {
         }
 
         if (provider === "youtube") {
-            try { setYouTubeThemeMarker(); } catch {}
-            try { syncYouTubeCleanupMarkers(); } catch {}
-            try { handleYouTubeUtilityNavigation(); } catch {}
+            try { (0, ssPlayerPorts.youtube.setYouTubeThemeMarker)(); } catch {}
+            try { (0, ssPlayerPorts.youtube.syncYouTubeCleanupMarkers)(); } catch {}
+            try { (0, ssPlayerPorts.youtube.handleYouTubeUtilityNavigation)(); } catch {}
         } else if (provider === "netflix") {
-            try { runNetflixEnhancements(); } catch {}
+            try { (0, ssPlayerPorts.netflix.runNetflixEnhancements)(); } catch {}
         } else if (provider === "prime") {
-            try { syncPrimeEnhancementMarkers(); } catch {}
-            try { syncPrimeAutoSkipObserver(); } catch {}
+            try { (0, ssPlayerPorts.prime.syncPrimeEnhancementMarkers)(); } catch {}
+            try { (0, ssPlayerPorts.prime.syncPrimeAutoSkipObserver)(); } catch {}
         } else if (provider === "crunchyroll") {
             try {
                 adapter?.extensions?.enhancements?.syncSettings?.();
@@ -158,29 +86,19 @@
             }
         } else if (provider === "disney") {
             try {
-                adapter?.extensions?.subtitleStyling?.sync?.(
-                    playbackUtilitySettings
-                );
+                adapter?.extensions?.subtitleStyling?.sync?.();
             } catch {
             }
         }
 
-        providerApiNotifyExtensionChange("diagnosticsRepair", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("diagnosticsRepair", {
             repair: "content-state"
         });
         return true;
     }
 
-    function rebuildProviderAdapterForRepair(provider) {
-        providerAdapterInstances.delete(provider);
-        const adapter = getProviderAdapter(provider);
-        return adapter?.adapterKind === provider
-            ? adapter
-            : null;
-    }
-
     async function executeProviderRepair(action) {
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         const normalizedAction = String(action || "");
 
         if (!provider || !PROVIDER_REPAIR_ACTIONS.has(normalizedAction)) {
@@ -192,7 +110,7 @@
             );
         }
 
-        recordProviderFlightEvent("requested", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("requested", {
             category: "repair",
             provider,
             detail: { action: normalizedAction }
@@ -202,7 +120,7 @@
             let detail = {};
 
             if (normalizedAction === "restore-managed-marker") {
-                startManagedMarkerGuard();
+                (0, ssPlayerPorts.bootstrap.startManagedMarkerGuard)();
                 const restored = document.documentElement
                     ?.getAttribute("data-stream-shell") === "true";
                 detail = { markerPresent: restored };
@@ -212,12 +130,12 @@
                     restored,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
 
             if (normalizedAction === "clear-pending-resume") {
-                const cleared = await cancelPendingProviderResume(
+                const cleared = await (0, ssPlayerPorts.providerApi.cancelPendingProviderResume)(
                     provider,
                     "diagnostics-repair"
                 );
@@ -228,7 +146,7 @@
                     cleared,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
 
@@ -242,10 +160,10 @@
                     );
                 }
 
-                const bridgeReady = await probeNetflixPlayerBridge();
+                const bridgeReady = await (0, ssPlayerPorts.netflix.probeNetflixPlayerBridge)();
                 detail = {
                     bridgeReady,
-                    lastError: netflixPlayerBridgeLastError || null
+                    lastError: ssPlayerPorts.netflix.netflixPlayerBridgeLastError || null
                 };
                 const result = setProviderRepairResult(
                     provider,
@@ -253,12 +171,12 @@
                     bridgeReady,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
 
             if (normalizedAction === "resync-adapter") {
-                const adapter = rebuildProviderAdapterForRepair(provider);
+                const adapter = (0, ssPlayerPorts.providerApi.rebuildProviderAdapterForRepair)(provider);
                 const ok = Boolean(adapter);
                 detail = {
                     adapterKind: adapter?.adapterKind || null,
@@ -270,12 +188,12 @@
                     ok,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
 
             if (normalizedAction === "resync-content-state") {
-                const adapter = getProviderAdapter(provider);
+                const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)(provider);
                 const ok = await applyProviderRepairState(provider, adapter);
                 detail = { adapterKind: adapter?.adapterKind || null };
                 const result = setProviderRepairResult(
@@ -284,15 +202,15 @@
                     ok,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
 
             if (normalizedAction === "reinitialize-runtime") {
-                await initializeContinueWatchingCompletePercent();
-                await hydratePlaybackRepairSettings(provider);
+                await (0, ssPlayerPorts.providerApi.initializeContinueWatchingCompletePercent)();
+                await (0, ssPlayerPorts.playback.reloadPlaybackUtilitySettings)(provider);
                 await hydrateProviderFeatureRepairSettings(provider);
-                const adapter = rebuildProviderAdapterForRepair(provider);
+                const adapter = (0, ssPlayerPorts.providerApi.rebuildProviderAdapterForRepair)(provider);
                 const ok = Boolean(adapter) &&
                     await applyProviderRepairState(provider, adapter);
                 detail = {
@@ -305,7 +223,7 @@
                     ok,
                     detail
                 );
-                await publishProviderApiSelfTest(`repair:${normalizedAction}`);
+                await (0, ssPlayerPorts.providerApi.publishProviderApiSelfTest)(`repair:${normalizedAction}`);
                 return result;
             }
         } catch (error) {
@@ -384,7 +302,7 @@
         }
 
         let markerStateMismatch = false;
-        const safeMode = isProviderSafeModeEnabled(provider);
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(provider);
         if (!safeMode && provider === "youtube") {
             markerStateMismatch = Boolean(
                 extensionState?.theme?.enabled &&
@@ -461,7 +379,7 @@
             .then(sendResponse)
             .catch(error => sendResponse({
                 ok: false,
-                provider: getCurrentProvider(),
+                provider: (0, ssPlayerPorts.nowPlaying.getCurrentProvider)(),
                 action: String(message.action || ""),
                 detail: {
                     reason: String(error?.message || error || "repair-failed")

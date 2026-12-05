@@ -27,13 +27,13 @@
         return (
             path.includes("/video/") ||
             path.includes("/play/")
-        ) && Boolean(getPrimaryVideo());
+        ) && Boolean((0, ssPlayerPorts.nowPlaying.getPrimaryVideo)());
     }
 
     function getDisneyAdapterTitle() {
-        return cleanProviderTitle(
-            getTextFromSelectors(DISNEY_ADAPTER_TITLE_SELECTORS) ||
-            getMetaContent('meta[property="og:title"]') ||
+        return (0, ssPlayerPorts.nowPlaying.cleanProviderTitle)(
+            (0, ssPlayerPorts.nowPlaying.getTextFromSelectors)(DISNEY_ADAPTER_TITLE_SELECTORS) ||
+            (0, ssPlayerPorts.nowPlaying.getMetaContent)('meta[property="og:title"]') ||
             document.title,
             "disney"
         );
@@ -52,15 +52,13 @@
         return true;
     }
 
-    function syncDisneyAdapterSubtitleStyling(
-        settings = playbackUtilitySettings
-    ) {
+    function syncDisneyAdapterSubtitleStyling() {
         const root = document.documentElement;
         if (!root) return false;
 
-        if (isProviderSafeModeEnabled("disney")) {
-            clearGenericSubtitleSafeModeState();
-            providerApiNotifyExtensionChange("disneySubtitleStyling", {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("disney")) {
+            (0, ssPlayerPorts.playback.clearPlaybackSubtitlePresentation)();
+            (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("disneySubtitleStyling", {
                 enabled: false,
                 anarchy: false,
                 safeMode: true
@@ -68,10 +66,9 @@
             return true;
         }
 
-        const anarchy = subtitleAnarchyEnabled("disney");
-        const enabled = anarchy || settings[
-            "streamShellSubtitleOverride_disney"
-        ] === true;
+        const anarchy = (0, ssPlayerPorts.playback.subtitleAnarchyEnabled)("disney");
+        const preferences = (0, ssPlayerPorts.playback.getPlaybackSubtitlePreferences)("disney");
+        const enabled = anarchy || preferences.overrideEnabled;
 
         setDisneyAdapterBooleanMarker(
             "data-stream-shell-subtitle-override",
@@ -85,22 +82,22 @@
         if (!anarchy) {
             root.style.setProperty(
                 "--stream-shell-subtitle-scale",
-                String(normalizeSubtitleScale(
-                    settings["streamShellSubtitleScale_disney"]
+                String((0, ssPlayerPorts.playback.normalizeSubtitleScale)(
+                    preferences.scale
                 ))
             );
             root.style.setProperty(
                 "--stream-shell-subtitle-color",
-                normalizeSubtitleColor(
-                    settings["streamShellSubtitleColor_disney"]
+                (0, ssPlayerPorts.playback.normalizeSubtitleColor)(
+                    preferences.color
                 )
             );
         }
 
         const font = String(
-            settings["streamShellSubtitleFont_disney"] || "default"
+            preferences.font || "default"
         );
-        const stack = SUBTITLE_FONT_STACKS[font];
+        const stack = (0, ssPlayerPorts.playback.getSubtitleFontStack)(font);
 
         setDisneyAdapterBooleanMarker(
             "data-stream-shell-subtitle-font-override",
@@ -118,7 +115,7 @@
             );
         }
 
-        providerApiNotifyExtensionChange("disneySubtitleStyling", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("disneySubtitleStyling", {
             enabled,
             anarchy
         });
@@ -129,7 +126,7 @@
     function getDisneyAdapterExtensionState() {
         const root = document.documentElement;
         const title = getDisneyAdapterTitle();
-        const safeMode = isProviderSafeModeEnabled("disney");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("disney");
         const subtitleNodes = document.querySelectorAll(
             DISNEY_ADAPTER_SUBTITLE_SELECTORS.join(",")
         ).length;
@@ -143,6 +140,8 @@
             "data-stream-shell-subtitle-font-override"
         ) || null;
 
+        const preferences = (0, ssPlayerPorts.playback.getPlaybackSubtitlePreferences)("disney");
+
         return {
             safeMode,
             metadata: {
@@ -150,36 +149,22 @@
                 source: title ? "player-or-page-dom" : "waiting"
             },
             subtitles: {
-                enabled: !safeMode && playbackUtilitySettings[
-                    "streamShellSubtitleOverride_disney"
-                ] === true,
-                configuredEnabled: playbackUtilitySettings[
-                    "streamShellSubtitleOverride_disney"
-                ] === true,
-                anarchy: !safeMode && playbackUtilitySettings[
-                    "streamShellSubtitleAnarchy"
-                ] === true,
-                configuredAnarchy: playbackUtilitySettings[
-                    "streamShellSubtitleAnarchy"
-                ] === true,
+                enabled: !safeMode && preferences.overrideEnabled,
+                configuredEnabled: preferences.overrideEnabled,
+                anarchy: !safeMode && preferences.anarchyEnabled,
+                configuredAnarchy: preferences.anarchyEnabled,
                 suppressed: safeMode,
                 marker: marker === "true",
                 providerMarker,
                 fontMarker: fontMarker === "true",
                 configuredScale: String(
-                    playbackUtilitySettings[
-                        "streamShellSubtitleScale_disney"
-                    ] ?? "1"
+                    preferences.scale ?? "1"
                 ),
                 configuredColor: String(
-                    playbackUtilitySettings[
-                        "streamShellSubtitleColor_disney"
-                    ] || "#ffffff"
+                    preferences.color || "#ffffff"
                 ),
                 configuredFont: String(
-                    playbackUtilitySettings[
-                        "streamShellSubtitleFont_disney"
-                    ] || "default"
+                    preferences.font || "default"
                 ),
                 appliedScale: root?.style?.getPropertyValue(
                     "--stream-shell-subtitle-scale"
@@ -200,12 +185,12 @@
             state.subtitles.anarchy;
 
         return {
-            titleMetadata: makeCapability(
+            titleMetadata: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.metadata.titleAvailable,
                 state.metadata.titleAvailable ? "ready" : "waiting"
             ),
-            subtitleStyling: makeCapability(
+            subtitleStyling: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.rootReady,
                 state.subtitles.anarchy
@@ -217,7 +202,7 @@
                     ? `${state.subtitles.cueNodes} cue node(s)`
                     : "cue DOM not currently visible"
             ),
-            playerRoute: makeCapability(
+            playerRoute: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext,
                 watchContext ? "active" : "inactive"
@@ -233,7 +218,7 @@
 
         let lastUrl = String(location.href || "");
 
-        disneyAdapterNavigationTimer = createProviderResourceLoop(
+        disneyAdapterNavigationTimer = (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
             "disney-navigation",
             () => {
                 const nextUrl = String(location.href || "");
@@ -290,7 +275,7 @@
         return adapter;
     }
 
-    registerProviderAdapter(
+    (0, ssPlayerPorts.providerApi.registerProviderAdapter)(
         "disney",
         createDisneyProviderAdapter
     );

@@ -1,0 +1,119 @@
+{
+  "files": [
+    "common/src/provider-repair.js",
+    "common/src/provider-diagnostics.js"
+  ],
+  "exports": {},
+  "imports": {
+    "bootstrap": {
+      "recordProviderFlightEvent": {
+        "write": false
+      },
+      "startManagedMarkerGuard": {
+        "write": false
+      }
+    },
+    "youtube": {
+      "reloadYouTubeUtilitySettings": {
+        "write": false
+      },
+      "setYouTubeThemeMarker": {
+        "write": false
+      },
+      "syncYouTubeCleanupMarkers": {
+        "write": false
+      },
+      "handleYouTubeUtilityNavigation": {
+        "write": false
+      },
+      "getYouTubeRuntimeDiagnosticState": {
+        "write": false
+      }
+    },
+    "netflix": {
+      "reloadNetflixEnhancementSettings": {
+        "write": false
+      },
+      "runNetflixEnhancements": {
+        "write": false
+      },
+      "probeNetflixPlayerBridge": {
+        "write": false
+      },
+      "netflixPlayerBridgeLastError": {
+        "write": false
+      }
+    },
+    "prime": {
+      "reloadPrimeSettings": {
+        "write": false
+      },
+      "syncPrimeEnhancementMarkers": {
+        "write": false
+      },
+      "syncPrimeAutoSkipObserver": {
+        "write": false
+      }
+    },
+    "crunchyroll": {
+      "reloadCrunchyrollEnhancementSettings": {
+        "write": false
+      }
+    },
+    "windowed": {
+      "restoreWindowedPlayerSettings": {
+        "write": false
+      }
+    },
+    "playback": {
+      "syncPlaybackUtilities": {
+        "write": false
+      },
+      "reloadPlaybackUtilitySettings": {
+        "write": false
+      }
+    },
+    "providerApi": {
+      "providerApiNotifyExtensionChange": {
+        "write": false
+      },
+      "publishProviderApiSelfTest": {
+        "write": false
+      },
+      "cancelPendingProviderResume": {
+        "write": false
+      },
+      "rebuildProviderAdapterForRepair": {
+        "write": false
+      },
+      "getProviderAdapter": {
+        "write": false
+      },
+      "initializeContinueWatchingCompletePercent": {
+        "write": false
+      },
+      "getProviderApiSelfTest": {
+        "write": false
+      },
+      "getProviderResourceGovernorState": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "getCurrentProvider": {
+        "write": false
+      },
+      "getPrimaryVideo": {
+        "write": false
+      }
+    },
+    "safeModeState": {
+      "isProviderSafeModeEnabled": {
+        "write": false
+      },
+      "getProviderSafeModeState": {
+        "write": false
+      }
+    }
+  }
+}

@@ -13,6 +13,47 @@ using System.Threading;
 // Original v0.20.12 source: lines 7762-7924.
 internal static partial class StreamShellTitlebarHost
 {
+    private static void StopPerformanceWatchdog()
+    {
+        PerformanceStop.Set();
+    }
+
+    private static readonly string DiagnosticLogPath = Path.Combine(
+        AppDomain.CurrentDomain.BaseDirectory,
+        "titlebar.log"
+    );
+
+    private static void NotePerformanceUiPhase(string phase)
+    {
+        PerformanceUiPhase = phase;
+    }
+
+    private static void BeginPerformanceOutputWait()
+    {
+        Interlocked.Increment(ref PerformanceOutputWaiters);
+    }
+
+    private static void EndPerformanceOutputWait()
+    {
+        Interlocked.Decrement(ref PerformanceOutputWaiters);
+    }
+
+    private static void BeginPerformanceOutput()
+    {
+        Interlocked.Exchange(ref PerformanceOutputTick, Environment.TickCount);
+        Interlocked.Exchange(ref PerformanceOutputActive, 1);
+    }
+
+    private static void EndPerformanceOutput()
+    {
+        Interlocked.Exchange(ref PerformanceOutputActive, 0);
+    }
+
+    private static void NotePerformanceOutputFailure()
+    {
+        Interlocked.Increment(ref PerformanceOutputFailures);
+    }
+
     private static string GetJsonString(string json, string property)
     {
         Match match = Regex.Match(
@@ -420,21 +461,18 @@ internal static partial class StreamShellTitlebarHost
         {
             try
             {
-                profile = layoutProfile == "wide" || layoutProfile == "compact" ? layoutProfile : "unknown";
-                compatible = protocolCompatible;
-                leaseTick = lastHeartbeatTick;
-                foreach (IntPtr h in CompactSurfaceWindows.Values) if (!handles.Contains(h)) handles.Add(h);
-                foreach (IntPtr h in WideSurfaceWindows.Values) if (!handles.Contains(h)) handles.Add(h);
-                foreach (IntPtr h in WideTwitchClusterWindows.Values) if (!handles.Contains(h)) handles.Add(h);
+                profile = NativeLayoutProfile == "wide" || NativeLayoutProfile == "compact" ? NativeLayoutProfile : "unknown";
+                ReadNativeProtocolLease(out compatible, out leaseTick);
+                CollectClaimedWindowHandles(handles);
             }
             finally { Monitor.Exit(StateLock); }
         }
         List<int> browserPids = new List<int>();
         List<string> windows = new List<string>();
-        windows.Add(PerformanceWindow("left-toolbar", leftOverlay, null));
-        windows.Add(PerformanceWindow("left-chrome", leftChromeOverlay, null));
-        windows.Add(PerformanceWindow("right-chrome", rightChromeOverlay, null));
-        windows.Add(PerformanceWindow("right-split-chrome", rightSplitChromeOverlay, null));
+        windows.Add(PerformanceWindow("left-toolbar", LeftToolbarHandle, null));
+        windows.Add(PerformanceWindow("left-chrome", LeftChromeHandle, null));
+        windows.Add(PerformanceWindow("right-chrome", RightChromeHandle, null));
+        windows.Add(PerformanceWindow("right-split-chrome", RightSplitChromeHandle, null));
         foreach (IntPtr handle in handles)
         {
             if (windows.Count >= 36) break;
@@ -558,6 +596,23 @@ internal static partial class StreamShellTitlebarHost
     {
         Interlocked.Exchange(ref PerformanceLastHeartbeatTick, Environment.TickCount);
         // Recovery is recorded by the watchdog, not reset silently by the reader.
+    }
+
+    private static void NotePerformanceReaderState(string state)
+    {
+        PerformanceReaderState = state;
+    }
+
+    private static void NotePerformanceVisibility(string reason)
+    {
+        PerformanceVisibilityReason = reason;
+    }
+
+    private static void NotePerformanceUiBoundary(string phase, bool tickFirst)
+    {
+        if (tickFirst) Interlocked.Exchange(ref PerformanceUiTick, Environment.TickCount);
+        PerformanceUiPhase = phase;
+        if (!tickFirst) Interlocked.Exchange(ref PerformanceUiTick, Environment.TickCount);
     }
 
     private static void PerformanceLifecycle(string reason)
@@ -747,46 +802,5 @@ internal static partial class StreamShellTitlebarHost
             }
         }
         catch { return 24; }
-    }
-
-    private static void CleanupWindows()
-    {
-        lock (StateLock)
-        {
-            PendingSurfaceClaims.Clear();
-            CompactSurfaceWindows.Clear();
-            WideSurfaceWindows.Clear();
-            WideTwitchClusterWindows.Clear();
-            WideTwitchClaimBrowserWindowIds.Clear();
-            protocolCompatible = false;
-        }
-
-        CleanupOverlay(ref leftChromeOverlay);
-        CleanupOverlay(ref rightChromeOverlay);
-        CleanupOverlay(ref rightCaptionBlockerOverlay);
-        CleanupOverlay(ref rightSplitChromeOverlay);
-        CleanupOverlay(ref rightSplitCaptionBlockerOverlay);
-        CleanupOverlay(ref leftOverlay);
-        CleanupOverlay(ref rightOverlay);
-        ResetWindowChromeThemes();
-        DisposeAltTabIntegration();
-        DisposeTaskbarIntegration();
-        DisposeButtonIcons();
-
-        if (controllerWindow != IntPtr.Zero)
-        {
-            try { DestroyWindow(controllerWindow); } catch { }
-            controllerWindow = IntPtr.Zero;
-        }
-    }
-
-    private static void CleanupOverlay(ref IntPtr overlay)
-    {
-        if (overlay != IntPtr.Zero)
-        {
-            try { ShowWindow(overlay, SW_HIDE); } catch { }
-            try { DestroyWindow(overlay); } catch { }
-            overlay = IntPtr.Zero;
-        }
     }
 }

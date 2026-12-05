@@ -1,0 +1,81 @@
+{
+  "files": [
+    "shared/provider-registry-core.js",
+    "shared/subscription-finance-store.js"
+  ],
+  "exports": {
+    "normalizeStreamShellProviderRegistry": {
+      "kind": "function",
+      "writable": false
+    },
+    "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "streamShellDashboardGroups": {
+      "kind": "function",
+      "writable": false
+    },
+    "STREAM_SHELL_PROVIDER_GRID_PATTERNS": {
+      "kind": "value",
+      "writable": false
+    },
+    "streamShellCustomArtworkPath": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellValidatedCustomUrl": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellValidatedArtworkKey": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellProviderAccentRgb": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellNativeCustomIconPath": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellValidatedTitlebarColor": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellSubscriptionEntries": {
+      "kind": "function",
+      "writable": false
+    },
+    "STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "defaultStreamShellProviderRegistry": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellPersistentBackgroundProvider": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellProviderBackgroundPaths": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellVisibleProviders": {
+      "kind": "function",
+      "writable": false
+    },
+    "updateSubscriptionFinanceItem": {
+      "kind": "function",
+      "writable": false
+    },
+    "isStreamShellBuiltinProvider": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

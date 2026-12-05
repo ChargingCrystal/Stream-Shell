@@ -1,0 +1,56 @@
+{
+  "files": [
+    "background/src/05-discord.js"
+  ],
+  "exports": {
+    "showDiscord": {
+      "kind": "function",
+      "writable": false
+    },
+    "getDiscordNativeStatus": {
+      "kind": "function",
+      "writable": false
+    },
+    "syncDiscordVisibilityState": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "twitch": {
+      "deactivateTwitchForRightSurface": {
+        "write": false
+      }
+    },
+    "dashboardSurface": {
+      "ensureDashboardWindow": {
+        "write": false
+      }
+    },
+    "windows": {
+      "restoreWindow": {
+        "write": false
+      }
+    },
+    "display": {
+      "RIGHT": {
+        "write": false
+      }
+    },
+    "discordNative": {
+      "sendDiscordWindowAction": {
+        "write": false
+      }
+    },
+    "stateNotifications": {
+      "broadcastState": {
+        "write": false
+      }
+    }
+  }
+}

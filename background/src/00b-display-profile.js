@@ -1,3 +1,24 @@
+let LEFT = Object.freeze({
+    left: 0,
+    top: 0,
+    width: 1920,
+    height: 1080
+});
+
+let RIGHT = Object.freeze({
+    left: 1920,
+    top: 0,
+    width: 1920,
+    height: 1080
+});
+
+function applyStreamShellPaneGeometry({left, right}) {
+    const nextLeft = Object.freeze({ ...left });
+    const nextRight = Object.freeze({ ...right });
+    LEFT = nextLeft;
+    RIGHT = nextRight;
+}
+
 /*
  * ============================================================
  * DISPLAY PROFILE / LAYOUT TARGET DETECTION
@@ -31,6 +52,22 @@ const STREAM_SHELL_ASPECT_TOLERANCE = 0.12;
 
 let streamShellDisplayProfileCache = null;
 
+
+function getCachedStreamShellDisplayMode() {
+    return streamShellDisplayProfileCache?.mode ?? null;
+}
+
+function getCachedStreamShellDisplayProfile() {
+    return streamShellDisplayProfileCache;
+}
+
+function freezeDisplayProfile(value) {
+    if (value && typeof value === "object" && !Object.isFrozen(value)) {
+        for (const child of Object.values(value)) freezeDisplayProfile(child);
+        Object.freeze(value);
+    }
+    return value;
+}
 
 function normalizeDisplayModeOverride(value) {
     const normalized = String(value || "auto").toLowerCase();
@@ -342,16 +379,6 @@ function appliedLegacyWindowGeometry(profile) {
     };
 }
 
-function applyStreamShellDisplayGeometry(profile) {
-    const geometry = appliedLegacyWindowGeometry(profile);
-
-    Object.assign(LEFT, geometry.left);
-    Object.assign(RIGHT, geometry.right);
-
-    return geometry;
-}
-
-
 async function collectStreamShellDisplays() {
     if (!chrome.system?.display?.getInfo) {
         return {
@@ -445,7 +472,8 @@ async function resolveStreamShellDisplayProfile() {
         detectedAt: Date.now()
     };
 
-    profile.appliedGeometry = applyStreamShellDisplayGeometry(profile);
+    profile.appliedGeometry = appliedLegacyWindowGeometry(profile);
+    applyStreamShellPaneGeometry(profile.appliedGeometry);
     return profile;
 }
 
@@ -466,7 +494,7 @@ function streamShellDisplayProfileSignature(profile) {
 
 async function refreshStreamShellDisplayProfile(reason = "refresh") {
     const previous = streamShellDisplayProfileCache;
-    const next = await resolveStreamShellDisplayProfile();
+    const next = freezeDisplayProfile(await resolveStreamShellDisplayProfile());
     streamShellDisplayProfileCache = next;
 
     if (
@@ -474,7 +502,7 @@ async function refreshStreamShellDisplayProfile(reason = "refresh") {
         streamShellDisplayProfileSignature(previous) !==
             streamShellDisplayProfileSignature(next)
     ) {
-        recordFlightEvent({
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
             source: "background",
             category: "display-profile",
             action: previous ? "changed" : "detected",

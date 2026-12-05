@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 // A source navigation accepted by /v1/open must not be falsely reported as failure
 // just because Flutter has not created its main window yet.
 const fs = require('node:fs');

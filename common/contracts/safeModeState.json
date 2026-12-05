@@ -1,0 +1,39 @@
+{
+  "files": [
+    "common/src/provider-safe-mode-state.js"
+  ],
+  "exports": {
+    "getProviderSafeModeState": {
+      "kind": "function",
+      "writable": false
+    },
+    "getProviderSafeModeStorageKey": {
+      "kind": "function",
+      "writable": false
+    },
+    "isProviderSafeModeEnabled": {
+      "kind": "function",
+      "writable": false
+    },
+    "commitProviderSafeMode": {
+      "kind": "function",
+      "writable": false
+    },
+    "isProviderSafeModeRevisionCurrent": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "nowPlaying": {
+      "getCurrentProvider": {
+        "write": false
+      }
+    },
+    "bootstrap": {
+      "readPlayerProviderLabel": {
+        "write": false
+      }
+    }
+  }
+}

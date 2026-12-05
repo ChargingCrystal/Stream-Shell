@@ -1,0 +1,63 @@
+{
+  "files": [
+    "background/src/workspace-admission.js"
+  ],
+  "exports": {
+    "shuttingDown": {
+      "kind": "value",
+      "writable": false
+    },
+    "streamShellTransitionWaiters": {
+      "kind": "value",
+      "writable": false
+    },
+    "streamShellTransitionActive": {
+      "kind": "value",
+      "writable": false
+    },
+    "streamShellLastRendererLaunchKind": {
+      "kind": "value",
+      "writable": false
+    },
+    "streamShellLastRendererLaunchFinishedAt": {
+      "kind": "value",
+      "writable": false
+    },
+    "measureShellWindowStep": {
+      "kind": "function",
+      "writable": false
+    },
+    "runStreamShellWindowTransition": {
+      "kind": "function",
+      "writable": false
+    },
+    "runWorkspaceShutdown": {
+      "kind": "function",
+      "writable": false
+    },
+    "markStreamShellRendererCold": {
+      "kind": "function",
+      "writable": false
+    },
+    "reopenWorkspaceAdmission": {
+      "kind": "function",
+      "writable": false
+    },
+    "rememberStreamShellRendererLaunch": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "focusCache": {
+      "readCachedRendererWindowIds": {
+        "write": false
+      }
+    },
+    "telemetry": {
+      "recordFlightEvent": {
+        "write": false
+      }
+    }
+  }
+}

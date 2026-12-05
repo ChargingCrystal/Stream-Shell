@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.39: v0.20.36-0.20.38 experimental Twitch player-audio
  * repair has been removed, while raid UI opt-out (without URL snapback),
  * Chromium tab mute / Floating Bar, Drops and covered-stream playback remain.

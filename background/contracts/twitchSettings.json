@@ -1,0 +1,12 @@
+{
+  "files": [
+    "background/src/twitch-settings.js"
+  ],
+  "exports": {
+    "getTwitchSetting": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

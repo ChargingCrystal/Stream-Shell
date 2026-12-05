@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const fs = require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root = path.resolve(__dirname,'../..');
 const src = fs.readFileSync(path.join(root,'landing/src/fmhy.js'),'utf8');
@@ -14,8 +15,11 @@ class E {
 const ctx=vm.createContext({URL,console,Date,setTimeout,clearTimeout,createElement:(tag,cls,text)=>new E(tag,cls,text),
   mediaSearchSource:{value:'fmhy'},mediaSearchInput:{value:'manga'},searchGeneration:1,
   mediaPanelSubtitle:new E('div'),mediaPanelBody:new E('div'),
-  chrome:{runtime:{sendMessage:async()=>({ok:true})}},window:{StreamShellDirectLinks:{merge:async()=>true}},
+  chrome:{storage:{local:{get:async()=>({})}},runtime:{sendMessage:async()=>({ok:true})}},window:{StreamShellDirectLinks:{merge:async()=>true}},
   renderPanelMessage:()=>{}});
+ctx.readLandingSearchQuery = () => ctx.mediaSearchInput.value.trim();
+ctx.replaceMediaPanelBody = (...content) => ctx.mediaPanelBody.replaceChildren(...content);
+ctx.replaceMediaPanelSubtitle = (...content) => ctx.mediaPanelSubtitle.replaceChildren(...content);
 vm.runInContext(src,ctx);
 const sample = [
   {title:'Manga Index',url:'https://a.test/',category:'reading',section:'Manga Libraries',description:'Manga',kind:'library'},
@@ -45,14 +49,20 @@ const dom={
   'media-search-source':{value:'tmdb'},
   'media-search-tmdb-tab':new E('button'),
   'media-search-fmhy-tab':new E('button')};
-const ctx2=vm.createContext({console,document:{getElementById:id=>dom[id]},createElement:(tag,cls,text)=>new E(tag,cls,text),
+const ctx2=vm.createContext({console,chrome:{storage:{local:{get:async()=>({})}}},document:{createTextNode:t=>new E('#text','',t),createElement:t=>new E(t),getElementById:id=>dom[id]},createElement:(tag,cls,text)=>new E(tag,cls,text),
   mediaSearchInput:{value:'clover',placeholder:'',setAttribute:()=>{}},mediaPanelSubtitle:new E('div'),mediaPanelBody:new E('div'),
-  mediaSearchClear:{hidden:false,setAttribute:()=>{}},searchGeneration:1,
+  mediaSearchClear:{hidden:false,setAttribute:()=>{}},
   openPanel:()=>{},showSearchHint:()=>{},scheduleSearch:()=>{},
   window:{StreamShellExternalLibrary:{getAll:async()=>[]}},
   createMediaItem:x=>new E('article','',x.mediaType),streamShellAniListResultCard:x=>new E('article','',x.mediaType),
   isSaved:()=>false});
+ctx2.readLandingSearchQuery = () => ctx2.mediaSearchInput.value.trim();
+ctx2.syncLandingSearchClear = () => { ctx2.mediaSearchClear.hidden = !ctx2.readLandingSearchQuery(); };
+ctx2.writeLandingSearchQuery = query => { ctx2.mediaSearchInput.value = query; ctx2.syncLandingSearchClear(); };
+ctx2.replaceMediaPanelBody = (...content) => ctx2.mediaPanelBody.replaceChildren(...content);
+ctx2.replaceMediaPanelSubtitle = (...content) => ctx2.mediaPanelSubtitle.replaceChildren(...content);
 vm.runInContext(search,ctx2);
+vm.runInContext('searchGeneration = 1', ctx2);
 const movies=[{id:1,mediaType:'movie'},{id:2,mediaType:'tv'}];
 const anime=[{mediaType:'anime'},{mediaType:'manga'},{mediaType:'novel'}];
 ctx2.movies=movies;ctx2.anime=anime;

@@ -43,8 +43,3 @@ install-discord-helper.ps1 after updating to 0.9.8.
 
 0.10.46:
 The Discord helper now parks Discord's minimized HWND outside the virtual desktop, matching Stream Shell's provider-window behavior. Re-run install-discord-helper.ps1 after updating.
-
-0.10.47:
-- Prime Video Enhancer essentials moved into Stream Shell settings.
-- Prime now includes X-Ray / dark-overlay cleanup, independent intro/recap/promo auto-skip, and subtitle size/color/font controls.
-- Defaults mirror the previous local setup: X-Ray + dark overlay hidden, promo skip on, subtitles at 0.5x / white / Prime default font.

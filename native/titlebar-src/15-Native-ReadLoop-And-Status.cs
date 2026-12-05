@@ -17,16 +17,18 @@ internal static partial class StreamShellTitlebarHost
     {
         try
         {
-            while (!shuttingDown)
+            while (!IsHostShuttingDown)
             {
-                PerformanceReaderState = "waiting-input";
+                NotePerformanceReaderState("waiting-input");
                 string json = ReadMessage();
                 if (json == null)
                 {
-                    PerformanceReaderState = "eof";
+                    NotePerformanceReaderState("eof");
                     PerformanceLifecycle("reader-eof");
                     break;
                 }
+
+                if (IsHostShuttingDown) break;
 
                 try
                 {
@@ -48,123 +50,64 @@ internal static partial class StreamShellTitlebarHost
         catch (Exception ex)
         {
             // EOF/disconnect is expected, but exceptions are essential evidence.
-            PerformanceReaderState = "fault";
+            NotePerformanceReaderState("fault");
             PerformanceLifecycle("reader-fault");
             LogNativeFailure("native-reader", ex);
         }
         finally
         {
-            if (!shuttingDown && controllerWindow != IntPtr.Zero)
-            {
-                PostMessage(controllerWindow, WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
-            }
-            else if (!shuttingDown)
-            {
-                PostThreadMessage(mainThreadId, WM_QUIT, UIntPtr.Zero, IntPtr.Zero);
-            }
+            RequestHostShutdown();
         }
     }
 
     private static void SendNativeStatus()
     {
-        string profile;
-        string nativeTwitchTarget;
-        string currentLeftMode;
-        string browserVisibility;
-        string compactMap;
-        string wideMap;
-        string pendingKeys;
-        string twitchClusterMap;
-        int compactCount;
-        int wideCount;
-        int twitchClusterCount;
-        int pendingCount;
+        NativeDisplaySnapshot state;
+        SurfaceClaimStatus claims;
         int heartbeatTick;
         bool compatible;
-        bool nativeFullscreenActive;
         bool mangayomiIconLoaded;
         lock (StateLock)
         {
-            profile = layoutProfile;
-            nativeTwitchTarget = twitchTarget;
-            currentLeftMode = leftMode;
-            browserVisibility = visibilityMode;
-            compactCount = CompactSurfaceWindows.Count;
-            wideCount = WideSurfaceWindows.Count;
-            twitchClusterCount = WideTwitchClusterWindows.Count;
-            pendingCount = PendingSurfaceClaims.Count;
-            heartbeatTick = lastHeartbeatTick;
-            compatible = protocolCompatible;
-            nativeFullscreenActive = fullscreenActive;
-            mangayomiIconLoaded = ButtonIcons.ContainsKey("mangayomi");
-
-            List<string> compactEntries = new List<string>();
-            foreach (KeyValuePair<string, IntPtr> pair in CompactSurfaceWindows)
-            {
-                compactEntries.Add(pair.Key + "=0x" + pair.Value.ToInt64().ToString("X"));
-            }
-            compactMap = String.Join(";", compactEntries.ToArray());
-
-            List<string> wideEntries = new List<string>();
-            foreach (KeyValuePair<string, IntPtr> pair in WideSurfaceWindows)
-            {
-                wideEntries.Add(pair.Key + "=0x" + pair.Value.ToInt64().ToString("X"));
-            }
-            wideMap = String.Join(";", wideEntries.ToArray());
-
-            List<string> twitchClusterEntries = new List<string>();
-            foreach (KeyValuePair<string, IntPtr> pair in WideTwitchClusterWindows)
-            {
-                twitchClusterEntries.Add(pair.Key + "=0x" + pair.Value.ToInt64().ToString("X"));
-            }
-            twitchClusterMap = String.Join(";", twitchClusterEntries.ToArray());
-
-            List<string> claimEntries = new List<string>();
-            foreach (string claimKey in PendingSurfaceClaims.Keys)
-            {
-                claimEntries.Add(claimKey);
-            }
-            pendingKeys = String.Join(";", claimEntries.ToArray());
+            state = new NativeDisplaySnapshot();
+            claims = new SurfaceClaimStatus();
+            ReadNativeProtocolLease(out compatible, out heartbeatTick);
+            mangayomiIconLoaded = HasNativeTitlebarIcon("mangayomi");
         }
 
-        int shellCount;
-        lock (TaskbarShellWindows)
-        {
-            shellCount = TaskbarShellWindows.Count;
-        }
-
+        int shellCount = CountRegisteredTaskbarShellWindows();
         uint heartbeatAgeMs = unchecked((uint)(Environment.TickCount - heartbeatTick));
 
         WriteJson(
             "{\"event\":\"status\",\"protocolVersion\":" + TITLEBAR_PROTOCOL_VERSION +
             ",\"protocolCompatible\":" + (compatible ? "true" : "false") +
-            ",\"layoutProfile\":\"" + JsonEscape(profile ?? "unknown") +
-            "\",\"twitchTarget\":\"" + JsonEscape(nativeTwitchTarget ?? "resume") +
-            "\",\"leftMode\":\"" + JsonEscape(currentLeftMode ?? "unknown") +
-            "\",\"browserVisibility\":\"" + JsonEscape(browserVisibility ?? "none") +
-            "\",\"effectiveVisibility\":\"" + JsonEscape(lastEffectiveVisibility ?? "none") +
-            "\",\"fullscreenActive\":" + (nativeFullscreenActive ? "true" : "false") +
+            ",\"layoutProfile\":\"" + JsonEscape(state.Profile) +
+            "\",\"twitchTarget\":\"" + JsonEscape(state.TwitchTarget) +
+            "\",\"leftMode\":\"" + JsonEscape(state.LeftMode) +
+            "\",\"browserVisibility\":\"" + JsonEscape(state.Visibility) +
+            "\",\"effectiveVisibility\":\"" + JsonEscape(NativeEffectiveVisibility ?? "none") +
+            "\",\"fullscreenActive\":" + (state.FullscreenActive ? "true" : "false") +
             ",\"heartbeatFresh\":" + (IsHeartbeatFresh() ? "true" : "false") +
             ",\"heartbeatAgeMs\":" + heartbeatAgeMs +
-            ",\"callbackFailures\":" + NativeHealth.CallbackFailures +
-            ",\"commandFailures\":" + NativeHealth.CommandFailures +
-            ",\"fullscreenIdleSkips\":" + NativeHealth.FullCoverIdlePasses +
-            ",\"slowOverlaySyncs\":" + NativeHealth.SlowSyncs +
+            ",\"callbackFailures\":" + NativeCallbackFailures +
+            ",\"commandFailures\":" + NativeCommandFailures +
+            ",\"fullscreenIdleSkips\":" + NativeFullCoverIdlePasses +
+            ",\"slowOverlaySyncs\":" + NativeSlowSyncs +
             ",\"mangayomiTitlebarIconLoaded\":" + (mangayomiIconLoaded ? "true" : "false") +
-            ",\"mangayomiWideChromeRepairs\":" + Interlocked.CompareExchange(ref mangayomiWideChromeRepairs, 0, 0) +
-            ",\"mangayomiWideOwnerAttached\":" + (mangayomiOwnedHwnd != IntPtr.Zero && IsWindow(mangayomiOwnedHwnd) ? "true" : "false") +
-            ",\"mangayomiWideOwnerAttaches\":" + Interlocked.CompareExchange(ref mangayomiWideOwnerAttaches, 0, 0) +
-            ",\"leftChromeVisible\":" + (leftChromeOverlay != IntPtr.Zero && IsWindowVisible(leftChromeOverlay) ? "true" : "false") +
-            ",\"leftToolbarVisible\":" + (leftOverlay != IntPtr.Zero && IsWindowVisible(leftOverlay) ? "true" : "false") +
-            ",\"compactSurfaces\":" + compactCount +
-            ",\"compactSurfaceMap\":\"" + JsonEscape(compactMap) +
-            "\",\"wideSurfaces\":" + wideCount +
-            ",\"wideSurfaceMap\":\"" + JsonEscape(wideMap) +
-            "\",\"twitchClusterMembers\":" + twitchClusterCount +
-            ",\"twitchClusterMap\":\"" + JsonEscape(twitchClusterMap) +
+            ",\"mangayomiWideChromeRepairs\":" + CountMangayomiWideChromeRepairs() +
+            ",\"mangayomiWideOwnerAttached\":" + (IsMangayomiWideOwnerAttached() ? "true" : "false") +
+            ",\"mangayomiWideOwnerAttaches\":" + CountMangayomiWideOwnerAttaches() +
+            ",\"leftChromeVisible\":" + (LeftChromeHandle != IntPtr.Zero && IsWindowVisible(LeftChromeHandle) ? "true" : "false") +
+            ",\"leftToolbarVisible\":" + (LeftToolbarHandle != IntPtr.Zero && IsWindowVisible(LeftToolbarHandle) ? "true" : "false") +
+            ",\"compactSurfaces\":" + claims.CompactCount +
+            ",\"compactSurfaceMap\":\"" + JsonEscape(claims.CompactMap) +
+            "\",\"wideSurfaces\":" + claims.WideCount +
+            ",\"wideSurfaceMap\":\"" + JsonEscape(claims.WideMap) +
+            "\",\"twitchClusterMembers\":" + claims.TwitchClusterCount +
+            ",\"twitchClusterMap\":\"" + JsonEscape(claims.TwitchClusterMap) +
             "\",\"shellWindows\":" + shellCount +
-            ",\"pendingClaims\":" + pendingCount +
-            ",\"pendingClaimKeys\":\"" + JsonEscape(pendingKeys) +
+            ",\"pendingClaims\":" + claims.PendingCount +
+            ",\"pendingClaimKeys\":\"" + JsonEscape(claims.PendingKeys) +
             "\",\"foreground\":\"" + JsonEscape(DescribeWindow(GetForegroundWindow())) + "\"}"
         );
     }

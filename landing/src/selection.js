@@ -1,12 +1,32 @@
+let selectedMediaKey = null;
+
+function isLandingMediaSelected(key) {
+    return selectedMediaKey === key;
+}
+
+function syncLandingMediaSelection(media) {
+    selectedMediaKey = media ? (0, ssLandingPorts.view.getMediaKey)(media) : null;
+}
+
+async function clearLandingMediaSelection(expectedKey = selectedMediaKey) {
+    if (!isLandingMediaSelected(expectedKey)) return;
+    selectedMediaKey = null;
+    await window.StreamShellAvailability.clearSelectedMedia();
+}
+
+async function refreshLandingSelectedAvailability(media, availability) {
+    const key = (0, ssLandingPorts.view.getMediaKey)(media);
+    if (!isLandingMediaSelected(key)) return;
+    await window.StreamShellAvailability.selectMedia(media, availability);
+}
+
 /*
  * ============================================================
  * SELECT MEDIA
  * ============================================================
  */
 
-async function selectMediaByKey(
-    key
-) {
+async function selectLandingMedia(key, media) {
     /*
      * ============================================================
      * DESELECT CURRENT MEDIA
@@ -16,40 +36,14 @@ async function selectMediaByKey(
      * selection completely.
      */
 
-    if (
-        selectedMediaKey ===
-        key
-    ) {
-        selectedMediaKey =
-            null;
+    if (isLandingMediaSelected(key)) {
+        await clearLandingMediaSelection();
 
-
-        await window
-            .StreamShellAvailability
-            .clearSelectedMedia();
-
-
-        mediaPanelBody
-            .querySelectorAll(
-                ".media-item.selected"
-            )
-            .forEach(
-                item => {
-                    item.classList.remove(
-                        "selected"
-                    );
-                }
-            );
+        (0, ssLandingPorts.view.syncMediaPanelSelection)(null);
 
 
         return;
     }
-
-
-    const media =
-        findVisibleMedia(
-            key
-        );
 
 
     if (
@@ -60,11 +54,7 @@ async function selectMediaByKey(
 
 
     const row =
-        mediaPanelBody.querySelector(
-            `.media-item[data-media-key="${CSS.escape(
-                key
-            )}"]`
-        );
+        (0, ssLandingPorts.view.findMediaPanelRow)(key);
 
 
     let availability =
@@ -108,8 +98,7 @@ async function selectMediaByKey(
     }
 
 
-    selectedMediaKey =
-        key;
+    selectedMediaKey = key;
 
 
     await window
@@ -120,59 +109,7 @@ async function selectMediaByKey(
         );
 
 
-    mediaPanelBody
-        .querySelectorAll(
-            ".media-item"
-        )
-        .forEach(
-            item => {
-                item.classList.toggle(
-                    "selected",
-
-                    item.dataset.mediaKey ===
-                        key
-                );
-            }
-        );
-}
-
-
-/*
- * ============================================================
- * MANUAL REFRESH
- * ============================================================
- */
-
-async function refreshMediaAvailability(
-    key,
-    button
-) {
-    const media =
-        findVisibleMedia(
-            key
-        );
-
-
-    const row =
-        button.closest(
-            ".media-item"
-        );
-
-
-    if (
-        !media ||
-        !row
-    ) {
-        return;
-    }
-
-
-    await loadAvailabilityIntoRow(
-        row,
-        media,
-        null,
-        true
-    );
+    (0, ssLandingPorts.view.syncMediaPanelSelection)(key);
 }
 
 
@@ -183,30 +120,7 @@ async function refreshMediaAvailability(
  */
 
 async function loadSelectedMediaState() {
-    const key =
-        window
-            .StreamShellAvailability
-            .SELECTED_MEDIA_KEY;
-
-
-    const stored =
-        await chrome.storage.local.get(
-            key
-        );
-
-
-    const media =
-        stored[
-            key
-        ];
-
-
-    selectedMediaKey =
-        media
-            ? getMediaKey(
-                media
-            )
-            : null;
+    const key = window.StreamShellAvailability.SELECTED_MEDIA_KEY;
+    const stored = await chrome.storage.local.get(key);
+    syncLandingMediaSelection(stored[key]);
 }
-
-

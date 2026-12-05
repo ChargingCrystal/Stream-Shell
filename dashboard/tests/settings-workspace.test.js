@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');

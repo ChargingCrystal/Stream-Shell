@@ -1,9 +1,10 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path'),vm=require('node:vm');
 const store={streamShellExternalLibrary:[{id:'11111111-1111-4111-8111-111111111111',source:'mangayomi',mediaType:'manga',title:'Solo Leveling',addedAt:12345}]};
 let serial=0;
 const ctx=vm.createContext({Date,console,crypto:{randomUUID:()=>`aaaaaaaa-aaaa-4aaa-8aaa-${String(++serial).padStart(12,'0')}`},window:{},chrome:{storage:{local:{get:async key=>({[key]:store[key]}),set:async obj=>Object.assign(store,obj)}}}});
-vm.runInContext(fs.readFileSync(path.join(__dirname,'../external-library.js'),'utf8'),ctx);
-(async()=>{const lib=ctx.window.StreamShellExternalLibrary;
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../../background/src/library-external-library.js'),'utf8'),ctx);
+(async()=>{const lib=vm.runInContext('externalLibraryStore', ctx);
 assert.equal((await lib.getAll())[0].source,'mangayomi');
 const saved=await lib.upsertAniList({anilistId:1471,mediaType:'manga',title:'Solo Leveling',coverUrl:'https://s4.anilist.co/file/manga.webp',description:'<b>Summon</b> the hero',score:85,year:2022,genres:['Action']});
 assert.equal(saved.id,'11111111-1111-4111-8111-111111111111','manual title upgraded in place');

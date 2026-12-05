@@ -70,7 +70,7 @@ async function syncTwitchAutoMuteForTab(tab) {
 
     if (isTwitchDropsUrl(tabUrl)) return false;
 
-    const enabled = await getTwitchSetting("streamShellTwitchAutoMute", true);
+    const enabled = await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchAutoMute", true);
     const currentlyMuted = tab.mutedInfo?.muted === true;
 
     if (enabled) {
@@ -101,11 +101,11 @@ async function syncTwitchAutoMuteForWindow(windowId = null) {
 async function reconcileTwitchAudioPolicy(windowId = null) {
     await syncTwitchAutoMuteForWindow(windowId);
 
-    if (!(await getTwitchSetting("streamShellTwitchAutoMute", true))) return;
+    if (!(await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchAutoMute", true))) return;
 
-    const session = await getVolumeCaptureSession().catch(() => null);
+    const session = await (0, ssBackgroundPorts.audio.getVolumeCaptureSession)().catch(() => null);
     if (session?.provider === "twitch") {
-        await stopVolumeCapture().catch(() => {});
+        await (0, ssBackgroundPorts.audio.stopVolumeCapture)().catch(() => {});
     }
 }
 
@@ -325,8 +325,8 @@ function twitchChannelKey(url) {
 
 async function getTwitchWindowId() {
     try {
-        const stored = await chrome.storage.local.get(TWITCH_WINDOW_STORAGE_KEY);
-        const windowId = stored[TWITCH_WINDOW_STORAGE_KEY];
+        const stored = await chrome.storage.local.get(ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY);
+        const windowId = stored[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY];
         if (!Number.isInteger(windowId)) return null;
 
         const win = await chrome.windows.get(windowId, { populate: true });
@@ -335,13 +335,13 @@ async function getTwitchWindowId() {
         );
 
         if (!hasTwitchTab) {
-            await chrome.storage.local.remove(TWITCH_WINDOW_STORAGE_KEY);
+            await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY);
             return null;
         }
 
         return windowId;
     } catch {
-        await chrome.storage.local.remove(TWITCH_WINDOW_STORAGE_KEY).catch(() => {});
+        await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY).catch(() => {});
         return null;
     }
 }
@@ -351,19 +351,19 @@ async function cleanupLegacyTwitchDropsWorker() {
      * popup as a full normal browser window, so retire it aggressively on
      * upgrade and clear the old maintenance alarm/storage state. */
     try {
-        const stored = await chrome.storage.local.get(TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY);
-        const windowId = stored[TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY];
-        await chrome.storage.local.remove(TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY).catch(() => {});
+        const stored = await chrome.storage.local.get(ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY);
+        const windowId = stored[ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY];
+        await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY).catch(() => {});
         if (Number.isInteger(windowId)) {
             await chrome.windows.remove(windowId).catch(() => {});
         }
     } catch {}
 
-    await chrome.alarms.clear(TWITCH_DROPS_MAINTENANCE_ALARM).catch(() => {});
+    await chrome.alarms.clear(ssBackgroundPorts.config.TWITCH_DROPS_MAINTENANCE_ALARM).catch(() => {});
 }
 
 async function isStreamShellTwitchAutomationWindow(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
 
     if ((await getTwitchWindowId()) === windowId) {
         return true;
@@ -391,42 +391,30 @@ async function rememberTwitchContentUrl(url) {
     await chrome.storage.local.set({ streamShellTwitchLastContentUrl: url }).catch(() => {});
 }
 
-async function getTwitchSetting(key, fallback) {
-    try {
-        const stored = await chrome.storage.local.get(key);
-        return Object.prototype.hasOwnProperty.call(stored, key)
-            ? stored[key]
-            : fallback;
-    } catch {
-        return fallback;
-    }
-}
-
-
 function getTwitchSplitLabRects() {
-    const widthA = Math.floor(RIGHT.width / 2);
-    const widthB = RIGHT.width - widthA;
+    const widthA = Math.floor(ssBackgroundPorts.display.RIGHT.width / 2);
+    const widthB = ssBackgroundPorts.display.RIGHT.width - widthA;
 
     return {
         a: {
-            left: RIGHT.left,
-            top: RIGHT.top,
+            left: ssBackgroundPorts.display.RIGHT.left,
+            top: ssBackgroundPorts.display.RIGHT.top,
             width: widthA,
-            height: RIGHT.height
+            height: ssBackgroundPorts.display.RIGHT.height
         },
         b: {
-            left: RIGHT.left + widthA,
-            top: RIGHT.top,
+            left: ssBackgroundPorts.display.RIGHT.left + widthA,
+            top: ssBackgroundPorts.display.RIGHT.top,
             width: widthB,
-            height: RIGHT.height
+            height: ssBackgroundPorts.display.RIGHT.height
         }
     };
 }
 
 async function getTwitchSplitLabRecord() {
     try {
-        const stored = await chrome.storage.local.get(TWITCH_SPLIT_LAB_STORAGE_KEY);
-        const record = stored[TWITCH_SPLIT_LAB_STORAGE_KEY];
+        const stored = await chrome.storage.local.get(ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY);
+        const record = stored[ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY];
         return record && typeof record === "object" ? record : null;
     } catch {
         return null;
@@ -434,7 +422,7 @@ async function getTwitchSplitLabRecord() {
 }
 
 async function isTwitchSplitLabWindowId(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
 
     const record = await getTwitchSplitLabRecord();
     return Array.isArray(record?.windowIds) && record.windowIds.includes(windowId);
@@ -510,7 +498,7 @@ async function ensureTwitchSplitTarget(record, target) {
         const currentUrl = String(tab?.url || tab?.pendingUrl || "");
         if (!Number.isInteger(tab?.id)) return false;
         if (!isTwitchDropsUrl(currentUrl)) {
-            await chrome.tabs.update(tab.id, { url: TWITCH_DROPS_URL });
+            await chrome.tabs.update(tab.id, { url: ssBackgroundPorts.config.TWITCH_DROPS_URL });
         }
         return true;
     }
@@ -520,7 +508,7 @@ async function ensureTwitchSplitTarget(record, target) {
     if (!Number.isInteger(tab?.id)) return false;
 
     if (!isTwitchUrl(currentUrl) || isTwitchDropsUrl(currentUrl)) {
-        const fallback = (await getTwitchLastContentUrl()) || TWITCH_HOME_URL;
+        const fallback = (await getTwitchLastContentUrl()) || ssBackgroundPorts.config.TWITCH_HOME_URL;
         await chrome.tabs.update(tab.id, { url: fallback });
     }
     return true;
@@ -534,17 +522,17 @@ async function markTwitchSplitReuse(record, preferredMember, reason) {
         lastFocusedMember: preferredMember === "a" ? "a" : "b",
         lastActivationReason: String(reason || "resume")
     };
-    await chrome.storage.local.set({ [TWITCH_SPLIT_LAB_STORAGE_KEY]: next });
+    await chrome.storage.local.set({ [ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY]: next });
     return next;
 }
 
 async function claimTwitchSplitLabNativeWindow(windowId, member, rect) {
-    if (shuttingDown || !Number.isInteger(windowId) || !rect) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId) || !rect) return false;
 
-    if (!titlebarPort) {
-        await ensureTitlebarNative();
+    if (!(0, ssBackgroundPorts.titlebar.isTitlebarConnected)()) {
+        await (0, ssBackgroundPorts.titlebar.ensureTitlebarNative)();
     }
-    if (!titlebarPort || !titlebarProtocolReady) return false;
+    if (!(0, ssBackgroundPorts.titlebar.isTitlebarTwitchCommandReady)()) return false;
 
     try {
         const win = await chrome.windows.get(windowId, { populate: true });
@@ -556,20 +544,7 @@ async function claimTwitchSplitLabNativeWindow(windowId, member, rect) {
             : "";
         if (!titleHint) return false;
 
-        titlebarPort.postMessage({
-            type: "claim",
-            protocolVersion: TITLEBAR_PROTOCOL_VERSION,
-            layoutProfile: "wide",
-            side: "right",
-            mode: "twitch",
-            member,
-            titleHint,
-            left: rect.left,
-            top: rect.top,
-            width: rect.width,
-            height: rect.height
-        });
-        return true;
+        return (0, ssBackgroundPorts.titlebar.postTitlebarTwitchWindowClaim)(member, titleHint, rect);
     } catch {
         return false;
     }
@@ -586,7 +561,7 @@ function scheduleTwitchSplitLabNativeClaims(record) {
 
     for (const delay of delays) {
         setTimeout(() => {
-            if (shuttingDown) return;
+            if (ssBackgroundPorts.admission.shuttingDown) return;
             for (const entry of members) {
                 claimTwitchSplitLabNativeWindow(entry.id, entry.member, entry.rect).catch(() => {});
             }
@@ -604,10 +579,10 @@ async function closeTwitchSplitLab() {
      * Clear ownership before removing windows so the generic onRemoved path
      * cannot mistake deliberate lab teardown for a user-closing transition.
      */
-    await chrome.storage.local.remove(TWITCH_SPLIT_LAB_STORAGE_KEY).catch(() => {});
+    await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY).catch(() => {});
 
     for (const windowId of windowIds) {
-        await safelyRemoveWindow(windowId);
+        await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(windowId);
     }
 }
 
@@ -647,8 +622,8 @@ async function closeManagedTwitchWindowForSplitLab() {
      * Twitch-window onRemoved handler would otherwise restore Dashboard while
      * the two replacement lab windows are being created.
      */
-    await chrome.storage.local.remove(TWITCH_WINDOW_STORAGE_KEY).catch(() => {});
-    await safelyRemoveWindow(windowId);
+    await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY).catch(() => {});
+    await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(windowId);
 }
 
 async function getTwitchSplitLabDiagnostics() {
@@ -737,10 +712,7 @@ async function getTwitchSplitLabDiagnostics() {
         mode: record.mode || "mixed",
         lifecycle: record.lifecycle || null,
         nativeTitlebarClaimed: record.nativeTitlebarClaimed || null,
-        nativeClusterMembers: Number.isInteger(titlebarLastNativeStatus?.twitchClusterMembers)
-            ? titlebarLastNativeStatus.twitchClusterMembers
-            : null,
-        nativeClusterMap: titlebarLastNativeStatus?.twitchClusterMap || null,
+        ...(0, ssBackgroundPorts.titlebar.getTitlebarTwitchClusterDiagnostics)(),
         reuseCount: Number(record.reuseCount || 0),
         lastActivatedAt: record.lastActivatedAt || record.createdAt || null,
         lastFocusedMember: record.lastFocusedMember || null,
@@ -751,16 +723,16 @@ async function getTwitchSplitLabDiagnostics() {
 }
 
 async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
-    const profile = await getStreamShellDisplayProfile().catch(() => null);
+    const profile = await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null);
     if (profile?.mode === "compact") {
         throw new Error("Twitch split lab is available from the Wide Landing layout.");
     }
 
-    const dashboardId = await ensureDashboardWindow();
-    await hideDiscordForDashboard();
-    await restoreWindow(dashboardId, RIGHT, false);
+    const dashboardId = await (0, ssBackgroundPorts.dashboardSurface.ensureDashboardWindow)();
+    await (0, ssBackgroundPorts.discordNative.hideDiscordForDashboard)();
+    await (0, ssBackgroundPorts.windows.restoreWindow)(dashboardId, ssBackgroundPorts.display.RIGHT, false);
     await closeManagedTwitchWindowForSplitLab();
 
     const referenceMode = mode === "reference";
@@ -780,7 +752,7 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
         if (await focusExistingTwitchSplitLab(existing, member)) {
             const reused = await markTwitchSplitReuse(existing, member, "split-button");
             scheduleTwitchSplitLabNativeClaims(reused);
-            await recordFlightEvent({
+            await (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                 source: "background",
                 category: "twitch-split-lab",
                 action: "resumed",
@@ -793,7 +765,7 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
                     lifecycle: "persistent-cover-resume"
                 }
             }).catch(() => {});
-            await broadcastState();
+            await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
             return getTwitchSplitLabDiagnostics();
         }
     }
@@ -806,10 +778,10 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
     const rects = getTwitchSplitLabRects();
     const urlA = referenceMode
         ? "https://www.twitch.tv/gronkhtv"
-        : (await getTwitchLastContentUrl()) || TWITCH_HOME_URL;
+        : (await getTwitchLastContentUrl()) || ssBackgroundPorts.config.TWITCH_HOME_URL;
     const urlB = referenceMode
         ? "https://www.twitch.tv/rainbow6"
-        : TWITCH_DROPS_URL;
+        : ssBackgroundPorts.config.TWITCH_DROPS_URL;
 
     let winA = null;
     let winB = null;
@@ -818,8 +790,8 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
         winA = await createDirectTwitchSplitPopup(urlA, rects.a, false);
         winB = await createDirectTwitchSplitPopup(urlB, rects.b, true);
     } catch (error) {
-        if (Number.isInteger(winA?.id)) await safelyRemoveWindow(winA.id);
-        if (Number.isInteger(winB?.id)) await safelyRemoveWindow(winB.id);
+        if (Number.isInteger(winA?.id)) await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(winA.id);
+        if (Number.isInteger(winB?.id)) await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(winB.id);
         throw error;
     }
 
@@ -828,7 +800,7 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
         urls: { a: urlA, b: urlB },
         windowIds: [winA.id, winB.id],
         layout: {
-            rightPane: { ...RIGHT },
+            rightPane: { ...ssBackgroundPorts.display.RIGHT },
             a: rects.a,
             b: rects.b
         },
@@ -843,14 +815,14 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
     };
 
     await chrome.storage.local.set({
-        [TWITCH_SPLIT_LAB_STORAGE_KEY]: record,
+        [ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY]: record,
         rightMode: "twitch",
         twitchTarget: record.lastFocusedMember === "b" ? "drops" : "resume"
     });
 
     scheduleTwitchSplitLabNativeClaims(record);
 
-    await recordFlightEvent({
+    await (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "twitch-split-lab",
         action: "created",
@@ -864,59 +836,15 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
         }
     }).catch(() => {});
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
     return getTwitchSplitLabDiagnostics();
 }
 
 
-async function reconcileClosedTwitchSplitLabWindow(windowId) {
-    if (!Number.isInteger(windowId)) return;
-
-    const record = await getTwitchSplitLabRecord();
-    if (!Array.isArray(record?.windowIds) || !record.windowIds.includes(windowId)) {
-        return;
-    }
-
-    const remaining = record.windowIds.filter(id => id !== windowId && Number.isInteger(id));
-
-    await recordFlightEvent({
-        source: "background",
-        category: "twitch-split-lab",
-        action: "window-closed",
-        provider: "twitch",
-        detail: {
-            windowId,
-            remainingWindowIds: remaining
-        }
-    }).catch(() => {});
-
-    if (remaining.length) {
-        await chrome.storage.local.set({
-            [TWITCH_SPLIT_LAB_STORAGE_KEY]: {
-                ...record,
-                windowIds: remaining
-            }
-        });
-        return;
-    }
-
-    await chrome.storage.local.remove(TWITCH_SPLIT_LAB_STORAGE_KEY).catch(() => {});
-
-    const state = await chrome.storage.local.get(["rightMode", TWITCH_WINDOW_STORAGE_KEY]);
-    if (
-        state.rightMode === "twitch" &&
-        !Number.isInteger(state[TWITCH_WINDOW_STORAGE_KEY])
-    ) {
-        await showDashboard().catch(async () => {
-            await chrome.storage.local.set({ rightMode: "dashboard" });
-            await broadcastState();
-        });
-    }
-}
-
+let twitchCreationLock = null;
 
 async function ensureTwitchWindow() {
-    if (shuttingDown) {
+    if (ssBackgroundPorts.admission.shuttingDown) {
         throw new Error("Twitch creation cancelled.");
     }
 
@@ -942,7 +870,7 @@ async function _ensureTwitchWindow() {
             await consolidateVisibleTwitchWindow(windowId).catch(() => {});
             return windowId;
         } catch {
-            await chrome.storage.local.remove(TWITCH_WINDOW_STORAGE_KEY);
+            await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY);
         }
     }
 
@@ -950,11 +878,11 @@ async function _ensureTwitchWindow() {
         type: "popup",
         state: "normal",
         focused: false,
-        left: RIGHT.left,
-        top: RIGHT.top,
-        width: RIGHT.width,
-        height: RIGHT.height,
-        url: TWITCH_HOME_URL
+        left: ssBackgroundPorts.display.RIGHT.left,
+        top: ssBackgroundPorts.display.RIGHT.top,
+        width: ssBackgroundPorts.display.RIGHT.width,
+        height: ssBackgroundPorts.display.RIGHT.height,
+        url: ssBackgroundPorts.config.TWITCH_HOME_URL
     });
 
     if (!Number.isInteger(win?.id)) {
@@ -963,7 +891,7 @@ async function _ensureTwitchWindow() {
 
     windowId = win.id;
     await chrome.storage.local.set({
-        [TWITCH_WINDOW_STORAGE_KEY]: windowId
+        [ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY]: windowId
     });
 
     return windowId;
@@ -1010,7 +938,7 @@ async function activateTwitchTargetInMainWindow(windowId, target = "resume") {
         }
 
         if (!isTwitchDropsUrl(currentUrl)) {
-            tab = await chrome.tabs.update(tab.id, { url: TWITCH_DROPS_URL, active: true });
+            tab = await chrome.tabs.update(tab.id, { url: ssBackgroundPorts.config.TWITCH_DROPS_URL, active: true });
         } else if (!tab.active) {
             tab = await chrome.tabs.update(tab.id, { active: true });
         }
@@ -1027,7 +955,7 @@ async function activateTwitchTargetInMainWindow(windowId, target = "resume") {
     }
 
     const resumeUrl = await getTwitchLastContentUrl();
-    const destination = resumeUrl || TWITCH_HOME_URL;
+    const destination = resumeUrl || ssBackgroundPorts.config.TWITCH_HOME_URL;
     if (currentUrl !== destination) {
         tab = await chrome.tabs.update(tab.id, { url: destination, active: true });
     } else if (!tab.active) {
@@ -1041,7 +969,7 @@ async function deactivateTwitchForRightSurface(options = {}) {
     await deactivateTwitchWorkspaceV2(options).catch(() => {});
 
     const forceMinimize = options.forceMinimize === true;
-    const keepActive = await getTwitchSetting("streamShellTwitchKeepActive", true);
+    const keepActive = await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchKeepActive", true);
 
     const splitRecord = await getTwitchSplitLabRecord();
     const splitIds = Array.isArray(splitRecord?.windowIds)
@@ -1051,7 +979,7 @@ async function deactivateTwitchForRightSurface(options = {}) {
     if (splitIds.length) {
         if (forceMinimize || !keepActive) {
             for (const windowId of splitIds) {
-                await safelyMinimizeWindow(windowId);
+                await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(windowId);
             }
         }
         /* Wide keep-active mirrors the established single Twitch behavior: do
@@ -1063,7 +991,7 @@ async function deactivateTwitchForRightSurface(options = {}) {
     if (!Number.isInteger(windowId)) return;
 
     if (forceMinimize || !keepActive) {
-        await safelyMinimizeWindow(windowId);
+        await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(windowId);
     }
 }
 
@@ -1079,18 +1007,18 @@ async function syncManagedTwitchTargetFromUrl(windowId, url) {
     if (state.rightMode !== "twitch" || state.twitchTarget === nextTarget) return;
 
     await chrome.storage.local.set({ twitchTarget: nextTarget });
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
 }
 
 async function showTwitch(target = "resume") {
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
     const twitchTarget = target === "drops" ? "drops" : "resume";
     await showTwitchWorkspaceV2(twitchTarget);
 }
 
 async function isManagedTwitchWindow(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
 
     if ((await getTwitchWindowId()) === windowId) {
         return true;
@@ -1120,17 +1048,17 @@ function normalizeTwitchRaidGuardMap(value) {
 }
 
 async function getTwitchRaidGuardMap() {
-    const stored = await chrome.storage.session.get(TWITCH_RAID_GUARD_SESSION_KEY).catch(() => ({}));
-    return normalizeTwitchRaidGuardMap(stored[TWITCH_RAID_GUARD_SESSION_KEY]);
+    const stored = await chrome.storage.session.get(ssBackgroundPorts.config.TWITCH_RAID_GUARD_SESSION_KEY).catch(() => ({}));
+    return normalizeTwitchRaidGuardMap(stored[ssBackgroundPorts.config.TWITCH_RAID_GUARD_SESSION_KEY]);
 }
 
 async function setTwitchRaidGuardMap(guards) {
     const entries = Object.entries(guards || {});
     if (!entries.length) {
-        await chrome.storage.session.remove(TWITCH_RAID_GUARD_SESSION_KEY).catch(() => {});
+        await chrome.storage.session.remove(ssBackgroundPorts.config.TWITCH_RAID_GUARD_SESSION_KEY).catch(() => {});
         return;
     }
-    await chrome.storage.session.set({ [TWITCH_RAID_GUARD_SESSION_KEY]: Object.fromEntries(entries) });
+    await chrome.storage.session.set({ [ssBackgroundPorts.config.TWITCH_RAID_GUARD_SESSION_KEY]: Object.fromEntries(entries) });
 }
 
 /* v0.20.36: a browser-tab URL change does not reveal whether navigation
@@ -1170,11 +1098,6 @@ if (chrome.webNavigation?.onCreatedNavigationTarget) {
 
 chrome.tabs.onRemoved.addListener(tabId => {
     twitchSpawnCandidates.delete(tabId);
-});
-
-chrome.windows.onRemoved.addListener(windowId => {
-    reconcileClosedTwitchSplitLabWindow(windowId).catch(() => {});
-    reconcileClosedTwitchWorkspaceV2Window(windowId).catch(() => {});
 });
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {

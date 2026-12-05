@@ -1,5 +1,5 @@
     function getActiveYouTubeVideo() {
-        return getPrimaryVideo();
+        return (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
     }
 
 
@@ -50,7 +50,7 @@
 
         const scope =
             shorts
-                ? getActiveYouTubeShortsRenderer()
+                ? (0, ssPlayerPorts.nowPlaying.getActiveYouTubeShortsRenderer)()
                 : document;
 
 
@@ -99,7 +99,7 @@
 
 
     function runYouTubeAutoLike() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             return;
         }
 
@@ -131,7 +131,7 @@
 
 
         const videoId =
-            getYouTubeVideoId();
+            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
 
 
         if (

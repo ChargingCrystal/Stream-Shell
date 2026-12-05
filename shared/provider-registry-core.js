@@ -8,17 +8,30 @@ const STREAM_SHELL_PROVIDER_BUILTINS = Object.freeze([
     { id: "prime", name: "Prime Video", url: "https://www.primevideo.com/" },
     { id: "disney", name: "Disney+", url: "https://www.disneyplus.com/" },
     { id: "crunchyroll", name: "Crunchyroll", url: "https://www.crunchyroll.com/" }
-]);
+].map(provider => Object.freeze(provider)));
 const STREAM_SHELL_NATIVE_APPS = Object.freeze([
     { id: "mangayomi", name: "Mangayomi", kind: "native", enabled: true,
       showOnDashboard: false, showInTitlebar: false }
-]);
+].map(provider => Object.freeze(provider)));
 const STREAM_SHELL_NATIVE_APP_IDS = new Set(STREAM_SHELL_NATIVE_APPS.map(p => p.id));
 const STREAM_SHELL_PROVIDER_GRID_PATTERNS = Object.freeze({
-    1: [1], 2: [2], 3: [3], 4: [1, 2, 1],
-    5: [1, 3, 1], 6: [2, 2, 2], 7: [2, 3, 2]
+    1: Object.freeze([1]),
+    2: Object.freeze([2]),
+    3: Object.freeze([3]),
+    4: Object.freeze([1, 2, 1]),
+    5: Object.freeze([1, 3, 1]),
+    6: Object.freeze([2, 2, 2]),
+    7: Object.freeze([2, 3, 2])
 });
 const STREAM_SHELL_BUILTIN_IDS = new Set(STREAM_SHELL_PROVIDER_BUILTINS.map(p => p.id));
+
+function isStreamShellBuiltinProvider(id) {
+    return STREAM_SHELL_BUILTIN_IDS.has(id);
+}
+
+function isStreamShellNativeProvider(id) {
+    return STREAM_SHELL_NATIVE_APP_IDS.has(id);
+}
 
 function streamShellValidatedCustomUrl(input) {
     const raw = typeof input === "string" ? input.trim() : "";
@@ -68,11 +81,21 @@ function defaultStreamShellProviderRegistry() {
                 ...p, kind: "builtin", enabled: !p.optional, showOnDashboard: !p.optional,
                 showInTitlebar: !p.optional
             })),
-            ...STREAM_SHELL_NATIVE_APPS
+            ...STREAM_SHELL_NATIVE_APPS.map(provider => ({ ...provider }))
         ],
         dashboardOrder: [...ids, ...STREAM_SHELL_NATIVE_APP_IDS],
         titlebarOrder: [...ids, ...STREAM_SHELL_NATIVE_APP_IDS]
     };
+}
+
+// The caller supplies a normalized registry. Each surface retains its own order.
+function streamShellVisibleProviders(registry, surface, sevenSeas) {
+    const dashboard = surface === "dashboard";
+    const byId = new Map(registry.providers.map(provider => [provider.id, provider]));
+    const order = dashboard ? registry.dashboardOrder : registry.titlebarOrder;
+    return order.map(id => byId.get(id)).filter(provider => provider?.enabled &&
+        (dashboard ? provider.showOnDashboard : provider.showInTitlebar) &&
+        (provider.id !== "mangayomi" || sevenSeas === true));
 }
 
 function streamShellDashboardGroups(providers) {

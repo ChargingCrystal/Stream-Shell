@@ -1,3 +1,173 @@
+const watchlistToggle = document.getElementById("watchlist-toggle");
+const watchlistCount = document.getElementById("watchlist-count");
+const libraryHeaderControls = document.getElementById("library-header-controls");
+const searchHeaderTitle = document.getElementById("search-header-title");
+const searchControl = document.getElementById("search-control");
+const mediaSearchInput = document.getElementById("media-search-input");
+const mediaSearchClear = document.getElementById("media-search-clear");
+const mediaPanelClose = document.getElementById("media-panel-close");
+
+const libraryTabs = {
+    watchlist: document.getElementById("watchlist-tab"),
+    continue: document.getElementById("continue-tab"),
+    recent: document.getElementById("recent-tab"),
+    direct: document.getElementById("direct-tab")
+};
+
+function bindLandingNavigation({ openLibraryPanel, onSearchInput, onSearchFocus, onClearSearch }) {
+    watchlistToggle.addEventListener("click", () => {
+        if (isLandingPanelVisible() && Object.hasOwn(libraryTabs, activePanel)) {
+            closePanel();
+        } else {
+            openLibraryPanel(lastLibraryPanel);
+        }
+    });
+    for (const [mode, tab] of Object.entries(libraryTabs)) {
+        tab.addEventListener("click", () => openLibraryPanel(mode));
+    }
+    mediaSearchInput.addEventListener("focus", () => {
+        if (!isLandingPanelVisible() || activePanel !== "search") onSearchFocus();
+    });
+    mediaSearchInput.addEventListener("input", onSearchInput);
+    mediaSearchClear.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        onClearSearch();
+    });
+    mediaPanelClose.addEventListener("click", closePanel);
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && isLandingPanelVisible()) closePanel();
+    });
+}
+
+function updateLandingWatchlistCount(count) {
+    watchlistCount.textContent = String(count);
+}
+
+function readLandingSearchQuery() {
+    return mediaSearchInput.value.trim();
+}
+
+function syncLandingSearchClear() {
+    const empty = readLandingSearchQuery().length === 0;
+    mediaSearchClear.hidden = empty;
+    mediaSearchClear.setAttribute("aria-hidden", String(empty));
+}
+
+function writeLandingSearchQuery(query) {
+    mediaSearchInput.value = query;
+    syncLandingSearchClear();
+}
+
+function setLandingSearchPrompt(prompt) {
+    mediaSearchInput.placeholder = prompt;
+    mediaSearchInput.setAttribute("aria-label", prompt);
+}
+
+function focusLandingSearchInput() {
+    mediaSearchInput.focus();
+}
+
+const mediaPanelSubtitle =
+    document.getElementById(
+        "media-panel-subtitle"
+    );
+
+const mediaPanelBody =
+    document.getElementById(
+        "media-panel-body"
+    );
+
+function replaceMediaPanelBody(...content) {
+    mediaPanelBody.replaceChildren(...content);
+}
+
+function prependMediaPanelBody(content) {
+    mediaPanelBody.prepend(content);
+}
+
+function replaceMediaPanelSubtitle(...content) {
+    mediaPanelSubtitle.replaceChildren(...content);
+}
+
+function onMediaPanelClick(handler) {
+    mediaPanelBody.addEventListener("click", handler);
+}
+
+function findMediaPanelRow(key) {
+    return mediaPanelBody.querySelector(`.media-item[data-media-key="${CSS.escape(key)}"]`);
+}
+
+function syncMediaPanelSelection(key) {
+    if (key == null) {
+        for (const row of mediaPanelBody.querySelectorAll(".media-item.selected")) {
+            row.classList.remove("selected");
+        }
+        return;
+    }
+    for (const row of mediaPanelBody.querySelectorAll(".media-item")) {
+        row.classList.toggle("selected", row.dataset.mediaKey === key);
+    }
+}
+
+const WATCHLIST_SORT_KEY =
+    "streamShellWatchlistSort";
+
+const VALID_WATCHLIST_SORTS =
+    new Set([
+        "added-desc",
+        "added-asc",
+        "title-asc",
+        "title-desc",
+        "release-desc",
+        "release-asc"
+    ]);
+
+const watchlistSortWrapper =
+    document.getElementById(
+        "watchlist-sort-wrapper"
+    );
+
+const watchlistSort =
+    document.getElementById(
+        "watchlist-sort"
+    );
+
+let watchlistSortMode =
+    "added-desc";
+
+let watchlistSortRevision = 0;
+
+const mediaPanel =
+    document.getElementById(
+        "media-panel"
+    );
+
+let activePanel =
+    null;
+
+let lastLibraryPanel =
+    "watchlist";
+
+function readLandingPanelMode() {
+    return activePanel;
+}
+
+function isLandingPanelVisible() {
+    return !mediaPanel.hidden;
+}
+
+function readWatchlistSortMode() {
+    return watchlistSortMode;
+}
+
+function onWatchlistSortChange(onChange) {
+    watchlistSort.addEventListener("change", async () => {
+        await saveWatchlistSortPreference(watchlistSort.value);
+        await onChange();
+    });
+}
+
 /*
  * ============================================================
  * HELPERS
@@ -264,10 +434,8 @@ function getReleaseSortValue(
 }
 
 
-function getSortedWatchlistItems() {
-    const items = [
-        ...watchlistItems
-    ];
+function getSortedWatchlistItems(watchlistItems) {
+    const items = [...watchlistItems];
 
 
     switch (
@@ -456,115 +624,27 @@ function renderPanelMessage(
 
 
 function updatePanelControls() {
-    const libraryOpen =
-        !mediaPanel.hidden &&
-        (
-            activePanel ===
-                "watchlist" ||
-            activePanel ===
-                "continue" ||
-            activePanel ===
-                "recent" ||
-            activePanel ===
-                "direct"
-        );
+    const libraryOpen = isLandingPanelVisible() && Object.hasOwn(libraryTabs, activePanel);
+    const searchOpen = isLandingPanelVisible() && activePanel === "search";
 
+    watchlistToggle.classList.toggle("active", libraryOpen);
+    searchControl.classList.toggle("active", searchOpen);
+    watchlistToggle.setAttribute("aria-expanded", String(libraryOpen));
+    libraryHeaderControls.hidden = !libraryOpen;
+    searchHeaderTitle.hidden = !searchOpen;
+    watchlistSortWrapper.hidden = activePanel !== "watchlist" || mediaPanel.hidden;
 
-    const searchOpen =
-        !mediaPanel.hidden &&
-        activePanel ===
-            "search";
-
-
-    watchlistToggle.classList.toggle(
-        "active",
-        libraryOpen
-    );
-
-
-    searchControl.classList.toggle(
-        "active",
-        searchOpen
-    );
-
-
-    watchlistToggle.setAttribute(
-        "aria-expanded",
-        String(
-            libraryOpen
-        )
-    );
-
-
-    libraryHeaderControls.hidden =
-        !libraryOpen;
-
-
-    searchHeaderTitle.hidden =
-        !searchOpen;
-
-
-    watchlistSortWrapper.hidden =
-        activePanel !==
-            "watchlist" ||
-        mediaPanel.hidden;
-
-
-    watchlistTab.classList.toggle(
-        "active",
-        activePanel ===
-            "watchlist"
-    );
-
-
-    continueTab.classList.toggle(
-        "active",
-        activePanel ===
-            "continue"
-    );
-
-
-    recentTab.classList.toggle(
-        "active",
-        activePanel ===
-            "recent"
-    );
-
-
-    directTab.classList.toggle(
-        "active",
-        activePanel ===
-            "direct"
-    );
+    for (const [mode, tab] of Object.entries(libraryTabs)) {
+        tab.classList.toggle("active", mode === activePanel);
+    }
 }
 
-
-function openPanel(
-    mode
-) {
-    activePanel =
-        mode;
-
-
-    if (
-        mode ===
-            "watchlist" ||
-        mode ===
-            "continue" ||
-        mode ===
-            "recent" ||
-        mode ===
-            "direct"
-    ) {
-        lastLibraryPanel =
-            mode;
-    }
-
-
-    mediaPanel.hidden =
-        false;
-
-
+function openPanel(mode) {
+    activePanel = mode;
+    const libraryView = Object.hasOwn(libraryTabs, mode);
+    mediaPanel.dataset.libraryView = String(libraryView);
+    if (libraryView) lastLibraryPanel = mode;
+    mediaPanel.hidden = false;
     updatePanelControls();
 }
 
@@ -589,16 +669,16 @@ function closePanel() {
  */
 
 async function loadWatchlistSortPreference() {
+    const revision = watchlistSortRevision;
     const stored =
         await chrome.storage.local.get(
             WATCHLIST_SORT_KEY
         );
 
 
-    const value =
-        stored[
-            WATCHLIST_SORT_KEY
-        ];
+    if (revision !== watchlistSortRevision) return;
+
+    const value = stored[WATCHLIST_SORT_KEY];
 
 
     if (
@@ -628,9 +708,8 @@ async function saveWatchlistSortPreference(
     }
 
 
-    watchlistSortMode =
-        value;
-
+    watchlistSortRevision += 1;
+    watchlistSortMode = value;
 
     watchlistSort.value =
         value;

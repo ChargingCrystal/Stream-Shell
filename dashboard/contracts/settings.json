@@ -1,0 +1,163 @@
+{
+  "files": [
+    "dashboard/src/settings-config.js",
+    "dashboard/src/settings-storage.js",
+    "dashboard/src/settings-controls.js",
+    "dashboard/src/settings-diagnostics.js",
+    "dashboard/src/settings-provider-pages.js",
+    "dashboard/src/youtube-blocklist-settings.js",
+    "dashboard/src/settings-page-notes.js",
+    "dashboard/src/settings-subscriptions.js",
+    "dashboard/src/settings-runtime.js",
+    "dashboard/src/provider-settings.js",
+    "dashboard/src/provider-layout-settings.js"
+  ],
+  "exports": {
+    "openSettingsCenter": {
+      "kind": "function",
+      "writable": false
+    },
+    "selectSettingsSection": {
+      "kind": "function",
+      "writable": false
+    },
+    "handleSettingsClick": {
+      "kind": "function",
+      "writable": false
+    },
+    "toggleSettingsCenter": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "defaultStreamShellProviderRegistry": {
+        "write": false
+      },
+      "STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY": {
+        "write": false
+      },
+      "streamShellSubscriptionEntries": {
+        "write": false
+      },
+      "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+        "write": false
+      },
+      "normalizeStreamShellProviderRegistry": {
+        "write": false
+      },
+      "streamShellValidatedCustomUrl": {
+        "write": false
+      },
+      "updateSubscriptionFinanceItem": {
+        "write": false
+      },
+      "streamShellValidatedTitlebarColor": {
+        "write": false
+      },
+      "streamShellValidatedArtworkKey": {
+        "write": false
+      },
+      "streamShellVisibleProviders": {
+        "write": false
+      },
+      "streamShellDashboardGroups": {
+        "write": false
+      },
+      "streamShellProviderAccentRgb": {
+        "write": false
+      },
+      "streamShellNativeCustomIconPath": {
+        "write": false
+      },
+      "streamShellCustomArtworkPath": {
+        "write": false
+      },
+      "STREAM_SHELL_PROVIDER_GRID_PATTERNS": {
+        "write": false
+      }
+    },
+    "providerIdentity": {
+      "getDashboardProviderName": {
+        "write": false
+      },
+      "listDashboardProviderNames": {
+        "write": false
+      },
+      "hasDashboardProvider": {
+        "write": false
+      },
+      "syncDashboardProviderIdentities": {
+        "write": false
+      }
+    },
+    "providers": {
+      "persistProviderRegistrySettings": {
+        "write": false
+      },
+      "getStreamShellProviderRegistry": {
+        "write": false
+      },
+      "cacheDashboardProviderConfiguration": {
+        "write": false
+      },
+      "renderProviderSelector": {
+        "write": false
+      },
+      "setProviderEnabled": {
+        "write": false
+      },
+      "setProviderTitlebarColor": {
+        "write": false
+      },
+      "setProviderVisibility": {
+        "write": false
+      },
+      "updateStreamShellProviderRegistry": {
+        "write": false
+      },
+      "streamShellPinnedProviders": {
+        "write": false
+      },
+      "deleteCustomProviderRegistration": {
+        "write": false
+      }
+    },
+    "state": {
+      "readDashboardLeftMode": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "readDashboardNowPlaying": {
+        "write": false
+      },
+      "getLiveNowPlayingCurrentTime": {
+        "write": false
+      },
+      "readDashboardNowPlayingRating": {
+        "write": false
+      },
+      "formatPlaybackTime": {
+        "write": false
+      },
+      "readDashboardNowPlayingProvider": {
+        "write": false
+      }
+    },
+    "subscriptions": {
+      "saveSubscriptionConfigField": {
+        "write": false
+      },
+      "renderSubscriptionSettingsPage": {
+        "write": false
+      }
+    },
+    "shell": {
+      "renderState": {
+        "write": false
+      }
+    }
+  }
+}

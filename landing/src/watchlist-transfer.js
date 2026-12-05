@@ -176,109 +176,29 @@ async function importWatchlistFile(
     }
 
 
-    const [
-        beforeTitles,
-        beforeLinks,
-        beforeContinue
-    ] =
-        await Promise.all([
-            window
-                .StreamShellWatchlist
-                .getAll(),
-            window
-                .StreamShellDirectLinks
-                .getAll(),
-            window
-                .StreamShellContinueWatching
-                .getAll()
-        ]);
-
-
-    await Promise.all([
-        window
-            .StreamShellWatchlist
-            .merge(
-                Array.isArray(
-                    items
-                )
-                    ? items
-                    : []
-            ),
-        window
-            .StreamShellDirectLinks
-            .merge(
-                directLinks
-            ),
-        window
-            .StreamShellContinueWatching
-            .merge(
-                continueWatching
-            ),
-        window.StreamShellExternalLibrary.merge(externalMedia)
+    const emptyResult = { added: 0 };
+    const watchlistItems = Array.isArray(items) ? items : [];
+    const { watchlistAdded, externalAdded } = watchlistItems.length || externalMedia.length
+        ? await window.StreamShellWatchlist.mergeTitles(watchlistItems, externalMedia)
+        : { watchlistAdded: 0, externalAdded: 0 };
+    const [linkImport, continueImport] = await Promise.allSettled([
+        directLinks.length ? window.StreamShellDirectLinks.importEntries(directLinks) : emptyResult,
+        continueWatching.length ? window.StreamShellContinueWatching.importEntries(continueWatching) : emptyResult
     ]);
-
-
-    const [
-        afterTitles,
-        afterLinks,
-        afterContinue
-    ] =
-        await Promise.all([
-            window
-                .StreamShellWatchlist
-                .getAll(),
-            window
-                .StreamShellDirectLinks
-                .getAll(),
-            window
-                .StreamShellContinueWatching
-                .getAll()
-        ]);
-
-
-    const addedTitles =
-        Math.max(
-            0,
-            afterTitles.length -
-            beforeTitles.length
-        );
-
-
-    const addedLinks =
-        Math.max(
-            0,
-            afterLinks.length -
-            beforeLinks.length
-        );
-
-
-    const addedContinue =
-        Math.max(
-            0,
-            afterContinue.length -
-            beforeContinue.length
-        );
-
+    const addedLinks = linkImport.status === "fulfilled" ? linkImport.value.added : 0;
+    const addedContinue = continueImport.status === "fulfilled" ? continueImport.value.added : 0;
 
     await Promise.all([
         refreshDirectLinkCache(),
         refreshContinueWatchingCache()
     ]);
 
+    const failures = [];
+    if (linkImport.status === "rejected") failures.push("Direct Links");
+    if (continueImport.status === "rejected") failures.push("Continue Watching");
 
-    await showWatchlist(
-        `Imported ${addedTitles} ${
-            addedTitles ===
-                1
-                ? "title"
-                : "titles"
-        } · ${addedLinks} ${
-            addedLinks ===
-                1
-                ? "direct link"
-                : "direct links"
-        } · ${addedContinue} continue`
-    );
+    const summary = `Imported ${watchlistAdded} Watchlist · ${externalAdded} External Library · ${addedLinks} ${addedLinks === 1 ? "direct link" : "direct links"} · ${addedContinue} continue`;
+    await showWatchlist(failures.length
+        ? `${summary}. Import failed for ${failures.join(" and ")}.`
+        : summary);
 }
-
-

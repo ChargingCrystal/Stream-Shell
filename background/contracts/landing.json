@@ -1,0 +1,82 @@
+{
+  "files": [
+    "background/src/03-landing-window.js"
+  ],
+  "exports": {
+    "showLanding": {
+      "kind": "function",
+      "writable": false
+    },
+    "reloadLeft": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "display": {
+      "getStreamShellDisplayProfile": {
+        "write": false
+      },
+      "LEFT": {
+        "write": false
+      }
+    },
+    "dashboard": {
+      "showDashboard": {
+        "write": false
+      }
+    },
+    "mangayomiNative": {
+      "hideMangayomiIfActive": {
+        "write": false
+      }
+    },
+    "audio": {
+      "stopVolumeCaptureForProviderChange": {
+        "write": false
+      }
+    },
+    "landingSurface": {
+      "ensureLandingWindow": {
+        "write": false
+      }
+    },
+    "providers": {
+      "getProviderWindows": {
+        "write": false
+      },
+      "pauseProviderWindowPlayback": {
+        "write": false
+      },
+      "setWindowMuted": {
+        "write": false
+      }
+    },
+    "windows": {
+      "safelyMinimizeWindow": {
+        "write": false
+      },
+      "restoreWindow": {
+        "write": false
+      }
+    },
+    "titlebar": {
+      "claimFocusedTitlebarSurface": {
+        "write": false
+      },
+      "scheduleTitlebarClaimRetries": {
+        "write": false
+      }
+    },
+    "stateNotifications": {
+      "broadcastState": {
+        "write": false
+      }
+    }
+  }
+}

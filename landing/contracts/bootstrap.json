@@ -1,0 +1,163 @@
+{
+  "files": [
+    "landing/src/orchestrator.js"
+  ],
+  "exports": {},
+  "imports": {
+    "library": {
+      "showWatchlist": {
+        "write": false
+      },
+      "showContinueWatching": {
+        "write": false
+      },
+      "showRecent": {
+        "write": false
+      },
+      "showDirectLinks": {
+        "write": false
+      },
+      "importWatchlistFile": {
+        "write": false
+      },
+      "exportWatchlist": {
+        "write": false
+      },
+      "findSavedLandingMedia": {
+        "write": false
+      },
+      "toggleSavedSearchMedia": {
+        "write": false
+      },
+      "removeWatchlistItem": {
+        "write": false
+      },
+      "resumeContinueWatching": {
+        "write": false
+      },
+      "removeContinueWatching": {
+        "write": false
+      },
+      "openDirectLink": {
+        "write": false
+      },
+      "removeDirectLink": {
+        "write": false
+      },
+      "refreshWatchlistCache": {
+        "write": false
+      },
+      "refreshDirectLinkCache": {
+        "write": false
+      },
+      "refreshContinueWatchingCache": {
+        "write": false
+      },
+      "refreshRecentCache": {
+        "write": false
+      }
+    },
+    "view": {
+      "bindLandingNavigation": {
+        "write": false
+      },
+      "openPanel": {
+        "write": false
+      },
+      "renderPanelMessage": {
+        "write": false
+      },
+      "onWatchlistSortChange": {
+        "write": false
+      },
+      "readLandingPanelMode": {
+        "write": false
+      },
+      "isLandingPanelVisible": {
+        "write": false
+      },
+      "readLandingSearchQuery": {
+        "write": false
+      },
+      "onMediaPanelClick": {
+        "write": false
+      },
+      "writeLandingSearchQuery": {
+        "write": false
+      },
+      "focusLandingSearchInput": {
+        "write": false
+      },
+      "loadWatchlistSortPreference": {
+        "write": false
+      }
+    },
+    "discovery": {
+      "scheduleSearch": {
+        "write": false
+      },
+      "clearSearch": {
+        "write": false
+      },
+      "renderTokenSetup": {
+        "write": false
+      },
+      "findSearchMedia": {
+        "write": false
+      },
+      "streamShellRenderUnifiedResults": {
+        "write": false
+      },
+      "getSearchGeneration": {
+        "write": false
+      },
+      "setMediaSearchSource": {
+        "write": false
+      }
+    },
+    "cards": {
+      "loadAvailabilityIntoRow": {
+        "write": false
+      }
+    },
+    "selection": {
+      "selectLandingMedia": {
+        "write": false
+      },
+      "syncLandingMediaSelection": {
+        "write": false
+      },
+      "loadSelectedMediaState": {
+        "write": false
+      }
+    },
+    "subscriptions": {
+      "loadSubscriptionState": {
+        "write": false
+      }
+    },
+    "shared": {
+      "defaultStreamShellProviderRegistry": {
+        "write": false
+      },
+      "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+        "write": false
+      },
+      "normalizeStreamShellProviderRegistry": {
+        "write": false
+      },
+      "isStreamShellBuiltinProvider": {
+        "write": false
+      },
+      "isStreamShellNativeProvider": {
+        "write": false
+      },
+      "streamShellProviderBackgroundPaths": {
+        "write": false
+      },
+      "streamShellPersistentBackgroundProvider": {
+        "write": false
+      }
+    }
+  }
+}

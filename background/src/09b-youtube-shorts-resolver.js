@@ -30,8 +30,8 @@ async function ssResolveShortIdentity(videoId) {
     if (ssShortsPending.has(videoId)) return ssShortsPending.get(videoId);
     if (ssShortsPending.size >= 32) return {channelId: null, retryAfterMs: 30000};
     const task = ssShortsChain.then(async () => {
-        const stored = await chrome.storage.local.get([SS_SHORTS_CACHE_KEY, YOUTUBE_BLOCKLIST_KEY]);
-        const state = stored[YOUTUBE_BLOCKLIST_KEY];
+        const stored = await chrome.storage.local.get([SS_SHORTS_CACHE_KEY, ssBackgroundPorts.filters.YOUTUBE_BLOCKLIST_KEY]);
+        const state = stored[ssBackgroundPorts.filters.YOUTUBE_BLOCKLIST_KEY];
         if (!state?.enabled || !state.list?.channels?.length) return {channelId: null, retryAfterMs: 600000};
         const cache = stored[SS_SHORTS_CACHE_KEY] || {};
         const hit = cache[videoId];
@@ -39,7 +39,7 @@ async function ssResolveShortIdentity(videoId) {
         const wait = Math.max(0, 1500 - (Date.now() - ssShortsLastRequest));
         if (wait) await new Promise(resolve => setTimeout(resolve, wait));
         // Recheck after waiting so disabling the feature stops queued network work.
-        const latest = (await chrome.storage.local.get(YOUTUBE_BLOCKLIST_KEY))[YOUTUBE_BLOCKLIST_KEY];
+        const latest = (await chrome.storage.local.get(ssBackgroundPorts.filters.YOUTUBE_BLOCKLIST_KEY))[ssBackgroundPorts.filters.YOUTUBE_BLOCKLIST_KEY];
         if (!latest?.enabled || !latest.list?.channels?.length) return {channelId: null, retryAfterMs: 600000};
         ssShortsLastRequest = Date.now();
         let channelId = null;

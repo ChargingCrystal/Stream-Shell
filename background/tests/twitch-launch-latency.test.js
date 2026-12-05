@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.3: launching Twitch never runs slow synchronous browser/window diagnostics. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -5,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../src/05aa-twitch-workspace-v2.js'), 'utf8');
 const start = source.indexOf('async function _showTwitchWorkspaceV2(');
-const end = source.indexOf('async function assignTwitchWorkspaceV2Slot(', start);
+const end = source.indexOf('function assignTwitchWorkspaceV2Slot(', start);
 assert.ok(start >= 0 && end > start, 'expected the canonical Twitch activation function');
 assert.match(source.slice(end), /async function getTwitchWorkspaceV2Diagnostics\(/, 'full diagnostics function must still exist');
 
@@ -28,8 +29,8 @@ const ctx = vm.createContext({
     migrateIntoTwitchWorkspaceV2: async () => record,
     TWITCH_DROPS_URL: 'https://www.twitch.tv/drops/inventory',
     isTwitchDropsUrl: () => false,
-    assignTwitchWorkspaceV2Slot: async () => record,
-    setTwitchWorkspaceV2Record: async rec => rec,
+    _assignTwitchWorkspaceV2Slot: async () => record,
+    updateTwitchWorkspaceV2Record: async change => change(record),
     isTwitchWorkspaceV2ColdStart: async () => false, // All four mock slot windows exist.
     syncConnectedTitlebarNative: async () => {},
     raiseTwitchWorkspaceV2: async rec => { calls.push('raise'); return rec; },

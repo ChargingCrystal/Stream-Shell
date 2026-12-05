@@ -1,0 +1,48 @@
+{
+  "files": [
+    "common/src/bootstrap-state.js"
+  ],
+  "exports": {
+    "readPlayerProviderLabel": {
+      "kind": "function",
+      "writable": false
+    },
+    "resolvePlayerProviderForHostname": {
+      "kind": "function",
+      "writable": false
+    },
+    "delay": {
+      "kind": "function",
+      "writable": false
+    },
+    "recordProviderFlightEvent": {
+      "kind": "function",
+      "writable": false
+    },
+    "displayScopedStorageKey": {
+      "kind": "function",
+      "writable": false
+    },
+    "readDisplayScopedSetting": {
+      "kind": "function",
+      "writable": false
+    },
+    "startManagedMarkerGuard": {
+      "kind": "function",
+      "writable": false
+    },
+    "waitForDocumentElement": {
+      "kind": "function",
+      "writable": false
+    },
+    "waitUntilManaged": {
+      "kind": "function",
+      "writable": false
+    },
+    "initializeManagedLayoutProfile": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

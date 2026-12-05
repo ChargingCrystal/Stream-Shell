@@ -1,0 +1,41 @@
+{
+  "files": [
+    "background/src/dashboard-surface.js"
+  ],
+  "exports": {
+    "getDashboardWindowId": {
+      "kind": "function",
+      "writable": false
+    },
+    "ensureDashboardWindow": {
+      "kind": "function",
+      "writable": false
+    },
+    "clearDashboardCreationLock": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "display": {
+      "RIGHT": {
+        "write": false
+      }
+    },
+    "config": {
+      "DASHBOARD_URL": {
+        "write": false
+      }
+    },
+    "windows": {
+      "safelyRemoveWindow": {
+        "write": false
+      }
+    }
+  }
+}

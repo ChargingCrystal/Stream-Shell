@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Landing/Dashboard wide panorama parity + custom SVG-only artwork.
  * Run: node landing/tests/provider-background.test.js */
 const assert = require('node:assert/strict');
@@ -38,8 +39,11 @@ assert.equal(run('landingProviderBackground("not-known", "wide").provider'), 'ne
 assert.equal(run('streamShellCustomArtworkPath("paramount", "icon")'), 'assets/providers/custom/custom_paramount_icon.svg');
 assert.equal(run('streamShellCustomArtworkPath("paramount", "wordmark")'), 'assets/providers/custom/custom_paramount_wordmark.svg');
 assert.equal(run('streamShellCustomArtworkPath("paramount", "wide")'), 'assets/backgrounds/custom_paramount_wide.png');
-assert.ok(landingSource.includes('changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY]'), 'live registry change listener');
+assert.ok(landingSource.includes('changes[ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]'), 'live registry change listener');
 assert.ok(landingSource.includes('landingProviderRegistryUpdated'), 'late async read guard');
+for (const member of ['panorama', 'discordButton', 'twitchUtility', 'restoreHomeLayoutButton']) {
+    assert.equal(Object.hasOwn(context.ssLandingPorts.state, member), false);
+}
 const bundle = fs.readFileSync(path.join(__dirname, '..', 'landing.js'), 'utf8');
-assert.ok(bundle.startsWith(registrySource), 'standalone Landing bundle includes validated shared registry');
+assert.ok(bundle.includes(registrySource), 'standalone Landing bundle includes validated shared registry');
 console.log('Landing shared background, Compact art, SVG-only icons and dynamic registry: PASS');

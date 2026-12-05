@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /** v0.20.26: stale resource-governor window snapshots cannot roll back newer state. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

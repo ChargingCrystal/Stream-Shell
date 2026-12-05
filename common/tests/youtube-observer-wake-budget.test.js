@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /** v0.20.26: focus-only governor changes cannot restart YouTube DOM settle passes. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

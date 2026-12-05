@@ -1,0 +1,257 @@
+{
+  "files": [
+    "background/src/09-message-helpers.js",
+    "background/src/09-message-router.js"
+  ],
+  "exports": {
+    "isDashboardSender": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "providers": {
+      "getProviderWindows": {
+        "write": false
+      },
+      "resumeProviderFromContinue": {
+        "write": false
+      }
+    },
+    "config": {
+      "LANDING_URL": {
+        "write": false
+      },
+      "DASHBOARD_URL": {
+        "write": false
+      },
+      "TWITCH_WORKSPACE_SLOT_URL": {
+        "write": false
+      },
+      "POPUP_URL": {
+        "write": false
+      }
+    },
+    "libraryStorage": {
+      "requestLibraryStorage": {
+        "write": false
+      }
+    },
+    "links": {
+      "requestDirectLinks": {
+        "write": false
+      },
+      "saveDirectLinkFromBrowser": {
+        "write": false
+      },
+      "openDirectLinkInBrowser": {
+        "write": false
+      }
+    },
+    "shared": {
+      "isProviderOwnedMediaUrl": {
+        "write": false
+      }
+    },
+    "continueStore": {
+      "writeContinueWatchingList": {
+        "write": false
+      }
+    },
+    "shutdown": {
+      "killStreamShell": {
+        "write": false
+      }
+    },
+    "workspace": {
+      "openWorkspaceFromPopup": {
+        "write": false
+      },
+      "openShellHome": {
+        "write": false
+      }
+    },
+    "titlebar": {
+      "setTitlebarSettingsOpen": {
+        "write": false
+      },
+      "updateTitlebarFullscreenState": {
+        "write": false
+      },
+      "reportStreamShellPerformanceIncident": {
+        "write": false
+      },
+      "isTitlebarConnected": {
+        "write": false
+      }
+    },
+    "audio": {
+      "suspendVolumeCaptureForFullscreen": {
+        "write": false
+      },
+      "resumeVolumeCaptureAfterFullscreen": {
+        "write": false
+      }
+    },
+    "providerTargets": {
+      "getProviderTarget": {
+        "write": false
+      }
+    },
+    "telemetry": {
+      "recordFlightEvent": {
+        "write": false
+      }
+    },
+    "health": {
+      "runStreamShellProviderRepair": {
+        "write": false
+      },
+      "getCachedDashboardDiagnostics": {
+        "write": false
+      },
+      "getDashboardDiagnostics": {
+        "write": false
+      }
+    },
+    "selfTest": {
+      "updateProviderSelfTestReport": {
+        "write": false
+      }
+    },
+    "resources": {
+      "getProviderResourceWindowState": {
+        "write": false
+      }
+    },
+    "twitch": {
+      "isTwitchUrl": {
+        "write": false
+      },
+      "isStreamShellTwitchAutomationWindow": {
+        "write": false
+      },
+      "showTwitchWorkspaceV2": {
+        "write": false
+      },
+      "showTwitch": {
+        "write": false
+      },
+      "loadTwitchWorkspaceV2Content": {
+        "write": false
+      },
+      "getTwitchWorkspaceV2Context": {
+        "write": false
+      },
+      "assignTwitchWorkspaceV2Slot": {
+        "write": false
+      },
+      "isTwitchWorkspaceV2WindowId": {
+        "write": false
+      },
+      "clearTwitchWorkspaceV2Slot": {
+        "write": false
+      },
+      "setTwitchWorkspaceV2SlotMuted": {
+        "write": false
+      },
+      "getTwitchWorkspaceV2Record": {
+        "write": false
+      },
+      "getTwitchWorkspaceV2SlotByWindowId": {
+        "write": false
+      },
+      "setTwitchWorkspaceV2SlotRaidProtection": {
+        "write": false
+      },
+      "reloadTwitchWorkspaceV2Slot": {
+        "write": false
+      },
+      "toggleTwitchWorkspaceV2PaneFullscreen": {
+        "write": false
+      },
+      "focusTwitchWorkspaceV2Slot": {
+        "write": false
+      },
+      "raiseExistingTwitchWorkspaceV2": {
+        "write": false
+      },
+      "markTwitchUserInteraction": {
+        "write": false
+      },
+      "armTwitchRaidGuard": {
+        "write": false
+      },
+      "disarmTwitchRaidGuard": {
+        "write": false
+      }
+    },
+    "skip": {
+      "fetchCrunchyrollSkipEvents": {
+        "write": false
+      }
+    },
+    "display": {
+      "getCachedStreamShellDisplayMode": {
+        "write": false
+      }
+    },
+    "discordNative": {
+      "hideDiscordForDashboard": {
+        "write": false
+      }
+    },
+    "providerSelection": {
+      "switchProvider": {
+        "write": false
+      }
+    },
+    "mangayomi": {
+      "killMangayomiByUserRequest": {
+        "write": false
+      },
+      "streamShellMangayomiOpenSourceResult": {
+        "write": false
+      },
+      "streamShellMangayomiDirectSearch": {
+        "write": false
+      }
+    },
+    "discord": {
+      "showDiscord": {
+        "write": false
+      },
+      "syncDiscordVisibilityState": {
+        "write": false
+      }
+    },
+    "landing": {
+      "showLanding": {
+        "write": false
+      },
+      "reloadLeft": {
+        "write": false
+      }
+    },
+    "subscriptions": {
+      "syncSubscriptions": {
+        "write": false
+      }
+    },
+    "dashboard": {
+      "showDashboard": {
+        "write": false
+      }
+    },
+    "events": {
+      "readShellUiState": {
+        "write": false
+      }
+    }
+  }
+}

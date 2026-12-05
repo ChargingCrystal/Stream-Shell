@@ -1,0 +1,102 @@
+{
+  "files": [
+    "common/src/windowed-player-core.js",
+    "common/src/windowed-player-youtube.js",
+    "common/src/windowed-player-crunchyroll.js",
+    "common/src/windowed-player-sync.js",
+    "common/src/windowed-player-start.js"
+  ],
+  "exports": {
+    "supportsWindowedPlayer": {
+      "kind": "function",
+      "writable": false
+    },
+    "isWindowedPlayerWatchContext": {
+      "kind": "function",
+      "writable": false
+    },
+    "setWindowedPlayerRootMarker": {
+      "kind": "function",
+      "writable": false
+    },
+    "setYouTubeTopUiVisible": {
+      "kind": "function",
+      "writable": false
+    },
+    "syncYouTubeExtrasMode": {
+      "kind": "function",
+      "writable": false
+    },
+    "clearYouTubeTopUiTimer": {
+      "kind": "function",
+      "writable": false
+    },
+    "bindYouTubeTopUiPointer": {
+      "kind": "function",
+      "writable": false
+    },
+    "getYouTubeWatchContainer": {
+      "kind": "function",
+      "writable": false
+    },
+    "scheduleYouTubeWindowedLayoutRefresh": {
+      "kind": "function",
+      "writable": false
+    },
+    "scheduleYouTubeTheaterMode": {
+      "kind": "function",
+      "writable": false
+    },
+    "restoreYouTubeTheaterModeIfNeeded": {
+      "kind": "function",
+      "writable": false
+    },
+    "syncWindowedPlayerMode": {
+      "kind": "function",
+      "writable": false
+    },
+    "startWindowedPlayer": {
+      "kind": "function",
+      "writable": false
+    },
+    "restoreWindowedPlayerSettings": {
+      "kind": "function",
+      "writable": false
+    },
+    "toggleWindowedPlayerSetting": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "safeModeState": {
+      "isProviderSafeModeEnabled": {
+        "write": false
+      }
+    },
+    "providerApi": {
+      "createProviderResourceLoop": {
+        "write": false
+      },
+      "getProviderAdapter": {
+        "write": false
+      },
+      "startProviderFeatureOnce": {
+        "write": false
+      }
+    },
+    "bootstrap": {
+      "displayScopedStorageKey": {
+        "write": false
+      },
+      "readDisplayScopedSetting": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "getCurrentProvider": {
+        "write": false
+      }
+    }
+  }
+}

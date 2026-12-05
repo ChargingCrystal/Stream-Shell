@@ -1,0 +1,51 @@
+{
+  "files": [
+    "background/src/08-subscriptions.js"
+  ],
+  "exports": {
+    "syncSubscriptions": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "config": {
+      "PRIME_CENTRAL_URL": {
+        "write": false
+      },
+      "SUBSCRIPTION_STORAGE_KEY": {
+        "write": false
+      },
+      "GOOGLE_PLAY_SUBSCRIPTIONS_URL": {
+        "write": false
+      }
+    },
+    "display": {
+      "getStreamShellDisplayProfile": {
+        "write": false
+      },
+      "LEFT": {
+        "write": false
+      }
+    },
+    "shared": {
+      "STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY": {
+        "write": false
+      },
+      "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+        "write": false
+      },
+      "streamShellSubscriptionEntries": {
+        "write": false
+      },
+      "normalizeStreamShellProviderRegistry": {
+        "write": false
+      }
+    },
+    "windows": {
+      "safelyRemoveWindow": {
+        "write": false
+      }
+    }
+  }
+}

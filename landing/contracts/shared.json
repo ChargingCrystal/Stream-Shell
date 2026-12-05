@@ -1,0 +1,61 @@
+{
+  "files": [
+    "shared/provider-registry-core.js",
+    "shared/subscription-finance-store.js"
+  ],
+  "exports": {
+    "defaultStreamShellProviderRegistry": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellSubscriptionEntries": {
+      "kind": "function",
+      "writable": false
+    },
+    "STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "normalizeStreamShellProviderRegistry": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellProviderAccentRgb": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellProviderBackgroundPaths": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellPersistentBackgroundProvider": {
+      "kind": "function",
+      "writable": false
+    },
+    "STREAM_SHELL_FINANCE_CONFIG_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "clampSubscriptionFinanceCents": {
+      "kind": "function",
+      "writable": false
+    },
+    "updateSubscriptionFinanceItem": {
+      "kind": "function",
+      "writable": false
+    },
+    "isStreamShellBuiltinProvider": {
+      "kind": "function",
+      "writable": false
+    },
+    "isStreamShellNativeProvider": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

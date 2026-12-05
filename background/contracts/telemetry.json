@@ -1,0 +1,30 @@
+{
+  "files": [
+    "background/src/00a-flight-recorder.js"
+  ],
+  "exports": {
+    "recordFlightEvent": {
+      "kind": "function",
+      "writable": false
+    },
+    "getFlightRecorderSnapshot": {
+      "kind": "function",
+      "writable": false
+    },
+    "readCachedFlightRecorderSnapshot": {
+      "kind": "function",
+      "writable": false
+    },
+    "queueStreamShellPerformanceIncident": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "providerTargets": {
+      "getProviderTarget": {
+        "write": false
+      }
+    }
+  }
+}

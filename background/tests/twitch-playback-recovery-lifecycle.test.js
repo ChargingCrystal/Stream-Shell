@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -65,7 +66,7 @@ vm.runInContext(source,context);
     assert.equal(calls,4,'actual playback unlocks a new recovery episode');
 
     const automation=fs.readFileSync(path.join(__dirname,'../../providers/player/twitch-automation.js'),'utf8');
-    assert.match(automation,/core\.stopPlaybackRecovery\?\.\("raid-opt-out"\)/);
+    assert.match(automation,/window\.__streamShellTwitchCoreV1\.stopPlaybackRecovery\?\.\("raid-opt-out"\)/);
     const fn=automation.slice(automation.indexOf('    function scheduleMarblesAutoJoin()'),automation.indexOf('    function recordMarblesPlay('));
     let timers2=[], sendCalls=0, finish;
     const c=vm.createContext({viewerCount:100,viewerCountChannel:'https://www.twitch.tv/test',currentChannelUrl:()=> 'https://www.twitch.tv/test',marblesRange:()=>[1000,4000],settings:{streamShellTwitchMarblesAutoJoin:true},marblesPendingTimer:null,marblesJoinInFlight:false,automationDocumentAlive:true,marblesLastAutoPlayAt:0,MARBLES_CONFIG:{cooldownMs:120000,minDelayMs:1000,maxDelayMs:4000},Date,Math,randomIntInclusive:()=>1000,twitchRuntimeMetrics:{joinAttempts:0},setTimeout:fn=>(timers2.push(fn),timers2.length),sendMarblesPlayCommand:()=>{sendCalls++;return new Promise(resolve=>{finish=resolve;});},resetMarblesBurst:()=>{}});

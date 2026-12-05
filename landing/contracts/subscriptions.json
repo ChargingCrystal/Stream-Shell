@@ -1,0 +1,30 @@
+{
+  "files": [
+    "landing/src/subscriptions.js"
+  ],
+  "exports": {
+    "loadSubscriptionState": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "defaultStreamShellProviderRegistry": {
+        "write": false
+      },
+      "streamShellSubscriptionEntries": {
+        "write": false
+      },
+      "STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY": {
+        "write": false
+      },
+      "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+        "write": false
+      },
+      "normalizeStreamShellProviderRegistry": {
+        "write": false
+      }
+    }
+  }
+}

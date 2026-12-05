@@ -19,7 +19,12 @@ function renderSettingsContent() {
     }
 
     if (settingsProvider === "general" && settingsSection === "subscriptions") {
-        html = renderSubscriptionSettingsPage();
+        html = settingsSubgroup("Subscriptions", (0, ssDashboardPorts.subscriptions.renderSubscriptionSettingsPage)(
+            (0, ssDashboardPorts.providers.getStreamShellProviderRegistry)(),
+            getCachedSubscriptionConfig(),
+            cloneSettingsCacheValue(settingsValues.streamShellSubscriptionFinance?.items) || {},
+            escapeSettingsHtml
+        ));
     }
 
     if (settingsProvider === "general" && settingsSection === "providers") {
@@ -352,7 +357,7 @@ function renderSettingsContent() {
 
     if (settingsProvider === "youtube" && settingsSection === "blocklist") html = renderYoutubeBlocklistSettings();
 
-    const contextName = settingsProvider === "general" ? "General" : (PROVIDER_NAMES[settingsProvider] || settingsProvider);
+    const contextName = settingsProvider === "general" ? "General" : ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(settingsProvider) || settingsProvider);
     settingsContent.innerHTML = `<div class="settings-workspace-bar">
         <span class="settings-workspace-context">${escapeSettingsHtml(contextName)} <span aria-hidden="true">/</span> ${escapeSettingsHtml(settingsSectionLabel(settingsProvider, settingsSection))}</span>
         <button type="button" class="settings-note-edit settings-help-toggle" data-settings-note-edit aria-label="Edit page note" title="Edit page note">✎</button>
@@ -440,6 +445,12 @@ function renderSettingsCenter() {
     renderSettingsContent();
 }
 
+function syncProviderLayoutConfiguration() {
+    (0, ssDashboardPorts.providers.cacheDashboardProviderConfiguration)(getCachedProviderRegistry(), isSevenSeasAcknowledged());
+    (0, ssDashboardPorts.providerIdentity.syncDashboardProviderIdentities)((0, ssDashboardPorts.providers.getStreamShellProviderRegistry)());
+    (0, ssDashboardPorts.providers.renderProviderSelector)();
+}
+
 async function loadSettingsValues() {
     try {
         const stored = await chrome.storage.local.get(
@@ -455,19 +466,19 @@ async function loadSettingsValues() {
     }
 
     settingsLoaded = true;
-    syncDashboardProviderIdentities();
-    renderProviderSelector();
+    syncProviderLayoutConfiguration();
 }
 
 async function openSettingsCenter(provider) {
+    const leftMode = (0, ssDashboardPorts.state.readDashboardLeftMode)();
     if (
         provider &&
         SETTINGS_SECTIONS[provider]
     ) {
         settingsProvider = provider;
-    } else if (PROVIDERS.has(currentLeftMode) && SETTINGS_SECTIONS[currentLeftMode]) {
-        settingsProvider = currentLeftMode;
-    } else if (PROVIDERS.has(currentLeftMode)) {
+    } else if ((0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(leftMode) && SETTINGS_SECTIONS[leftMode]) {
+        settingsProvider = leftMode;
+    } else if ((0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(leftMode)) {
         // Basic custom sites have no per-provider adapters/settings pages yet.
         settingsProvider = "general";
     }
@@ -521,6 +532,10 @@ function closeSettingsCenter() {
         },
         260
     );
+}
+
+function settingsPageIsOpen(provider, section) {
+    return settingsCenterIsOpen() && settingsProvider === provider && settingsSection === section;
 }
 
 function settingsCenterIsOpen() {
@@ -582,7 +597,7 @@ function handleSettingsClick(event) {
         event.stopPropagation();
 
         toggleSettingsCenter(
-            nowPlayingPanel.dataset.provider || currentLeftMode
+            (0, ssDashboardPorts.nowPlaying.readDashboardNowPlayingProvider)() || (0, ssDashboardPorts.state.readDashboardLeftMode)()
         );
         return true;
     }
@@ -674,58 +689,22 @@ function handleSettingsClick(event) {
     }
     if (button.id === "settings-custom-provider-cancel") {
         event.preventDefault();
-        editingStreamShellProviderId = null;
+        cancelCustomProviderEdit();
         renderSettingsContent();
         return true;
     }
     if (button.dataset.registryEdit) {
         event.preventDefault();
-        editingStreamShellProviderId = button.dataset.registryEdit;
+        beginCustomProviderEdit(button.dataset.registryEdit);
         renderSettingsContent();
         return true;
     }
     if (button.dataset.registryRemove) {
         event.preventDefault();
         const id = button.dataset.registryRemove;
-        updateStreamShellProviderRegistry(registry => {
-            registry.providers = registry.providers.filter(p => p.id !== id || p.kind === "builtin");
-            registry.dashboardOrder = registry.dashboardOrder.filter(p => p !== id);
-            registry.titlebarOrder = registry.titlebarOrder.filter(p => p !== id);
-            return registry;
-        }).then(() => {
-            if (editingStreamShellProviderId === id) editingStreamShellProviderId = null;
+        removeCustomProvider(id).then(() => {
             renderSettingsContent();
         }).catch(error => console.error("Provider removal failed", error));
-        return true;
-    }
-
-    if (button.dataset.registryTitlebarMove) {
-        event.preventDefault();
-        const id = button.dataset.registryTitlebarMove;
-        const direction = Number(button.dataset.registryTitlebarDirection);
-        updateStreamShellProviderRegistry(registry => {
-            const index = registry.titlebarOrder.indexOf(id);
-            const target = index + direction;
-            if (index < 0 || target < 0 || target >= registry.titlebarOrder.length) return registry;
-            [registry.titlebarOrder[index], registry.titlebarOrder[target]] =
-                [registry.titlebarOrder[target], registry.titlebarOrder[index]];
-            return registry;
-        }).catch(error => console.error("Titlebar reorder failed", error));
-        return true;
-    }
-
-    if (button.dataset.registryMove) {
-        event.preventDefault();
-        const id = button.dataset.registryMove;
-        const direction = Number(button.dataset.registryDirection);
-        updateStreamShellProviderRegistry(registry => {
-            const index = registry.dashboardOrder.indexOf(id);
-            const target = index + direction;
-            if (index < 0 || target < 0 || target >= registry.dashboardOrder.length) return registry;
-            [registry.dashboardOrder[index], registry.dashboardOrder[target]] =
-                [registry.dashboardOrder[target], registry.dashboardOrder[index]];
-            return registry;
-        }).catch(error => console.error("Provider reorder failed", error));
         return true;
     }
 
@@ -818,7 +797,7 @@ async function persistSettingInput(input) {
     if (normalized.key === "streamShellSevenSeasAcknowledged") {
         // Repaint actual provider controls immediately; runtime gating lives in
         // background + search handlers, not just in these checkboxes.
-        renderProviderSelector();
+        syncProviderLayoutConfiguration();
         if (!settingsCenter.hidden) renderSettingsContent();
     }
     // Flight Recorder failure must not turn a successful settings save into an error.
@@ -888,11 +867,7 @@ document.addEventListener(
         if (enableInput) {
             const id = enableInput.dataset.registryEnabled;
             const requested = enableInput.checked;
-            updateStreamShellProviderRegistry(registry => {
-                const p = registry.providers.find(item => item.id === id);
-                if (p) p.enabled = requested;
-                return registry;
-            }).catch(error => console.error("Provider enable failed", error));
+            applyProviderRegistryUpdate((0, ssDashboardPorts.providers.setProviderEnabled)(id, requested)).catch(error => console.error("Provider enable failed", error));
             return;
         }
 
@@ -902,18 +877,14 @@ document.addEventListener(
             const input = titlebarColorPicker || titlebarColorHex;
             const id = titlebarColorPicker ? input.dataset.registryTitlebarColorPicker : input.dataset.registryTitlebarColorHex;
             const raw = input.value.trim();
-            const color = streamShellValidatedTitlebarColor(raw);
+            const color = (0, ssDashboardPorts.shared.streamShellValidatedTitlebarColor)(raw);
             if (!color && raw) {
                 input.setCustomValidity?.("Use #RRGGBB or leave the field empty for the default titlebar theme.");
                 input.reportValidity?.();
                 return;
             }
             input.setCustomValidity?.("");
-            updateStreamShellProviderRegistry(registry => {
-                const provider = registry.providers.find(item => item.id === id);
-                if (provider) provider.titlebarColor = color;
-                return registry;
-            }).catch(error => console.error("Titlebar color update failed", error));
+            applyProviderRegistryUpdate((0, ssDashboardPorts.providers.setProviderTitlebarColor)(id, color)).catch(error => console.error("Titlebar color update failed", error));
             return;
         }
 
@@ -921,11 +892,7 @@ document.addEventListener(
         if (titlebarInput) {
             const id = titlebarInput.dataset.registryTitlebarVisible;
             const requested = titlebarInput.checked;
-            updateStreamShellProviderRegistry(registry => {
-                const p = registry.providers.find(provider => provider.id === id);
-                if (p) p.showInTitlebar = requested;
-                return registry;
-            }).catch(error => {
+            applyProviderRegistryUpdate((0, ssDashboardPorts.providers.setProviderVisibility)("titlebar", id, requested)).catch(error => {
                 titlebarInput.checked = !requested;
                 console.error("Titlebar visibility failed", error);
             });
@@ -936,18 +903,7 @@ document.addEventListener(
         if (pinInput) {
             const id = pinInput.dataset.registryVisibility;
             const requested = pinInput.checked;
-            const current = getStreamShellProviderRegistry();
-            const pins = streamShellPinnedProviders(current);
-            const after = requested ? [...pins, current.providers.find(p => p.id === id)] : pins.filter(p => p.id !== id);
-            if (!after.length || streamShellDashboardGroups(after).length > 7) {
-                pinInput.checked = !requested;
-                return;
-            }
-            updateStreamShellProviderRegistry(registry => {
-                const provider = registry.providers.find(p => p.id === id);
-                if (provider) provider.showOnDashboard = requested;
-                return registry;
-            }).catch(error => {
+            applyProviderRegistryUpdate((0, ssDashboardPorts.providers.setProviderVisibility)("dashboard", id, requested)).catch(error => {
                 pinInput.checked = !requested;
                 console.error("Provider pinning failed", error);
             });
@@ -986,6 +942,10 @@ settingsImportFile?.addEventListener(
 );
 
 chrome.runtime.onMessage.addListener(message => {
+    if (message?.type === "dashboard-toggle-settings") {
+        toggleSettingsCenter(message.provider).catch(() => {});
+        return;
+    }
     if (message?.type !== "sleep-timer-state") return;
     sleepTimerState = message.session || null;
     if (!settingsCenter.hidden && settingsSection === "automation") {
@@ -1038,13 +998,12 @@ chrome.storage.onChanged.addListener(
             relevant = true;
         }
 
-        if (changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY] || changes.streamShellSevenSeasAcknowledged) {
-            syncDashboardProviderIdentities();
-            renderProviderSelector();
+        if (changes[ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY] || changes.streamShellSevenSeasAcknowledged) {
+            syncProviderLayoutConfiguration();
             // Apply newly selected custom art to the currently visible backdrop
             // without navigating or recreating a provider window.
             chrome.runtime.sendMessage({ type: "get-state" })
-                .then(renderState).catch(() => {});
+                .then(ssDashboardPorts.shell.renderState).catch(() => {});
         }
         if (relevant && !settingsCenter.hidden) {
             renderSettingsContent();
@@ -1053,5 +1012,5 @@ chrome.storage.onChanged.addListener(
 );
 
 notifySettingsVisibility(false);
-renderProviderSelector();
-loadSettingsValues().then(() => openRequestedSubscriptionSettings()).catch(() => {});
+(0, ssDashboardPorts.providers.renderProviderSelector)();
+loadSettingsValues().then(openRequestedSubscriptionSettings).catch(() => {});

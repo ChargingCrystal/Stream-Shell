@@ -12,14 +12,76 @@ for(const p of ['landing/landing.html','dashboard/dashboard.html']) {
  const group=h.split('id="search-control"')[1].split('id="media-search-clear"')[0];
  assert.doesNotMatch(group,/media-search-tmdb-tab|media-search-fmhy-tab/);
 }
-const js=file('landing/src/search.js');
-assert.match(js,/mediaSearchClear\.hidden\s*=\s*query.length ===\s*0/);
-assert.match(js,/async function clearSearch\(\)/);
-assert.match(js,/mediaSearchInput.value\s*=\s*""/);
-const events=file('landing/src/orchestrator.js');
-assert.match(events,/mediaSearchClear\.addEventListener\(\s*"click"/);
-assert.match(events,/clearSearch\(\)/);
 const css=file('landing/landing.css');
 assert.match(css,/:has\(\.media-search-input:not\(:placeholder-shown\)\) \.media-search-clear/);
 assert.match(css,/:has\(\.media-search-input:placeholder-shown\) \.media-search-clear/);
-console.log('PASS dedicated clear-X in Wide/Compact TMDB+FMHY, value-driven visibility, click clears');
+
+const vm = require('node:vm');
+require('../../tools/architecture/test-ports.cjs').install(vm);
+const elements = new Map();
+const keyboard = {};
+function element(id) {
+    if (!elements.has(id)) elements.set(id, {
+        value: '', hidden: true, dataset: {}, attributes: {},
+        classList: { toggle() {} },
+        addEventListener(type, handler) { this[type] = handler; },
+        setAttribute(name, value) { this.attributes[name] = value; }
+    });
+    return elements.get(id);
+}
+
+const ctx = vm.createContext({ document: {
+    getElementById: element,
+    addEventListener(type, handler) { keyboard[type] = handler; }
+} });
+for (const name of ['state', 'media-ui']) {
+    vm.runInContext(file(`landing/src/${name}.js`), ctx);
+}
+
+const { view, state } = ctx.ssLandingPorts;
+const events = [];
+view.bindLandingNavigation({
+    openLibraryPanel: mode => { events.push(mode); view.openPanel(mode); },
+    onSearchFocus: () => { events.push('focus'); view.openPanel('search'); },
+    onSearchInput: () => { events.push('input'); view.syncLandingSearchClear(); },
+    onClearSearch: () => { events.push('clear'); view.writeLandingSearchQuery(''); }
+});
+
+const input = element('media-search-input');
+const clear = element('media-search-clear');
+element('watchlist-toggle').click();
+for (const mode of ['watchlist', 'continue', 'recent', 'direct']) element(`${mode}-tab`).click();
+assert.deepEqual(events, ['watchlist', 'watchlist', 'continue', 'recent', 'direct']);
+element('watchlist-toggle').click();
+assert.equal(view.isLandingPanelVisible(), false);
+input.focus();
+input.focus();
+assert.equal(events.filter(event => event === 'focus').length, 1);
+input.value = '  library search  ';
+input.input();
+assert.equal(view.readLandingSearchQuery(), 'library search');
+assert.equal(clear.hidden, false);
+assert.equal(clear.attributes['aria-hidden'], 'false');
+let prevented = false;
+let stopped = false;
+clear.click({ preventDefault() { prevented = true; }, stopPropagation() { stopped = true; } });
+assert.equal(prevented && stopped, true);
+assert.equal(view.readLandingSearchQuery(), '');
+assert.equal(clear.hidden, true);
+assert.equal(clear.attributes['aria-hidden'], 'true');
+view.setLandingSearchPrompt('Search resources...');
+assert.equal(input.placeholder, input.attributes['aria-label']);
+keyboard.keydown({ key: 'Enter' });
+assert.equal(view.isLandingPanelVisible(), true);
+keyboard.keydown({ key: 'Escape' });
+assert.equal(view.isLandingPanelVisible(), false);
+element('watchlist-toggle').click();
+assert.equal(view.readLandingPanelMode(), 'direct', 'returns to the last Library tab after search');
+element('media-panel-close').click();
+assert.equal(view.isLandingPanelVisible(), false);
+view.updateLandingWatchlistCount(5);
+assert.equal(element('watchlist-count').textContent, '5');
+for (const member of ['mediaSearchInput', 'mediaSearchClear', 'watchlistTab', 'recentTab']) {
+    assert.equal(Object.hasOwn(state, member), false);
+}
+console.log('PASS Wide/Compact search controls, clear behavior, Library navigation and Escape');

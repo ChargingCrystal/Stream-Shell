@@ -1,0 +1,26 @@
+{
+  "files": [
+    "background/src/09a-youtube-blocklist-api.js"
+  ],
+  "exports": {
+    "YOUTUBE_BLOCKLIST_KEY": {
+      "kind": "value",
+      "writable": false
+    }
+  },
+  "imports": {
+    "gateway": {
+      "isDashboardSender": {
+        "write": false
+      }
+    },
+    "shared": {
+      "normalizeYoutubeFilterState": {
+        "write": false
+      },
+      "normalizeYoutubeBlocklist": {
+        "write": false
+      }
+    }
+  }
+}

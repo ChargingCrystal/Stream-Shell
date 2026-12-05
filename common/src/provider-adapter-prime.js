@@ -82,7 +82,7 @@
         const root = document.documentElement;
         if (!root) return false;
 
-        const safeMode = isProviderSafeModeEnabled("prime");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime");
         const uiFixEnabled = !safeMode &&
             settings?.streamShellPrimeUiFixEnabled !== false;
         const hideXrayEnabled = !safeMode &&
@@ -133,7 +133,7 @@
             );
         }
 
-        providerApiNotifyExtensionChange("primePresentation", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("primePresentation", {
             uiFix: uiFixEnabled,
             hideXray: hideXrayEnabled,
             hideOverlay: hideOverlayEnabled,
@@ -251,7 +251,7 @@
     }
 
     function primeAdapterSkipKindEnabled(kind, settings = primeSettings) {
-        if (isProviderSafeModeEnabled("prime")) return false;
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime")) return false;
 
         if (kind === "intro") {
             return settings?.streamShellPrimeAutoSkipIntro === true;
@@ -368,7 +368,7 @@
     }
 
     function preparePrimeAdapterResume() {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (isPrimeAdapterResumeMediaReady(video)) return true;
 
         const now = Date.now();
@@ -380,10 +380,10 @@
         try {
             button.click();
             primeAdapterLastResumeClickAt = now;
-            providerApiNotifyExtensionChange("primeResumeBootstrap", {
+            (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("primeResumeBootstrap", {
                 clicked: true
             });
-            recordProviderFlightEvent("resume-control-clicked", {
+            (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("resume-control-clicked", {
                 category: "resume",
                 provider: "prime"
             });
@@ -394,7 +394,7 @@
     }
 
     function getPrimeAdapterResumeBootstrapState() {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const playerPresent = isPrimeAdapterResumeMediaReady(video);
         const buttonPresent = !playerPresent && Boolean(findPrimeAdapterResumeButton());
 
@@ -419,14 +419,14 @@
     }
 
     function triggerPrimeAdapterSkip(kind) {
-        if (isProviderSafeModeEnabled("prime")) return false;
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime")) return false;
 
         const button = findPrimeAdapterSkipButton(kind);
         if (!button) return false;
 
         try {
             button.click();
-            recordProviderFlightEvent("executed", {
+            (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("executed", {
                 category: "skip",
                 provider: "prime",
                 detail: { kind }
@@ -475,11 +475,11 @@
         }
 
         if (triggered) {
-            providerApiNotifyExtensionChange("primeAutoSkip", {
+            (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("primeAutoSkip", {
                 triggeredKinds
             });
             for (const kind of triggeredKinds) {
-                recordProviderFlightEvent("executed", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("executed", {
                     category: "skip",
                     provider: "prime",
                     detail: { kind }
@@ -502,8 +502,8 @@
     }
 
     function syncPrimeAdapterAutoSkipObserver(settings = primeSettings) {
-        const enabled = !isProviderSafeModeEnabled("prime") &&
-            shouldProviderResourceObserveDom() &&
+        const enabled = !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime") &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)() &&
             Boolean(
                 settings?.streamShellPrimeAutoSkipIntro ||
                 settings?.streamShellPrimeAutoSkipRecap ||
@@ -549,7 +549,7 @@
     }
 
     function getPrimeAdapterSkipState(kind, settings = primeSettings) {
-        const watchContext = isWatchContext("prime");
+        const watchContext = (0, ssPlayerPorts.nowPlaying.isWatchContext)("prime");
         const enabled = primeAdapterSkipKindEnabled(kind, settings);
         const buttonPresent = watchContext && Boolean(
             findPrimeAdapterSkipButton(kind)
@@ -564,7 +564,7 @@
 
     function getPrimeAdapterExtensionState() {
         const root = document.documentElement;
-        const safeMode = isProviderSafeModeEnabled("prime");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime");
         const uiFixMarker = readPrimeAdapterMarker(
             "data-stream-shell-prime-ui-fix"
         );
@@ -630,7 +630,7 @@
     function getPrimeAdapterExtensionCapabilities({ watchContext }) {
         const state = getPrimeAdapterExtensionState();
 
-        const markerCapability = markerState => makeCapability(
+        const markerCapability = markerState => (0, ssPlayerPorts.providerApi.makeCapability)(
             true,
             state.rootReady,
             markerState.marker
@@ -638,7 +638,7 @@
                 : (markerState.enabled ? "marker-missing" : "off")
         );
 
-        const skipCapability = skipState => makeCapability(
+        const skipCapability = skipState => (0, ssPlayerPorts.providerApi.makeCapability)(
             true,
             watchContext,
             skipState.enabled
@@ -650,7 +650,7 @@
             uiFix: markerCapability(state.uiFix),
             hideXray: markerCapability(state.hideXray),
             hideOverlay: markerCapability(state.hideOverlay),
-            subtitleStyling: makeCapability(
+            subtitleStyling: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.rootReady && state.subtitles.marker,
                 state.subtitles.anarchy
@@ -660,7 +660,7 @@
             skipIntro: skipCapability(state.skipIntro),
             skipRecap: skipCapability(state.skipRecap),
             skipPromos: skipCapability(state.skipPromos),
-            resumeBootstrap: makeCapability(
+            resumeBootstrap: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.resumeBootstrap.playerPresent || state.resumeBootstrap.buttonPresent,
                 state.resumeBootstrap.state,
@@ -670,21 +670,21 @@
     }
 
     function resolvePrimeAdapterMediaUrl(identity, fallbackUrl = "") {
-        const expected = getResolvableProviderIdentity(
+        const expected = (0, ssPlayerPorts.shared.getResolvableProviderIdentity)(
             "prime",
             identity,
             fallbackUrl
         );
 
         if (expected?.identity) {
-            const currentUrl = normalizeProviderResumeUrl(
+            const currentUrl = (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(
                 "prime",
                 window.location.href
             );
 
             if (
-                isProviderOwnedMediaUrl("prime", currentUrl) &&
-                getProviderMediaIdentity("prime", currentUrl) === expected.identity
+                (0, ssPlayerPorts.shared.isProviderOwnedMediaUrl)("prime", currentUrl) &&
+                (0, ssPlayerPorts.shared.getProviderMediaIdentity)("prime", currentUrl) === expected.identity
             ) {
                 return {
                     provider: "prime",
@@ -700,14 +700,14 @@
             );
 
             for (const anchor of candidates) {
-                const candidate = normalizeProviderResumeUrl(
+                const candidate = (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(
                     "prime",
                     anchor.href
                 );
 
                 if (
-                    isProviderOwnedMediaUrl("prime", candidate) &&
-                    getProviderMediaIdentity("prime", candidate) === expected.identity
+                    (0, ssPlayerPorts.shared.isProviderOwnedMediaUrl)("prime", candidate) &&
+                    (0, ssPlayerPorts.shared.getProviderMediaIdentity)("prime", candidate) === expected.identity
                 ) {
                     return {
                         provider: "prime",
@@ -720,7 +720,7 @@
             }
         }
 
-        return resolveProviderMediaLink(
+        return (0, ssPlayerPorts.shared.resolveProviderMediaLink)(
             "prime",
             identity,
             fallbackUrl,
@@ -774,8 +774,8 @@
             prepareResume: preparePrimeAdapterResume,
             isResumeMediaReady: isPrimeAdapterResumeMediaReady,
             extensions,
-            getTitle: async () => cleanProviderTitle(
-                getPrimeProviderTitle(),
+            getTitle: async () => (0, ssPlayerPorts.nowPlaying.cleanProviderTitle)(
+                (0, ssPlayerPorts.nowPlaying.getPrimeProviderTitle)(),
                 "prime"
             ),
             getExtensionState: getPrimeAdapterExtensionState
@@ -787,7 +787,7 @@
         return adapter;
     }
 
-    registerProviderAdapter(
+    (0, ssPlayerPorts.providerApi.registerProviderAdapter)(
         "prime",
         createPrimeProviderAdapter
     );

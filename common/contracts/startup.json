@@ -1,0 +1,73 @@
+{
+  "files": [
+    "common/src/start.js"
+  ],
+  "exports": {},
+  "imports": {
+    "bootstrap": {
+      "waitForDocumentElement": {
+        "write": false
+      },
+      "waitUntilManaged": {
+        "write": false
+      },
+      "initializeManagedLayoutProfile": {
+        "write": false
+      },
+      "startManagedMarkerGuard": {
+        "write": false
+      }
+    },
+    "safeMode": {
+      "initializeProviderSafeMode": {
+        "write": false
+      }
+    },
+    "providerApi": {
+      "initializeContinueWatchingCompletePercent": {
+        "write": false
+      },
+      "startProviderApi": {
+        "write": false
+      },
+      "startProviderResourceGovernor": {
+        "write": false
+      }
+    },
+    "windowed": {
+      "startWindowedPlayer": {
+        "write": false
+      }
+    },
+    "playback": {
+      "startPlaybackUtilities": {
+        "write": false
+      }
+    },
+    "netflix": {
+      "startNetflixEnhancements": {
+        "write": false
+      }
+    },
+    "crunchyroll": {
+      "startCrunchyrollEnhancements": {
+        "write": false
+      }
+    },
+    "prime": {
+      "startPrimeEnhancements": {
+        "write": false
+      }
+    },
+    "youtube": {
+      "startYouTubeUtilities": {
+        "write": false
+      }
+    },
+    "tracking": {
+      "startNowPlayingTracking": {
+        "write": false
+      }
+    }
+  }
+}

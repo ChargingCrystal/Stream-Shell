@@ -34,7 +34,7 @@
         if (crunchyrollAdapterNavigationTimer) return;
 
         crunchyrollAdapterLastUrl = String(location.href || "");
-        crunchyrollAdapterNavigationTimer = createProviderResourceLoop(
+        crunchyrollAdapterNavigationTimer = (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
             "crunchyroll-navigation",
             () => {
                 const nextUrl = String(location.href || "");
@@ -67,10 +67,14 @@
         return true;
     }
 
+    function suspendCrunchyrollFeaturesForSafeMode() {
+        document.documentElement?.removeAttribute("data-stream-shell-crunchyroll-blur-thumbnails");
+    }
+
     function syncCrunchyrollAdapterPresentation(
         settings = crunchyrollEnhancementSettings
     ) {
-        const enabled = !isProviderSafeModeEnabled("crunchyroll") &&
+        const enabled = !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("crunchyroll") &&
             settings?.streamShellCrunchyrollBlurEpisodeThumbnails === true;
 
         setCrunchyrollAdapterBooleanMarker(
@@ -78,7 +82,7 @@
             enabled
         );
 
-        providerApiNotifyExtensionChange("crunchyrollPresentation", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("crunchyrollPresentation", {
             blurEpisodeThumbnails: enabled
         });
 
@@ -96,7 +100,7 @@
             crunchyrollAdapterSkipEvents = null;
             crunchyrollAdapterSkipEventsEpisodeId = "";
             if (changed) {
-                providerApiNotifyExtensionChange("crunchyrollSkipData", {
+                (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("crunchyrollSkipData", {
                     state: "inactive"
                 });
             }
@@ -126,11 +130,11 @@
             ) {
                 crunchyrollAdapterSkipEvents = response.events;
                 const eventKinds = Object.keys(response.events);
-                providerApiNotifyExtensionChange("crunchyrollSkipData", {
+                (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("crunchyrollSkipData", {
                     state: "loaded",
                     eventKinds
                 });
-                recordProviderFlightEvent("detected", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("detected", {
                     category: "skip",
                     provider: "crunchyroll",
                     detail: { kinds: eventKinds }
@@ -140,7 +144,7 @@
         } catch {
         }
 
-        providerApiNotifyExtensionChange("crunchyrollSkipData", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("crunchyrollSkipData", {
             state: "unavailable"
         });
         return false;
@@ -150,7 +154,7 @@
         kind,
         settings = crunchyrollEnhancementSettings
     ) {
-        if (isProviderSafeModeEnabled("crunchyroll")) return false;
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("crunchyroll")) return false;
 
         if (kind === "intro") {
             return settings?.streamShellCrunchyrollAutoSkipIntro === true;
@@ -183,7 +187,7 @@
     function runCrunchyrollAdapterAutoSkip(
         settings = crunchyrollEnhancementSettings
     ) {
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         if (!video || !crunchyrollAdapterSkipEvents) return false;
 
         const currentTime = Number(video.currentTime);
@@ -210,11 +214,11 @@
 
                 try {
                     video.currentTime = target;
-                    providerApiNotifyExtensionChange(
+                    (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)(
                         "crunchyrollAutoSkip",
                         { kind, target }
                     );
-                    recordProviderFlightEvent("executed", {
+                    (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("executed", {
                         category: "skip",
                         provider: "crunchyroll",
                         detail: { kind, target }
@@ -230,16 +234,16 @@
     }
 
     function syncCrunchyrollAdapterWindowedPlayer(enabled) {
-        const active = !isProviderSafeModeEnabled("crunchyroll") &&
+        const active = !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("crunchyroll") &&
             Boolean(enabled) &&
             isCrunchyrollAdapterWatchContext();
 
-        setWindowedPlayerRootMarker(
+        (0, ssPlayerPorts.windowed.setWindowedPlayerRootMarker)(
             "crunchyroll",
             active
         );
 
-        providerApiNotifyExtensionChange("windowedPlayer", {
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("windowedPlayer", {
             active
         });
         return active;
@@ -280,10 +284,10 @@
         const blurMarker = root?.getAttribute(
             "data-stream-shell-crunchyroll-blur-thumbnails"
         ) || null;
-        const safeMode = isProviderSafeModeEnabled("crunchyroll");
+        const safeMode = (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("crunchyroll");
         const titleAvailable = Boolean(
-            cleanProviderTitle(
-                getCrunchyrollProviderTitle(),
+            (0, ssPlayerPorts.nowPlaying.cleanProviderTitle)(
+                (0, ssPlayerPorts.nowPlaying.getCrunchyrollProviderTitle)(),
                 "crunchyroll"
             )
         );
@@ -327,7 +331,7 @@
     function getCrunchyrollAdapterExtensionCapabilities({ watchContext }) {
         const state = getCrunchyrollAdapterExtensionState();
 
-        const skipCapability = skipState => makeCapability(
+        const skipCapability = skipState => (0, ssPlayerPorts.providerApi.makeCapability)(
             true,
             watchContext,
             skipState.enabled
@@ -336,14 +340,14 @@
         );
 
         return {
-            titleMetadata: makeCapability(
+            titleMetadata: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.metadata.titleAvailable,
                 state.metadata.titleAvailable
                     ? "ready"
                     : "waiting"
             ),
-            windowedPlayer: makeCapability(
+            windowedPlayer: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 watchContext,
                 state.windowedPlayer.active ? "on" : "off",
@@ -351,7 +355,7 @@
                     ? "player target present"
                     : "player target not currently present"
             ),
-            skipData: makeCapability(
+            skipData: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.skipData.loaded,
                 state.skipData.loaded
@@ -361,7 +365,7 @@
             skipIntro: skipCapability(state.skipIntro),
             skipRecap: skipCapability(state.skipRecap),
             skipCredits: skipCapability(state.skipCredits),
-            spoilerProtection: makeCapability(
+            spoilerProtection: (0, ssPlayerPorts.providerApi.makeCapability)(
                 true,
                 state.rootReady,
                 state.spoilerProtection.marker
@@ -383,7 +387,7 @@
         });
 
         if (!crunchyrollAdapterEnhancementTimer) {
-            crunchyrollAdapterEnhancementTimer = createProviderResourceLoop(
+            crunchyrollAdapterEnhancementTimer = (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
                 "crunchyroll-enhancements",
                 () => {
                     const episodeId = getCrunchyrollAdapterEpisodeId();
@@ -403,7 +407,7 @@
     function syncCrunchyrollAdapterEnhancementSettings() {
         syncCrunchyrollAdapterPresentation();
         runCrunchyrollAdapterAutoSkip();
-        providerApiNotifyExtensionChange(
+        (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)(
             "crunchyrollEnhancementSettings",
             {
                 autoSkipIntro: crunchyrollEnhancementSettings
@@ -458,8 +462,8 @@
             },
             extensions,
             isWatchContext: isCrunchyrollAdapterWatchContext,
-            getTitle: async () => cleanProviderTitle(
-                getCrunchyrollProviderTitle(),
+            getTitle: async () => (0, ssPlayerPorts.nowPlaying.cleanProviderTitle)(
+                (0, ssPlayerPorts.nowPlaying.getCrunchyrollProviderTitle)(),
                 "crunchyroll"
             ),
             getExtensionState: getCrunchyrollAdapterExtensionState,
@@ -480,7 +484,7 @@
         return adapter;
     }
 
-    registerProviderAdapter(
+    (0, ssPlayerPorts.providerApi.registerProviderAdapter)(
         "crunchyroll",
         createCrunchyrollProviderAdapter
     );

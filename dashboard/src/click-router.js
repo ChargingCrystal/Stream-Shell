@@ -7,6 +7,7 @@
 document.addEventListener(
     "click",
     event => {
+        if (event.target.closest?.(".ss-choice-menu")) return;
         if (
             document.body.dataset.layoutProfile === "compact" &&
             event.target.closest?.("#compact-home-runtime-root")
@@ -24,7 +25,7 @@ document.addEventListener(
             insideSettings
         ) {
             if (
-                handleSettingsClick(
+                (0, ssDashboardPorts.settings.handleSettingsClick)(
                     event
                 )
             ) {
@@ -37,7 +38,7 @@ document.addEventListener(
 
 
         if (
-            handleSettingsClick(
+            (0, ssDashboardPorts.settings.handleSettingsClick)(
                 event
             )
         ) {
@@ -55,37 +56,9 @@ document.addEventListener(
             );
 
 
-        if (
-            nowPlayingTarget &&
-            !nowPlayingPanel.classList.contains(
-                "empty"
-            )
-        ) {
-            event.preventDefault();
-
-
-            const provider =
-                nowPlayingPanel.dataset.provider;
-
-
-            if (
-                provider &&
-                PROVIDERS.has(
-                    provider
-                )
-            ) {
-                chrome.runtime.sendMessage({
-                    type:
-                        "dashboard-switch-provider",
-
-                    provider
-                });
-            }
-
-
+        if (nowPlayingTarget && (0, ssDashboardPorts.nowPlaying.activateDashboardNowPlaying)(event)) {
             return;
         }
-
 
         const button =
             event.target.closest(
@@ -109,11 +82,11 @@ document.addEventListener(
 
         if (
             provider &&
-            PROVIDERS.has(
+            (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(
                 provider
             )
         ) {
-            openProvider(
+            (0, ssDashboardPorts.discovery.openProvider)(
                 provider
             );
 
@@ -149,56 +122,3 @@ document.addEventListener(
 
     true
 );
-
-
-nowPlayingPanel.addEventListener(
-    "keydown",
-    event => {
-        if (
-            event.target.closest?.(
-                "button"
-            )
-        ) {
-            return;
-        }
-
-
-        if (
-            (
-                event.key !==
-                    "Enter" &&
-                event.key !==
-                    " "
-            ) ||
-            nowPlayingPanel.classList.contains(
-                "empty"
-            )
-        ) {
-            return;
-        }
-
-
-        event.preventDefault();
-
-
-        const provider =
-            nowPlayingPanel.dataset.provider;
-
-
-        if (
-            provider &&
-            PROVIDERS.has(
-                provider
-            )
-        ) {
-            chrome.runtime.sendMessage({
-                type:
-                    "dashboard-switch-provider",
-
-                provider
-            });
-        }
-    }
-);
-
-

@@ -1,6 +1,8 @@
-# Stream Shell – current architecture and repository contract
+# Project structure and runtime invariants
 
-**Current version: 0.22.1.** This document describes active ownership rules; previous implementation decisions belong in [CHANGELOG](../CHANGELOG.md) and [release notes](../release-notes/). Stream Shell is an **unpacked Opera GX / Chromium MV3 extension**, not an npm-hosted web app. The repository root must contain `manifest.json` and the generated `background.js`.
+Start with [AGENTS.md](../AGENTS.md) for feature lookup and development
+commands. The repository root is the unpacked extension root and contains
+`manifest.json` and the generated `background.js`.
 
 ## Directory ownership
 
@@ -22,7 +24,9 @@
 | `assets/` | Project artwork plus user-maintained backgrounds/custom icons | Exclude personal user images from Git/release packages |
 | `tools/`, `docs/`, `release-notes/`, `.github/` | Validators, architecture, release history and CI | No feature runtime code in docs/tools |
 
-Some runtime bundles concatenate ordered source fragments. Consult the adjacent `SOURCE-README.txt` and `build-*.ps1`. A change to canonical source **must** rebuild and commit its generated runtime counterpart.
+See [module map](ARCHITECTURE-MODULES.md) for source order and domain ownership.
+Compact reuses the Landing source and is loaded by Dashboard only in Compact
+sessions. Wide Finance is built into Landing.
 
 ## Layout and provider contracts
 
@@ -35,7 +39,6 @@ Some runtime bundles concatenate ordered source fragments. Consult the adjacent 
 
 The user-facing **General → Seven Seas** opt-in defaults to **off**. FMHY HTTP browsing and Mangayomi start, lookup and result opening are gated in the execution paths (background/native dispatch), not solely in UI controls. Disabling the switch revokes new gated actions without deleting settings. The native app kill path is independently available for cleanup. Do not add a new route through popup, Dashboard, titlebar, import, background or another host without covering that route with the same guard.
 
-**Stremio is a future candidate, not an implemented integration.** Its potential gate is not evidence of a working Stremio provider.
 
 ## Media discovery ownership
 
@@ -51,7 +54,7 @@ The shared titlebar helper uses `native/StreamShellTitlebarHost.cs` and `native/
 - Use explicit claimed HWNDs and correct provider/window identity; no broad focus-based ownership or unbounded desktop enumeration loops.
 - Native C# changes must pass the Windows compile smoke test before installation. For Mangayomi, `integrations/mangayomi/tests/compile-mangayomi-host.ps1` tests the Add-Type compilation; the staged installer must not delete a working host on failed compilation.
 - Performance Blackbox: modern titlebar helper writes daily `%LOCALAPPDATA%\StreamShell\Logs\performance-YYYY-MM-DD.jsonl`, bounded and rotated. Browser-side fallback incidents remain separate. Long-task/timer gaps are diagnostic symptoms, not proof of cause.
-- **Known unresolved:** TitlebarNativeHost may survive Opera GX termination. Do not claim automatic exit is fixed without a Windows lifecycle regression.
+- TitlebarNativeHost shutdown uses the same UI-thread teardown for explicit shutdown and loss of browser stdin. The current platform verification status lives in [the checkpoint](TODO_RULED_OUT.txt).
 
 ## Provider runtime and Anarchy
 
@@ -59,11 +62,4 @@ The shared titlebar helper uses `native/StreamShellTitlebarHost.cs` and `native/
 - The Visual Anarchy Director is off by default, uses **one event scheduler** per active player document, and supports Zoom, Deep Fry, VHS, Color Roulette, Gravity, Aspect Ratio and optional multi-effect Boss Fights. Effect code must restore all temporary styles/overlays on disable, provider switch or document teardown. Do not overwrite the player's `transform`; CSS `scale`/`rotate` is used to compose with provider styles.
 - Twitch is a working part of Wide but a potential contributor to rare full-shell freezes. Do not introduce aggressive polling or perform broad refactors based only on this suspicion; correlate with Blackbox incidents before claiming a root cause.
 
-## Tests, docs and release rules
-
-`node tools/check-project.mjs` (Node 22+, Python 3) checks layout, manifest/HTML referenced assets, JS syntax, bundle parity and regression tests. It includes native **source** checks; a Windows compile smoke test and real Opera GX validation are separate requirements. See [CI Quality](CI-QUALITY.md) and [CI Setup](CI-SETUP.md).
-
-- Keep new `*.test.js` files in the owning component's `tests/` directory.
-- Release changes update `manifest.json`, `CHANGELOG.md` and `release-notes/RELEASE_NOTES_vX.Y.Z.md`; docs-only synchronization is **not** a release increment.
-- Exclude `assets/backgrounds/*.png`, custom provider artwork, local databases/credentials, binary helpers, diagnostics and logs. A `.gitignore` rule does **not** remove assets already tracked in Git history; untrack those paths explicitly before pushing.
-- Prefer narrow, independently testable fixes over broad architecture churn. Do not claim Windows live behavior from Node mocks or headless CSS simulations.
+For validation and native test commands see [CI Quality](CI-QUALITY.md).

@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.15: trusted pointer activity is rate-limited without delaying
  * synchronous Marbles chat parsing (hidden Chrome timers are throttled). */
 const fs=require('node:fs');const vm=require('node:vm');const path=require('node:path');const assert=require('node:assert/strict');

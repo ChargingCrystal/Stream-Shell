@@ -1,0 +1,18 @@
+{
+  "files": [
+    "background/src/10-window-visibility.js"
+  ],
+  "exports": {
+    "isLandingExposed": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "discordNative": {
+      "readNativeForegroundWindow": {
+        "write": false
+      }
+    }
+  }
+}

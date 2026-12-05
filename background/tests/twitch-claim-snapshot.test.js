@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../src/05aa-twitch-workspace-v2.js'),'utf8');
+const code=source.slice(source.indexOf('function getTwitchWorkspaceV2ClaimSnapshot('),source.indexOf('function resetTwitchWorkspaceV2ClaimCache('));
+const claims=new Map([[41,{phase:'pending',member:'a',attempts:2,sentAt:900,acknowledgedAt:0}]]),rebind=new Set([41]);
+const context=vm.createContext({twitchWorkspaceV2ClaimStates:claims,twitchWorkspaceV2ForceRebindIds:rebind,Date:{now:()=>1000}});
+vm.runInContext(code,context);
+const get=context.getTwitchWorkspaceV2ClaimSnapshot;
+assert.equal(get(null),null);assert.equal(get('41'),null);assert.equal(get(42),null);
+const snapshot=get(41);assert.ok(Object.isFrozen(snapshot));assert.equal(snapshot.sentAgoMs,100);assert.equal(snapshot.acknowledgedAgoMs,null);assert.equal(snapshot.forceRebindPending,true);
+assert.equal(Reflect.set(snapshot,'phase','confirmed'),false);assert.equal(claims.get(41).phase,'pending');
+claims.get(41).phase='confirmed';claims.get(41).acknowledgedAt=950;rebind.delete(41);
+assert.equal(snapshot.phase,'pending');assert.equal(get(41).phase,'confirmed');assert.equal(get(41).acknowledgedAgoMs,50);assert.equal(get(41).forceRebindPending,false);
+claims.get(41).sentAt=1100;assert.equal(get(41).sentAgoMs,0);
+const contract=JSON.parse(fs.readFileSync(path.join(__dirname,'../contracts/twitch.json'),'utf8'));
+assert.ok(!contract.exports.twitchWorkspaceV2ClaimStates);assert.ok(!contract.exports.twitchWorkspaceV2ForceRebindIds);
+console.log('PASS Twitch claim projection: detached/frozen state, absent IDs, current ages, no external mutable collections');

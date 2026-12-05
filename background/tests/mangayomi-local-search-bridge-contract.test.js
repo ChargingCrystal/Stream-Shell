@@ -29,8 +29,10 @@ assert.match(native, /WaitForBridge\(process, 40000\)/);
 assert.match(ui, /streamShellRenderMangayomiSourceResults/);
 assert.match(ui, /ss-mangayomi-results/);
 assert.match(ui, /hit\.resultId/);
-assert.match(read('dashboard/src/mangayomi-source-results.js'), /layoutProfile !== "compact"/);
-assert.match(read('dashboard/build-dashboard.ps1'), /"mangayomi-source-results\.js"/);
+for (const home of ['landing/landing.js', 'dashboard/compact-home.js']) {
+    assert.match(read(home), /function streamShellRenderMangayomiSourceResults\(/, home);
+}
+assert.doesNotMatch(read('dashboard/dashboard.js'), /stream-shell-mangayomi-source-results/);
 assert.match(apply, /app\.write_text/);
 assert.match(build, /flutter_rust_bridge_codegen generate/);
 assert.match(build, /build windows --release/);

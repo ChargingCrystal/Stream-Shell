@@ -1,0 +1,81 @@
+{
+  "files": [
+    "common/src/now-playing-base.js",
+    "common/src/now-playing-netflix.js",
+    "common/src/now-playing-playback.js",
+    "common/src/now-playing-providers.js"
+  ],
+  "exports": {
+    "getCurrentProvider": {
+      "kind": "function",
+      "writable": false
+    },
+    "getMetaContent": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTextFromSelectors": {
+      "kind": "function",
+      "writable": false
+    },
+    "cleanProviderTitle": {
+      "kind": "function",
+      "writable": false
+    },
+    "getNetflixDomProviderTitle": {
+      "kind": "function",
+      "writable": false
+    },
+    "getNetflixProviderTitle": {
+      "kind": "function",
+      "writable": false
+    },
+    "getActiveYouTubeShortsRenderer": {
+      "kind": "function",
+      "writable": false
+    },
+    "getPrimaryVideo": {
+      "kind": "function",
+      "writable": false
+    },
+    "getPlaybackSnapshot": {
+      "kind": "function",
+      "writable": false
+    },
+    "isWatchContext": {
+      "kind": "function",
+      "writable": false
+    },
+    "getPrimeProviderTitle": {
+      "kind": "function",
+      "writable": false
+    },
+    "getCrunchyrollProviderTitle": {
+      "kind": "function",
+      "writable": false
+    },
+    "getProviderTitle": {
+      "kind": "function",
+      "writable": false
+    },
+    "getYouTubeRydLikeRatio": {
+      "kind": "function",
+      "writable": false
+    },
+    "getProviderArtwork": {
+      "kind": "function",
+      "writable": false
+    },
+    "getYouTubeVideoId": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "bootstrap": {
+      "resolvePlayerProviderForHostname": {
+        "write": false
+      }
+    }
+  }
+}

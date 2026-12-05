@@ -1,0 +1,342 @@
+Stream Shell Unified Remote v0.1.0
+==========================================
+
+Purpose
+-------
+Phase 1 is intentionally tiny:
+- prove the custom remote loads
+- prove layout.xml -> remote.lua actions work
+- do not touch Stream Shell itself yet
+
+Install
+-------
+1. Copy the folder named "Stream Shell" to:
+   C:\ProgramData\Unified Remote\Remotes\Custom\
+2. Open the Unified Remote Server manager:
+   http://localhost:9510/web
+3. Restart the Unified Remote Server.
+4. Open the "Stream Shell" remote in the phone app.
+5. Tap PING.
+
+Expected result
+---------------
+The status label changes from:
+READY · bridge not connected
+
+to:
+PING OK · HH:MM:SS
+
+Next phase
+----------
+Add one real Stream Shell action through a local-only bridge:
+
+Unified Remote remote.lua
+  -> StreamShellTitlebarHost.exe CLI invocation
+  -> local named pipe
+  -> already-running TitlebarHost native-messaging instance
+  -> existing Stream Shell action event
+  -> existing background action handler
+
+That keeps the actual Stream Shell actions single-sourced.
+
+Stream Shell Unified Remote v0.2.0
+====================================
+
+What changed
+------------
+- Replaced the giant proof-of-life layout with a real integrated touchpad.
+- Relative touch movement controls the Windows cursor.
+- Tap = left click.
+- Double tap = double click.
+- Hold + move = drag.
+- Two-finger tap = right click.
+- Three-or-more-finger tap = middle click.
+- Added a dedicated vertical scroll strip.
+- Added explicit LEFT / MIDDLE / RIGHT buttons.
+- Kept the PING action for quick remote/Lua verification.
+- No screen-preview / remote-desktop mode yet.
+- No Stream Shell action bridge yet; provider/settings/dashboard controls come next.
+
+Install / update
+----------------
+1. Replace the existing folder:
+   C:\ProgramData\Unified Remote\Remotes\Custom\Stream Shell\
+   with the new "Stream Shell" folder from this package.
+2. Restart Unified Remote Server.
+3. Reopen the Stream Shell remote in the phone app.
+
+Notes
+-----
+The touch implementation is deliberately based on the bundled Unified Remote
+Basic Input / Basic Input MT behavior from the supplied Unified Remote package.
+This version is input-only: it does not modify Stream Shell 0.18.8 itself.
+
+Stream Shell Unified Remote v0.3.0
+====================================
+
+What changed
+------------
+- Removed the integrated touchpad.
+- Removed left / middle / right mouse buttons.
+- Removed the dedicated scroll strip.
+- Navigation is intentionally delegated to Unified Remote's built-in touch/mouse controls.
+- Replaced the page with a Stream Shell action-surface prototype.
+- Added provider buttons matching the native titlebar action vocabulary:
+  YouTube, Netflix, Prime Video, Disney+, Crunchyroll.
+- Added Dashboard, Settings, Reload, Volume Boost, Discord, Twitch and Kill.
+- Kept PING for quick Lua/layout verification.
+- Buttons are UI-preview only for now; the Stream Shell control bridge is the next phase.
+
+Install / update
+----------------
+Replace:
+C:\ProgramData\Unified Remote\Remotes\Custom\Stream Shell\
+
+Then restart Unified Remote Server and reopen the Stream Shell remote.
+
+Stream Shell Unified Remote v0.4.0
+====================================
+
+Layout pass
+-----------
+- Grouped controls into Navigation, Providers, Shell and Auxiliary.
+- Added Home / Landing.
+- Moved Kill into the top status row as a small power symbol.
+- Kill is HOLD-only; a normal tap does nothing.
+- Kept PING for diagnostics.
+- Mouse / keyboard / touch remain delegated to Unified Remote's built-in controls.
+- Stream Shell action bridge is still intentionally not connected in this build.
+
+Controls
+--------
+Navigation:
+- Home
+- Dashboard
+- Settings
+
+Providers:
+- YouTube
+- Netflix
+- Prime Video
+- Disney+
+- Crunchyroll
+
+Shell:
+- Reload
+- Volume Boost
+
+Auxiliary:
+- Discord
+- Twitch
+
+Top-right:
+- ⏻ Kill Stream Shell (hold)
+
+Install / update
+----------------
+Replace:
+C:\ProgramData\Unified Remote\Remotes\Custom\Stream Shell\
+
+Then restart Unified Remote Server and reopen the Stream Shell remote.
+
+Stream Shell Unified Remote v0.5.0
+====================================
+
+Bridge pilot
+------------
+Dashboard is now the first real Unified Remote -> Stream Shell action.
+All other buttons remain preview-only until Dashboard has been verified.
+
+Expected Dashboard behavior
+---------------------------
+With Stream Shell open and the updated 0.18.9 native helper installed:
+
+1. Tap Dashboard.
+2. The remote status should briefly show:
+   SENDING · DASHBOARD
+3. Stream Shell should switch/focus Dashboard using its existing titlebar action path.
+4. The remote status should become:
+   OK · DASHBOARD
+
+Useful error states
+-------------------
+ERR helper-missing
+  The updated titlebar helper executable is not installed.
+
+ERR bridge-unavailable
+  No running Stream Shell titlebar host is listening. Open/reload Stream Shell.
+
+ERR not-ready
+  The native host exists but its extension/native-messaging handshake is not ready yet.
+
+Install / update
+----------------
+Replace:
+C:\ProgramData\Unified Remote\Remotes\Custom\Stream Shell\
+
+Then restart Unified Remote Server and reopen the Stream Shell remote.
+
+Stream Shell Unified Remote v0.6.0
+====================================
+
+What changed
+------------
+- All previously preview-only buttons now use the real Stream Shell native bridge.
+- The remote queries the native bridge for the current layout/surface.
+- Wide shows Home plus Discord / Twitch / Drops Inventory.
+- Compact hides Home because Dashboard is Compact Home.
+- Compact also hides Discord / Twitch / Drops because those auxiliary surfaces are Wide-only.
+- The native bridge rejects Wide-only auxiliary actions from Compact even if invoked manually.
+- Twitch and Drops are separate buttons, but both reuse the established single managed Twitch window.
+- Drops opens https://www.twitch.tv/drops/inventory in that same Twitch window; no legacy Drops worker is restored.
+- Refresh status replaces the old PING diagnostic button.
+- Kill remains top-right and hold-only.
+
+Requires
+--------
+Stream Shell 0.18.10 or newer.
+
+Install / update
+----------------
+Replace:
+C:\ProgramData\Unified Remote\Remotes\Custom\Stream Shell\
+
+Then restart Unified Remote Server and reopen the Stream Shell remote.
+
+Stream Shell Unified Remote v0.7.0
+====================================
+
+Visual polish pass
+------------------
+- Reuses Stream Shell's existing native titlebar artwork.
+- Adds the Stream Shell app icon to the Unified Remote remote entry.
+- Adds icon + text buttons for Landing, Dashboard, Settings, all providers,
+  Volume Boost, Discord, Twitch and Drops.
+- Keeps Reload as the established circular-arrow glyph plus text.
+- Keeps Kill as an icon-only HOLD action in the top-right corner.
+- Adds stronger per-group/provider colors for both dark and light themes.
+- Renames Home to Landing everywhere in the remote UI/status naming.
+- Wide/Compact visibility and all v0.6.0 bridge behavior remain unchanged.
+- Drops still uses the Twitch icon because Stream Shell has no separate Drops
+  asset; the amber button color and label distinguish it.
+
+No Stream Shell core update is required for this build.
+Stream Shell remains v0.18.10.
+
+Install / update
+----------------
+Replace:
+C:\ProgramData\Unified Remote\Remotes\Custom\Stream Shell\
+
+Then restart Unified Remote Server and reopen the Stream Shell remote.
+
+Stream Shell Unified Remote v0.7.1
+====================================
+
+Icon hotfix
+-----------
+- Visual-only hotfix; layout.xml and action wiring remain unchanged.
+- Repacked button PNGs onto transparent padded canvases so Unified Remote no longer scales icons to the button edges.
+- Shifted symbols left and reduced their apparent size to leave room for the existing layout labels.
+- Landing remains labeled Landing.
+- Kill remains icon-only and is only reduced/recentered visually.
+
+No Stream Shell core update is required for this build.
+
+Stream Shell Unified Remote v0.7.2
+====================================
+
+Style pass
+----------
+- Reduced the Kill icon further.
+- Moved icon + label into the button artwork so labels remain visible consistently.
+- Made provider cards more neutral, with brand identity carried primarily by their icons/artwork.
+- Unified Landing / Dashboard / Settings navigation styling.
+- Increased Reload visual size.
+- Rebalanced the Auxiliary row to Discord 50%, Twitch 35%, Drops 15%.
+- Added a dedicated twitch_drops.png asset so Drops is visually distinct instead of reusing the Twitch presentation.
+
+This pass intentionally changes layout.xml where needed for the new Auxiliary proportions and styling.
+
+Stream Shell Unified Remote v0.8.0
+==================================
+
+Visual reset
+------------
+- Rebuilt from the known-good v0.7.0 action-wired remote, not from the failed v0.7.2 styling pass.
+- Custom button art now uses scale="fit"; labels are baked into correctly proportioned assets so Unified Remote no longer crops/zooms them.
+- Provider buttons use neutral backgrounds by default; brand color lives in the provider icon.
+- The currently active provider gets a restrained brand-tinted background.
+- Landing / Dashboard / Settings remain neutral and use only a subtle active-state brightness change.
+- Navigation and shell icons were normalized to consistent optical size.
+- Reload now matches the other shell controls.
+- Kill remains icon-only and is substantially smaller.
+- Auxiliary row is Discord 50% / Twitch 35% / Drops 15%.
+- Twitch Drops uses the same gift-outline visual as Stream Shell Landing and is icon-only.
+- Existing bridge actions and Wide/Compact visibility behavior remain unchanged.
+
+Stream Shell Unified Remote v0.8.1
+
+Active-state pass:
+- Providers: only the active provider gets a subtle brand tint.
+- Navigation: Landing, Dashboard, and Settings use a subtle neutral active tint.
+- Auxiliary row: Discord, Twitch, and Drops now also get active-state tinting when they are the active right-side surface in Wide mode.
+- Reload and Volume Booster remain neutral unless a real state is introduced later.
+
+Behavior:
+- Compact layout still hides the Wide-only auxiliary row.
+- Status refresh logic now reads both left and right surface state from the Stream Shell bridge so highlighting stays in sync.
+
+Stream Shell Unified Remote v0.8.2
+
+Active-state fix:
+- Fixed dynamic button styling by binding `local server = libs.server` before using `server.update(...)`.
+- Volume Booster now highlights from the bridge's existing `volume=0|1` state.
+- Twitch Resume/Show and Twitch Drops now use the explicit `twitchTarget=resume|drops` bridge state while `right=twitch` remains unchanged.
+- Kept backward-compatible behavior: if an older bridge does not expose `twitchTarget`, the main Twitch button is treated as active.
+
+Behavior:
+- Provider, Landing, Dashboard, Settings, Discord and Twitch highlighting remains synchronized through `--status`.
+- Reload intentionally remains neutral because it has no persistent active state.
+- Compact still hides the Wide-only auxiliary row.
+
+Stream Shell Unified Remote v0.8.3
+
+Active-state edge cases:
+- Wide Dashboard now follows the right-side surface (`right=dashboard`) instead of the left-side mode.
+- Opening Settings highlights both Dashboard and Settings because Settings overlays Dashboard.
+- Bringing Discord or Twitch above the right pane immediately clears both Dashboard and Settings highlights.
+- External/native applications do not alter Stream Shell button state; the bridge continues to report the last internal Stream Shell surfaces only.
+
+Responsiveness:
+- While the Unified Remote page is focused, bridge state is polled once per second so PC-side surface changes catch up without reopening/refocusing the remote.
+- Polling stops when the remote is blurred.
+- Post-action settling delay increased from 180 ms to 300 ms to reduce stale reads directly after a Stream Shell action.
+
+No Stream Shell extension/native-helper update is required for this release.
+
+Stream Shell Unified Remote v0.8.4
+
+Auxiliary active-state contrast:
+- Reduced the Discord active-state saturation so the branded glyph no longer disappears into an almost identical button background.
+- Gave inactive Discord a darker neutral surface to increase effective logo contrast without changing the rest of the remote palette.
+- Reduced Twitch active-state intensity so the purple Twitch mark remains legible while the button still reads as active.
+- Drops coloring and all active-state semantics remain unchanged.
+
+Stream Shell Unified Remote v0.8.5
+
+Active-state rollback:
+- Restored the v0.8.3 button-state update path exactly after the v0.8.4 visual pass caused live active-state highlighting to stop updating on the user's installed remote.
+- Kept only the requested lower-intensity active colors: Discord uses #343b68 and Twitch uses #4c2d63 while active.
+- Restored Discord's inactive state to the shared neutral #66707d surface.
+- Provider, navigation, Volume, Drops, Discord and Twitch state detection/polling semantics otherwise match v0.8.3.
+
+Stream Shell Unified Remote v0.9.0
+====================================
+
+Twitch Workspace consolidation
+-------------------------------
+- Auxiliary is now Discord 50% / Twitch 50%.
+- Removed the dedicated Drops button; Drops is a page inside the persistent Twitch Workspace.
+- Twitch highlighting is based only on right=twitch; the legacy twitchTarget resume/drops distinction is no longer exposed in the remote UI.
+- Compact behavior is unchanged: the Wide-only Auxiliary row stays hidden.

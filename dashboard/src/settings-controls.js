@@ -595,7 +595,7 @@ function renderSleepTimerSubgroup(provider) {
     const mode = sleepTimerModeForProvider(provider);
     const foreign = sleepTimerState && sleepTimerState.provider !== provider;
     const foreignLabel = foreign
-        ? PROVIDER_NAMES[sleepTimerState.provider] || sleepTimerState.provider
+        ? (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(sleepTimerState.provider) || sleepTimerState.provider
         : "";
 
     const buttons = [
@@ -707,7 +707,7 @@ async function importStreamShellSettings(file) {
     const { next, legacyScopedKeys } = streamShellPrepareSettingsImport(source);
 
     // Never discard old scoped values before the replacement write succeeds.
-    await chrome.storage.local.set(next);
+    await (0, ssDashboardPorts.providers.persistProviderRegistrySettings)(next);
     if (legacyScopedKeys.length) {
         await chrome.storage.local.remove(legacyScopedKeys);
     }

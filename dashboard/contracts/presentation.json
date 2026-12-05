@@ -1,0 +1,21 @@
+{
+  "files": [
+    "dashboard/src/contextual-motion.js",
+    "dashboard/src/svg-helpers.js"
+  ],
+  "exports": {
+    "syncContextualSlotWidth": {
+      "kind": "function",
+      "writable": false
+    },
+    "setContextualControlVisible": {
+      "kind": "function",
+      "writable": false
+    },
+    "createAvailabilityIcon": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

@@ -1,0 +1,15 @@
+{
+  "files": [
+    "background/src/library-watchlist.js",
+    "background/src/library-external-library.js",
+    "background/src/library-history.js",
+    "background/src/library-storage.js"
+  ],
+  "exports": {
+    "requestLibraryStorage": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

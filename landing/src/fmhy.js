@@ -192,20 +192,20 @@ function streamShellSearchFmhyIndex(resources, rawQuery, options = {}) {
 }
 
 function streamShellFmhyFacets(summary = "") {
-    const host = createElement("div", "ss-search-filter-bar ss-fmhy-facets");
-    const summaryText = createElement("div", "ss-search-filter-summary", summary);
+    const host = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-bar ss-fmhy-facets");
+    const summaryText = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-summary", summary);
     host.appendChild(summaryText);
     for (const [name, values, selected] of [
         ["Area", STREAM_SHELL_FMHY_AREAS, streamShellFmhySelectedAreas],
         ["Kind", STREAM_SHELL_FMHY_KINDS, streamShellFmhySelectedKinds]
     ]) {
-        const line = createElement("div", "ss-search-filter-line");
-        line.appendChild(createElement("span", "ss-search-filter-label", name));
-        const filters = createElement("div", "ss-search-filter-chips");
+        const line = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-line");
+        line.appendChild((0, ssLandingPorts.view.createElement)("span", "ss-search-filter-label", name));
+        const filters = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-chips");
         filters.setAttribute("role", "group");
         filters.setAttribute("aria-label", `FMHY ${name.toLowerCase()} filters (multiple allowed)`);
         for (const [type, label] of values) {
-            const chip = createElement("button", "ss-library-filter", label);
+            const chip = (0, ssLandingPorts.view.createElement)("button", "ss-library-filter", label);
             chip.type = "button";
             if (name === "Area") chip.title = `Browse ${label} resources (clears search term)`;
             chip.classList.toggle("selected", selected.has(type));
@@ -216,14 +216,11 @@ function streamShellFmhyFacets(summary = "") {
                 // Areas double as discovery searches: selecting Gaming should
                 // browse Gaming picks, not silently retain a previous TMDB query.
                 // Typing *afterwards* still refines the selected categories.
-                if (name === "Area" && mediaSearchInput.value.trim()) {
-                    mediaSearchInput.value = "";
-                    if (typeof mediaSearchClear !== "undefined" && mediaSearchClear) {
-                        mediaSearchClear.hidden = true;
-                        mediaSearchClear.setAttribute("aria-hidden", "true");
-                    }
+                let q = (0, ssLandingPorts.view.readLandingSearchQuery)();
+                if (name === "Area" && q) {
+                    q = "";
+                    (0, ssLandingPorts.view.writeLandingSearchQuery)(q);
                 }
-                const q = mediaSearchInput.value.trim();
                 fmhyDisplayedLimit = STREAM_SHELL_FMHY_PAGE_SIZE;
                 if ((q.length >= 2 || streamShellFmhyIsBrowsing(q)) && fmhyResourceCache)
                     renderFmhyResults(streamShellSearchFmhyIndex(fmhyResourceCache, q), searchGeneration);
@@ -240,12 +237,12 @@ function streamShellFmhyFacets(summary = "") {
 }
 function streamShellFmhySubtitle(summary) {
     if (mediaSearchSource?.value !== "fmhy") return;
-    mediaPanelSubtitle.replaceChildren(streamShellFmhyFacets(summary));
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)(streamShellFmhyFacets(summary));
 }
 
 function renderFmhyResults(results, generation) {
     if (generation !== searchGeneration) return;
-    const browsing = streamShellFmhyIsBrowsing(mediaSearchInput.value.trim());
+    const browsing = streamShellFmhyIsBrowsing((0, ssLandingPorts.view.readLandingSearchQuery)());
     const labels = [...streamShellFmhySelectedAreas].map(id =>
         STREAM_SHELL_FMHY_AREAS.find(([area]) => area === id)?.[1] || id);
     const selectionLabel = browsing ? `${labels.length ? labels.join(" + ") : "Selected resource types"} · ` : "";
@@ -253,17 +250,17 @@ function renderFmhyResults(results, generation) {
         ? "Limited offline excerpt (live FMHY unavailable)"
         : `Live FMHY directory (${fmhyLoadedAreas}/${fmhyAllAreas} areas loaded)`}`);
     if (!results.length) {
-        renderPanelMessage("No matching resources", browsing
+        (0, ssLandingPorts.view.renderPanelMessage)("No matching resources", browsing
             ? "No entries in these categories. Try another Area or Kind. FMHY community picks appear first where available."
             : "FMHY indexes resource websites, not individual media titles. Try another term or select an Area to browse without text.", {icon: "⌕"});
         return;
     }
-    const list = createElement("div", "media-list fmhy-results");
+    const list = (0, ssLandingPorts.view.createElement)("div", "media-list fmhy-results");
     for (const item of results.slice(0, fmhyDisplayedLimit)) {
         // Match the existing three-column Direct Link row: launch | details | actions.
         // Without the launch column, the title falls into the 34px icon slot.
-        const row = createElement("article", "media-item direct-link-item fmhy-result");
-        const open = createElement("button", "direct-link-launch", "↗");
+        const row = (0, ssLandingPorts.view.createElement)("article", "media-item direct-link-item fmhy-result");
+        const open = (0, ssLandingPorts.view.createElement)("button", "direct-link-launch", "↗");
         open.type = "button";
         open.title = `Open ${item.title} in Opera`;
         open.setAttribute("aria-label", open.title);
@@ -277,24 +274,24 @@ function renderFmhyResults(results, generation) {
         };
         open.addEventListener("click", openResource);
 
-        const main = createElement("div", "media-item-main direct-link-main");
-        const heading = createElement("div", "media-item-title-row");
+        const main = (0, ssLandingPorts.view.createElement)("div", "media-item-main direct-link-main");
+        const heading = (0, ssLandingPorts.view.createElement)("div", "media-item-title-row");
         heading.append(
-            createElement("span", "media-item-title", item.title),
-            createElement("span", "media-item-type", STREAM_SHELL_FMHY_KINDS.find(([kind]) => kind === item.kind)?.[1] || item.category)
+            (0, ssLandingPorts.view.createElement)("span", "media-item-title", item.title),
+            (0, ssLandingPorts.view.createElement)("span", "media-item-type", STREAM_SHELL_FMHY_KINDS.find(([kind]) => kind === item.kind)?.[1] || item.category)
         );
         main.append(heading);
-        const meta = createElement("div", "media-item-meta");
+        const meta = (0, ssLandingPorts.view.createElement)("div", "media-item-meta");
         meta.append(
-            createElement("span", "", `${STREAM_SHELL_FMHY_AREAS.find(([id]) => id === item.category)?.[1] || item.category} · ${item.section}${item.recommended ? " · ★ FMHY pick" : ""}`),
-            createElement("span", "", new URL(item.url).hostname)
+            (0, ssLandingPorts.view.createElement)("span", "", `${STREAM_SHELL_FMHY_AREAS.find(([id]) => id === item.category)?.[1] || item.category} · ${item.section}${item.recommended ? " · ★ FMHY pick" : ""}`),
+            (0, ssLandingPorts.view.createElement)("span", "", new URL(item.url).hostname)
         );
         main.append(meta);
         if (item.description) {
-            main.append(createElement("div", "fmhy-result-description", item.description));
+            main.append((0, ssLandingPorts.view.createElement)("div", "fmhy-result-description", item.description));
         }
-        const actions = createElement("div", "media-item-actions");
-        const save = createElement("button", "media-item-action", "♡");
+        const actions = (0, ssLandingPorts.view.createElement)("div", "media-item-actions");
+        const save = (0, ssLandingPorts.view.createElement)("button", "media-item-action", "♡");
         save.type = "button";
         save.title = "Save to Direct links";
         save.setAttribute("aria-label", save.title);
@@ -311,7 +308,7 @@ function renderFmhyResults(results, generation) {
         list.appendChild(row);
     }
     if (results.length > fmhyDisplayedLimit) {
-        const more = createElement("button", "ss-fmhy-load-more", `Show more · ${results.length - fmhyDisplayedLimit} remaining`);
+        const more = (0, ssLandingPorts.view.createElement)("button", "ss-fmhy-load-more", `Show more · ${results.length - fmhyDisplayedLimit} remaining`);
         more.type = "button";
         more.addEventListener("click", () => {
             fmhyDisplayedLimit += STREAM_SHELL_FMHY_PAGE_SIZE;
@@ -319,5 +316,5 @@ function renderFmhyResults(results, generation) {
         });
         list.appendChild(more);
     }
-    mediaPanelBody.replaceChildren(list);
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(list);
 }

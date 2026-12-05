@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* DOM offscreen conversion, primary/fallback priority and neutral icon contract. */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -20,6 +21,7 @@ const ctx=vm.createContext({
      return {ok:false,reason:'file-missing'};
  }},storage:{onChanged:{addListener(){}},local:{get:async()=>({})}}}
 });
+vm.runInContext(fs.readFileSync(path.join(root, 'dashboard/src/settings-storage.js'), 'utf8'), ctx);
 for(const rel of ['shared/provider-registry-core.js','background/src/06-titlebar.js'])
  vm.runInContext(fs.readFileSync(path.join(root,rel),'utf8'),ctx);
 const run=js=>vm.runInContext(js,ctx);
@@ -57,7 +59,7 @@ const run=js=>vm.runInContext(js,ctx);
  assert.match(native,/TryDecodeTitlebarIcon/);
  assert.match(native,/CustomChromeTheme/);
  assert.doesNotMatch(native,/TintIcon/);
- const dash=fs.readFileSync(path.join(root,'dashboard/src/provider-registry.js'),'utf8');
+ const dash=fs.readFileSync(path.join(root,'dashboard/src/provider-settings.js'),'utf8');
  assert.equal((dash.match(/data-registry-titlebar-color-picker=\\"\$\{id\}\\"/g)||[]).length,0); // raw template contains plain quotes
  assert.equal((dash.match(/data-registry-titlebar-color-picker="\$\{id\}"/g)||[]).length,1);
  assert.doesNotMatch(dash,/settings-custom-provider-artwork-help|For artwork key <code>|Native titlebar: custom SVG/);

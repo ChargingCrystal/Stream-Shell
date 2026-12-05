@@ -1,0 +1,166 @@
+{
+  "files": [
+    "background/src/11-playback-state-events.js"
+  ],
+  "exports": {
+    "shellWideFocusEventCount": {
+      "kind": "value",
+      "writable": false
+    },
+    "shellWideFocusLastId": {
+      "kind": "value",
+      "writable": false
+    },
+    "shellWindowEventRunning": {
+      "kind": "value",
+      "writable": false
+    },
+    "shellWindowEventPendingCount": {
+      "kind": "value",
+      "writable": false
+    },
+    "readShellUiState": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "providerTargets": {
+      "getProviderTarget": {
+        "write": false
+      }
+    },
+    "providers": {
+      "compactProviderActivationIsArmed": {
+        "write": false
+      },
+      "clearCompactProviderActivation": {
+        "write": false
+      },
+      "getProviderWindows": {
+        "write": false
+      },
+      "forgetClosedProviderWindow": {
+        "write": false
+      }
+    },
+    "windows": {
+      "restoreWindow": {
+        "write": false
+      }
+    },
+    "display": {
+      "LEFT": {
+        "write": false
+      },
+      "getCachedStreamShellDisplayMode": {
+        "write": false
+      },
+      "getStreamShellDisplayProfile": {
+        "write": false
+      }
+    },
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "twitch": {
+      "isTwitchWorkspaceV2WindowId": {
+        "write": false
+      },
+      "claimTwitchWorkspaceV2WindowById": {
+        "write": false
+      },
+      "rememberTwitchWorkspaceV2Focus": {
+        "write": false
+      },
+      "raiseTwitchWorkspaceV2NativeCluster": {
+        "write": false
+      },
+      "getTwitchWorkspaceV2SlotByWindowId": {
+        "write": false
+      },
+      "twitchWorkspaceV2SummaryFromRecord": {
+        "write": false
+      },
+      "getTwitchWorkspaceV2Summary": {
+        "write": false
+      }
+    },
+    "titlebar": {
+      "claimFocusedTitlebarSurface": {
+        "write": false
+      },
+      "sendTitlebarState": {
+        "write": false
+      },
+      "cancelTitlebarClaimRetries": {
+        "write": false
+      },
+      "clearTitlebarFullscreenState": {
+        "write": false
+      }
+    },
+    "focusCache": {
+      "shellWideFocusCacheReady": {
+        "write": false
+      },
+      "readWideFocusCache": {
+        "write": false
+      },
+      "updateWideFocusVisibility": {
+        "write": false
+      }
+    },
+    "config": {
+      "TWITCH_WORKSPACE_V2_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_WINDOW_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_RAID_GUARD_SESSION_KEY": {
+        "write": false
+      }
+    },
+    "mangayomiNative": {
+      "scheduleMangayomiWideReassert": {
+        "write": false
+      }
+    },
+    "resources": {
+      "syncManagedProviderResources": {
+        "write": false
+      }
+    },
+    "telemetry": {
+      "recordFlightEvent": {
+        "write": false
+      }
+    },
+    "stateNotifications": {
+      "broadcastState": {
+        "write": false
+      }
+    },
+    "discord": {
+      "syncDiscordVisibilityState": {
+        "write": false
+      }
+    },
+    "dashboard": {
+      "showDashboard": {
+        "write": false
+      }
+    },
+    "visibility": {
+      "isLandingExposed": {
+        "write": false
+      }
+    }
+  }
+}

@@ -12,15 +12,16 @@
         "streamShellWindowedPlayer_";
 
 
-    const YOUTUBE_EXTRAS_STORAGE_KEY =
-        "streamShellYoutubeExtrasEnabled";
-
-
     const WINDOWED_PLAYER_PROVIDERS =
         new Set([
             "youtube",
             "crunchyroll"
         ]);
+
+
+    function supportsWindowedPlayer(provider) {
+        return WINDOWED_PLAYER_PROVIDERS.has(provider);
+    }
 
 
     let youtubeTheaterForcedByStreamShell =
@@ -29,10 +30,6 @@
 
     let youtubeTopUiHideTimer =
         null;
-
-
-    let youtubeExtrasEnabled =
-        true;
 
 
     let youtubeTopUiPointerBound =

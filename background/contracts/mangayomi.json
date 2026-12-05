@@ -1,0 +1,101 @@
+{
+  "files": [
+    "background/src/05-mangayomi.js"
+  ],
+  "exports": {
+    "killMangayomiByUserRequest": {
+      "kind": "function",
+      "writable": false
+    },
+    "showMangayomi": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellMangayomiDirectSearch": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellMangayomiOpenSourceResult": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "mangayomiNative": {
+      "mangayomiNativeCommand": {
+        "write": false
+      }
+    },
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "providers": {
+      "switchBrowserProvider": {
+        "write": false
+      },
+      "getProviderWindows": {
+        "write": false
+      },
+      "pauseProviderWindowPlayback": {
+        "write": false
+      },
+      "setWindowMuted": {
+        "write": false
+      }
+    },
+    "telemetry": {
+      "recordFlightEvent": {
+        "write": false
+      }
+    },
+    "shared": {
+      "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+        "write": false
+      },
+      "normalizeStreamShellProviderRegistry": {
+        "write": false
+      }
+    },
+    "display": {
+      "getStreamShellDisplayProfile": {
+        "write": false
+      },
+      "LEFT": {
+        "write": false
+      },
+      "RIGHT": {
+        "write": false
+      }
+    },
+    "audio": {
+      "stopVolumeCaptureForProviderChange": {
+        "write": false
+      }
+    },
+    "landingSurface": {
+      "ensureLandingWindow": {
+        "write": false
+      }
+    },
+    "windows": {
+      "restoreWindow": {
+        "write": false
+      },
+      "safelyMinimizeWindow": {
+        "write": false
+      }
+    },
+    "dashboardSurface": {
+      "ensureDashboardWindow": {
+        "write": false
+      }
+    },
+    "stateNotifications": {
+      "broadcastState": {
+        "write": false
+      }
+    }
+  }
+}

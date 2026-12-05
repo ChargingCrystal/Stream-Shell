@@ -13,6 +13,50 @@ using System.Threading;
 // Original v0.20.12 source: lines 4523-5113.
 internal static partial class StreamShellTitlebarHost
 {
+    private static int CountMangayomiWideOwnerAttaches()
+    {
+        return Interlocked.CompareExchange(ref mangayomiWideOwnerAttaches, 0, 0);
+    }
+
+    private static bool IsMangayomiWideOwnerAttached()
+    {
+        return mangayomiOwnedHwnd != IntPtr.Zero && IsWindow(mangayomiOwnedHwnd);
+    }
+
+    // Alt+Tab integration. Wide keeps Landing as its permanent representative.
+    // Compact dynamically promotes the explicitly claimed current surface
+    // (Dashboard or provider) and owns only the inactive/minimized shell HWNDs.
+    // Windows therefore treats Stream Shell as one task-switcher unit without
+    // touching unrelated Opera windows or the Windows player.
+    private static readonly Dictionary<IntPtr, IntPtr> OriginalAltTabOwners =
+        new Dictionary<IntPtr, IntPtr>();
+    private static readonly Dictionary<IntPtr, OriginalAltTabPresentation> OriginalAltTabPresentations =
+        new Dictionary<IntPtr, OriginalAltTabPresentation>();
+    private static readonly HashSet<IntPtr> AltTabManagedWindows = new HashSet<IntPtr>();
+    private static readonly Dictionary<string, Icon> AltTabIcons =
+        new Dictionary<string, Icon>(StringComparer.OrdinalIgnoreCase);
+    private static IntPtr altTabRepresentative = IntPtr.Zero;
+    private static string altTabLastMode = null;
+    private static string altTabLayoutProfile = null;
+    private static int altTabLastPresentationTick = Environment.TickCount;
+    private static IntPtr altTabLastPresentationHandle = IntPtr.Zero;
+
+
+    private static bool IsManagedAltTabWindow(IntPtr handle)
+    {
+        lock (AltTabManagedWindows) return AltTabManagedWindows.Contains(handle);
+    }
+
+    private static void LoadAltTabIcon(string mode, string path)
+    {
+        AltTabIcons[mode] = new Icon(path, 32, 32);
+    }
+
+    private static int CountAltTabIcons()
+    {
+        return AltTabIcons.Count;
+    }
+
     // Mangayomi is the only externally-owned LEFT surface adopted into the Wide
     // Landing owner graph. Windows must reorder it with the Shell group when the
     // RIGHT Dashboard receives focus; a one-shot HWND_TOP repair is insufficient.
@@ -109,10 +153,10 @@ internal static partial class StreamShellTitlebarHost
          * follows the explicitly claimed current Dashboard/provider surface.
          */
         bool compactLayout =
-            String.Equals(layoutProfile, "compact", StringComparison.OrdinalIgnoreCase);
+            String.Equals(NativeLayoutProfile, "compact", StringComparison.OrdinalIgnoreCase);
         string profileKey = compactLayout ? "compact" : "wide";
         string mode;
-        lock (StateLock) { mode = leftMode; }
+        lock (StateLock) { mode = NativeLeftMode; }
 
         if (!String.Equals(altTabLayoutProfile, profileKey, StringComparison.OrdinalIgnoreCase))
         {
@@ -195,11 +239,7 @@ internal static partial class StreamShellTitlebarHost
 
         // TaskbarShellWindows contains only Opera HWNDs proven by the
         // extension/native foreground handshake to belong to Stream Shell.
-        List<IntPtr> shellWindows;
-        lock (TaskbarShellWindows)
-        {
-            shellWindows = new List<IntPtr>(TaskbarShellWindows);
-        }
+        List<IntPtr> shellWindows = CopyRegisteredTaskbarShellWindows();
 
         foreach (IntPtr hWnd in shellWindows)
         {

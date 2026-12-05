@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.15: a covered Dashboard must not run presentation-only clocks,
  * progress polling or anarchy animations, but must repaint on reveal. */
 const assert = require('node:assert/strict');
@@ -28,10 +29,11 @@ function harness(initialVisibility = 'visible') {
 }
 {
   const h=harness('visible');
-  h.ctx.clock={textContent:''};h.ctx.date={textContent:''};
+  const nodes = {clock: {textContent: ''}, date: {textContent: ''}};
+  h.document.getElementById = id => nodes[id];
   vm.runInContext(read('clock.js'), h.ctx);
   assert.equal(h.timers.size,1,'clock starts while visible');
-  assert.ok(h.ctx.clock.textContent);
+  assert.ok(nodes.clock.textContent);
   h.document.visibilityState='hidden';h.emit('visibilitychange');
   assert.equal(h.timers.size,0,'clock has no wakeup timer while hidden');
   h.document.visibilityState='visible';h.emit('visibilitychange');
@@ -56,7 +58,7 @@ function harness(initialVisibility = 'visible') {
 {
   const h=harness('visible');
   const cls={toggle() {}};
-  h.ctx.settingsCenter={hidden:false,style:{setProperty() {}}};
+  h.ctx.settingsCenter={querySelectorAll:()=>[],querySelector:()=>null,hidden:false,style:{setProperty() {}}};
   h.ctx.settingsContent={classList:cls};
   h.ctx.settingsSection='anarchy';
   const src=read('settings-config.js');

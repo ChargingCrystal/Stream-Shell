@@ -1,4 +1,4 @@
-# Mangayomi desktop integration (Stream Shell 0.22.1)
+# Mangayomi desktop integration
 
 Mangayomi remains a **separate Windows Flutter application**. Stream Shell connects to the user-installed, explicitly configured executable using a dedicated Native Messaging helper and, for source search, an **optional patched fork**. Neither a Mangayomi EXE nor source-service credentials are bundled in the extension.
 
@@ -39,7 +39,7 @@ A normal extension-only update does **not** rebuild the C# executable or Flutter
 
 ## Current behavior
 
-- **Normal magnifier click:** query the installed sources through the configured patched fork. If the fork is not running, the helper can start it minimized, verify the authenticated localhost bridge/process identity and wait for readiness.
+- **Normal magnifier click:** query the installed sources through the configured patched fork. If the fork is not running, the helper can start it minimized, verify the authenticated localhost bridge/process identity and wait for readiness. Wide Landing and Compact Home render the reply in their existing Search panel.
 - **Shift + left click:** copy the selected title to clipboard and switch to the desktop app, without requesting source search.
 - **Select a source result:** use the fork's short-lived opaque result identity to navigate to that exact item. An accepted `/v1/open` reply does not guarantee that the Flutter window is immediately visible; the extension follows up on window readiness without requesting a duplicate open.
 - **Switch provider:** ordinary switching may hide Mangayomi instead of terminating it.
@@ -51,6 +51,7 @@ A normal extension-only update does **not** rebuild the C# executable or Flutter
 - Compiler `CS0136`: use the separated result-open handler in the current source and run `tests/compile-mangayomi-host.ps1` before installing. Never replace a working helper EXE before compilation succeeds.
 - `MANGAYOMI_DIRECT_SEARCH_UNAVAILABLE`: check exact configured fork, bridge enablement and whether the descriptor PID belongs to the live fork. A stale descriptor alone is not a running bridge.
 - A search result that opens late: wait for the existing app window; never start a second app/process just to show a result already accepted.
+- Dart generation failures: `build-patched-mangayomi.ps1` runs `build_runner` and checks required generated files before building Flutter. Fix the first generation error before retrying.
 - `WebView2Loader.dll` locked during a fork rebuild: quit the patched Mangayomi process before compiling. Check Windows Defender Controlled Folder Access if Mangayomi cannot open its own user database.
 
 Live Windows/Flutter behavior requires on-device verification. The general extension tests and C# compile smoke test cannot prove successful playback or installed-source accuracy. Read [SEARCH-BRIDGE.md](SEARCH-BRIDGE.md) for lower-level fork notes, which may include historical implementation details.

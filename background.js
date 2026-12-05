@@ -1,3 +1,321 @@
+
+/* Generated internal ports. Edit tools/architecture/contracts.json, not this output. */
+const ssBackgroundPorts = Object.freeze({
+"shared": Object.freeze(Object.defineProperties(Object.create(null), {
+"STREAM_SHELL_PROVIDER_REGISTRY_KEY": {get: () => STREAM_SHELL_PROVIDER_REGISTRY_KEY},
+"STREAM_SHELL_PROVIDER_BUILTINS": {get: () => STREAM_SHELL_PROVIDER_BUILTINS},
+"streamShellValidatedTitlebarColor": {get: () => streamShellValidatedTitlebarColor},
+"streamShellNativeCustomIconPath": {get: () => streamShellNativeCustomIconPath},
+"streamShellCustomArtworkPath": {get: () => streamShellCustomArtworkPath},
+"normalizeStreamShellProviderRegistry": {get: () => normalizeStreamShellProviderRegistry},
+"STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY": {get: () => STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY},
+"streamShellSubscriptionEntries": {get: () => streamShellSubscriptionEntries},
+"normalizeProviderResumeUrl": {get: () => normalizeProviderResumeUrl},
+"getProviderMediaIdentity": {get: () => getProviderMediaIdentity},
+"isProviderOwnedMediaUrl": {get: () => isProviderOwnedMediaUrl},
+"getResolvableProviderIdentity": {get: () => getResolvableProviderIdentity},
+"resolveProviderMediaLink": {get: () => resolveProviderMediaLink},
+"normalizeYoutubeBlocklist": {get: () => normalizeYoutubeBlocklist},
+"normalizeYoutubeFilterState": {get: () => normalizeYoutubeFilterState},
+"streamShellVisibleProviders": {get: () => streamShellVisibleProviders},
+"normalizeContinueWatchingCompletePercent": {get: () => normalizeContinueWatchingCompletePercent},
+"getContinueWatchingMinimumPercent": {get: () => getContinueWatchingMinimumPercent},
+"normalizeContinueWatchingEntry": {get: () => normalizeContinueWatchingEntry},
+"sanitizeContinueWatchingEntries": {get: () => sanitizeContinueWatchingEntries},
+"isValidContinueWatchingEntry": {get: () => isValidContinueWatchingEntry},
+"isStreamShellBuiltinProvider": {get: () => isStreamShellBuiltinProvider}
+})),
+"providerTargets": Object.freeze(Object.defineProperties(Object.create(null), {
+"getProviderTarget": {get: () => getProviderTarget},
+"listProviderTargetIds": {get: () => listProviderTargetIds},
+"refreshStreamShellProviderTargets": {get: () => refreshStreamShellProviderTargets}
+})),
+"workspace": Object.freeze(Object.defineProperties(Object.create(null), {
+"openShellHome": {get: () => openShellHome},
+"openShellWarmLastProvider": {get: () => openShellWarmLastProvider},
+"openWorkspaceFromPopup": {get: () => openWorkspaceFromPopup}
+})),
+"telemetry": Object.freeze(Object.defineProperties(Object.create(null), {
+"recordFlightEvent": {get: () => recordFlightEvent},
+"getFlightRecorderSnapshot": {get: () => getFlightRecorderSnapshot},
+"readCachedFlightRecorderSnapshot": {get: () => readCachedFlightRecorderSnapshot},
+"queueStreamShellPerformanceIncident": {get: () => queueStreamShellPerformanceIncident}
+})),
+"display": Object.freeze(Object.defineProperties(Object.create(null), {
+"refreshStreamShellDisplayProfile": {get: () => refreshStreamShellDisplayProfile},
+"getStreamShellDisplayProfile": {get: () => getStreamShellDisplayProfile},
+"getCachedStreamShellDisplayMode": {get: () => getCachedStreamShellDisplayMode},
+"getCachedStreamShellDisplayProfile": {get: () => getCachedStreamShellDisplayProfile},
+"LEFT": {get: () => LEFT},
+"RIGHT": {get: () => RIGHT}
+})),
+"windows": Object.freeze(Object.defineProperties(Object.create(null), {
+"streamShellWindowBoundsMatch": {get: () => streamShellWindowBoundsMatch},
+"restoreWindow": {get: () => restoreWindow},
+"getStreamShellParkingBounds": {get: () => getStreamShellParkingBounds},
+"parkWindowOffscreen": {get: () => parkWindowOffscreen},
+"parkWindowOffscreenAndMinimize": {get: () => parkWindowOffscreenAndMinimize},
+"safelyMinimizeWindow": {get: () => safelyMinimizeWindow},
+"safelyRemoveWindow": {get: () => safelyRemoveWindow}
+})),
+"providers": Object.freeze(Object.defineProperties(Object.create(null), {
+"getProviderWindows": {get: () => getProviderWindows},
+"compactProviderActivationIsArmed": {get: () => compactProviderActivationIsArmed},
+"clearCompactProviderActivation": {get: () => clearCompactProviderActivation},
+"ensureProviderWindow": {get: () => ensureProviderWindow},
+"pauseProviderWindowPlayback": {get: () => pauseProviderWindowPlayback},
+"setWindowMuted": {get: () => setWindowMuted},
+"resumeProviderFromContinue": {get: () => resumeProviderFromContinue},
+"clearProviderCreationLocks": {get: () => clearProviderCreationLocks},
+"forgetProviderWindow": {get: () => forgetProviderWindow},
+"forgetClosedProviderWindow": {get: () => forgetClosedProviderWindow},
+"takeProviderWindowsForShutdown": {get: () => takeProviderWindowsForShutdown},
+"switchBrowserProvider": {get: () => switchBrowserProvider}
+})),
+"landing": Object.freeze(Object.defineProperties(Object.create(null), {
+"showLanding": {get: () => showLanding},
+"reloadLeft": {get: () => reloadLeft}
+})),
+"dashboard": Object.freeze(Object.defineProperties(Object.create(null), {
+"showDashboard": {get: () => showDashboard}
+})),
+"discordNative": Object.freeze(Object.defineProperties(Object.create(null), {
+"sendDiscordWindowAction": {get: () => sendDiscordWindowAction},
+"readNativeForegroundWindow": {get: () => readNativeForegroundWindow},
+"hideDiscordForDashboard": {get: () => hideDiscordForDashboard}
+})),
+"discord": Object.freeze(Object.defineProperties(Object.create(null), {
+"showDiscord": {get: () => showDiscord},
+"getDiscordNativeStatus": {get: () => getDiscordNativeStatus},
+"syncDiscordVisibilityState": {get: () => syncDiscordVisibilityState}
+})),
+"mangayomi": Object.freeze(Object.defineProperties(Object.create(null), {
+"killMangayomiByUserRequest": {get: () => killMangayomiByUserRequest},
+"showMangayomi": {get: () => showMangayomi},
+"streamShellMangayomiDirectSearch": {get: () => streamShellMangayomiDirectSearch},
+"streamShellMangayomiOpenSourceResult": {get: () => streamShellMangayomiOpenSourceResult}
+})),
+"twitch": Object.freeze(Object.defineProperties(Object.create(null), {
+"isTwitchUrl": {get: () => isTwitchUrl},
+"markTwitchUserInteraction": {get: () => markTwitchUserInteraction},
+"isStreamShellTwitchAutomationWindow": {get: () => isStreamShellTwitchAutomationWindow},
+"getTwitchSplitLabDiagnostics": {get: () => getTwitchSplitLabDiagnostics},
+"deactivateTwitchForRightSurface": {get: () => deactivateTwitchForRightSurface},
+"showTwitch": {get: () => showTwitch},
+"armTwitchRaidGuard": {get: () => armTwitchRaidGuard},
+"disarmTwitchRaidGuard": {get: () => disarmTwitchRaidGuard},
+"TWITCH_WORKSPACE_V2_VERSION": {get: () => TWITCH_WORKSPACE_V2_VERSION},
+"TWITCH_WORKSPACE_V2_SLOT_IDS": {get: () => TWITCH_WORKSPACE_V2_SLOT_IDS},
+"rememberTwitchWorkspaceV2NativeCaption": {get: () => rememberTwitchWorkspaceV2NativeCaption},
+"getTwitchWorkspaceV2Record": {get: () => getTwitchWorkspaceV2Record},
+"isTwitchWorkspaceV2WindowId": {get: () => isTwitchWorkspaceV2WindowId},
+"getTwitchWorkspaceV2SlotByWindowId": {get: () => getTwitchWorkspaceV2SlotByWindowId},
+"resetTwitchWorkspaceV2ClaimCache": {get: () => resetTwitchWorkspaceV2ClaimCache},
+"acknowledgeTwitchWorkspaceV2Claim": {get: () => acknowledgeTwitchWorkspaceV2Claim},
+"invalidateTwitchWorkspaceV2Claim": {get: () => invalidateTwitchWorkspaceV2Claim},
+"claimTwitchWorkspaceV2WindowById": {get: () => claimTwitchWorkspaceV2WindowById},
+"scheduleTwitchWorkspaceV2Claims": {get: () => scheduleTwitchWorkspaceV2Claims},
+"reconcileTwitchWorkspaceV2Claims": {get: () => reconcileTwitchWorkspaceV2Claims},
+"rememberTwitchWorkspaceV2Focus": {get: () => rememberTwitchWorkspaceV2Focus},
+"raiseTwitchWorkspaceV2NativeCluster": {get: () => raiseTwitchWorkspaceV2NativeCluster},
+"raiseExistingTwitchWorkspaceV2": {get: () => raiseExistingTwitchWorkspaceV2},
+"showTwitchWorkspaceV2": {get: () => showTwitchWorkspaceV2},
+"assignTwitchWorkspaceV2Slot": {get: () => assignTwitchWorkspaceV2Slot},
+"clearTwitchWorkspaceV2Slot": {get: () => clearTwitchWorkspaceV2Slot},
+"setTwitchWorkspaceV2SlotMuted": {get: () => setTwitchWorkspaceV2SlotMuted},
+"setTwitchWorkspaceV2SlotRaidProtection": {get: () => setTwitchWorkspaceV2SlotRaidProtection},
+"reloadTwitchWorkspaceV2Slot": {get: () => reloadTwitchWorkspaceV2Slot},
+"toggleTwitchWorkspaceV2PaneFullscreen": {get: () => toggleTwitchWorkspaceV2PaneFullscreen},
+"getTwitchWorkspaceV2Context": {get: () => getTwitchWorkspaceV2Context},
+"closeTwitchWorkspaceV2Windows": {get: () => closeTwitchWorkspaceV2Windows},
+"twitchWorkspaceV2SummaryFromRecord": {get: () => twitchWorkspaceV2SummaryFromRecord},
+"getTwitchWorkspaceV2Summary": {get: () => getTwitchWorkspaceV2Summary},
+"getTwitchWorkspaceV2Diagnostics": {get: () => getTwitchWorkspaceV2Diagnostics},
+"getTwitchWorkspaceV2ClaimSnapshot": {get: () => getTwitchWorkspaceV2ClaimSnapshot},
+"loadTwitchWorkspaceV2Content": {get: () => loadTwitchWorkspaceV2Content},
+"focusTwitchWorkspaceV2Slot": {get: () => focusTwitchWorkspaceV2Slot},
+"getTwitchSplitLabRecord": {get: () => getTwitchSplitLabRecord},
+"reconcileClosedTwitchWorkspaceV2Window": {get: () => reconcileClosedTwitchWorkspaceV2Window}
+})),
+"titlebar": Object.freeze(Object.defineProperties(Object.create(null), {
+"syncConnectedTitlebarNative": {get: () => syncConnectedTitlebarNative},
+"scheduleWideRightPaneReassert": {get: () => scheduleWideRightPaneReassert},
+"ensureTitlebarNative": {get: () => ensureTitlebarNative},
+"stopTitlebarNative": {get: () => stopTitlebarNative},
+"getTitlebarVisibilityMode": {get: () => getTitlebarVisibilityMode},
+"claimFocusedTitlebarSurface": {get: () => claimFocusedTitlebarSurface},
+"cancelTitlebarClaimRetries": {get: () => cancelTitlebarClaimRetries},
+"scheduleTitlebarClaimRetries": {get: () => scheduleTitlebarClaimRetries},
+"sendTitlebarState": {get: () => sendTitlebarState},
+"setTitlebarSettingsOpen": {get: () => setTitlebarSettingsOpen},
+"clearTitlebarFullscreenState": {get: () => clearTitlebarFullscreenState},
+"updateTitlebarFullscreenState": {get: () => updateTitlebarFullscreenState},
+"reportStreamShellPerformanceIncident": {get: () => reportStreamShellPerformanceIncident},
+"getTitlebarDiagnosticsSnapshot": {get: () => getTitlebarDiagnosticsSnapshot},
+"isTitlebarConnected": {get: () => isTitlebarConnected},
+"getTitlebarTwitchClusterDiagnostics": {get: () => getTitlebarTwitchClusterDiagnostics},
+"getFreshTitlebarTwitchMemberIds": {get: () => getFreshTitlebarTwitchMemberIds},
+"isTitlebarTwitchCommandReady": {get: () => isTitlebarTwitchCommandReady},
+"postTitlebarTwitchWindowClaim": {get: () => postTitlebarTwitchWindowClaim},
+"postTitlebarTwitchClusterRaise": {get: () => postTitlebarTwitchClusterRaise},
+"postTitlebarTwitchPaneFullscreen": {get: () => postTitlebarTwitchPaneFullscreen},
+"requestTitlebarFocus": {get: () => requestTitlebarFocus},
+"bindTitlebarActionHandler": {get: () => bindTitlebarActionHandler},
+"bindTitlebarTwitchLifecycle": {get: () => bindTitlebarTwitchLifecycle}
+})),
+"audio": Object.freeze(Object.defineProperties(Object.create(null), {
+"getVolumeCaptureSession": {get: () => getVolumeCaptureSession},
+"ensureVolumeOffscreenDocument": {get: () => ensureVolumeOffscreenDocument},
+"suspendVolumeCaptureForFullscreen": {get: () => suspendVolumeCaptureForFullscreen},
+"resumeVolumeCaptureAfterFullscreen": {get: () => resumeVolumeCaptureAfterFullscreen},
+"refreshTitlebarVolumeActive": {get: () => refreshTitlebarVolumeActive},
+"stopVolumeCapture": {get: () => stopVolumeCapture},
+"stopVolumeCaptureForProviderChange": {get: () => stopVolumeCaptureForProviderChange},
+"isTitlebarVolumeActive": {get: () => isTitlebarVolumeActive},
+"resetTitlebarVolumeActive": {get: () => resetTitlebarVolumeActive}
+})),
+"skip": Object.freeze(Object.defineProperties(Object.create(null), {
+"fetchCrunchyrollSkipEvents": {get: () => fetchCrunchyrollSkipEvents}
+})),
+"sleep": Object.freeze(Object.defineProperties(Object.create(null), {
+
+})),
+"shutdown": Object.freeze(Object.defineProperties(Object.create(null), {
+"killStreamShell": {get: () => killStreamShell}
+})),
+"subscriptions": Object.freeze(Object.defineProperties(Object.create(null), {
+"syncSubscriptions": {get: () => syncSubscriptions}
+})),
+"gateway": Object.freeze(Object.defineProperties(Object.create(null), {
+"isDashboardSender": {get: () => isDashboardSender}
+})),
+"filters": Object.freeze(Object.defineProperties(Object.create(null), {
+"YOUTUBE_BLOCKLIST_KEY": {get: () => YOUTUBE_BLOCKLIST_KEY}
+})),
+"shorts": Object.freeze(Object.defineProperties(Object.create(null), {
+
+})),
+"visibility": Object.freeze(Object.defineProperties(Object.create(null), {
+"isLandingExposed": {get: () => isLandingExposed}
+})),
+"resources": Object.freeze(Object.defineProperties(Object.create(null), {
+"getProviderResourceWindowState": {get: () => getProviderResourceWindowState},
+"broadcastProviderResourceWindowStates": {get: () => broadcastProviderResourceWindowStates},
+"syncManagedProviderResources": {get: () => syncManagedProviderResources}
+})),
+"events": Object.freeze(Object.defineProperties(Object.create(null), {
+"shellWideFocusEventCount": {get: () => shellWideFocusEventCount},
+"shellWideFocusLastId": {get: () => shellWideFocusLastId},
+"shellWindowEventRunning": {get: () => shellWindowEventRunning},
+"shellWindowEventPendingCount": {get: () => shellWindowEventPendingCount},
+"readShellUiState": {get: () => readShellUiState}
+})),
+"links": Object.freeze(Object.defineProperties(Object.create(null), {
+"requestDirectLinks": {get: () => requestDirectLinks},
+"saveDirectLinkFromBrowser": {get: () => saveDirectLinkFromBrowser},
+"openDirectLinkInBrowser": {get: () => openDirectLinkInBrowser},
+"resolveSavedProviderMediaLink": {get: () => resolveSavedProviderMediaLink}
+})),
+"libraryStorage": Object.freeze(Object.defineProperties(Object.create(null), {
+"requestLibraryStorage": {get: () => requestLibraryStorage}
+})),
+"selfTest": Object.freeze(Object.defineProperties(Object.create(null), {
+"STREAM_SHELL_SELF_TEST_KEY": {get: () => STREAM_SHELL_SELF_TEST_KEY},
+"runStreamShellLaunchSelfTest": {get: () => runStreamShellLaunchSelfTest},
+"updateProviderSelfTestReport": {get: () => updateProviderSelfTestReport}
+})),
+"health": Object.freeze(Object.defineProperties(Object.create(null), {
+"runStreamShellProviderRepair": {get: () => runStreamShellProviderRepair},
+"getCachedDashboardDiagnostics": {get: () => getCachedDashboardDiagnostics},
+"getDashboardDiagnostics": {get: () => getDashboardDiagnostics}
+})),
+"continueStore": Object.freeze(Object.defineProperties(Object.create(null), {
+"writeContinueWatchingList": {get: () => writeContinueWatchingList}
+})),
+"config": Object.freeze(Object.defineProperties(Object.create(null), {
+"SUBSCRIPTION_STORAGE_KEY": {get: () => SUBSCRIPTION_STORAGE_KEY},
+"GOOGLE_PLAY_SUBSCRIPTIONS_URL": {get: () => GOOGLE_PLAY_SUBSCRIPTIONS_URL},
+"PRIME_CENTRAL_URL": {get: () => PRIME_CENTRAL_URL},
+"LANDING_URL": {get: () => LANDING_URL},
+"DASHBOARD_URL": {get: () => DASHBOARD_URL},
+"TWITCH_HOME_URL": {get: () => TWITCH_HOME_URL},
+"TWITCH_DROPS_URL": {get: () => TWITCH_DROPS_URL},
+"TWITCH_WINDOW_STORAGE_KEY": {get: () => TWITCH_WINDOW_STORAGE_KEY},
+"TWITCH_SPLIT_LAB_STORAGE_KEY": {get: () => TWITCH_SPLIT_LAB_STORAGE_KEY},
+"TWITCH_WORKSPACE_V2_STORAGE_KEY": {get: () => TWITCH_WORKSPACE_V2_STORAGE_KEY},
+"TWITCH_WORKSPACE_SLOT_URL": {get: () => TWITCH_WORKSPACE_SLOT_URL},
+"TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY": {get: () => TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY},
+"TWITCH_RAID_GUARD_SESSION_KEY": {get: () => TWITCH_RAID_GUARD_SESSION_KEY},
+"TWITCH_DROPS_MAINTENANCE_ALARM": {get: () => TWITCH_DROPS_MAINTENANCE_ALARM},
+"POPUP_URL": {get: () => POPUP_URL},
+"MANGAYOMI_NATIVE_HOST": {get: () => MANGAYOMI_NATIVE_HOST},
+"MANGAYOMI_PATH_KEY": {get: () => MANGAYOMI_PATH_KEY},
+"TITLEBAR_NATIVE_HOST": {get: () => TITLEBAR_NATIVE_HOST},
+"TITLEBAR_PROTOCOL_VERSION": {get: () => TITLEBAR_PROTOCOL_VERSION},
+"TITLEBAR_RECONCILE_INTERVAL_MS": {get: () => TITLEBAR_RECONCILE_INTERVAL_MS}
+})),
+"admission": Object.freeze(Object.defineProperties(Object.create(null), {
+"shuttingDown": {get: () => shuttingDown},
+"streamShellTransitionWaiters": {get: () => streamShellTransitionWaiters},
+"streamShellTransitionActive": {get: () => streamShellTransitionActive},
+"streamShellLastRendererLaunchKind": {get: () => streamShellLastRendererLaunchKind},
+"streamShellLastRendererLaunchFinishedAt": {get: () => streamShellLastRendererLaunchFinishedAt},
+"measureShellWindowStep": {get: () => measureShellWindowStep},
+"runStreamShellWindowTransition": {get: () => runStreamShellWindowTransition},
+"runWorkspaceShutdown": {get: () => runWorkspaceShutdown},
+"markStreamShellRendererCold": {get: () => markStreamShellRendererCold},
+"reopenWorkspaceAdmission": {get: () => reopenWorkspaceAdmission},
+"rememberStreamShellRendererLaunch": {get: () => rememberStreamShellRendererLaunch}
+})),
+"focusCache": Object.freeze(Object.defineProperties(Object.create(null), {
+"readCachedRendererWindowIds": {get: () => readCachedRendererWindowIds},
+"readCachedFocusDiagnostics": {get: () => readCachedFocusDiagnostics},
+"shellWideFocusCacheReady": {get: () => shellWideFocusCacheReady},
+"readWideFocusCache": {get: () => readWideFocusCache},
+"shellWideFocusVisibility": {get: () => shellWideFocusVisibility},
+"updateWideFocusVisibility": {get: () => updateWideFocusVisibility}
+})),
+"titlebarActions": Object.freeze(Object.defineProperties(Object.create(null), {
+
+})),
+"landingSurface": Object.freeze(Object.defineProperties(Object.create(null), {
+"ensureLandingWindow": {get: () => ensureLandingWindow},
+"clearLandingCreationLock": {get: () => clearLandingCreationLock}
+})),
+"dashboardSurface": Object.freeze(Object.defineProperties(Object.create(null), {
+"getDashboardWindowId": {get: () => getDashboardWindowId},
+"ensureDashboardWindow": {get: () => ensureDashboardWindow},
+"clearDashboardCreationLock": {get: () => clearDashboardCreationLock}
+})),
+"mangayomiNative": Object.freeze(Object.defineProperties(Object.create(null), {
+"mangayomiNativeCommand": {get: () => mangayomiNativeCommand},
+"hideMangayomiIfActive": {get: () => hideMangayomiIfActive},
+"scheduleMangayomiWideReassert": {get: () => scheduleMangayomiWideReassert}
+})),
+"providerSelection": Object.freeze(Object.defineProperties(Object.create(null), {
+"switchProvider": {get: () => switchProvider}
+})),
+"stateNotifications": Object.freeze(Object.defineProperties(Object.create(null), {
+"broadcastState": {get: () => broadcastState},
+"broadcastTwitchWorkspaceV2LaunchState": {get: () => broadcastTwitchWorkspaceV2LaunchState},
+"bindShellStatePublisher": {get: () => bindShellStatePublisher}
+})),
+"statePublisher": Object.freeze(Object.defineProperties(Object.create(null), {
+
+})),
+"twitchSettings": Object.freeze(Object.defineProperties(Object.create(null), {
+"getTwitchSetting": {get: () => getTwitchSetting}
+})),
+"twitchWindowRemoval": Object.freeze(Object.defineProperties(Object.create(null), {
+
+})),
+"twitchGeometry": Object.freeze(Object.defineProperties(Object.create(null), {
+"getTwitchWorkspaceV2Rects": {get: () => getTwitchWorkspaceV2Rects}
+})),
+"titlebarTwitchLifecycle": Object.freeze(Object.defineProperties(Object.create(null), {
+
+}))
+});
 /* Stream Shell provider registry v2: shared validation for Dashboard and background.
  * Custom providers are HTTPS-only basic windows, never injected adapters. */
 const STREAM_SHELL_PROVIDER_REGISTRY_KEY = "streamShellProviderRegistry";
@@ -8,17 +326,30 @@ const STREAM_SHELL_PROVIDER_BUILTINS = Object.freeze([
     { id: "prime", name: "Prime Video", url: "https://www.primevideo.com/" },
     { id: "disney", name: "Disney+", url: "https://www.disneyplus.com/" },
     { id: "crunchyroll", name: "Crunchyroll", url: "https://www.crunchyroll.com/" }
-]);
+].map(provider => Object.freeze(provider)));
 const STREAM_SHELL_NATIVE_APPS = Object.freeze([
     { id: "mangayomi", name: "Mangayomi", kind: "native", enabled: true,
       showOnDashboard: false, showInTitlebar: false }
-]);
+].map(provider => Object.freeze(provider)));
 const STREAM_SHELL_NATIVE_APP_IDS = new Set(STREAM_SHELL_NATIVE_APPS.map(p => p.id));
 const STREAM_SHELL_PROVIDER_GRID_PATTERNS = Object.freeze({
-    1: [1], 2: [2], 3: [3], 4: [1, 2, 1],
-    5: [1, 3, 1], 6: [2, 2, 2], 7: [2, 3, 2]
+    1: Object.freeze([1]),
+    2: Object.freeze([2]),
+    3: Object.freeze([3]),
+    4: Object.freeze([1, 2, 1]),
+    5: Object.freeze([1, 3, 1]),
+    6: Object.freeze([2, 2, 2]),
+    7: Object.freeze([2, 3, 2])
 });
 const STREAM_SHELL_BUILTIN_IDS = new Set(STREAM_SHELL_PROVIDER_BUILTINS.map(p => p.id));
+
+function isStreamShellBuiltinProvider(id) {
+    return STREAM_SHELL_BUILTIN_IDS.has(id);
+}
+
+function isStreamShellNativeProvider(id) {
+    return STREAM_SHELL_NATIVE_APP_IDS.has(id);
+}
 
 function streamShellValidatedCustomUrl(input) {
     const raw = typeof input === "string" ? input.trim() : "";
@@ -68,11 +399,21 @@ function defaultStreamShellProviderRegistry() {
                 ...p, kind: "builtin", enabled: !p.optional, showOnDashboard: !p.optional,
                 showInTitlebar: !p.optional
             })),
-            ...STREAM_SHELL_NATIVE_APPS
+            ...STREAM_SHELL_NATIVE_APPS.map(provider => ({ ...provider }))
         ],
         dashboardOrder: [...ids, ...STREAM_SHELL_NATIVE_APP_IDS],
         titlebarOrder: [...ids, ...STREAM_SHELL_NATIVE_APP_IDS]
     };
+}
+
+// The caller supplies a normalized registry. Each surface retains its own order.
+function streamShellVisibleProviders(registry, surface, sevenSeas) {
+    const dashboard = surface === "dashboard";
+    const byId = new Map(registry.providers.map(provider => [provider.id, provider]));
+    const order = dashboard ? registry.dashboardOrder : registry.titlebarOrder;
+    return order.map(id => byId.get(id)).filter(provider => provider?.enabled &&
+        (dashboard ? provider.showOnDashboard : provider.showInTitlebar) &&
+        (provider.id !== "mangayomi" || sevenSeas === true));
 }
 
 function streamShellDashboardGroups(providers) {
@@ -476,6 +817,72 @@ function resolveProviderMediaLink(
     };
 }
 
+/* Shared progress bounds for provider writes and the Continue Watching view. */
+function normalizeContinueWatchingCompletePercent(value, fallback = 95) {
+    const numeric = Number(value);
+    if (!Number.isFinite(numeric)) return fallback;
+    return Math.max(1, Math.min(100, Math.round(numeric)));
+}
+
+function getContinueWatchingMinimumPercent(value, completePercent) {
+    const minimum = Number.isFinite(value) ? value : 5;
+    return Math.max(0, Math.min(completePercent - 1, minimum));
+}
+
+const CONTINUE_WATCHING_LIST_LIMIT = 50;
+const CONTINUE_WATCHING_PROVIDERS = new Set(["youtube", "netflix", "prime", "disney", "crunchyroll"]);
+
+function normalizeContinueWatchingEntry(item) {
+    const provider = String(item?.provider || "").trim();
+    const title = String(item?.title || "").trim();
+    const url = String(item?.url || "").trim();
+    const currentTime = Number(item?.currentTime);
+    const duration = Number(item?.duration);
+    const storedProgress = Number(item?.progressPercent);
+    const progressPercent = Number.isFinite(duration) && duration > 0 && Number.isFinite(currentTime)
+        ? Math.max(0, Math.min(100, currentTime / duration * 100))
+        : (Number.isFinite(storedProgress) ? Math.max(0, Math.min(100, storedProgress)) : null);
+
+    return {
+        id: String(item?.id || `${provider}:${url}`).trim(),
+        provider,
+        title,
+        image: String(item?.image || "").trim(),
+        url,
+        currentTime: Number.isFinite(currentTime) ? Math.max(0, currentTime) : 0,
+        duration: Number.isFinite(duration) && duration > 0 ? duration : null,
+        progressPercent,
+        updatedAt: Number(item?.updatedAt) || Date.now()
+    };
+}
+
+function isValidContinueWatchingEntry(item) {
+    return Boolean(
+        item &&
+        CONTINUE_WATCHING_PROVIDERS.has(String(item.provider || "")) &&
+        String(item.id || "").trim() &&
+        String(item.title || "").trim() &&
+        /^https?:\/\//i.test(String(item.url || "")) &&
+        Number(item.currentTime) >= 1 &&
+        Number(item.duration) > 0
+    );
+}
+
+function sanitizeContinueWatchingEntries(rawItems, threshold) {
+    const result = [];
+    const seen = new Set();
+
+    for (const raw of Array.isArray(rawItems) ? rawItems : []) {
+        const item = normalizeContinueWatchingEntry(raw);
+        if (!isValidContinueWatchingEntry(item) || Number(item.progressPercent) >= threshold || seen.has(item.id)) continue;
+        seen.add(item.id);
+        result.push(item);
+    }
+
+    return result
+        .sort((left, right) => right.updatedAt - left.updatedAt)
+        .slice(0, CONTINUE_WATCHING_LIST_LIMIT);
+}
 /* Shared import validation. No channel list is bundled with Stream Shell. */
 function normalizeYoutubeBlocklist(data) {
     if (!data || typeof data !== 'object' || !Array.isArray(data.channels)) throw new Error('Expected a JSON object with a channels array.');
@@ -497,84 +904,71 @@ function normalizeYoutubeFilterState(stored) {
         mode:entry.mode === 'remove' ? 'remove' : 'blur',text:typeof entry.text === 'string' ? entry.text.slice(0,200) : 'on blocklist',list:entry.list}));
     const channels = new Map();
     for (const entry of normalized) if (entry.enabled) for (const channel of entry.list.channels) channels.set(channel.channelId,channel);
-    return {enabled:stored?.enabled === true,lists:normalized,list:{channels:[...channels.values()]}};
+    return {enabled:stored?.enabled === true,members:{
+        mode:stored?.members?.mode === 'mark' ? 'blur' : ['blur','remove'].includes(stored?.members?.mode) ? stored.members.mode : 'off',
+        text:typeof stored?.members?.text === 'string' && stored.members.text.trim() ? stored.members.text.trim().slice(0,80) : 'Members only'
+    },lists:normalized,list:{channels:[...channels.values()]}};
 }
-const PROVIDERS = {
-    "youtube-music": { label: "YouTube Music", url: "https://music.youtube.com/" },
-    youtube: {
-        label: "YouTube",
-        url: "https://www.youtube.com/"
-    },
 
-    netflix: {
-        label: "Netflix",
-        url: "https://www.netflix.com/browse"
-    },
-
-    prime: {
-        label: "Prime Video",
-        url: "https://www.primevideo.com/"
-    },
-
-    disney: {
-        label: "Disney+",
-        url: "https://www.disneyplus.com/"
-    },
-
-    crunchyroll: {
-        label: "Crunchyroll",
-        url: "https://www.crunchyroll.com/"
+// Restrict membership detection to video cards and their own metadata badges.
+const YOUTUBE_MEMBER_CARDS = 'ytd-rich-item-renderer,ytd-rich-grid-media,ytd-video-renderer,ytd-compact-video-renderer,ytd-grid-video-renderer,ytd-playlist-video-renderer,yt-lockup-view-model,ytd-reel-item-renderer,ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2,ytd-shorts-lockup-view-model,yt-shorts-lockup-view-model,.shortsLockupViewModelHost';
+function youtubeMemberCardOwner(element) {
+    const card = element.closest(YOUTUBE_MEMBER_CARDS);
+    return card?.closest('ytd-rich-item-renderer') || card;
+}
+function youtubeIsMembersOnlyCard(card) {
+    if (!card.matches(YOUTUBE_MEMBER_CARDS) || youtubeMemberCardOwner(card) !== card) return false;
+    const structural = '.badge-style-type-members-only,.yt-badge-shape--membership,.ytBadgeShapeMembership';
+    const badges = card.querySelectorAll(structural + ',ytd-badge-supported-renderer,yt-badge-view-model,yt-badge-shape,.yt-badge-shape__text,.badge-shape-wiz__text');
+    for (const badge of badges) {
+        if (youtubeMemberCardOwner(badge) !== card) continue;
+        if (badge.closest('ytd-comment-renderer,ytd-comment-view-model,yt-live-chat-author-badge-renderer')) continue;
+        if (badge.matches(structural)) return true;
+        for (const text of [badge.getAttribute('aria-label'),badge.getAttribute('title'),badge.textContent]) {
+            if (/^(?:members[ -]only|members[ -]first|nur für mitglieder|exklusiv für mitglieder|zuerst für mitglieder)$/i.test((text || '').replace(/\s+/g,' ').trim())) return true;
+        }
     }
-};
+    return false;
+}
 
-/* The five built-ins keep their specialized adapters. Custom registry entries
- * are basic HTTPS targets only and are never registered as content scripts. */
+function youtubeResolveContentRule(channelRule, memberRule) {
+    if (channelRule?.mode === 'remove') return channelRule;
+    if (memberRule?.mode === 'remove') return memberRule;
+    return channelRule || memberRule;
+}
+// Preserve the historical target order used by diagnostics and audio.
+const providerTargets = new Map([
+    ["youtube-music", Object.freeze({ label: "YouTube Music", url: "https://music.youtube.com/" })],
+    ["youtube", Object.freeze({ label: "YouTube", url: "https://www.youtube.com/" })],
+    ["netflix", Object.freeze({ label: "Netflix", url: "https://www.netflix.com/browse" })],
+    ["prime", Object.freeze({ label: "Prime Video", url: "https://www.primevideo.com/" })],
+    ["disney", Object.freeze({ label: "Disney+", url: "https://www.disneyplus.com/" })],
+    ["crunchyroll", Object.freeze({ label: "Crunchyroll", url: "https://www.crunchyroll.com/" })]
+]);
+
+// Custom providers are basic HTTPS targets; they never register content scripts.
 async function refreshStreamShellProviderTargets() {
-    const stored = await chrome.storage.local.get(STREAM_SHELL_PROVIDER_REGISTRY_KEY);
-    const registry = normalizeStreamShellProviderRegistry(stored[STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
+    const stored = await chrome.storage.local.get(ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY);
+    const registry = (0, ssBackgroundPorts.shared.normalizeStreamShellProviderRegistry)(stored[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
     const valid = new Set(registry.providers.filter(item => item.enabled).map(item => item.id));
-    for (const id of Object.keys(PROVIDERS)) {
-        if (!STREAM_SHELL_BUILTIN_IDS.has(id) && !valid.has(id)) delete PROVIDERS[id];
+    for (const id of providerTargets.keys()) {
+        if (!ssBackgroundPorts.shared.isStreamShellBuiltinProvider(id) && !valid.has(id)) providerTargets.delete(id);
     }
     for (const provider of registry.providers) {
         if (provider.kind === "custom" && provider.enabled) {
-            PROVIDERS[provider.id] = { label: provider.name, url: provider.url, kind: "custom" };
+            providerTargets.set(provider.id, Object.freeze({ label: provider.name, url: provider.url, kind: "custom" }));
         }
     }
     return registry;
 }
 
-let providerRemovalReconcile = Promise.resolve();
-chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "local" || !changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY]) return;
-    providerRemovalReconcile = providerRemovalReconcile.catch(() => {}).then(async () => {
-        const oldRegistry = normalizeStreamShellProviderRegistry(changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY].oldValue);
-        const nextRegistry = await refreshStreamShellProviderTargets();
-        const ids = new Set(nextRegistry.providers.map(p => p.id));
-        const removed = oldRegistry.providers.filter(p => p.kind === "custom" && !ids.has(p.id));
-        if (!removed.length) return;
-        const state = await chrome.storage.local.get(["activeProvider", "leftMode"]);
-        if (removed.some(p => p.id === state.leftMode) && !shuttingDown) {
-            // Preserve rightMode. A removed active provider should never strand a popup.
-            await switchProvider("youtube");
-        }
-        const windows = await getProviderWindows();
-        for (const removedProvider of removed) {
-            const windowId = windows[removedProvider.id];
-            if (Number.isInteger(windowId)) {
-                await safelyRemoveWindow(windowId);
-                delete windows[removedProvider.id];
-            }
-        }
-        await saveProviderWindows(windows);
-        await chrome.storage.local.remove(removed.map(p => `streamShellCustomWindowUrl_${p.id}`));
-        const after = await chrome.storage.local.get("activeProvider");
-        if (removed.some(p => p.id === after.activeProvider)) {
-            await chrome.storage.local.set({ activeProvider: "youtube" });
-        }
-    }).catch(error => console.warn("Custom provider cleanup failed:", error));
-});
+function getProviderTarget(id) {
+    return providerTargets.get(id);
+}
 
+function listProviderTargetIds() {
+    return [...providerTargets.keys()];
+}
 const SUBSCRIPTION_STORAGE_KEY =
     "streamShellSubscriptions";
 
@@ -586,20 +980,6 @@ const GOOGLE_PLAY_SUBSCRIPTIONS_URL =
 const PRIME_CENTRAL_URL =
     "https://www.amazon.de/gp/primecentral";
 
-
-const LEFT = {
-    left: 0,
-    top: 0,
-    width: 1920,
-    height: 1080
-};
-
-const RIGHT = {
-    left: 1920,
-    top: 0,
-    width: 1920,
-    height: 1080
-};
 
 const LANDING_URL =
     chrome.runtime.getURL(
@@ -649,10 +1029,6 @@ const POPUP_URL =
 
 const MANGAYOMI_NATIVE_HOST = "com.streamshell.mangayomi";
 const MANGAYOMI_PATH_KEY = "streamShellMangayomiExecutable";
-const DISCORD_NATIVE_HOST =
-    "com.streamshell.discord";
-
-
 const TITLEBAR_NATIVE_HOST =
     "com.streamshell.titlebar";
 
@@ -663,65 +1039,22 @@ const TITLEBAR_RECONCILE_INTERVAL_MS =
     2500;
 
 
-const DISCORD_EXECUTABLE_PATH =
-    "";
+let shuttingDown = false;
 
-const providerCreationLocks =
-    new Map();
+let workspaceShutdownTask = null;
 
-let landingCreationLock =
-    null;
+function runWorkspaceShutdown(cleanup) {
+    if (workspaceShutdownTask) return workspaceShutdownTask;
+    if (shuttingDown) return Promise.resolve();
 
-let dashboardCreationLock =
-    null;
-
-let twitchCreationLock =
-    null;
-
-let subscriptionSyncLock =
-    null;
-
-let shuttingDown =
-    false;
-
-let titlebarPort =
-    null;
-
-let titlebarConnectPromise =
-    null;
-
-let titlebarProtocolReady =
-    false;
-
-let titlebarLastStateKey =
-    null;
-
-let titlebarSettingsOpen =
-    false;
-
-let titlebarVolumeActive =
-    false;
-
-let titlebarFullscreenActive =
-    false;
-
-let titlebarFullscreenWindowId =
-    null;
-
-/*
- * Managed browser windows can exist before Chromium publishes their first real
- * page title. Retry plans are idempotent and may overlap; this generation only
- * invalidates all outstanding plans when focus moves to an unmanaged window.
- */
-let titlebarClaimRetryGeneration =
-    0;
-
-let titlebarReconcileTimer =
-    null;
-
-let titlebarLastNativeStatus =
-    null;
-
+    // Block new and queued transitions immediately. Wait for any transition
+    // already in progress before collecting and removing its windows.
+    shuttingDown = true;
+    workspaceShutdownTask = streamShellTransitionTail.then(cleanup).finally(() => {
+        workspaceShutdownTask = null;
+    });
+    return workspaceShutdownTask;
+}
 
 /*
  * Opera window creation/focus is expensive at startup, especially when a left
@@ -752,48 +1085,30 @@ const STREAM_SHELL_RENDERER_WARM_AFTER_MS = 30000;
 let streamShellRendererColdUntil = Date.now() + STREAM_SHELL_RENDERER_WARM_AFTER_MS;
 let streamShellTransitionVisualSerial = 0;
 
+function markStreamShellRendererCold() {
+    streamShellRendererColdUntil = Date.now() + STREAM_SHELL_RENDERER_WARM_AFTER_MS;
+}
+
 // UI-only notification; never await renderer acknowledgements while starting windows.
 function notifyStreamShellTransitionVisual(event) {
     if (shuttingDown) return;
     try {
-        const sent = chrome.runtime.sendMessage({type:'stream-shell-transition-visual', ...event});
+        const sent = chrome.runtime.sendMessage({...event, type:'stream-shell-transition-visual'});
         if (sent?.catch) sent.catch(() => {});
     } catch { /* Dashboard may not be ready yet. */ }
 }
 
 function isStreamShellRendererCold(kind, name) {
-    // A worker wake may briefly have no cache. Prefer the safe startup gap.
-    if (!shellWideFocusCacheReady) return true;
-    if (kind === 'twitch') {
-        const record = shellWideFocusCache[TWITCH_WORKSPACE_V2_STORAGE_KEY];
-        return !['a','b','c','d'].every(slot =>
-            Number.isInteger(record?.slots?.[slot]?.windowId));
-    }
-    if (kind === 'provider') {
-        const provider = name.slice('provider:'.length);
-        return !Number.isInteger(shellWideFocusCache.providerWindows?.[provider]);
-    }
-    return false;
+    const ids = (0, ssBackgroundPorts.focusCache.readCachedRendererWindowIds)(kind, name);
+    return ids === null || !ids.every(Number.isInteger);
 }
 
-/* IDs persisted in the focus cache are not proof that Chromium still owns
- * those windows. In 0.20.26 four Twitch popups were created even though their
- * old IDs made admission classify the launch as warm (3s instead of 5.5s).
- * Verify actual window existence before choosing the shorter grace period. */
+/* Verify Chromium still owns the cached windows before choosing the warm delay. */
 async function isStreamShellRendererColdVerified(kind, name) {
-    if (isStreamShellRendererCold(kind, name)) return true;
-    if (!chrome.windows?.get) return false; // Offline mock without window API.
-    let windowIds;
-    if (kind === 'twitch') {
-        const record = shellWideFocusCache[TWITCH_WORKSPACE_V2_STORAGE_KEY];
-        windowIds = ['a', 'b', 'c', 'd'].map(slot => record?.slots?.[slot]?.windowId);
-    } else if (kind === 'provider') {
-        windowIds = [shellWideFocusCache.providerWindows?.[name.slice('provider:'.length)]];
-    } else {
-        return false;
-    }
+    const windowIds = (0, ssBackgroundPorts.focusCache.readCachedRendererWindowIds)(kind, name);
+    if (windowIds === null || !windowIds.every(Number.isInteger)) return true;
+    if (!windowIds.length || !chrome.windows?.get) return false;
     const live = await Promise.all(windowIds.map(async windowId => {
-        if (!Number.isInteger(windowId)) return false;
         try { return Number.isInteger((await chrome.windows.get(windowId))?.id); }
         catch { return false; }
     }));
@@ -858,7 +1173,7 @@ async function waitForStreamShellRendererHandoff(name, verifiedCold = null) {
     const remaining = graceMs - (Date.now() - streamShellLastRendererLaunchFinishedAt);
     if (remaining <= 0) return 0;
     await new Promise(resolve => setTimeout(resolve, remaining));
-    recordFlightEvent({
+    (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         category: 'window-transition', action: 'renderer-handoff-staggered',
         detail: { from: streamShellLastRendererLaunchKind, to: kind,
             delayMs: remaining, graceMs, cold,
@@ -875,7 +1190,7 @@ async function measureShellWindowStep(name, task) {
     } finally {
         const durationMs = Date.now() - startedAt;
         if (durationMs >= 350) {
-            recordFlightEvent({
+            (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                 category: "window-transition", action: "step-timing",
                 level: durationMs > 1500 ? "warn" : "info",
                 detail: { name, durationMs }
@@ -937,7 +1252,7 @@ function runStreamShellWindowTransition(name, operation) {
             if (showTwitchLoading) notifyStreamShellTransitionVisual({
                 surface:'twitch', stage:'failed', id:visualId
             });
-            recordFlightEvent({
+            (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                 category: "window-transition", action: "failed", level: "error",
                 detail: { name, message: String(error?.message || error).slice(0, 160) }
             }).catch(() => {});
@@ -946,7 +1261,7 @@ function runStreamShellWindowTransition(name, operation) {
             streamShellTransitionActive = null;
             const durationMs = Date.now() - startedAt;
             if (durationMs > 1500 || startedAt - queuedAt > 200) {
-                recordFlightEvent({
+                (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                     category: "window-transition", action: "timing",
                     level: durationMs > 5000 ? "warn" : "info",
                     detail: { name, durationMs, waitMs: startedAt - queuedAt }
@@ -960,20 +1275,65 @@ function runStreamShellWindowTransition(name, operation) {
     return result;
 }
 
+function reopenWorkspaceAdmission() {
+    if (workspaceShutdownTask) return workspaceShutdownTask.then(reopenWorkspaceAdmission);
+    shuttingDown = false;
+}
+
+let providerRemovalReconcile = Promise.resolve();
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local" || !changes[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]) return;
+    providerRemovalReconcile = providerRemovalReconcile.catch(() => {}).then(async () => {
+        const oldRegistry = (0, ssBackgroundPorts.shared.normalizeStreamShellProviderRegistry)(changes[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY].oldValue);
+        const nextRegistry = await (0, ssBackgroundPorts.providerTargets.refreshStreamShellProviderTargets)();
+        const ids = new Set(nextRegistry.providers.map(p => p.id));
+        const removed = oldRegistry.providers.filter(p => p.kind === "custom" && !ids.has(p.id));
+        if (!removed.length) return;
+        const state = await chrome.storage.local.get(["activeProvider", "leftMode"]);
+        if (removed.some(p => p.id === state.leftMode) && !ssBackgroundPorts.admission.shuttingDown) {
+            // Preserve rightMode. A removed active provider should never strand a popup.
+            await (0, ssBackgroundPorts.providerSelection.switchProvider)("youtube");
+        }
+        const windows = await (0, ssBackgroundPorts.providers.getProviderWindows)();
+        for (const removedProvider of removed) {
+            const windowId = windows[removedProvider.id];
+            if (Number.isInteger(windowId)) {
+                await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(windowId);
+                await (0, ssBackgroundPorts.providers.forgetProviderWindow)(removedProvider.id, windowId);
+            }
+        }
+        await chrome.storage.local.remove(removed.map(p => `streamShellCustomWindowUrl_${p.id}`));
+        const after = await chrome.storage.local.get("activeProvider");
+        if (removed.some(p => p.id === after.activeProvider)) {
+            await chrome.storage.local.set({ activeProvider: "youtube" });
+        }
+    }).catch(error => console.warn("Custom provider cleanup failed:", error));
+});
+
+async function openWorkspaceFromPopup(direct) {
+    const reopening = (0, ssBackgroundPorts.admission.reopenWorkspaceAdmission)();
+    if (reopening) await reopening;
+    if (direct) {
+        await chrome.storage.local.set({ streamShellPendingLandingPanel: "direct" });
+        return openShellHome();
+    }
+    return openShellWarmLastProvider();
+}
+
 function openShellHome() {
-    return runStreamShellWindowTransition("open-home", _openShellHome);
+    return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)("open-home", _openShellHome);
 }
 
 async function _openShellHome() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
     let displayProfile = null;
     try {
-        displayProfile = await refreshStreamShellDisplayProfile(
+        displayProfile = await (0, ssBackgroundPorts.display.refreshStreamShellDisplayProfile)(
             "shell-open"
         );
     } catch {
@@ -982,39 +1342,38 @@ async function _openShellHome() {
 
     const compact = displayProfile?.mode === "compact";
 
-    titlebarFullscreenActive = false;
-    titlebarFullscreenWindowId = null;
+    (0, ssBackgroundPorts.titlebar.clearTitlebarFullscreenState)();
 
-    await deactivateTwitchForRightSurface({
+    await (0, ssBackgroundPorts.twitch.deactivateTwitchForRightSurface)({
         forceMinimize: compact
     });
 
-    await stopVolumeCaptureForProviderChange(
+    await (0, ssBackgroundPorts.audio.stopVolumeCaptureForProviderChange)(
         compact ? "dashboard" : "landing"
     );
 
     let landingId = null;
     if (!compact) {
-        landingId = await ensureLandingWindow();
-        if (shuttingDown) return;
+        landingId = await (0, ssBackgroundPorts.landingSurface.ensureLandingWindow)();
+        if (ssBackgroundPorts.admission.shuttingDown) return;
     } else {
         /* A pre-existing Wide Landing must never leak into Compact. */
         const storedLanding = await chrome.storage.local.get("landingWindowId");
         if (Number.isInteger(storedLanding.landingWindowId)) {
-            await safelyRemoveWindow(storedLanding.landingWindowId);
+            await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(storedLanding.landingWindowId);
             await chrome.storage.local.remove("landingWindowId");
         }
     }
 
-    const dashboardId = await ensureDashboardWindow();
-    if (shuttingDown) return;
+    const dashboardId = await (0, ssBackgroundPorts.dashboardSurface.ensureDashboardWindow)();
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
-    const providerWindows = await getProviderWindows();
+    const providerWindows = await (0, ssBackgroundPorts.providers.getProviderWindows)();
     const providerEntries = Object.entries(providerWindows);
 
     await Promise.all(
         providerEntries.map(([providerName, windowId]) =>
-            pauseProviderWindowPlayback(
+            (0, ssBackgroundPorts.providers.pauseProviderWindowPlayback)(
                 windowId,
                 providerName,
                 "shell-home"
@@ -1023,17 +1382,17 @@ async function _openShellHome() {
     );
 
     for (const [providerName, windowId] of providerEntries) {
-        await setWindowMuted(windowId, true);
+        await (0, ssBackgroundPorts.providers.setWindowMuted)(windowId, true);
         if (compact) {
-            await parkWindowOffscreenAndMinimize(windowId, LEFT);
+            await (0, ssBackgroundPorts.windows.parkWindowOffscreenAndMinimize)(windowId, ssBackgroundPorts.display.LEFT);
         } else {
-            await safelyMinimizeWindow(windowId);
-            await parkWindowOffscreen(windowId, LEFT);
+            await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(windowId);
+            await (0, ssBackgroundPorts.windows.parkWindowOffscreen)(windowId, ssBackgroundPorts.display.LEFT);
         }
         await chrome.storage.local.remove(`streamShellNowPlaying_${providerName}`);
     }
 
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
     /*
      * Publish the intended shell surfaces before restoring/focusing them. Native
@@ -1045,43 +1404,45 @@ async function _openShellHome() {
         twitchTarget: "resume"
     });
 
-    await ensureTitlebarNative();
+    await (0, ssBackgroundPorts.titlebar.ensureTitlebarNative)();
 
     if (!compact) {
-        await restoreWindow(landingId, LEFT, true);
-        if (shuttingDown) return;
+        await (0, ssBackgroundPorts.windows.restoreWindow)(landingId, ssBackgroundPorts.display.LEFT, true);
+        if (ssBackgroundPorts.admission.shuttingDown) return;
 
         /* Wide can resolve a managed left surface by the extension-provided
          * title fingerprint + left-pane geometry even after Dashboard receives
          * focus a moment later. */
-        await claimFocusedTitlebarSurface(landingId);
-        scheduleTitlebarClaimRetries(landingId);
+        await (0, ssBackgroundPorts.titlebar.claimFocusedTitlebarSurface)(landingId);
+        (0, ssBackgroundPorts.titlebar.scheduleTitlebarClaimRetries)(landingId);
 
-        await restoreWindow(dashboardId, RIGHT, true);
-        if (shuttingDown) return;
+        await (0, ssBackgroundPorts.windows.restoreWindow)(dashboardId, ssBackgroundPorts.display.RIGHT, true);
+        if (ssBackgroundPorts.admission.shuttingDown) return;
 
-        await claimFocusedTitlebarSurface(dashboardId);
-        scheduleTitlebarClaimRetries(dashboardId);
+        await (0, ssBackgroundPorts.titlebar.claimFocusedTitlebarSurface)(dashboardId);
+        (0, ssBackgroundPorts.titlebar.scheduleTitlebarClaimRetries)(dashboardId);
     } else {
-        await restoreWindow(dashboardId, LEFT, true);
-        if (shuttingDown) return;
+        await (0, ssBackgroundPorts.windows.restoreWindow)(dashboardId, ssBackgroundPorts.display.LEFT, true);
+        if (ssBackgroundPorts.admission.shuttingDown) return;
 
-        await claimFocusedTitlebarSurface(dashboardId);
-        scheduleTitlebarClaimRetries(dashboardId);
+        await (0, ssBackgroundPorts.titlebar.claimFocusedTitlebarSurface)(dashboardId);
+        (0, ssBackgroundPorts.titlebar.scheduleTitlebarClaimRetries)(dashboardId);
     }
 
-    runStreamShellLaunchSelfTest()
+    (0, ssBackgroundPorts.selfTest.runStreamShellLaunchSelfTest)(
+        ssBackgroundPorts.titlebar.isTitlebarConnected
+    )
         .catch(() => {});
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
 }
 
 function openShellWarmLastProvider() {
-    return runStreamShellWindowTransition("startup-warm", _openShellWarmLastProvider);
+    return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)("startup-warm", _openShellWarmLastProvider);
 }
 
 async function _openShellWarmLastProvider() {
-    await refreshStreamShellProviderTargets();
+    await (0, ssBackgroundPorts.providerTargets.refreshStreamShellProviderTargets)();
     const stored =
         await chrome.storage.local.get(
             "activeProvider"
@@ -1099,39 +1460,37 @@ async function _openShellWarmLastProvider() {
     await _openShellHome();
 
     if (
-        shuttingDown ||
-        !PROVIDERS[
-            providerName
-        ]
+        ssBackgroundPorts.admission.shuttingDown ||
+        !(0, ssBackgroundPorts.providerTargets.getProviderTarget)(providerName)
     ) {
         return;
     }
 
     const windowId =
-        await ensureProviderWindow(
+        await (0, ssBackgroundPorts.providers.ensureProviderWindow)(
             providerName,
             { parked: true }
         );
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
-    await setWindowMuted(
+    await (0, ssBackgroundPorts.providers.setWindowMuted)(
         windowId,
         true
     );
 
-    const displayProfile = await getStreamShellDisplayProfile().catch(() => null);
+    const displayProfile = await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null);
     if (displayProfile?.mode === "compact") {
-        await parkWindowOffscreenAndMinimize(
+        await (0, ssBackgroundPorts.windows.parkWindowOffscreenAndMinimize)(
             windowId,
-            LEFT
+            ssBackgroundPorts.display.LEFT
         );
     } else {
-        await safelyMinimizeWindow(
+        await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(
             windowId
         );
     }
@@ -1152,12 +1511,12 @@ async function _openShellWarmLastProvider() {
                 : "landing"
     });
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
     // A parked warm provider still starts a Chromium renderer. Twitch opened
     // immediately after Shell launch must honor the same settling lease as a
     // deliberate provider click, even though startup-warm is not a provider:
     // command in the transition FIFO.
-    await rememberStreamShellRendererLaunch('provider');
+    await (0, ssBackgroundPorts.admission.rememberStreamShellRendererLaunch)('provider');
 }
 
 
@@ -1292,7 +1651,7 @@ function normalizeFlightRecorderEvent(input = {}) {
     const level = ["info", "warn", "error"].includes(input.level)
         ? input.level
         : "info";
-    const provider = PROVIDERS[input.provider] ? input.provider : null;
+    const provider = (0, ssBackgroundPorts.providerTargets.getProviderTarget)(input.provider) ? input.provider : null;
     const at = Date.now();
 
     return {
@@ -1321,8 +1680,7 @@ async function recordFlightEvent(input = {}) {
     return event;
 }
 
-async function getFlightRecorderSnapshot(limit = null) {
-    await hydrateFlightRecorder();
+function readCachedFlightRecorderSnapshot(limit = null) {
     const numericLimit = Number(limit);
     const events = Number.isFinite(numericLimit) && numericLimit > 0
         ? flightRecorderEvents.slice(-Math.floor(numericLimit))
@@ -1334,13 +1692,20 @@ async function getFlightRecorderSnapshot(limit = null) {
         maxEvents: STREAM_SHELL_FLIGHT_RECORDER_MAX_EVENTS,
         count: flightRecorderEvents.length,
         updatedAt: flightRecorderEvents.at(-1)?.at || null,
+        events
+    };
+}
+
+async function getFlightRecorderSnapshot(limit = null) {
+    await hydrateFlightRecorder();
+    return {
+        ...readCachedFlightRecorderSnapshot(limit),
         persistence: {
             dirty: flightRecorderDirty,
             writePending: Boolean(flightRecorderFlushInFlight),
             lastFlushAt: flightRecorderLastFlushAt,
             storageFailures: flightRecorderStorageFailures
-        },
-        events
+        }
     };
 }
 
@@ -1350,7 +1715,7 @@ async function getFlightRecorderSnapshot(limit = null) {
 const STREAM_SHELL_PERFORMANCE_STORE_KEY = 'streamShellPerformanceIncidents';
 const STREAM_SHELL_PERFORMANCE_FALLBACK_LIMIT = 240;
 let streamShellPerformanceStoreQueue = Promise.resolve();
-let streamShellPerformanceLastNativeWarning = 0;
+let streamShellPerformanceLastStorageWarning = 0;
 
 function normalizeStreamShellPerformanceIncident(input = {}) {
     const allowedSources = new Set(['landing', 'dashboard', 'background']);
@@ -1369,30 +1734,12 @@ function normalizeStreamShellPerformanceIncident(input = {}) {
     };
 }
 
-function recordStreamShellPerformanceIncident(input = {}) {
+function queueStreamShellPerformanceIncident(input = {}) {
     const incident = normalizeStreamShellPerformanceIncident(input);
-    if (!incident) return Promise.resolve(false);
+    if (!incident) return null;
+    Object.freeze(incident);
 
-    // The native titlebar process append-writes the dated JSONL file; its
-    // reader thread must never depend on file writes from a browser renderer.
-    const ready = typeof titlebarPort !== 'undefined' &&
-        titlebarPort && typeof titlebarProtocolReady !== 'undefined' &&
-        titlebarProtocolReady && !shuttingDown;
-    if (ready) {
-        try {
-            titlebarPort.postMessage({
-                type: 'performance-event',
-                protocolVersion: TITLEBAR_PROTOCOL_VERSION,
-                source: incident.source,
-                kind: incident.kind,
-                durationMs: incident.durationMs,
-                visible: incident.visible
-            });
-        } catch (_) { /* Storage fallback below always runs. */ }
-    }
-
-    // Never block UI work or queue unlimited incidents; a small local fallback
-    // remains after extension restarts if the titlebar helper is unavailable.
+    // Keep a bounded on-disk history without waiting on storage in the caller.
     streamShellPerformanceStoreQueue = streamShellPerformanceStoreQueue
         .catch(() => {})
         .then(async () => {
@@ -1405,13 +1752,34 @@ function recordStreamShellPerformanceIncident(input = {}) {
         })
         .catch(error => {
             const now = Date.now();
-            if (now - streamShellPerformanceLastNativeWarning > 60000) {
-                streamShellPerformanceLastNativeWarning = now;
+            if (now - streamShellPerformanceLastStorageWarning > 60000) {
+                streamShellPerformanceLastStorageWarning = now;
                 console.warn('Stream Shell performance fallback storage failed:', error);
             }
         });
-    return Promise.resolve(true);
+    return incident;
 }
+let LEFT = Object.freeze({
+    left: 0,
+    top: 0,
+    width: 1920,
+    height: 1080
+});
+
+let RIGHT = Object.freeze({
+    left: 1920,
+    top: 0,
+    width: 1920,
+    height: 1080
+});
+
+function applyStreamShellPaneGeometry({left, right}) {
+    const nextLeft = Object.freeze({ ...left });
+    const nextRight = Object.freeze({ ...right });
+    LEFT = nextLeft;
+    RIGHT = nextRight;
+}
+
 /*
  * ============================================================
  * DISPLAY PROFILE / LAYOUT TARGET DETECTION
@@ -1445,6 +1813,22 @@ const STREAM_SHELL_ASPECT_TOLERANCE = 0.12;
 
 let streamShellDisplayProfileCache = null;
 
+
+function getCachedStreamShellDisplayMode() {
+    return streamShellDisplayProfileCache?.mode ?? null;
+}
+
+function getCachedStreamShellDisplayProfile() {
+    return streamShellDisplayProfileCache;
+}
+
+function freezeDisplayProfile(value) {
+    if (value && typeof value === "object" && !Object.isFrozen(value)) {
+        for (const child of Object.values(value)) freezeDisplayProfile(child);
+        Object.freeze(value);
+    }
+    return value;
+}
 
 function normalizeDisplayModeOverride(value) {
     const normalized = String(value || "auto").toLowerCase();
@@ -1756,16 +2140,6 @@ function appliedLegacyWindowGeometry(profile) {
     };
 }
 
-function applyStreamShellDisplayGeometry(profile) {
-    const geometry = appliedLegacyWindowGeometry(profile);
-
-    Object.assign(LEFT, geometry.left);
-    Object.assign(RIGHT, geometry.right);
-
-    return geometry;
-}
-
-
 async function collectStreamShellDisplays() {
     if (!chrome.system?.display?.getInfo) {
         return {
@@ -1859,7 +2233,8 @@ async function resolveStreamShellDisplayProfile() {
         detectedAt: Date.now()
     };
 
-    profile.appliedGeometry = applyStreamShellDisplayGeometry(profile);
+    profile.appliedGeometry = appliedLegacyWindowGeometry(profile);
+    applyStreamShellPaneGeometry(profile.appliedGeometry);
     return profile;
 }
 
@@ -1880,7 +2255,7 @@ function streamShellDisplayProfileSignature(profile) {
 
 async function refreshStreamShellDisplayProfile(reason = "refresh") {
     const previous = streamShellDisplayProfileCache;
-    const next = await resolveStreamShellDisplayProfile();
+    const next = freezeDisplayProfile(await resolveStreamShellDisplayProfile());
     streamShellDisplayProfileCache = next;
 
     if (
@@ -1888,7 +2263,7 @@ async function refreshStreamShellDisplayProfile(reason = "refresh") {
         streamShellDisplayProfileSignature(previous) !==
             streamShellDisplayProfileSignature(next)
     ) {
-        recordFlightEvent({
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
             source: "background",
             category: "display-profile",
             action: previous ? "changed" : "detected",
@@ -1971,7 +2346,7 @@ async function restoreWindow(
     focused
 ) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !Number.isInteger(
             windowId
         )
@@ -1986,7 +2361,7 @@ async function restoreWindow(
          * the full verification/retry path for minimized or displaced windows. */
         const current = await chrome.windows.get(windowId).catch(() => null);
         if (current?.state === "normal" && streamShellWindowBoundsMatch(current, bounds, 2)) {
-            if (focused && !current.focused && !shuttingDown) {
+            if (focused && !current.focused && !ssBackgroundPorts.admission.shuttingDown) {
                 await chrome.windows.update(windowId, { focused: true });
             }
             return;
@@ -2010,7 +2385,7 @@ async function restoreWindow(
         );
 
         if (
-            shuttingDown
+            ssBackgroundPorts.admission.shuttingDown
         ) {
             return;
         }
@@ -2037,7 +2412,7 @@ async function restoreWindow(
             }
 
             if (
-                shuttingDown
+                ssBackgroundPorts.admission.shuttingDown
             ) {
                 return;
             }
@@ -2085,7 +2460,7 @@ async function restoreWindow(
 
         if (
             focused &&
-            !shuttingDown
+            !ssBackgroundPorts.admission.shuttingDown
         ) {
             await chrome.windows.update(
                 windowId,
@@ -2114,7 +2489,7 @@ async function restoreWindow(
 
 
 async function getStreamShellParkingBounds(
-    referenceBounds = LEFT
+    referenceBounds = ssBackgroundPorts.display.LEFT
 ) {
     let displays = [];
 
@@ -2150,10 +2525,10 @@ async function getStreamShellParkingBounds(
 
 async function parkWindowOffscreen(
     windowId,
-    referenceBounds = LEFT
+    referenceBounds = ssBackgroundPorts.display.LEFT
 ) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !Number.isInteger(windowId)
     ) {
         return;
@@ -2176,10 +2551,10 @@ async function parkWindowOffscreen(
 
 async function parkWindowOffscreenAndMinimize(
     windowId,
-    referenceBounds = LEFT
+    referenceBounds = ssBackgroundPorts.display.LEFT
 ) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !Number.isInteger(windowId)
     ) {
         return;
@@ -2208,7 +2583,7 @@ async function safelyMinimizeWindow(
     windowId
 ) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !Number.isInteger(
             windowId
         )
@@ -2249,6 +2624,12 @@ async function safelyRemoveWindow(
 }
 
 
+function switchProvider(providerName) {
+    if (providerName === "mangayomi") {
+        return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)("native:mangayomi", () => (0, ssBackgroundPorts.mangayomi.showMangayomi)());
+    }
+    return (0, ssBackgroundPorts.providers.switchBrowserProvider)(providerName);
+}
 async function getProviderWindows() {
     const stored =
         await chrome.storage.local.get(
@@ -2262,12 +2643,56 @@ async function getProviderWindows() {
 }
 
 
-async function saveProviderWindows(
-    windows
-) {
-    await chrome.storage.local.set({
-        providerWindows:
-            windows
+let providerWindowWriteQueue = Promise.resolve();
+
+function queueProviderWindowWrite(write) {
+    const pending = providerWindowWriteQueue.catch(() => {}).then(write);
+    providerWindowWriteQueue = pending;
+    return pending;
+}
+
+function mutateProviderWindows(edit) {
+    return queueProviderWindowWrite(async () => {
+        const windows = await getProviderWindows();
+        const changed = edit(windows);
+        if (changed) await chrome.storage.local.set({ providerWindows: windows });
+        return changed;
+    });
+}
+
+function registerProviderWindow(provider, windowId) {
+    return mutateProviderWindows(windows => {
+        windows[provider] = windowId;
+        return true;
+    });
+}
+
+function forgetProviderWindow(provider, expectedWindowId) {
+    return mutateProviderWindows(windows => {
+        if (windows[provider] !== expectedWindowId) return false;
+        delete windows[provider];
+        return true;
+    });
+}
+
+async function forgetClosedProviderWindow(windowId) {
+    const removed = [];
+    await mutateProviderWindows(windows => {
+        for (const [provider, registeredId] of Object.entries(windows)) {
+            if (registeredId !== windowId) continue;
+            delete windows[provider];
+            removed.push(provider);
+        }
+        return removed.length > 0;
+    });
+    return removed;
+}
+
+function takeProviderWindowsForShutdown() {
+    return queueProviderWindowWrite(async () => {
+        const windows = await getProviderWindows();
+        await chrome.storage.local.remove("providerWindows");
+        return windows;
     });
 }
 
@@ -2308,12 +2733,18 @@ function clearCompactProviderActivation(windowId = null) {
 }
 
 
+const providerCreationLocks = new Map();
+
+function clearProviderCreationLocks() {
+    providerCreationLocks.clear();
+}
+
 async function ensureProviderWindow(
     providerName,
     options = null
 ) {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         throw new Error(
             "Stream Shell is shutting down."
@@ -2322,36 +2753,17 @@ async function ensureProviderWindow(
 
     /* _switchProvider already refreshed this registry under the transition
      * lock. Avoid a second chrome.storage round-trip during the cold return. */
-    if (options?.registryFresh !== true) await refreshStreamShellProviderTargets();
+    if (options?.registryFresh !== true) await (0, ssBackgroundPorts.providerTargets.refreshStreamShellProviderTargets)();
 
-    if (
-        providerCreationLocks.has(
-            providerName
-        )
-    ) {
-        return providerCreationLocks.get(
-            providerName
-        );
-    }
+    const pending = providerCreationLocks.get(providerName);
+    if (pending) return pending;
 
-    const promise =
-        _ensureProviderWindow(
-            providerName,
-            options
-        )
-            .finally(
-                () => {
-                    providerCreationLocks.delete(
-                        providerName
-                    );
-                }
-            );
-
-    providerCreationLocks.set(
-        providerName,
-        promise
-    );
-
+    const promise = _ensureProviderWindow(providerName, options).finally(() => {
+        if (providerCreationLocks.get(providerName) === promise) {
+            providerCreationLocks.delete(providerName);
+        }
+    });
+    providerCreationLocks.set(providerName, promise);
     return promise;
 }
 
@@ -2361,7 +2773,7 @@ async function _ensureProviderWindow(
     options = null
 ) {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         throw new Error(
             "Provider creation cancelled."
@@ -2369,9 +2781,7 @@ async function _ensureProviderWindow(
     }
 
     const provider =
-        PROVIDERS[
-            providerName
-        ];
+        (0, ssBackgroundPorts.providerTargets.getProviderTarget)(providerName);
 
     if (
         !provider
@@ -2386,7 +2796,7 @@ async function _ensureProviderWindow(
 
     const displayProfile =
         parkedCreation
-            ? await getStreamShellDisplayProfile().catch(() => null)
+            ? await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null)
             : null;
     const compactParkedCreation =
         parkedCreation &&
@@ -2422,27 +2832,27 @@ async function _ensureProviderWindow(
                  * off-screen provider. Do not apply this geometry to normal
                  * provider activation/switching.
                  */
-                await parkWindowOffscreen(
+                await (0, ssBackgroundPorts.windows.parkWindowOffscreen)(
                     windowId,
-                    LEFT
+                    ssBackgroundPorts.display.LEFT
                 );
-                await safelyMinimizeWindow(
+                await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(
                     windowId
                 );
             } else if (
                 parkedCreation &&
-                !streamShellWindowBoundsMatch(
+                !(0, ssBackgroundPorts.windows.streamShellWindowBoundsMatch)(
                     existingWindow,
-                    LEFT
+                    ssBackgroundPorts.display.LEFT
                 )
             ) {
-                await restoreWindow(
+                await (0, ssBackgroundPorts.windows.restoreWindow)(
                     windowId,
-                    LEFT,
+                    ssBackgroundPorts.display.LEFT,
                     false
                 );
 
-                await safelyMinimizeWindow(
+                await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(
                     windowId
                 );
             }
@@ -2463,13 +2873,7 @@ async function _ensureProviderWindow(
             }
             return windowId;
         } catch {
-            delete windows[
-                providerName
-            ];
-
-            await saveProviderWindows(
-                windows
-            );
+            await forgetProviderWindow(providerName, windowId);
 
             windowId =
                 null;
@@ -2477,7 +2881,7 @@ async function _ensureProviderWindow(
     }
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         throw new Error(
             "Provider creation cancelled."
@@ -2490,8 +2894,8 @@ async function _ensureProviderWindow(
      * cannot flash full-screen before the user actually selects that provider.
      */
     const initialBounds = compactParkedCreation
-        ? await getStreamShellParkingBounds(LEFT)
-        : LEFT;
+        ? await (0, ssBackgroundPorts.windows.getStreamShellParkingBounds)(ssBackgroundPorts.display.LEFT)
+        : ssBackgroundPorts.display.LEFT;
 
     const createData = {
         type: "popup",
@@ -2510,12 +2914,12 @@ async function _ensureProviderWindow(
         );
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         if (
             win?.id
         ) {
-            await safelyRemoveWindow(
+            await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(
                 win.id
             );
         }
@@ -2536,14 +2940,7 @@ async function _ensureProviderWindow(
     windowId =
         win.id;
 
-    windows[
-        providerName
-    ] =
-        windowId;
-
-    await saveProviderWindows(
-        windows
-    );
+    await registerProviderWindow(providerName, windowId);
     if (provider.kind === "custom") {
         await chrome.storage.local.set({
             [`streamShellCustomWindowUrl_${providerName}`]: provider.url
@@ -2557,17 +2954,17 @@ async function _ensureProviderWindow(
 
     if (parkedCreation) {
         if (compactParkedCreation) {
-            await parkWindowOffscreen(
+            await (0, ssBackgroundPorts.windows.parkWindowOffscreen)(
                 windowId,
-                LEFT
+                ssBackgroundPorts.display.LEFT
             );
         }
-        await safelyMinimizeWindow(
+        await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(
             windowId
         );
     }
 
-    recordFlightEvent({
+    (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "provider-window",
         action: "opened",
@@ -2579,11 +2976,8 @@ async function _ensureProviderWindow(
 }
 
 
-function switchProvider(providerName) {
-    if (providerName === "mangayomi") {
-        return runStreamShellWindowTransition("native:mangayomi", () => showMangayomi());
-    }
-    return runStreamShellWindowTransition(
+function switchBrowserProvider(providerName) {
+    return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)(
         `provider:${providerName}`,
         () => _switchProvider(providerName)
     );
@@ -2593,27 +2987,26 @@ async function _switchProvider(
     providerName
 ) {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
-    await hideMangayomiIfActive();
-    await measureShellWindowStep("provider:refresh-targets", () => refreshStreamShellProviderTargets());
-    if (!PROVIDERS[providerName]) {
+    await (0, ssBackgroundPorts.mangayomiNative.hideMangayomiIfActive)();
+    await (0, ssBackgroundPorts.admission.measureShellWindowStep)("provider:refresh-targets", () => (0, ssBackgroundPorts.providerTargets.refreshStreamShellProviderTargets)());
+    if (!(0, ssBackgroundPorts.providerTargets.getProviderTarget)(providerName)) {
         throw new Error(`Unknown or disabled provider: ${providerName}`);
     }
 
-    titlebarFullscreenActive = false;
-    titlebarFullscreenWindowId = null;
+    (0, ssBackgroundPorts.titlebar.clearTitlebarFullscreenState)();
 
-    await measureShellWindowStep("provider:stop-volume", () => stopVolumeCaptureForProviderChange(providerName));
+    await (0, ssBackgroundPorts.admission.measureShellWindowStep)("provider:stop-volume", () => (0, ssBackgroundPorts.audio.stopVolumeCaptureForProviderChange)(providerName));
 
     const targetWindowId =
-        await measureShellWindowStep("provider:ensure-window", () => ensureProviderWindow(providerName, { registryFresh: true }));
+        await (0, ssBackgroundPorts.admission.measureShellWindowStep)("provider:ensure-window", () => ensureProviderWindow(providerName, { registryFresh: true }));
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
@@ -2656,7 +3049,7 @@ async function _switchProvider(
             true
         );
 
-        await safelyMinimizeWindow(
+        await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(
             windowId
         );
 
@@ -2671,12 +3064,12 @@ async function _switchProvider(
     }
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
-    const displayProfile = await getStreamShellDisplayProfile().catch(() => null);
+    const displayProfile = await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null);
     const compact = displayProfile?.mode === "compact";
 
     if (compact) {
@@ -2699,18 +3092,18 @@ async function _switchProvider(
 
     if (compact) {
         /* Compact is a true single-surface host. */
-        const dashboardWindowId = await getDashboardWindowId();
+        const dashboardWindowId = await (0, ssBackgroundPorts.dashboardSurface.getDashboardWindowId)();
         if (Number.isInteger(dashboardWindowId)) {
-            await safelyMinimizeWindow(
+            await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(
                 dashboardWindowId
             );
         }
     }
 
-    await measureShellWindowStep("provider:restore-window", () => restoreWindow(targetWindowId, LEFT, true));
+    await (0, ssBackgroundPorts.admission.measureShellWindowStep)("provider:restore-window", () => (0, ssBackgroundPorts.windows.restoreWindow)(targetWindowId, ssBackgroundPorts.display.LEFT, true));
 
-    await measureShellWindowStep("provider:claim-titlebar", () => claimFocusedTitlebarSurface(targetWindowId));
-    scheduleTitlebarClaimRetries(
+    await (0, ssBackgroundPorts.admission.measureShellWindowStep)("provider:claim-titlebar", () => (0, ssBackgroundPorts.titlebar.claimFocusedTitlebarSurface)(targetWindowId));
+    (0, ssBackgroundPorts.titlebar.scheduleTitlebarClaimRetries)(
         targetWindowId
     );
 
@@ -2719,12 +3112,12 @@ async function _switchProvider(
         // Restore only whichever right-hand surface the titlebar already shows.
         const selectedRight = await chrome.storage.local.get("rightMode");
         if (selectedRight.rightMode === "dashboard" || selectedRight.rightMode === "twitch") {
-            scheduleWideRightPaneReassert(selectedRight.rightMode);
+            (0, ssBackgroundPorts.titlebar.scheduleWideRightPaneReassert)(selectedRight.rightMode);
         }
     }
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
@@ -2742,7 +3135,7 @@ async function _switchProvider(
             providerName
     });
 
-    recordFlightEvent({
+    (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "provider-window",
         action: "activated",
@@ -2750,7 +3143,7 @@ async function _switchProvider(
         detail: { windowId: targetWindowId }
     }).catch(() => {});
 
-    await measureShellWindowStep("provider:broadcast-state", () => broadcastState());
+    await (0, ssBackgroundPorts.admission.measureShellWindowStep)("provider:broadcast-state", () => (0, ssBackgroundPorts.stateNotifications.broadcastState)());
 }
 
 
@@ -2871,14 +3264,14 @@ async function setWindowMuted(
  * ============================================================
  */
 function providerOwnsResumeUrl(providerName, rawUrl) {
-    return isProviderOwnedMediaUrl(providerName, rawUrl);
+    return (0, ssBackgroundPorts.shared.isProviderOwnedMediaUrl)(providerName, rawUrl);
 }
 
 async function resumeProviderFromContinue(providerName, rawUrl, currentTime, identity = "") {
     const raw = String(rawUrl || "").trim();
     const targetTime = Number(currentTime);
 
-    if (!PROVIDERS[providerName]) throw new Error("Unknown provider.");
+    if (!(0, ssBackgroundPorts.providerTargets.getProviderTarget)(providerName)) throw new Error("Unknown provider.");
     if (!Number.isFinite(targetTime) || targetTime < 1) {
         throw new Error("Resume timestamp is invalid.");
     }
@@ -2893,12 +3286,37 @@ async function resumeProviderFromContinue(providerName, rawUrl, currentTime, ide
     const tab = tabs.find(item => Number.isInteger(item.id));
     if (!tab?.id) throw new Error("Provider tab is unavailable.");
 
-    const resolved = await resolveSavedProviderMediaLink(
+    const resolved = await (0, ssBackgroundPorts.links.resolveSavedProviderMediaLink)(
         providerName,
         identity,
         raw,
         tab
     );
+
+    if (!resolved) {
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
+            source: "background",
+            category: "stale-link",
+            action: "failed",
+            level: "warn",
+            provider: providerName,
+            detail: { reason: "unresolvable-media-identity" }
+        }).catch(() => {});
+        throw new Error("Saved provider link could not be resolved.");
+    }
+
+    (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
+        source: "background",
+        category: "stale-link",
+        action: "applied",
+        provider: providerName,
+        detail: {
+            source: resolved.source,
+            strategy: resolved.strategy,
+            reconstructed: resolved.reconstructed,
+            changed: resolved.changed
+        }
+    }).catch(() => {});
 
     const url = resolved.url;
     const resumeIdentity = resolved.identity;
@@ -2919,7 +3337,7 @@ async function resumeProviderFromContinue(providerName, rawUrl, currentTime, ide
         }
     });
 
-    recordFlightEvent({
+    (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "resume",
         action: "requested",
@@ -2933,7 +3351,7 @@ async function resumeProviderFromContinue(providerName, rawUrl, currentTime, ide
     }).catch(() => {});
 
     const currentIdentity = providerOwnsResumeUrl(providerName, tab.url)
-        ? getProviderMediaIdentity(providerName, tab.url)
+        ? (0, ssBackgroundPorts.shared.getProviderMediaIdentity)(providerName, tab.url)
         : "";
 
     /*
@@ -2946,40 +3364,32 @@ async function resumeProviderFromContinue(providerName, rawUrl, currentTime, ide
         await chrome.tabs.update(tab.id, { url });
     }
 
-    await switchProvider(providerName);
+    await switchBrowserProvider(providerName);
     return true;
 }
+let landingCreationLock = null;
+
+function clearLandingCreationLock() {
+    landingCreationLock = null;
+}
+
 async function ensureLandingWindow() {
-    if (
-        shuttingDown
-    ) {
-        throw new Error(
-            "Landing creation cancelled."
-        );
+    if (ssBackgroundPorts.admission.shuttingDown) {
+        throw new Error("Landing creation cancelled.");
     }
+    if (landingCreationLock) return landingCreationLock;
 
-    if (
-        landingCreationLock
-    ) {
-        return landingCreationLock;
-    }
-
-    landingCreationLock =
-        _ensureLandingWindow()
-            .finally(
-                () => {
-                    landingCreationLock =
-                        null;
-                }
-            );
-
-    return landingCreationLock;
+    const pending = _ensureLandingWindow().finally(() => {
+        if (landingCreationLock === pending) landingCreationLock = null;
+    });
+    landingCreationLock = pending;
+    return pending;
 }
 
 
 async function _ensureLandingWindow() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         throw new Error(
             "Landing creation cancelled."
@@ -3011,7 +3421,7 @@ async function _ensureLandingWindow() {
     }
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         throw new Error(
             "Landing creation cancelled."
@@ -3030,28 +3440,28 @@ async function _ensureLandingWindow() {
                 false,
 
             left:
-                LEFT.left,
+                ssBackgroundPorts.display.LEFT.left,
 
             top:
-                LEFT.top,
+                ssBackgroundPorts.display.LEFT.top,
 
             width:
-                LEFT.width,
+                ssBackgroundPorts.display.LEFT.width,
 
             height:
-                LEFT.height,
+                ssBackgroundPorts.display.LEFT.height,
 
             url:
-                LANDING_URL
+                ssBackgroundPorts.config.LANDING_URL
         });
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         if (
             win?.id
         ) {
-            await safelyRemoveWindow(
+            await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(
                 win.id
             );
         }
@@ -3085,33 +3495,33 @@ async function showLanding(
     focused = true
 ) {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
-    const displayProfile = await getStreamShellDisplayProfile().catch(() => null);
+    const displayProfile = await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null);
     if (displayProfile?.mode === "compact") {
-        await showDashboard();
+        await (0, ssBackgroundPorts.dashboard.showDashboard)();
         return;
     }
 
-    await hideMangayomiIfActive();
-    await stopVolumeCaptureForProviderChange(
+    await (0, ssBackgroundPorts.mangayomiNative.hideMangayomiIfActive)();
+    await (0, ssBackgroundPorts.audio.stopVolumeCaptureForProviderChange)(
         "landing"
     );
 
     const landingId =
-        await ensureLandingWindow();
+        await (0, ssBackgroundPorts.landingSurface.ensureLandingWindow)();
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
     const providerWindows =
-        await getProviderWindows();
+        await (0, ssBackgroundPorts.providers.getProviderWindows)();
 
     const providerEntries =
         Object.entries(
@@ -3121,7 +3531,7 @@ async function showLanding(
     await Promise.all(
         providerEntries.map(
             ([providerName, windowId]) =>
-                pauseProviderWindowPlayback(
+                (0, ssBackgroundPorts.providers.pauseProviderWindowPlayback)(
                     windowId,
                     providerName,
                     "landing"
@@ -3133,12 +3543,12 @@ async function showLanding(
         const [, windowId]
         of providerEntries
     ) {
-        await setWindowMuted(
+        await (0, ssBackgroundPorts.providers.setWindowMuted)(
             windowId,
             true
         );
 
-        await safelyMinimizeWindow(
+        await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(
             windowId
         );
     }
@@ -3148,30 +3558,30 @@ async function showLanding(
             "landing"
     });
 
-    await restoreWindow(
+    await (0, ssBackgroundPorts.windows.restoreWindow)(
         landingId,
-        LEFT,
+        ssBackgroundPorts.display.LEFT,
         focused
     );
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
     if (focused) {
-        await claimFocusedTitlebarSurface(landingId);
-        scheduleTitlebarClaimRetries(landingId);
+        await (0, ssBackgroundPorts.titlebar.claimFocusedTitlebarSurface)(landingId);
+        (0, ssBackgroundPorts.titlebar.scheduleTitlebarClaimRetries)(landingId);
     }
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
 }
 
 
 async function reloadLeft() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
@@ -3253,37 +3663,29 @@ async function getDashboardWindowId() {
 }
 
 
+let dashboardCreationLock = null;
+
+function clearDashboardCreationLock() {
+    dashboardCreationLock = null;
+}
+
 async function ensureDashboardWindow() {
-    if (
-        shuttingDown
-    ) {
-        throw new Error(
-            "Dashboard creation cancelled."
-        );
+    if (ssBackgroundPorts.admission.shuttingDown) {
+        throw new Error("Dashboard creation cancelled.");
     }
+    if (dashboardCreationLock) return dashboardCreationLock;
 
-    if (
-        dashboardCreationLock
-    ) {
-        return dashboardCreationLock;
-    }
-
-    dashboardCreationLock =
-        _ensureDashboardWindow()
-            .finally(
-                () => {
-                    dashboardCreationLock =
-                        null;
-                }
-            );
-
-    return dashboardCreationLock;
+    const pending = _ensureDashboardWindow().finally(() => {
+        if (dashboardCreationLock === pending) dashboardCreationLock = null;
+    });
+    dashboardCreationLock = pending;
+    return pending;
 }
 
 
 async function _ensureDashboardWindow() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         throw new Error(
             "Dashboard creation cancelled."
@@ -3310,7 +3712,7 @@ async function _ensureDashboardWindow() {
     }
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         throw new Error(
             "Dashboard creation cancelled."
@@ -3329,28 +3731,28 @@ async function _ensureDashboardWindow() {
                 false,
 
             left:
-                RIGHT.left,
+                ssBackgroundPorts.display.RIGHT.left,
 
             top:
-                RIGHT.top,
+                ssBackgroundPorts.display.RIGHT.top,
 
             width:
-                RIGHT.width,
+                ssBackgroundPorts.display.RIGHT.width,
 
             height:
-                RIGHT.height,
+                ssBackgroundPorts.display.RIGHT.height,
 
             url:
-                DASHBOARD_URL
+                ssBackgroundPorts.config.DASHBOARD_URL
         });
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         if (
             win?.id
         ) {
-            await safelyRemoveWindow(
+            await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(
                 win.id
             );
         }
@@ -3381,16 +3783,16 @@ async function _ensureDashboardWindow() {
 
 
 async function showDashboard() {
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
-    const dashboardId = await ensureDashboardWindow();
-    if (shuttingDown) return;
+    const dashboardId = await (0, ssBackgroundPorts.dashboardSurface.ensureDashboardWindow)();
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
-    const displayProfile = await getStreamShellDisplayProfile().catch(() => null);
+    const displayProfile = await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null);
     const compact = displayProfile?.mode === "compact";
-    if (compact) await hideMangayomiIfActive();
+    if (compact) await (0, ssBackgroundPorts.mangayomiNative.hideMangayomiIfActive)();
 
-    await deactivateTwitchForRightSurface({
+    await (0, ssBackgroundPorts.twitch.deactivateTwitchForRightSurface)({
         forceMinimize: compact
     });
 
@@ -3398,10 +3800,10 @@ async function showDashboard() {
     // right pane. Unrelated hide round-trips can reshuffle owned Opera HWNDs.
     const rightState = await chrome.storage.local.get("rightMode");
     if (rightState.rightMode === "discord") {
-        await hideDiscordForDashboard();
+        await (0, ssBackgroundPorts.discordNative.hideDiscordForDashboard)();
     }
 
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
     /* Publish Dashboard intent before its native focus transition. */
     await chrome.storage.local.set({
@@ -3414,12 +3816,12 @@ async function showDashboard() {
          * Compact uses mutually exclusive full-surface windows. Minimize every
          * provider before restoring Dashboard.
          */
-        const providerWindows = await getProviderWindows();
+        const providerWindows = await (0, ssBackgroundPorts.providers.getProviderWindows)();
         const providerEntries = Object.entries(providerWindows);
 
         await Promise.all(
             providerEntries.map(([providerName, windowId]) =>
-                pauseProviderWindowPlayback(
+                (0, ssBackgroundPorts.providers.pauseProviderWindowPlayback)(
                     windowId,
                     providerName,
                     "compact-dashboard"
@@ -3429,88 +3831,75 @@ async function showDashboard() {
 
         for (const [, windowId] of providerEntries) {
             if (Number.isInteger(windowId)) {
-                await setWindowMuted(windowId, true);
-                await parkWindowOffscreenAndMinimize(
+                await (0, ssBackgroundPorts.providers.setWindowMuted)(windowId, true);
+                await (0, ssBackgroundPorts.windows.parkWindowOffscreenAndMinimize)(
                     windowId,
-                    LEFT
+                    ssBackgroundPorts.display.LEFT
                 );
             }
         }
     }
 
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
-    await restoreWindow(
+    await (0, ssBackgroundPorts.windows.restoreWindow)(
         dashboardId,
-        compact ? LEFT : RIGHT,
+        compact ? ssBackgroundPorts.display.LEFT : ssBackgroundPorts.display.RIGHT,
         true
     );
 
-    await claimFocusedTitlebarSurface(
+    await (0, ssBackgroundPorts.titlebar.claimFocusedTitlebarSurface)(
         dashboardId
     );
-    scheduleTitlebarClaimRetries(
+    (0, ssBackgroundPorts.titlebar.scheduleTitlebarClaimRetries)(
         dashboardId
     );
 
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
 
     if (!compact) {
         // Right Dashboard was explicitly selected. Repair any owner-graph
         // ordering drift after Opera completes the focus hand-off, once only.
-        scheduleWideRightPaneReassert("dashboard");
+        (0, ssBackgroundPorts.titlebar.scheduleWideRightPaneReassert)("dashboard");
         // Also maintain Mangayomi's LEFT app over its Landing owner. Passive only.
-        scheduleMangayomiWideReassert();
+        (0, ssBackgroundPorts.mangayomiNative.scheduleMangayomiWideReassert)();
     }
 }
 
 
-async function sendDiscordNative(
-    action
-) {
-    const response =
-        await chrome.runtime.sendNativeMessage(
-            DISCORD_NATIVE_HOST,
-            {
-                action,
+const DISCORD_NATIVE_HOST = "com.streamshell.discord";
+const DISCORD_EXECUTABLE_PATH = "";
 
-                executablePath:
-                    DISCORD_EXECUTABLE_PATH,
-
-                left:
-                    RIGHT.left,
-
-                top:
-                    RIGHT.top,
-
-                width:
-                    RIGHT.width,
-
-                height:
-                    RIGHT.height
-            }
-        );
-
-    if (
-        !response?.ok
-    ) {
-        throw new Error(
-            response?.error ||
-            "Discord native helper did not respond successfully."
-        );
+async function sendDiscordWindowAction(action, {left, top, width, height}) {
+    const response = await chrome.runtime.sendNativeMessage(DISCORD_NATIVE_HOST, {
+        action,
+        executablePath: DISCORD_EXECUTABLE_PATH,
+        left,
+        top,
+        width,
+        height
+    });
+    if (!response?.ok) {
+        throw new Error(response?.error || "Discord native helper did not respond successfully.");
     }
-
     return response;
 }
 
+async function readNativeForegroundWindow() {
+    try {
+        const response = await chrome.runtime.sendNativeMessage(DISCORD_NATIVE_HOST, {action: "foreground"});
+        return response?.ok && response.hasWindow ? response : null;
+    } catch {
+        // Older or unavailable helpers cannot identify the foreground window.
+        return null;
+    }
+}
 
 async function hideDiscordForDashboard() {
     try {
-        await sendDiscordNative(
-            "hide"
-        );
+        await sendDiscordWindowAction("hide", ssBackgroundPorts.display.RIGHT);
     } catch {
         /*
          * Dashboard/provider navigation must still work if Discord is closed,
@@ -3522,44 +3911,42 @@ async function hideDiscordForDashboard() {
 
 async function showDiscord() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
-    await deactivateTwitchForRightSurface();
+    await (0, ssBackgroundPorts.twitch.deactivateTwitchForRightSurface)();
 
     /*
      * Keep Dashboard alive behind the native Discord window so
      * switching back is instant.
      */
     const dashboardId =
-        await ensureDashboardWindow();
+        await (0, ssBackgroundPorts.dashboardSurface.ensureDashboardWindow)();
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
-    await restoreWindow(
+    await (0, ssBackgroundPorts.windows.restoreWindow)(
         dashboardId,
-        RIGHT,
+        ssBackgroundPorts.display.RIGHT,
         false
     );
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
-    await sendDiscordNative(
-        "show"
-    );
+    await (0, ssBackgroundPorts.discordNative.sendDiscordWindowAction)("show", ssBackgroundPorts.display.RIGHT);
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
@@ -3569,16 +3956,14 @@ async function showDiscord() {
             "discord"
     });
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
 }
 
 
 async function getDiscordNativeStatus() {
     try {
         const response =
-            await sendDiscordNative(
-                "status"
-            );
+            await (0, ssBackgroundPorts.discordNative.sendDiscordWindowAction)("status", ssBackgroundPorts.display.RIGHT);
 
 
         return {
@@ -3639,7 +4024,7 @@ async function syncDiscordVisibilityState() {
         });
 
 
-        await broadcastState();
+        await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
     }
 
 
@@ -3656,17 +4041,17 @@ async function mangayomiNativeCommand(action, search = null) {
         if (gate.streamShellSevenSeasAcknowledged !== true)
             throw new Error("Mangayomi is disabled. Acknowledge the Seven Seas in General settings first.");
     }
-    const stored = await chrome.storage.local.get(MANGAYOMI_PATH_KEY);
-    const path = String(stored[MANGAYOMI_PATH_KEY] || "").trim();
+    const stored = await chrome.storage.local.get(ssBackgroundPorts.config.MANGAYOMI_PATH_KEY);
+    const path = String(stored[ssBackgroundPorts.config.MANGAYOMI_PATH_KEY] || "").trim();
     // Align Flutter's content below Stream Shell's Wide chrome (two live screenshot adjustments).
     // Preserve LEFT bottom edge: inset and height reduction always match.
     const profile = (action === "show" || action === "search" || action === "lookup" || action === "open-result")
-        ? await getStreamShellDisplayProfile().catch(() => null) : null;
+        ? await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null) : null;
     const isWide = profile?.mode !== "compact";
     const wideTopInset = 6;
     const geometry = (action === "show" || action === "search" || action === "lookup" || action === "open-result") && isWide
-        ? {...LEFT, top: LEFT.top + wideTopInset, height: LEFT.height - wideTopInset} : LEFT;
-    const response = await chrome.runtime.sendNativeMessage(MANGAYOMI_NATIVE_HOST, {
+        ? {...ssBackgroundPorts.display.LEFT, top: ssBackgroundPorts.display.LEFT.top + wideTopInset, height: ssBackgroundPorts.display.LEFT.height - wideTopInset} : ssBackgroundPorts.display.LEFT;
+    const response = await chrome.runtime.sendNativeMessage(ssBackgroundPorts.config.MANGAYOMI_NATIVE_HOST, {
         action, executablePath: path, ...geometry,
         ...((action === "open-result" && search ? {resultId:search.resultId} :
             (action === "search" || action === "lookup") && search ? {query:search.query, itemType:search.itemType} : {}))
@@ -3677,89 +4062,17 @@ async function mangayomiNativeCommand(action, search = null) {
     return response;
 }
 
-async function killMangayomiByUserRequest() {
-    // Invalidate any pending reveal before killing the process.
-    ++mangayomiPendingRevealGeneration;
-    const result = await mangayomiNativeCommand("kill");
-    const stored = await chrome.storage.local.get("leftMode");
-    if (stored.leftMode === "mangayomi" && !shuttingDown) {
-        // The now-absent process cannot be accidentally foregrounded by the
-        // regular provider-switch path; it only handles normal Opera windows.
-        await switchProvider("youtube");
-    }
-    await recordFlightEvent({source:"background", category:"native-app",
-        action:"mangayomi-hard-kill", provider:"mangayomi"}).catch(() => {});
-    return result;
-}
-
 async function hideMangayomiIfActive() {
     const { leftMode } = await chrome.storage.local.get("leftMode");
     if (leftMode !== "mangayomi") return;
     try {
         await mangayomiNativeCommand("hide");
-        recordFlightEvent({source: "background", category: "native-app", action: "mangayomi-hidden", provider: "mangayomi"}).catch(() => {});
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({source: "background", category: "native-app", action: "mangayomi-hidden", provider: "mangayomi"}).catch(() => {});
     } catch (error) {
-        recordFlightEvent({source: "background", category: "native-app", action: "mangayomi-hide-failed", provider: "mangayomi",
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({source: "background", category: "native-app", action: "mangayomi-hide-failed", provider: "mangayomi",
             detail: {error: String(error?.message || error).slice(0, 180)}}).catch(() => {});
         console.warn("Mangayomi hide unavailable:", error?.message || error);
     }
-}
-
-async function showMangayomi() {
-    if (shuttingDown) return;
-    const stored = await chrome.storage.local.get(STREAM_SHELL_PROVIDER_REGISTRY_KEY);
-    const registry = normalizeStreamShellProviderRegistry(stored[STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
-    if (!registry.providers.some(item => item.id === "mangayomi" && item.enabled))
-        throw new Error("Mangayomi integration is disabled in provider settings.");
-
-    const displayProfile = await getStreamShellDisplayProfile().catch(() => null);
-    const wide = displayProfile?.mode !== "compact";
-
-    // Do not replace activeProvider with a nonexistent browser provider.
-    // No Opera window mutations until the optional native app starts successfully.
-    await stopVolumeCaptureForProviderChange("mangayomi");
-    await mangayomiNativeCommand("show");
-    if (shuttingDown) return;
-
-    if (wide) {
-        /*
-         * The Wide Landing HWND is Stream Shell's Win32 Alt+Tab OWNER / anchor.
-         * Minimizing it also minimizes its owned right-hand Dashboard (and can
-         * collapse the entire shell). Keep Landing NORMAL behind Mangayomi,
-         * just as Discord leaves Dashboard alive behind its native window.
-         * Restore it here as well to repair an anchor left minimized by 0.21.0.
-         */
-        const landingId = await ensureLandingWindow();
-        if (shuttingDown) return;
-        await restoreWindow(landingId, LEFT, false);
-    }
-
-    const windows = await getProviderWindows();
-    await Promise.all(Object.entries(windows).filter(([, id]) => Number.isInteger(id))
-        .map(async ([name, id]) => {
-            await pauseProviderWindowPlayback(id, name, "mangayomi").catch(() => {});
-            await setWindowMuted(id, true).catch(() => {});
-            await safelyMinimizeWindow(id).catch(() => {});
-        }));
-
-    if (wide) {
-        // Repair a Dashboard already minimized by the old Landing-owner bug,
-        // but never change the selected right mode (Discord/Twitch stay put).
-        const { rightMode } = await chrome.storage.local.get("rightMode");
-        if (rightMode === "dashboard") {
-            const dashboardId = await ensureDashboardWindow();
-            if (shuttingDown) return;
-            await restoreWindow(dashboardId, RIGHT, false);
-        }
-    }
-
-    if (shuttingDown) return;
-    // Opera's old LEFT provider transitions can change Windows foreground.
-    // Reassert Mangayomi only after the owned Opera HWNDs have settled.
-    await mangayomiNativeCommand("show");
-    if (shuttingDown) return;
-    await chrome.storage.local.set({ leftMode: "mangayomi" });
-    await broadcastState();
 }
 
 /*
@@ -3773,15 +4086,15 @@ let mangayomiWideRaiseTimer = null;
 let mangayomiWideRaiseInFlight = false;
 let mangayomiWideRaiseLastAt = 0;
 function scheduleMangayomiWideReassert() {
-    if (shuttingDown || streamShellDisplayProfileCache?.mode === "compact") return;
+    if (ssBackgroundPorts.admission.shuttingDown || (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() === "compact") return;
     if (mangayomiWideRaiseTimer !== null) clearTimeout(mangayomiWideRaiseTimer);
     mangayomiWideRaiseTimer = setTimeout(async () => {
         mangayomiWideRaiseTimer = null;
-        if (shuttingDown || mangayomiWideRaiseInFlight) return;
+        if (ssBackgroundPorts.admission.shuttingDown || mangayomiWideRaiseInFlight) return;
         // Verify the CURRENT state, not the stale onFocusChanged cache.
         const state = await chrome.storage.local.get(["leftMode", "rightMode"]);
         if (state.leftMode !== "mangayomi" || state.rightMode !== "dashboard" ||
-            streamShellDisplayProfileCache?.mode === "compact") return;
+            (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() === "compact") return;
         if (Date.now() - mangayomiWideRaiseLastAt < 150) return;
         mangayomiWideRaiseInFlight = true;
         try {
@@ -3795,16 +4108,88 @@ function scheduleMangayomiWideReassert() {
     }, 80);
 }
 
-// Explicit, user-triggered experimental direct search: requires a Mangayomi
-// build with the matching global-search URI handler. NOT a results API.
+async function killMangayomiByUserRequest() {
+    // Invalidate any pending reveal before killing the process.
+    ++mangayomiPendingRevealGeneration;
+    const result = await (0, ssBackgroundPorts.mangayomiNative.mangayomiNativeCommand)("kill");
+    const stored = await chrome.storage.local.get("leftMode");
+    if (stored.leftMode === "mangayomi" && !ssBackgroundPorts.admission.shuttingDown) {
+        // The now-absent process cannot be accidentally foregrounded by the
+        // regular provider-switch path; it only handles normal Opera windows.
+        await (0, ssBackgroundPorts.providers.switchBrowserProvider)("youtube");
+    }
+    await (0, ssBackgroundPorts.telemetry.recordFlightEvent)({source:"background", category:"native-app",
+        action:"mangayomi-hard-kill", provider:"mangayomi"}).catch(() => {});
+    return result;
+}
+
+async function showMangayomi() {
+    if (ssBackgroundPorts.admission.shuttingDown) return;
+    const stored = await chrome.storage.local.get(ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY);
+    const registry = (0, ssBackgroundPorts.shared.normalizeStreamShellProviderRegistry)(stored[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
+    if (!registry.providers.some(item => item.id === "mangayomi" && item.enabled))
+        throw new Error("Mangayomi integration is disabled in provider settings.");
+
+    const displayProfile = await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null);
+    const wide = displayProfile?.mode !== "compact";
+
+    // Do not replace activeProvider with a nonexistent browser provider.
+    // No Opera window mutations until the optional native app starts successfully.
+    await (0, ssBackgroundPorts.audio.stopVolumeCaptureForProviderChange)("mangayomi");
+    await (0, ssBackgroundPorts.mangayomiNative.mangayomiNativeCommand)("show");
+    if (ssBackgroundPorts.admission.shuttingDown) return;
+
+    if (wide) {
+        /*
+         * The Wide Landing HWND is Stream Shell's Win32 Alt+Tab OWNER / anchor.
+         * Minimizing it also minimizes its owned right-hand Dashboard (and can
+         * collapse the entire shell). Keep Landing NORMAL behind Mangayomi,
+         * just as Discord leaves Dashboard alive behind its native window.
+         * Restore it here as well to repair an anchor left minimized by 0.21.0.
+         */
+        const landingId = await (0, ssBackgroundPorts.landingSurface.ensureLandingWindow)();
+        if (ssBackgroundPorts.admission.shuttingDown) return;
+        await (0, ssBackgroundPorts.windows.restoreWindow)(landingId, ssBackgroundPorts.display.LEFT, false);
+    }
+
+    const windows = await (0, ssBackgroundPorts.providers.getProviderWindows)();
+    await Promise.all(Object.entries(windows).filter(([, id]) => Number.isInteger(id))
+        .map(async ([name, id]) => {
+            await (0, ssBackgroundPorts.providers.pauseProviderWindowPlayback)(id, name, "mangayomi").catch(() => {});
+            await (0, ssBackgroundPorts.providers.setWindowMuted)(id, true).catch(() => {});
+            await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(id).catch(() => {});
+        }));
+
+    if (wide) {
+        // Repair a Dashboard already minimized by the old Landing-owner bug,
+        // but never change the selected right mode (Discord/Twitch stay put).
+        const { rightMode } = await chrome.storage.local.get("rightMode");
+        if (rightMode === "dashboard") {
+            const dashboardId = await (0, ssBackgroundPorts.dashboardSurface.ensureDashboardWindow)();
+            if (ssBackgroundPorts.admission.shuttingDown) return;
+            await (0, ssBackgroundPorts.windows.restoreWindow)(dashboardId, ssBackgroundPorts.display.RIGHT, false);
+        }
+    }
+
+    if (ssBackgroundPorts.admission.shuttingDown) return;
+    // Opera's old LEFT provider transitions can change Windows foreground.
+    // Reassert Mangayomi only after the owned Opera HWNDs have settled.
+    await (0, ssBackgroundPorts.mangayomiNative.mangayomiNativeCommand)("show");
+    if (ssBackgroundPorts.admission.shuttingDown) return;
+    await chrome.storage.local.set({ leftMode: "mangayomi" });
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
+}
+
+// User-triggered lookup through the patched fork. Return the native results
+// with the original browser request so the originating Search panel renders them.
 async function streamShellMangayomiDirectSearch(query, itemType) {
     if (!["anime", "manga", "novel"].includes(itemType) ||
         typeof query !== "string" || !query.trim() || query.length > 200 ||
         /[\u0000-\u001f\u007f]/.test(query))
         throw new Error("Invalid Mangayomi direct-search request.");
-    if (shuttingDown) throw new Error("Stream Shell shutting down.");
+    if (ssBackgroundPorts.admission.shuttingDown) throw new Error("Stream Shell shutting down.");
     try {
-        const response = await mangayomiNativeCommand("lookup", {query, itemType});
+        const response = await (0, ssBackgroundPorts.mangayomiNative.mangayomiNativeCommand)("lookup", {query, itemType});
         const parsed = JSON.parse(response.searchResultsJson || "null");
         if (!parsed?.ok || !Array.isArray(parsed.sources))
             throw new Error("Mangayomi bridge returned an invalid source-result payload.");
@@ -3832,12 +4217,12 @@ function scheduleMangayomiPendingResultReveal(initialLeftMode) {
     const generation = ++mangayomiPendingRevealGeneration;
     let attempts = 0;
     const check = async () => {
-        if (shuttingDown || generation !== mangayomiPendingRevealGeneration) return;
+        if (ssBackgroundPorts.admission.shuttingDown || generation !== mangayomiPendingRevealGeneration) return;
         try {
             const state = await chrome.storage.local.get("leftMode");
             // A user-initiated provider change cancels the delayed reveal.
             if (state.leftMode !== initialLeftMode) return;
-            const status = await mangayomiNativeCommand("status");
+            const status = await (0, ssBackgroundPorts.mangayomiNative.mangayomiNativeCommand)("status");
             // `status` never starts a second Mangayomi process. `running:true`
             // means the helper found an actual window for the configured fork.
             if (status.running === true) {
@@ -3858,7 +4243,7 @@ async function streamShellMangayomiOpenSourceResult(resultId) {
         throw new Error("Invalid Mangayomi result ID.");
     let windowPending = false;
     try {
-        const response = await mangayomiNativeCommand("open-result", {resultId});
+        const response = await (0, ssBackgroundPorts.mangayomiNative.mangayomiNativeCommand)("open-result", {resultId});
         windowPending = response.visible === false;
     } catch (error) {
         // Native v0.21.25 returns failure only because the Flutter window is
@@ -3896,11 +4281,23 @@ chrome.storage.onChanged?.addListener?.((changes, area) => {
         changes.streamShellSevenSeasAcknowledged.newValue === true) return;
     void (async () => {
         const stored = await chrome.storage.local.get("leftMode");
-        if (stored.leftMode !== "mangayomi" || shuttingDown) return;
-        await mangayomiNativeCommand("hide").catch(() => {});
-        await switchProvider("youtube");
+        if (stored.leftMode !== "mangayomi" || ssBackgroundPorts.admission.shuttingDown) return;
+        await (0, ssBackgroundPorts.mangayomiNative.mangayomiNativeCommand)("hide").catch(() => {});
+        await (0, ssBackgroundPorts.providers.switchBrowserProvider)("youtube");
     })().catch(error => console.warn("Seven Seas revoke transition failed", error));
 });
+async function getTwitchSetting(key, fallback) {
+    try {
+        const stored = await chrome.storage.local.get(key);
+        return Object.prototype.hasOwnProperty.call(stored, key)
+            ? stored[key]
+            : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+
 /*
  * ============================================================
  * TWITCH AUXILIARY WINDOW
@@ -3973,7 +4370,7 @@ async function syncTwitchAutoMuteForTab(tab) {
 
     if (isTwitchDropsUrl(tabUrl)) return false;
 
-    const enabled = await getTwitchSetting("streamShellTwitchAutoMute", true);
+    const enabled = await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchAutoMute", true);
     const currentlyMuted = tab.mutedInfo?.muted === true;
 
     if (enabled) {
@@ -4004,11 +4401,11 @@ async function syncTwitchAutoMuteForWindow(windowId = null) {
 async function reconcileTwitchAudioPolicy(windowId = null) {
     await syncTwitchAutoMuteForWindow(windowId);
 
-    if (!(await getTwitchSetting("streamShellTwitchAutoMute", true))) return;
+    if (!(await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchAutoMute", true))) return;
 
-    const session = await getVolumeCaptureSession().catch(() => null);
+    const session = await (0, ssBackgroundPorts.audio.getVolumeCaptureSession)().catch(() => null);
     if (session?.provider === "twitch") {
-        await stopVolumeCapture().catch(() => {});
+        await (0, ssBackgroundPorts.audio.stopVolumeCapture)().catch(() => {});
     }
 }
 
@@ -4228,8 +4625,8 @@ function twitchChannelKey(url) {
 
 async function getTwitchWindowId() {
     try {
-        const stored = await chrome.storage.local.get(TWITCH_WINDOW_STORAGE_KEY);
-        const windowId = stored[TWITCH_WINDOW_STORAGE_KEY];
+        const stored = await chrome.storage.local.get(ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY);
+        const windowId = stored[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY];
         if (!Number.isInteger(windowId)) return null;
 
         const win = await chrome.windows.get(windowId, { populate: true });
@@ -4238,13 +4635,13 @@ async function getTwitchWindowId() {
         );
 
         if (!hasTwitchTab) {
-            await chrome.storage.local.remove(TWITCH_WINDOW_STORAGE_KEY);
+            await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY);
             return null;
         }
 
         return windowId;
     } catch {
-        await chrome.storage.local.remove(TWITCH_WINDOW_STORAGE_KEY).catch(() => {});
+        await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY).catch(() => {});
         return null;
     }
 }
@@ -4254,19 +4651,19 @@ async function cleanupLegacyTwitchDropsWorker() {
      * popup as a full normal browser window, so retire it aggressively on
      * upgrade and clear the old maintenance alarm/storage state. */
     try {
-        const stored = await chrome.storage.local.get(TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY);
-        const windowId = stored[TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY];
-        await chrome.storage.local.remove(TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY).catch(() => {});
+        const stored = await chrome.storage.local.get(ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY);
+        const windowId = stored[ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY];
+        await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY).catch(() => {});
         if (Number.isInteger(windowId)) {
             await chrome.windows.remove(windowId).catch(() => {});
         }
     } catch {}
 
-    await chrome.alarms.clear(TWITCH_DROPS_MAINTENANCE_ALARM).catch(() => {});
+    await chrome.alarms.clear(ssBackgroundPorts.config.TWITCH_DROPS_MAINTENANCE_ALARM).catch(() => {});
 }
 
 async function isStreamShellTwitchAutomationWindow(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
 
     if ((await getTwitchWindowId()) === windowId) {
         return true;
@@ -4294,42 +4691,30 @@ async function rememberTwitchContentUrl(url) {
     await chrome.storage.local.set({ streamShellTwitchLastContentUrl: url }).catch(() => {});
 }
 
-async function getTwitchSetting(key, fallback) {
-    try {
-        const stored = await chrome.storage.local.get(key);
-        return Object.prototype.hasOwnProperty.call(stored, key)
-            ? stored[key]
-            : fallback;
-    } catch {
-        return fallback;
-    }
-}
-
-
 function getTwitchSplitLabRects() {
-    const widthA = Math.floor(RIGHT.width / 2);
-    const widthB = RIGHT.width - widthA;
+    const widthA = Math.floor(ssBackgroundPorts.display.RIGHT.width / 2);
+    const widthB = ssBackgroundPorts.display.RIGHT.width - widthA;
 
     return {
         a: {
-            left: RIGHT.left,
-            top: RIGHT.top,
+            left: ssBackgroundPorts.display.RIGHT.left,
+            top: ssBackgroundPorts.display.RIGHT.top,
             width: widthA,
-            height: RIGHT.height
+            height: ssBackgroundPorts.display.RIGHT.height
         },
         b: {
-            left: RIGHT.left + widthA,
-            top: RIGHT.top,
+            left: ssBackgroundPorts.display.RIGHT.left + widthA,
+            top: ssBackgroundPorts.display.RIGHT.top,
             width: widthB,
-            height: RIGHT.height
+            height: ssBackgroundPorts.display.RIGHT.height
         }
     };
 }
 
 async function getTwitchSplitLabRecord() {
     try {
-        const stored = await chrome.storage.local.get(TWITCH_SPLIT_LAB_STORAGE_KEY);
-        const record = stored[TWITCH_SPLIT_LAB_STORAGE_KEY];
+        const stored = await chrome.storage.local.get(ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY);
+        const record = stored[ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY];
         return record && typeof record === "object" ? record : null;
     } catch {
         return null;
@@ -4337,7 +4722,7 @@ async function getTwitchSplitLabRecord() {
 }
 
 async function isTwitchSplitLabWindowId(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
 
     const record = await getTwitchSplitLabRecord();
     return Array.isArray(record?.windowIds) && record.windowIds.includes(windowId);
@@ -4413,7 +4798,7 @@ async function ensureTwitchSplitTarget(record, target) {
         const currentUrl = String(tab?.url || tab?.pendingUrl || "");
         if (!Number.isInteger(tab?.id)) return false;
         if (!isTwitchDropsUrl(currentUrl)) {
-            await chrome.tabs.update(tab.id, { url: TWITCH_DROPS_URL });
+            await chrome.tabs.update(tab.id, { url: ssBackgroundPorts.config.TWITCH_DROPS_URL });
         }
         return true;
     }
@@ -4423,7 +4808,7 @@ async function ensureTwitchSplitTarget(record, target) {
     if (!Number.isInteger(tab?.id)) return false;
 
     if (!isTwitchUrl(currentUrl) || isTwitchDropsUrl(currentUrl)) {
-        const fallback = (await getTwitchLastContentUrl()) || TWITCH_HOME_URL;
+        const fallback = (await getTwitchLastContentUrl()) || ssBackgroundPorts.config.TWITCH_HOME_URL;
         await chrome.tabs.update(tab.id, { url: fallback });
     }
     return true;
@@ -4437,17 +4822,17 @@ async function markTwitchSplitReuse(record, preferredMember, reason) {
         lastFocusedMember: preferredMember === "a" ? "a" : "b",
         lastActivationReason: String(reason || "resume")
     };
-    await chrome.storage.local.set({ [TWITCH_SPLIT_LAB_STORAGE_KEY]: next });
+    await chrome.storage.local.set({ [ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY]: next });
     return next;
 }
 
 async function claimTwitchSplitLabNativeWindow(windowId, member, rect) {
-    if (shuttingDown || !Number.isInteger(windowId) || !rect) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId) || !rect) return false;
 
-    if (!titlebarPort) {
-        await ensureTitlebarNative();
+    if (!(0, ssBackgroundPorts.titlebar.isTitlebarConnected)()) {
+        await (0, ssBackgroundPorts.titlebar.ensureTitlebarNative)();
     }
-    if (!titlebarPort || !titlebarProtocolReady) return false;
+    if (!(0, ssBackgroundPorts.titlebar.isTitlebarTwitchCommandReady)()) return false;
 
     try {
         const win = await chrome.windows.get(windowId, { populate: true });
@@ -4459,20 +4844,7 @@ async function claimTwitchSplitLabNativeWindow(windowId, member, rect) {
             : "";
         if (!titleHint) return false;
 
-        titlebarPort.postMessage({
-            type: "claim",
-            protocolVersion: TITLEBAR_PROTOCOL_VERSION,
-            layoutProfile: "wide",
-            side: "right",
-            mode: "twitch",
-            member,
-            titleHint,
-            left: rect.left,
-            top: rect.top,
-            width: rect.width,
-            height: rect.height
-        });
-        return true;
+        return (0, ssBackgroundPorts.titlebar.postTitlebarTwitchWindowClaim)(member, titleHint, rect);
     } catch {
         return false;
     }
@@ -4489,7 +4861,7 @@ function scheduleTwitchSplitLabNativeClaims(record) {
 
     for (const delay of delays) {
         setTimeout(() => {
-            if (shuttingDown) return;
+            if (ssBackgroundPorts.admission.shuttingDown) return;
             for (const entry of members) {
                 claimTwitchSplitLabNativeWindow(entry.id, entry.member, entry.rect).catch(() => {});
             }
@@ -4507,10 +4879,10 @@ async function closeTwitchSplitLab() {
      * Clear ownership before removing windows so the generic onRemoved path
      * cannot mistake deliberate lab teardown for a user-closing transition.
      */
-    await chrome.storage.local.remove(TWITCH_SPLIT_LAB_STORAGE_KEY).catch(() => {});
+    await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY).catch(() => {});
 
     for (const windowId of windowIds) {
-        await safelyRemoveWindow(windowId);
+        await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(windowId);
     }
 }
 
@@ -4550,8 +4922,8 @@ async function closeManagedTwitchWindowForSplitLab() {
      * Twitch-window onRemoved handler would otherwise restore Dashboard while
      * the two replacement lab windows are being created.
      */
-    await chrome.storage.local.remove(TWITCH_WINDOW_STORAGE_KEY).catch(() => {});
-    await safelyRemoveWindow(windowId);
+    await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY).catch(() => {});
+    await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(windowId);
 }
 
 async function getTwitchSplitLabDiagnostics() {
@@ -4640,10 +5012,7 @@ async function getTwitchSplitLabDiagnostics() {
         mode: record.mode || "mixed",
         lifecycle: record.lifecycle || null,
         nativeTitlebarClaimed: record.nativeTitlebarClaimed || null,
-        nativeClusterMembers: Number.isInteger(titlebarLastNativeStatus?.twitchClusterMembers)
-            ? titlebarLastNativeStatus.twitchClusterMembers
-            : null,
-        nativeClusterMap: titlebarLastNativeStatus?.twitchClusterMap || null,
+        ...(0, ssBackgroundPorts.titlebar.getTitlebarTwitchClusterDiagnostics)(),
         reuseCount: Number(record.reuseCount || 0),
         lastActivatedAt: record.lastActivatedAt || record.createdAt || null,
         lastFocusedMember: record.lastFocusedMember || null,
@@ -4654,16 +5023,16 @@ async function getTwitchSplitLabDiagnostics() {
 }
 
 async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
-    const profile = await getStreamShellDisplayProfile().catch(() => null);
+    const profile = await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null);
     if (profile?.mode === "compact") {
         throw new Error("Twitch split lab is available from the Wide Landing layout.");
     }
 
-    const dashboardId = await ensureDashboardWindow();
-    await hideDiscordForDashboard();
-    await restoreWindow(dashboardId, RIGHT, false);
+    const dashboardId = await (0, ssBackgroundPorts.dashboardSurface.ensureDashboardWindow)();
+    await (0, ssBackgroundPorts.discordNative.hideDiscordForDashboard)();
+    await (0, ssBackgroundPorts.windows.restoreWindow)(dashboardId, ssBackgroundPorts.display.RIGHT, false);
     await closeManagedTwitchWindowForSplitLab();
 
     const referenceMode = mode === "reference";
@@ -4683,7 +5052,7 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
         if (await focusExistingTwitchSplitLab(existing, member)) {
             const reused = await markTwitchSplitReuse(existing, member, "split-button");
             scheduleTwitchSplitLabNativeClaims(reused);
-            await recordFlightEvent({
+            await (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                 source: "background",
                 category: "twitch-split-lab",
                 action: "resumed",
@@ -4696,7 +5065,7 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
                     lifecycle: "persistent-cover-resume"
                 }
             }).catch(() => {});
-            await broadcastState();
+            await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
             return getTwitchSplitLabDiagnostics();
         }
     }
@@ -4709,10 +5078,10 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
     const rects = getTwitchSplitLabRects();
     const urlA = referenceMode
         ? "https://www.twitch.tv/gronkhtv"
-        : (await getTwitchLastContentUrl()) || TWITCH_HOME_URL;
+        : (await getTwitchLastContentUrl()) || ssBackgroundPorts.config.TWITCH_HOME_URL;
     const urlB = referenceMode
         ? "https://www.twitch.tv/rainbow6"
-        : TWITCH_DROPS_URL;
+        : ssBackgroundPorts.config.TWITCH_DROPS_URL;
 
     let winA = null;
     let winB = null;
@@ -4721,8 +5090,8 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
         winA = await createDirectTwitchSplitPopup(urlA, rects.a, false);
         winB = await createDirectTwitchSplitPopup(urlB, rects.b, true);
     } catch (error) {
-        if (Number.isInteger(winA?.id)) await safelyRemoveWindow(winA.id);
-        if (Number.isInteger(winB?.id)) await safelyRemoveWindow(winB.id);
+        if (Number.isInteger(winA?.id)) await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(winA.id);
+        if (Number.isInteger(winB?.id)) await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(winB.id);
         throw error;
     }
 
@@ -4731,7 +5100,7 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
         urls: { a: urlA, b: urlB },
         windowIds: [winA.id, winB.id],
         layout: {
-            rightPane: { ...RIGHT },
+            rightPane: { ...ssBackgroundPorts.display.RIGHT },
             a: rects.a,
             b: rects.b
         },
@@ -4746,14 +5115,14 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
     };
 
     await chrome.storage.local.set({
-        [TWITCH_SPLIT_LAB_STORAGE_KEY]: record,
+        [ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY]: record,
         rightMode: "twitch",
         twitchTarget: record.lastFocusedMember === "b" ? "drops" : "resume"
     });
 
     scheduleTwitchSplitLabNativeClaims(record);
 
-    await recordFlightEvent({
+    await (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "twitch-split-lab",
         action: "created",
@@ -4767,59 +5136,15 @@ async function showTwitchSplitLab(mode = "mixed", preferredMember = null) {
         }
     }).catch(() => {});
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
     return getTwitchSplitLabDiagnostics();
 }
 
 
-async function reconcileClosedTwitchSplitLabWindow(windowId) {
-    if (!Number.isInteger(windowId)) return;
-
-    const record = await getTwitchSplitLabRecord();
-    if (!Array.isArray(record?.windowIds) || !record.windowIds.includes(windowId)) {
-        return;
-    }
-
-    const remaining = record.windowIds.filter(id => id !== windowId && Number.isInteger(id));
-
-    await recordFlightEvent({
-        source: "background",
-        category: "twitch-split-lab",
-        action: "window-closed",
-        provider: "twitch",
-        detail: {
-            windowId,
-            remainingWindowIds: remaining
-        }
-    }).catch(() => {});
-
-    if (remaining.length) {
-        await chrome.storage.local.set({
-            [TWITCH_SPLIT_LAB_STORAGE_KEY]: {
-                ...record,
-                windowIds: remaining
-            }
-        });
-        return;
-    }
-
-    await chrome.storage.local.remove(TWITCH_SPLIT_LAB_STORAGE_KEY).catch(() => {});
-
-    const state = await chrome.storage.local.get(["rightMode", TWITCH_WINDOW_STORAGE_KEY]);
-    if (
-        state.rightMode === "twitch" &&
-        !Number.isInteger(state[TWITCH_WINDOW_STORAGE_KEY])
-    ) {
-        await showDashboard().catch(async () => {
-            await chrome.storage.local.set({ rightMode: "dashboard" });
-            await broadcastState();
-        });
-    }
-}
-
+let twitchCreationLock = null;
 
 async function ensureTwitchWindow() {
-    if (shuttingDown) {
+    if (ssBackgroundPorts.admission.shuttingDown) {
         throw new Error("Twitch creation cancelled.");
     }
 
@@ -4845,7 +5170,7 @@ async function _ensureTwitchWindow() {
             await consolidateVisibleTwitchWindow(windowId).catch(() => {});
             return windowId;
         } catch {
-            await chrome.storage.local.remove(TWITCH_WINDOW_STORAGE_KEY);
+            await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY);
         }
     }
 
@@ -4853,11 +5178,11 @@ async function _ensureTwitchWindow() {
         type: "popup",
         state: "normal",
         focused: false,
-        left: RIGHT.left,
-        top: RIGHT.top,
-        width: RIGHT.width,
-        height: RIGHT.height,
-        url: TWITCH_HOME_URL
+        left: ssBackgroundPorts.display.RIGHT.left,
+        top: ssBackgroundPorts.display.RIGHT.top,
+        width: ssBackgroundPorts.display.RIGHT.width,
+        height: ssBackgroundPorts.display.RIGHT.height,
+        url: ssBackgroundPorts.config.TWITCH_HOME_URL
     });
 
     if (!Number.isInteger(win?.id)) {
@@ -4866,7 +5191,7 @@ async function _ensureTwitchWindow() {
 
     windowId = win.id;
     await chrome.storage.local.set({
-        [TWITCH_WINDOW_STORAGE_KEY]: windowId
+        [ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY]: windowId
     });
 
     return windowId;
@@ -4913,7 +5238,7 @@ async function activateTwitchTargetInMainWindow(windowId, target = "resume") {
         }
 
         if (!isTwitchDropsUrl(currentUrl)) {
-            tab = await chrome.tabs.update(tab.id, { url: TWITCH_DROPS_URL, active: true });
+            tab = await chrome.tabs.update(tab.id, { url: ssBackgroundPorts.config.TWITCH_DROPS_URL, active: true });
         } else if (!tab.active) {
             tab = await chrome.tabs.update(tab.id, { active: true });
         }
@@ -4930,7 +5255,7 @@ async function activateTwitchTargetInMainWindow(windowId, target = "resume") {
     }
 
     const resumeUrl = await getTwitchLastContentUrl();
-    const destination = resumeUrl || TWITCH_HOME_URL;
+    const destination = resumeUrl || ssBackgroundPorts.config.TWITCH_HOME_URL;
     if (currentUrl !== destination) {
         tab = await chrome.tabs.update(tab.id, { url: destination, active: true });
     } else if (!tab.active) {
@@ -4944,7 +5269,7 @@ async function deactivateTwitchForRightSurface(options = {}) {
     await deactivateTwitchWorkspaceV2(options).catch(() => {});
 
     const forceMinimize = options.forceMinimize === true;
-    const keepActive = await getTwitchSetting("streamShellTwitchKeepActive", true);
+    const keepActive = await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchKeepActive", true);
 
     const splitRecord = await getTwitchSplitLabRecord();
     const splitIds = Array.isArray(splitRecord?.windowIds)
@@ -4954,7 +5279,7 @@ async function deactivateTwitchForRightSurface(options = {}) {
     if (splitIds.length) {
         if (forceMinimize || !keepActive) {
             for (const windowId of splitIds) {
-                await safelyMinimizeWindow(windowId);
+                await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(windowId);
             }
         }
         /* Wide keep-active mirrors the established single Twitch behavior: do
@@ -4966,7 +5291,7 @@ async function deactivateTwitchForRightSurface(options = {}) {
     if (!Number.isInteger(windowId)) return;
 
     if (forceMinimize || !keepActive) {
-        await safelyMinimizeWindow(windowId);
+        await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(windowId);
     }
 }
 
@@ -4982,18 +5307,18 @@ async function syncManagedTwitchTargetFromUrl(windowId, url) {
     if (state.rightMode !== "twitch" || state.twitchTarget === nextTarget) return;
 
     await chrome.storage.local.set({ twitchTarget: nextTarget });
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
 }
 
 async function showTwitch(target = "resume") {
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
 
     const twitchTarget = target === "drops" ? "drops" : "resume";
     await showTwitchWorkspaceV2(twitchTarget);
 }
 
 async function isManagedTwitchWindow(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
 
     if ((await getTwitchWindowId()) === windowId) {
         return true;
@@ -5023,17 +5348,17 @@ function normalizeTwitchRaidGuardMap(value) {
 }
 
 async function getTwitchRaidGuardMap() {
-    const stored = await chrome.storage.session.get(TWITCH_RAID_GUARD_SESSION_KEY).catch(() => ({}));
-    return normalizeTwitchRaidGuardMap(stored[TWITCH_RAID_GUARD_SESSION_KEY]);
+    const stored = await chrome.storage.session.get(ssBackgroundPorts.config.TWITCH_RAID_GUARD_SESSION_KEY).catch(() => ({}));
+    return normalizeTwitchRaidGuardMap(stored[ssBackgroundPorts.config.TWITCH_RAID_GUARD_SESSION_KEY]);
 }
 
 async function setTwitchRaidGuardMap(guards) {
     const entries = Object.entries(guards || {});
     if (!entries.length) {
-        await chrome.storage.session.remove(TWITCH_RAID_GUARD_SESSION_KEY).catch(() => {});
+        await chrome.storage.session.remove(ssBackgroundPorts.config.TWITCH_RAID_GUARD_SESSION_KEY).catch(() => {});
         return;
     }
-    await chrome.storage.session.set({ [TWITCH_RAID_GUARD_SESSION_KEY]: Object.fromEntries(entries) });
+    await chrome.storage.session.set({ [ssBackgroundPorts.config.TWITCH_RAID_GUARD_SESSION_KEY]: Object.fromEntries(entries) });
 }
 
 /* v0.20.36: a browser-tab URL change does not reveal whether navigation
@@ -5073,11 +5398,6 @@ if (chrome.webNavigation?.onCreatedNavigationTarget) {
 
 chrome.tabs.onRemoved.addListener(tabId => {
     twitchSpawnCandidates.delete(tabId);
-});
-
-chrome.windows.onRemoved.addListener(windowId => {
-    reconcileClosedTwitchSplitLabWindow(windowId).catch(() => {});
-    reconcileClosedTwitchWorkspaceV2Window(windowId).catch(() => {});
 });
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
@@ -5151,6 +5471,26 @@ cleanupLegacyTwitchDropsWorker().catch(() => {});
 
 /* Reconcile an already-open managed Twitch window after extension reload. */
 reconcileTwitchAudioPolicy().catch(() => {});
+const TWITCH_WORKSPACE_V2_CAPTION_OVERLAP = 20;
+
+function getTwitchWorkspaceV2Rects() {
+    const leftWidth = Math.floor(ssBackgroundPorts.display.RIGHT.width / 2);
+    const rightWidth = ssBackgroundPorts.display.RIGHT.width - leftWidth;
+    const topHeight = Math.floor(ssBackgroundPorts.display.RIGHT.height / 2);
+    const bottomHeight = ssBackgroundPorts.display.RIGHT.height - topHeight;
+    const overlap = Math.min(TWITCH_WORKSPACE_V2_CAPTION_OVERLAP, Math.max(0, topHeight - 1));
+    const upperHeight = topHeight + overlap;
+    const lowerTop = ssBackgroundPorts.display.RIGHT.top + topHeight - overlap;
+    const lowerHeight = bottomHeight + overlap;
+
+    return {
+        a: { left: ssBackgroundPorts.display.RIGHT.left, top: ssBackgroundPorts.display.RIGHT.top, width: leftWidth, height: upperHeight },
+        b: { left: ssBackgroundPorts.display.RIGHT.left + leftWidth, top: ssBackgroundPorts.display.RIGHT.top, width: rightWidth, height: upperHeight },
+        c: { left: ssBackgroundPorts.display.RIGHT.left, top: lowerTop, width: leftWidth, height: lowerHeight },
+        d: { left: ssBackgroundPorts.display.RIGHT.left + leftWidth, top: lowerTop, width: rightWidth, height: lowerHeight }
+    };
+}
+
 /*
  * ============================================================
  * TWITCH WORKSPACE V2 — DIRECT 4-SLOT WINDOW COMPOSITOR
@@ -5176,12 +5516,11 @@ reconcileTwitchAudioPolicy().catch(() => {});
 
 const TWITCH_WORKSPACE_V2_VERSION = 7;
 const TWITCH_WORKSPACE_V2_LIFECYCLE = "direct-final-geometry-4slot+persistent-controllers+caption-overlap-20+chatless-audio+acknowledged-claims+z-order-repair+surface-wake+pane-fullscreen";
-const TWITCH_WORKSPACE_V2_SLOT_IDS = ["a", "b", "c", "d"];
+const TWITCH_WORKSPACE_V2_SLOT_IDS = Object.freeze(["a", "b", "c", "d"]);
 const TWITCH_WORKSPACE_V2_STREAM_REFRESH_ALARM_PREFIX = "streamShellTwitchWorkspaceStreamRefresh:";
 const TWITCH_WORKSPACE_V2_STREAM_REFRESH_MINUTES = 60;
 const TWITCH_WORKSPACE_V2_STREAM_REFRESH_STAGGER_MINUTES = 3;
 const TWITCH_WORKSPACE_V2_STREAM_REFRESH_DEFER_MINUTES = 10;
-const TWITCH_WORKSPACE_V2_CAPTION_OVERLAP = 20;
 const TWITCH_WORKSPACE_V2_PANE_CAPTION_FALLBACK = 34;
 const twitchWorkspaceV2NativeCaptionHeights = new Map();
 
@@ -5215,7 +5554,7 @@ function trackTwitchWorkspaceV2TopLevelCommit(details) {
         twitchWorkspaceV2NavigationAudit.delete(twitchWorkspaceV2NavigationAudit.keys().next().value);
     }
     if (transition === "reload") {
-        recordFlightEvent({source:"background", category:"twitch-workspace-v2",
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({source:"background", category:"twitch-workspace-v2",
             action:"document-reloaded", provider:"twitch", detail:{tabId:details.tabId}}).catch(() => {});
     }
     return true;
@@ -5266,27 +5605,9 @@ function twitchWorkspaceV2EmptySlot(id) {
     };
 }
 
-function getTwitchWorkspaceV2Rects() {
-    const leftWidth = Math.floor(RIGHT.width / 2);
-    const rightWidth = RIGHT.width - leftWidth;
-    const topHeight = Math.floor(RIGHT.height / 2);
-    const bottomHeight = RIGHT.height - topHeight;
-    const overlap = Math.min(TWITCH_WORKSPACE_V2_CAPTION_OVERLAP, Math.max(0, topHeight - 1));
-    const upperHeight = topHeight + overlap;
-    const lowerTop = RIGHT.top + topHeight - overlap;
-    const lowerHeight = bottomHeight + overlap;
-
-    return {
-        a: { left: RIGHT.left, top: RIGHT.top, width: leftWidth, height: upperHeight },
-        b: { left: RIGHT.left + leftWidth, top: RIGHT.top, width: rightWidth, height: upperHeight },
-        c: { left: RIGHT.left, top: lowerTop, width: leftWidth, height: lowerHeight },
-        d: { left: RIGHT.left + leftWidth, top: lowerTop, width: rightWidth, height: lowerHeight }
-    };
-}
-
 function twitchWorkspaceV2ControllerUrl(slotId) {
     const id = TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId) ? slotId : "a";
-    return `${TWITCH_WORKSPACE_SLOT_URL}?slot=${encodeURIComponent(id)}`;
+    return `${ssBackgroundPorts.config.TWITCH_WORKSPACE_SLOT_URL}?slot=${encodeURIComponent(id)}`;
 }
 
 function twitchWorkspaceV2StreamRefreshAlarmName(slotId) {
@@ -5330,7 +5651,7 @@ async function handleTwitchWorkspaceV2StreamRefreshAlarm(alarm) {
     if (!name.startsWith(TWITCH_WORKSPACE_V2_STREAM_REFRESH_ALARM_PREFIX)) return;
 
     const slotId = name.slice(TWITCH_WORKSPACE_V2_STREAM_REFRESH_ALARM_PREFIX.length);
-    if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId) || shuttingDown) return;
+    if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId) || ssBackgroundPorts.admission.shuttingDown) return;
 
     const record = await getTwitchWorkspaceV2Record();
     const slot = record?.slots?.[slotId];
@@ -5358,7 +5679,7 @@ async function handleTwitchWorkspaceV2StreamRefreshAlarm(alarm) {
     await chrome.tabs.reload(tab.id).catch(() => {});
     await chrome.tabs.update(tab.id, { autoDiscardable: false }).catch(() => {});
 
-    await recordFlightEvent({
+    await (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "twitch-workspace-v2",
         action: "maintenance-reload",
@@ -5370,7 +5691,7 @@ async function handleTwitchWorkspaceV2StreamRefreshAlarm(alarm) {
 function isTwitchWorkspaceV2ControllerUrl(url) {
     try {
         const parsed = new URL(String(url || ""));
-        const base = new URL(TWITCH_WORKSPACE_SLOT_URL);
+        const base = new URL(ssBackgroundPorts.config.TWITCH_WORKSPACE_SLOT_URL);
         return parsed.origin === base.origin && parsed.pathname === base.pathname;
     } catch {
         return false;
@@ -5429,89 +5750,80 @@ function normalizeTwitchWorkspaceV2Input(input, preferredKind = null) {
     }
 }
 
+async function readTwitchWorkspaceV2Record() {
+    const key = ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY;
+    const { [key]: record } = await chrome.storage.local.get(key);
+    return record && typeof record === "object" ? record : null;
+}
+
+function isLegacyTwitchWorkspaceV2Record(record) {
+    return Number.isInteger(record?.version) && record.version >= 1 && record.version <= 6;
+}
+
 async function getTwitchWorkspaceV2Record() {
     try {
-        const stored = await chrome.storage.local.get(TWITCH_WORKSPACE_V2_STORAGE_KEY);
-        const record = stored[TWITCH_WORKSPACE_V2_STORAGE_KEY];
-        if (!record || typeof record !== "object") return null;
-
-        if (record.version === TWITCH_WORKSPACE_V2_VERSION) return record;
-
-        /* 0.19.10 adds only transient pane-fullscreen state. Keep every live
-         * v6 A-D window exactly where it is; no recreation or navigation is
-         * needed for this schema step. */
-        if (record.version === 6) {
-            const upgraded = {
-                ...record,
-                version: TWITCH_WORKSPACE_V2_VERSION,
-                lifecycle: TWITCH_WORKSPACE_V2_LIFECYCLE,
-                paneFullscreenSlot: null,
-                updatedAt: Date.now()
-            };
-            await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: upgraded });
-            return upgraded;
-        }
-
-        /*
-         * 0.19.6 is the last geometry calibration pass for this compositor:
-         * every cell is born at 960x560 on the 3840x1080 Wide reference,
-         * producing a 40px shared middle seam (20px from each row). The old
-         * standalone chat drawer is retired because it competed with B/D for
-         * z-order. Slot-level browser mute becomes persistent workspace state.
-         *
-         * Recreate legacy slot windows once instead of resizing GPU-backed
-         * Twitch surfaces in place. Preserve the currently observed browser
-         * mute state when available, then close any legacy chat window.
-         */
-        if (Number.isInteger(record.version) && record.version >= 1 && record.version <= 5) {
-            const retiredIds = [];
-            const slots = { ...record.slots };
-
-            for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
-                const previous = record.slots?.[id] || twitchWorkspaceV2EmptySlot(id);
-                const liveWindow = await getTwitchWorkspaceV2Window(previous.windowId);
-                const liveTab = liveWindow?.tabs?.find(candidate => candidate.active) || liveWindow?.tabs?.[0] || null;
-                const observedMuted = typeof liveTab?.mutedInfo?.muted === "boolean"
-                    ? liveTab.mutedInfo.muted
-                    : null;
-                const audioMuted = typeof previous.audioMuted === "boolean"
-                    ? previous.audioMuted
-                    : (observedMuted ?? true);
-
-                if (Number.isInteger(previous.windowId)) retiredIds.push(previous.windowId);
-                slots[id] = {
-                    ...previous,
-                    audioMuted,
-                    windowId: null,
-                    tabId: null,
-                    updatedAt: Date.now()
-                };
-            }
-
-            const legacyChatId = Number.isInteger(record.chat?.windowId)
-                ? record.chat.windowId
-                : null;
-            const upgraded = {
-                ...record,
-                version: TWITCH_WORKSPACE_V2_VERSION,
-                lifecycle: "direct-final-geometry-4slot+persistent-controllers+caption-overlap-20+chatless-audio",
-                slots,
-                chat: null,
-                updatedAt: Date.now()
-            };
-            await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: upgraded });
-
-            for (const windowId of retiredIds) {
-                await safelyRemoveWindow(windowId);
-            }
-            if (Number.isInteger(legacyChatId)) await safelyRemoveWindow(legacyChatId);
-            return upgraded;
-        }
-
-        return null;
+        const record = await readTwitchWorkspaceV2Record();
+        if (record?.version === TWITCH_WORKSPACE_V2_VERSION) return record;
+        return isLegacyTwitchWorkspaceV2Record(record) ? await migrateLegacyTwitchWorkspaceV2Record(record) : null;
     } catch {
         return null;
     }
+}
+
+let twitchWorkspaceV2LegacyMigration = null;
+
+function migrateLegacyTwitchWorkspaceV2Record(record) {
+    twitchWorkspaceV2LegacyMigration ??= upgradeLegacyTwitchWorkspaceV2Record(record).finally(() => {
+        twitchWorkspaceV2LegacyMigration = null;
+    });
+    return twitchWorkspaceV2LegacyMigration;
+}
+
+async function upgradeLegacyTwitchWorkspaceV2Record(record) {
+    const retiredIds = new Set();
+    let upgraded = { ...record, version: TWITCH_WORKSPACE_V2_VERSION, lifecycle: TWITCH_WORKSPACE_V2_LIFECYCLE };
+    if (record.version === 6) {
+        // v6 already has the current grid. Keep its browser window and tab IDs.
+        upgraded.paneFullscreenSlot = null;
+    } else {
+        // Older grids need new windows. Read mute state before detaching the old IDs.
+        const slots = { ...record.slots };
+        for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
+            const previous = record.slots?.[id] || twitchWorkspaceV2EmptySlot(id);
+            const liveWindow = await getTwitchWorkspaceV2Window(previous.windowId);
+            const liveTab = liveWindow?.tabs?.find(candidate => candidate.active) || liveWindow?.tabs?.[0];
+            const observedMuted = liveTab?.mutedInfo?.muted;
+            const audioMuted = typeof previous.audioMuted === "boolean" ? previous.audioMuted
+                : (typeof observedMuted === "boolean" ? observedMuted : true);
+            if (Number.isInteger(previous.windowId)) retiredIds.add(previous.windowId);
+            slots[id] = { ...previous, audioMuted, windowId: null, tabId: null, updatedAt: Date.now() };
+        }
+        if (Number.isInteger(record.chat?.windowId)) retiredIds.add(record.chat.windowId);
+        upgraded = {
+            ...upgraded,
+            lifecycle: "direct-final-geometry-4slot+persistent-controllers+caption-overlap-20+chatless-audio",
+            slots,
+            chat: null
+        };
+    }
+
+    const committed = await queueTwitchWorkspaceV2RecordWrite(async () => {
+        const current = await readTwitchWorkspaceV2Record();
+        if (current?.version !== record.version) {
+            return { record: current?.version === TWITCH_WORKSPACE_V2_VERSION ? current : null, migrated: false };
+        }
+        const next = { ...upgraded, updatedAt: Date.now() };
+        await writeTwitchWorkspaceV2Record(next);
+        return { record: next, migrated: true };
+    });
+    if (committed.migrated) {
+        await Promise.allSettled([...retiredIds].map(id => (0, ssBackgroundPorts.windows.safelyRemoveWindow)(id)));
+    }
+    return committed.record;
+}
+
+function writeTwitchWorkspaceV2Record(record) {
+    return chrome.storage.local.set({ [ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
 }
 
 async function setTwitchWorkspaceV2Record(record, broadcast = true) {
@@ -5521,13 +5833,80 @@ async function setTwitchWorkspaceV2Record(record, broadcast = true) {
         lifecycle: TWITCH_WORKSPACE_V2_LIFECYCLE,
         updatedAt: Date.now()
     };
-    await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: next });
-    if (broadcast) await broadcastState().catch(() => {});
+    await writeTwitchWorkspaceV2Record(next);
+    if (broadcast) await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
     return next;
 }
 
+// Keep each queued read and write together. Browser window and tab work stays outside.
+let twitchWorkspaceV2RecordQueue = Promise.resolve();
+
+function queueTwitchWorkspaceV2RecordWrite(operation) {
+    const result = twitchWorkspaceV2RecordQueue.then(operation);
+    twitchWorkspaceV2RecordQueue = result.catch(() => {});
+    return result;
+}
+
+async function withTwitchWorkspaceV2RecordWrite(operation) {
+    const result = await queueTwitchWorkspaceV2RecordWrite(async () => {
+        const current = await readTwitchWorkspaceV2Record();
+        if (isLegacyTwitchWorkspaceV2Record(current)) return { legacy: current };
+        return { value: await operation(current?.version === TWITCH_WORKSPACE_V2_VERSION ? current : null) };
+    });
+    if (!result.legacy) return result.value;
+
+    // Migration takes the same queue to commit. Release it before awaiting migration.
+    await migrateLegacyTwitchWorkspaceV2Record(result.legacy);
+    return queueTwitchWorkspaceV2RecordWrite(async () => {
+        const current = await readTwitchWorkspaceV2Record();
+        return operation(current?.version === TWITCH_WORKSPACE_V2_VERSION ? current : null);
+    });
+}
+
+function updateTwitchWorkspaceV2Record(change) {
+    return withTwitchWorkspaceV2RecordWrite(async current => {
+        if (!current || ssBackgroundPorts.admission.shuttingDown) return null;
+        const next = change(current);
+        return next && next !== current ? setTwitchWorkspaceV2Record(next, false) : next;
+    });
+}
+
+let twitchWorkspaceV2PendingFocus = null;
+let twitchWorkspaceV2FocusWriteRunning = false;
+
+function rememberTwitchWorkspaceV2Focus(slotId, windowId) {
+    twitchWorkspaceV2PendingFocus = { slotId, windowId };
+    if (twitchWorkspaceV2FocusWriteRunning) return;
+    twitchWorkspaceV2FocusWriteRunning = true;
+    void persistTwitchWorkspaceV2Focus();
+}
+
+async function persistTwitchWorkspaceV2Focus() {
+    try {
+        const key = ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY;
+        while (twitchWorkspaceV2PendingFocus && !ssBackgroundPorts.admission.shuttingDown) {
+            const { slotId, windowId } = twitchWorkspaceV2PendingFocus;
+            twitchWorkspaceV2PendingFocus = null;
+            try {
+                await queueTwitchWorkspaceV2RecordWrite(async () => {
+                    if (ssBackgroundPorts.admission.shuttingDown || twitchWorkspaceV2PendingFocus) return;
+                    // Passive focus must not trigger schema migration or replay a cached record.
+                    const { [key]: record } = await chrome.storage.local.get(key);
+                    if (ssBackgroundPorts.admission.shuttingDown || twitchWorkspaceV2PendingFocus ||
+                        record?.version !== TWITCH_WORKSPACE_V2_VERSION ||
+                        record.slots?.[slotId]?.windowId !== windowId || record.selectedSlot === slotId) return;
+                    await setTwitchWorkspaceV2Record({ ...record, selectedSlot: slotId }, false);
+                });
+            } catch { /* Explicit navigation can still select the slot. */ }
+        }
+    } finally {
+        twitchWorkspaceV2PendingFocus = null;
+        twitchWorkspaceV2FocusWriteRunning = false;
+    }
+}
+
 async function createInitialTwitchWorkspaceV2Record() {
-    const last = (await getTwitchLastContentUrl()) || TWITCH_HOME_URL;
+    const last = (await getTwitchLastContentUrl()) || ssBackgroundPorts.config.TWITCH_HOME_URL;
     const slots = {};
     for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) slots[id] = twitchWorkspaceV2EmptySlot(id);
 
@@ -5542,7 +5921,7 @@ async function createInitialTwitchWorkspaceV2Record() {
         ...slots.b,
         kind: "page",
         kindSource: "auto",
-        url: TWITCH_DROPS_URL,
+        url: ssBackgroundPorts.config.TWITCH_DROPS_URL,
         label: "Drops"
     };
 
@@ -5568,13 +5947,15 @@ async function migrateIntoTwitchWorkspaceV2() {
     await closeTwitchSplitLab().catch(() => {});
     await closeManagedTwitchWindowForSplitLab().catch(() => {});
 
-    record = await createInitialTwitchWorkspaceV2Record();
-    await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
-    return record;
+    const initial = await createInitialTwitchWorkspaceV2Record();
+    return withTwitchWorkspaceV2RecordWrite(current => {
+        if (ssBackgroundPorts.admission.shuttingDown) throw new Error("Stream Shell is shutting down.");
+        return current || setTwitchWorkspaceV2Record(initial, false);
+    });
 }
 
 async function isTwitchWorkspaceV2WindowId(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return false;
 
@@ -5582,14 +5963,14 @@ async function isTwitchWorkspaceV2WindowId(windowId) {
 }
 
 async function isTwitchWorkspaceV2ContentWindowId(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return false;
     return TWITCH_WORKSPACE_V2_SLOT_IDS.some(id => record.slots?.[id]?.windowId === windowId);
 }
 
 async function getTwitchWorkspaceV2AudioPolicy(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return null;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return null;
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return null;
     const slotId = getTwitchWorkspaceV2SlotByWindowId(record, windowId);
@@ -5673,19 +6054,23 @@ async function ensureTwitchWorkspaceV2Slot(record, slotId, focused = false) {
 
         const tabId = Number.isInteger(tab?.id) ? tab.id : slot.tabId;
         if (slot.tabId !== tabId) {
-            const next = {
-                ...record,
-                slots: {
-                    ...record.slots,
-                    [slotId]: { ...slot, tabId, updatedAt: Date.now() }
-                }
-            };
-            return { record: await setTwitchWorkspaceV2Record(next, false), window: existing };
+            const next = await updateTwitchWorkspaceV2Record(current => {
+                const liveSlot = current.slots?.[slotId];
+                if (!liveSlot || liveSlot.windowId !== existing.id) return null;
+                return {
+                    ...current,
+                    slots: {
+                        ...current.slots,
+                        [slotId]: { ...liveSlot, tabId, updatedAt: Date.now() }
+                    }
+                };
+            });
+            return { record: next || record, window: next ? existing : null };
         }
         return { record, window: existing };
     }
 
-    const rect = getTwitchWorkspaceV2Rects()[slotId];
+    const rect = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)()[slotId];
     const win = await createTwitchWorkspaceV2Popup(desiredUrl, rect, focused);
     const tab = win.tabs?.find(candidate => candidate.active) || win.tabs?.[0] || null;
     if (Number.isInteger(tab?.id)) {
@@ -5694,25 +6079,36 @@ async function ensureTwitchWorkspaceV2Slot(record, slotId, focused = false) {
         await chrome.tabs.update(tab.id, tabPatch).catch(() => {});
     }
 
-    // The old browser window may have closed while its HWND was still alive
-    // in the native mapping. A new chrome.windows ID must NOT receive a blind
-    // native claim renewal for that previous HWND.
+    const next = await updateTwitchWorkspaceV2Record(current => {
+        const liveSlot = current.slots?.[slotId];
+        if (!liveSlot || liveSlot.windowId !== slot.windowId ||
+            liveSlot.url !== slot.url || liveSlot.kind !== slot.kind) return null;
+        return {
+            ...current,
+            slots: {
+                ...current.slots,
+                [slotId]: {
+                    ...liveSlot,
+                    windowId: win.id,
+                    tabId: Number.isInteger(tab?.id) ? tab.id : null,
+                    createdAt: liveSlot.createdAt || Date.now(),
+                    updatedAt: Date.now()
+                }
+            }
+        };
+    }).catch(async error => {
+        await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(win.id);
+        throw error;
+    });
+    if (!next) {
+        await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(win.id);
+        return { record: (await getTwitchWorkspaceV2Record()) || record, window: null };
+    }
+
+    // A replacement Chromium window must acquire its own native HWND mapping.
     resetTwitchWorkspaceV2ClaimCache(slot.windowId);
     twitchWorkspaceV2ForceRebindIds.add(win.id);
-    const next = {
-        ...record,
-        slots: {
-            ...record.slots,
-            [slotId]: {
-                ...slot,
-                windowId: win.id,
-                tabId: Number.isInteger(tab?.id) ? tab.id : null,
-                createdAt: slot.createdAt || Date.now(),
-                updatedAt: Date.now()
-            }
-        }
-    };
-    return { record: await setTwitchWorkspaceV2Record(next, false), window: win };
+    return { record: next, window: win };
 }
 
 /* A native claim is NOT a completed mapping until the helper acknowledges it.
@@ -5726,6 +6122,26 @@ const twitchWorkspaceV2ForceRebindIds = new Set();
 const TWITCH_WORKSPACE_V2_CLAIM_RETRY_MS = 9000;
 let twitchWorkspaceV2ClaimGeneration = 0;
 let twitchWorkspaceV2ClaimAuditRunning = false;
+
+/** Read-only diagnostic projection. No storage, IPC, timers or window actions.
+ * @param {number} windowId Chromium window ID (not a native HWND).
+ * @returns {Readonly<object>|null} Detached current claim summary, or null.
+ */
+function getTwitchWorkspaceV2ClaimSnapshot(windowId) {
+    if (!Number.isInteger(windowId)) return null;
+    const claim = twitchWorkspaceV2ClaimStates.get(windowId);
+    if (!claim) return null;
+    const now = Date.now();
+    return Object.freeze({
+        phase: claim.phase,
+        member: claim.member,
+        attempts: claim.attempts,
+        sentAgoMs: Math.max(0, now - claim.sentAt),
+        acknowledgedAgoMs: claim.acknowledgedAt
+            ? Math.max(0, now - claim.acknowledgedAt) : null,
+        forceRebindPending: twitchWorkspaceV2ForceRebindIds.has(windowId)
+    });
+}
 
 function resetTwitchWorkspaceV2ClaimCache(windowId = null) {
     if (Number.isInteger(windowId)) {
@@ -5761,17 +6177,17 @@ function invalidateTwitchWorkspaceV2Claim(message) {
 }
 
 async function claimTwitchWorkspaceV2WindowById(windowId) {
-    if (shuttingDown || !Number.isInteger(windowId)) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return false;
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return false;
     const member = getTwitchWorkspaceV2SlotByWindowId(record, windowId);
     if (!member) return false;
-    const rect = getTwitchWorkspaceV2Rects()[member];
+    const rect = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)()[member];
     return claimTwitchWorkspaceV2Window(windowId, member, rect);
 }
 
 async function claimTwitchWorkspaceV2Window(windowId, member, rect) {
-    if (shuttingDown || !Number.isInteger(windowId) || !rect) return false;
+    if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId) || !rect) return false;
     const pending = twitchWorkspaceV2ClaimRequests.get(windowId);
     if (pending) return pending;
     const task = postTwitchWorkspaceV2WindowClaim(windowId, member, rect);
@@ -5789,8 +6205,8 @@ async function postTwitchWorkspaceV2WindowClaim(windowId, member, rect) {
     const prior = twitchWorkspaceV2ClaimStates.get(windowId);
     const forceRebind = twitchWorkspaceV2ForceRebindIds.has(windowId);
     if (!forceRebind && prior?.member === member && prior.phase === "confirmed") return true;
-    if (!titlebarPort) await ensureTitlebarNative();
-    if (!titlebarPort || !titlebarProtocolReady) return false;
+    if (!(0, ssBackgroundPorts.titlebar.isTitlebarConnected)()) await (0, ssBackgroundPorts.titlebar.ensureTitlebarNative)();
+    if (!(0, ssBackgroundPorts.titlebar.isTitlebarTwitchCommandReady)()) return false;
 
     try {
         const win = await chrome.windows.get(windowId, { populate: true });
@@ -5807,22 +6223,10 @@ async function postTwitchWorkspaceV2WindowClaim(windowId, member, rect) {
             return false;
         }
 
-        const port = titlebarPort;
-        port.postMessage({
-            type: "claim",
-            protocolVersion: TITLEBAR_PROTOCOL_VERSION,
-            layoutProfile: "wide",
-            side: "right",
-            mode: "twitch",
-            member,
-            titleHint,
-            forceRebind,
-            browserWindowId: windowId,
-            left: rect.left,
-            top: rect.top,
-            width: rect.width,
-            height: rect.height
-        });
+        const sent = (0, ssBackgroundPorts.titlebar.postTitlebarTwitchWindowClaim)(
+            member, titleHint, rect, {browserWindowId: windowId, forceRebind}
+        );
+        if (!sent) return false;
         twitchWorkspaceV2ClaimStates.set(windowId, {
             member, phase: "pending", sentAt: now, titleHint,
             attempts: (prior?.attempts || 0) + 1
@@ -5835,7 +6239,7 @@ async function postTwitchWorkspaceV2WindowClaim(windowId, member, rect) {
 
 function scheduleTwitchWorkspaceV2Claims(record) {
     const generation = ++twitchWorkspaceV2ClaimGeneration;
-    const rects = getTwitchWorkspaceV2Rects();
+    const rects = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)();
     const members = TWITCH_WORKSPACE_V2_SLOT_IDS
         .map(member => ({ member, windowId: record?.slots?.[member]?.windowId, rect: rects[member] }))
         .filter(entry => Number.isInteger(entry.windowId));
@@ -5844,7 +6248,7 @@ function scheduleTwitchWorkspaceV2Claims(record) {
      * subsequently recovered by the slow titlebar heartbeat audit. */
     for (const delay of [0, 700, 1800]) {
         setTimeout(() => {
-            if (shuttingDown || generation !== twitchWorkspaceV2ClaimGeneration) return;
+            if (ssBackgroundPorts.admission.shuttingDown || generation !== twitchWorkspaceV2ClaimGeneration) return;
             Promise.all(members.map(entry =>
                 claimTwitchWorkspaceV2Window(entry.windowId, entry.member, entry.rect)
                     .catch(() => false)
@@ -5857,23 +6261,19 @@ function scheduleTwitchWorkspaceV2Claims(record) {
  * helper restart or a failed claim. Audit only when Twitch is the visible right
  * surface, at the existing 10-second reconciliation cadence. */
 async function reconcileTwitchWorkspaceV2Claims() {
-    if (shuttingDown || !titlebarPort || !titlebarProtocolReady || twitchWorkspaceV2ClaimAuditRunning) return;
+    if (twitchWorkspaceV2ClaimAuditRunning || !(0, ssBackgroundPorts.titlebar.isTitlebarTwitchCommandReady)()) return;
     twitchWorkspaceV2ClaimAuditRunning = true;
     try {
-        const stored = await chrome.storage.local.get(["rightMode", TWITCH_WORKSPACE_V2_STORAGE_KEY]);
+        const stored = await chrome.storage.local.get(["rightMode", ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY]);
         if (stored.rightMode !== "twitch") return;
-        const record = stored[TWITCH_WORKSPACE_V2_STORAGE_KEY];
+        const record = stored[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
         if (!record || record.version !== TWITCH_WORKSPACE_V2_VERSION) return;
 
         /* Native status is authoritative about *presence* of a member, not
          * about the identity of a particular chrome.windows ID. Never treat
          * a status entry as a positive acknowledgement for a new window. */
-        const status = titlebarLastNativeStatus;
-        const nativeMembers = status?.event === "status" && status.heartbeatFresh === true
-            ? new Set(String(status.twitchClusterMap || "")
-                .split(";").map(entry => entry.split("=")[0].toLowerCase()).filter(Boolean))
-            : null;
-        const rects = getTwitchWorkspaceV2Rects();
+        const nativeMembers = (0, ssBackgroundPorts.titlebar.getFreshTitlebarTwitchMemberIds)();
+        const rects = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)();
         const jobs = [];
         for (const member of TWITCH_WORKSPACE_V2_SLOT_IDS) {
             const windowId = record.slots?.[member]?.windowId;
@@ -5891,39 +6291,14 @@ async function reconcileTwitchWorkspaceV2Claims() {
 }
 
 function raiseTwitchWorkspaceV2NativeCluster(preferredSlot = null) {
-    if (shuttingDown || !titlebarPort || !titlebarProtocolReady) return;
-    try {
-        titlebarPort.postMessage({
-            type: "raise-twitch-cluster",
-            protocolVersion: TITLEBAR_PROTOCOL_VERSION,
-            selectedMember: TWITCH_WORKSPACE_V2_SLOT_IDS.includes(preferredSlot)
-                ? preferredSlot
-                : "a"
-        });
-    } catch {
-        /* Native z-order is a best-effort enhancement. */
-    }
+    const member = TWITCH_WORKSPACE_V2_SLOT_IDS.includes(preferredSlot) ? preferredSlot : "a";
+    (0, ssBackgroundPorts.titlebar.postTitlebarTwitchClusterRaise)(member);
 }
 
 async function setTwitchWorkspaceV2NativePaneFullscreen(slotId, enabled, rect) {
-    if (shuttingDown || !TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId) || !rect) return false;
-    if (!titlebarPort) await ensureTitlebarNative();
-    if (!titlebarPort || !titlebarProtocolReady) return false;
-    try {
-        titlebarPort.postMessage({
-            type: "set-twitch-pane-fullscreen",
-            protocolVersion: TITLEBAR_PROTOCOL_VERSION,
-            member: slotId,
-            enabled: enabled === true,
-            left: rect.left,
-            top: rect.top,
-            width: rect.width,
-            height: rect.height
-        });
-        return true;
-    } catch {
-        return false;
-    }
+    if (ssBackgroundPorts.admission.shuttingDown || !TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId) || !rect) return false;
+    if (!(0, ssBackgroundPorts.titlebar.isTitlebarConnected)()) await (0, ssBackgroundPorts.titlebar.ensureTitlebarNative)();
+    return (0, ssBackgroundPorts.titlebar.postTitlebarTwitchPaneFullscreen)(slotId, enabled, rect);
 }
 
 async function applyTwitchWorkspaceV2PaneFullscreenGeometry(record, slotId) {
@@ -5944,13 +6319,13 @@ async function applyTwitchWorkspaceV2PaneFullscreenGeometry(record, slotId) {
      * ownership and never mutates this HWND's geometry. */
     const caption = getTwitchWorkspaceV2PaneCaptionOverscan(slotId);
     const paneRect = {
-        left: RIGHT.left,
-        top: RIGHT.top - caption,
-        width: RIGHT.width,
-        height: RIGHT.height + caption
+        left: ssBackgroundPorts.display.RIGHT.left,
+        top: ssBackgroundPorts.display.RIGHT.top - caption,
+        width: ssBackgroundPorts.display.RIGHT.width,
+        height: ssBackgroundPorts.display.RIGHT.height + caption
     };
 
-    await setTwitchWorkspaceV2NativePaneFullscreen(slotId, true, RIGHT).catch(() => false);
+    await setTwitchWorkspaceV2NativePaneFullscreen(slotId, true, ssBackgroundPorts.display.RIGHT).catch(() => false);
     const patch = {
         state: "normal",
         left: paneRect.left,
@@ -5983,7 +6358,7 @@ async function restoreTwitchWorkspaceV2GridGeometry(record, slotId, focused = tr
     if (!record || !TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) return false;
     const slot = record.slots?.[slotId];
     const windowId = slot?.windowId;
-    const rect = getTwitchWorkspaceV2Rects()[slotId];
+    const rect = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)()[slotId];
     if (!Number.isInteger(windowId) || !rect) return false;
 
     /* Browser API owns both halves of the transition. Do not ask the native
@@ -6035,7 +6410,7 @@ async function raiseTwitchWorkspaceV2(record, preferredSlot = null) {
      * focus carousel was visible to Windows/Opera and was the main source of
      * compositor/titlebar thrash in 0.19.1. */
     for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
-        if (shuttingDown) break;
+        if (ssBackgroundPorts.admission.shuttingDown) break;
         const previousWindowId = next.slots?.[id]?.windowId;
         const ensured = await ensureTwitchWorkspaceV2Slot(next, id, false);
         next = ensured.record;
@@ -6052,8 +6427,8 @@ async function raiseTwitchWorkspaceV2(record, preferredSlot = null) {
         }
     }
     if (newPopups > 0) {
-        streamShellRendererColdUntil = Date.now() + STREAM_SHELL_RENDERER_WARM_AFTER_MS;
-        recordFlightEvent({
+        (0, ssBackgroundPorts.admission.markStreamShellRendererCold)();
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
             category: 'twitch-workspace-v2', action: 'staggered-popup-startup',
             detail: { newPopups, spacingMs: TWITCH_WORKSPACE_V2_COLD_SLOT_SPACING_MS }
         }).catch(() => {});
@@ -6073,12 +6448,29 @@ async function raiseTwitchWorkspaceV2(record, preferredSlot = null) {
         await chrome.windows.update(selected.windowId, { focused: true }).catch(() => {});
     }
     if (fullscreenId && selected?.id === fullscreenId) {
-        await setTwitchWorkspaceV2NativePaneFullscreen(fullscreenId, true, RIGHT).catch(() => false);
+        await setTwitchWorkspaceV2NativePaneFullscreen(fullscreenId, true, ssBackgroundPorts.display.RIGHT).catch(() => false);
     }
     raiseTwitchWorkspaceV2NativeCluster(selected?.id || focusId || "a");
 
     return next;
 }
+
+async function focusTwitchWorkspaceV2Slot(slotId) {
+    if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) throw new Error("Invalid Twitch workspace slot.");
+    const targetId = await withTwitchWorkspaceV2RecordWrite(async record => {
+        const windowId = record?.slots?.[slotId]?.windowId;
+        if (ssBackgroundPorts.admission.shuttingDown || !Number.isInteger(windowId)) return null;
+        if (record.selectedSlot !== slotId) {
+            await setTwitchWorkspaceV2Record({ ...record, selectedSlot: slotId }, false);
+        }
+        return windowId;
+    });
+    if (targetId === null) return false;
+    await chrome.windows.update(targetId, { focused: true }).catch(() => {});
+    raiseTwitchWorkspaceV2NativeCluster(slotId);
+    return true;
+}
+
 
 async function raiseExistingTwitchWorkspaceV2(preferredSlot = null) {
     const record = await getTwitchWorkspaceV2Record();
@@ -6094,7 +6486,7 @@ async function raiseExistingTwitchWorkspaceV2(preferredSlot = null) {
 }
 
 function pulseTwitchWorkspaceV2Tabs(record) {
-    if (shuttingDown || !record) return;
+    if (ssBackgroundPorts.admission.shuttingDown || !record) return;
     const tabIds = new Set();
     for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
         const tabId = record.slots?.[id]?.tabId;
@@ -6115,11 +6507,11 @@ function scheduleTwitchWorkspaceV2SurfaceWake(record, preferredSlot, coldStart =
 
     for (const delay of delays) {
         setTimeout(() => {
-            if (shuttingDown || (!coldStart && generation !== twitchWorkspaceV2WakeGeneration)) return;
-            chrome.storage.local.get(["rightMode", TWITCH_WORKSPACE_V2_STORAGE_KEY])
+            if (ssBackgroundPorts.admission.shuttingDown || (!coldStart && generation !== twitchWorkspaceV2WakeGeneration)) return;
+            chrome.storage.local.get(["rightMode", ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY])
                 .then(state => {
                     if (state.rightMode !== "twitch") return;
-                    const current = state[TWITCH_WORKSPACE_V2_STORAGE_KEY];
+                    const current = state[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
                     if (!current || current.version !== TWITCH_WORKSPACE_V2_VERSION) return;
                     /* On a cold launch claims can finish after the selected A window
                      * has already taken foreground. One final no-activate cluster raise
@@ -6144,33 +6536,33 @@ async function isTwitchWorkspaceV2ColdStart(record) {
 }
 
 function showTwitchWorkspaceV2(target = "workspace") {
-    return runStreamShellWindowTransition(
+    return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)(
         `twitch:${target}`,
         () => _showTwitchWorkspaceV2(target)
     );
 }
 
 async function _showTwitchWorkspaceV2(target = "workspace") {
-    if (shuttingDown) return null;
-    const profile = await getStreamShellDisplayProfile().catch(() => null);
+    if (ssBackgroundPorts.admission.shuttingDown) return null;
+    const profile = await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null);
     if (profile?.mode === "compact") {
         throw new Error("Twitch Workspace is available from the Wide Landing layout.");
     }
 
-    await measureShellWindowStep("twitch:ensure-dashboard", () => ensureDashboardWindow());
+    await (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:ensure-dashboard", () => (0, ssBackgroundPorts.dashboardSurface.ensureDashboardWindow)());
     const surfaceBeforeShow = await chrome.storage.local.get("rightMode").catch(() => ({}));
     if (surfaceBeforeShow.rightMode === "discord") {
-        await hideDiscordForDashboard();
+        await (0, ssBackgroundPorts.discordNative.hideDiscordForDashboard)();
     }
 
-    let record = await measureShellWindowStep("twitch:load-workspace", () => migrateIntoTwitchWorkspaceV2());
+    let record = await (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:load-workspace", () => migrateIntoTwitchWorkspaceV2());
     let preferredSlot = record.selectedSlot || "a";
 
     if (target === "drops") {
         preferredSlot = TWITCH_WORKSPACE_V2_SLOT_IDS.find(id => isTwitchDropsUrl(record.slots?.[id]?.url)) || "b";
         const current = record.slots?.[preferredSlot];
         if (!current || current.kind === "empty") {
-            record = await assignTwitchWorkspaceV2Slot(preferredSlot, TWITCH_DROPS_URL, "page", false);
+            record = await _assignTwitchWorkspaceV2Slot(preferredSlot, ssBackgroundPorts.config.TWITCH_DROPS_URL, "page", false);
         }
     } else if (target === "resume") {
         preferredSlot = record.slots?.a?.kind !== "empty" ? "a" : (record.selectedSlot || "a");
@@ -6185,13 +6577,13 @@ async function _showTwitchWorkspaceV2(target = "workspace") {
     // scheduled even after a previous session left stale slot IDs behind.
     const coldStart = await isTwitchWorkspaceV2ColdStart(record);
 
-    record = {
-        ...record,
+    record = await updateTwitchWorkspaceV2Record(current => ({
+        ...current,
         selectedSlot: preferredSlot,
-        activationCount: Number(record.activationCount || 0) + 1,
+        activationCount: Number(current.activationCount || 0) + 1,
         lastActivatedAt: Date.now()
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
+    }));
+    if (!record) return null;
 
     await chrome.storage.local.set({
         rightMode: "twitch",
@@ -6202,19 +6594,19 @@ async function _showTwitchWorkspaceV2(target = "workspace") {
     // HWND claims or UI paint. Overlap their browser-API reads with native sync
     // and A-D window creation; still await completion before announcing success.
     // Do not move CSS, compositor wake, or the already stable 1.25s stagger.
-    const refreshAlarmsTask = measureShellWindowStep("twitch:refresh-alarms", () =>
+    const refreshAlarmsTask = (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:refresh-alarms", () =>
         syncTwitchWorkspaceV2StreamRefreshAlarms(record).catch(() => {}));
 
     // The helper now refuses Twitch cluster raises while Dashboard is active.
     // Synchronize intent before trying to raise A-D on a deliberate transition.
-    await measureShellWindowStep("twitch:sync-titlebar", () => syncConnectedTitlebarNative().catch(() => {}));
+    await (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:sync-titlebar", () => (0, ssBackgroundPorts.titlebar.syncConnectedTitlebarNative)().catch(() => {}));
 
-    record = await measureShellWindowStep("twitch:raise-workspace", () => raiseTwitchWorkspaceV2(record, preferredSlot));
+    record = await (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:raise-workspace", () => raiseTwitchWorkspaceV2(record, preferredSlot));
     scheduleTwitchWorkspaceV2Claims(record);
     scheduleTwitchWorkspaceV2SurfaceWake(record, preferredSlot, coldStart);
     await refreshAlarmsTask;
 
-    await recordFlightEvent({
+    await (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "twitch-workspace-v2",
         action: "shown",
@@ -6234,11 +6626,18 @@ async function _showTwitchWorkspaceV2(target = "workspace") {
      * the native titlebar synchronized above. Send a lightweight UI event only;
      * leave full broadcastState() for regular state reconciliation and explicit
      * updates, never for the critical Twitch launch path. */
-    await measureShellWindowStep("twitch:notify-ui", () => broadcastTwitchWorkspaceV2LaunchState(record));
+    await (0, ssBackgroundPorts.admission.measureShellWindowStep)("twitch:notify-ui", () => (0, ssBackgroundPorts.stateNotifications.broadcastTwitchWorkspaceV2LaunchState)(record));
     return twitchWorkspaceV2SummaryFromRecord(record);
 }
 
-async function assignTwitchWorkspaceV2Slot(slotId, input, preferredKind = null, makeVisible = true) {
+function assignTwitchWorkspaceV2Slot(slotId, input, preferredKind = null, makeVisible = true) {
+    return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)(
+        "twitch-slot:assign",
+        () => _assignTwitchWorkspaceV2Slot(slotId, input, preferredKind, makeVisible)
+    );
+}
+
+async function _assignTwitchWorkspaceV2Slot(slotId, input, preferredKind = null, makeVisible = true) {
     if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) throw new Error("Invalid Twitch workspace slot.");
     const normalized = normalizeTwitchWorkspaceV2Input(input, preferredKind);
     if (!normalized) throw new Error("Enter a Twitch channel name or twitch.tv URL.");
@@ -6269,25 +6668,29 @@ async function assignTwitchWorkspaceV2Slot(slotId, input, preferredKind = null, 
     }
 
     const label = normalized.channel || (isTwitchDropsUrl(normalized.url) ? "Drops" : new URL(normalized.url).pathname || "Twitch");
-    record = {
-        ...record,
-        selectedSlot: slotId,
-        slots: {
-            ...record.slots,
-            [slotId]: {
-                ...current,
-                id: slotId,
-                kind: normalized.kind,
-                kindSource: normalized.kindSource,
-                url: normalized.url,
-                label,
-                windowId,
-                tabId,
-                updatedAt: Date.now()
+    record = await updateTwitchWorkspaceV2Record(latest => {
+        const slot = latest.slots?.[slotId];
+        if (!slot || slot.windowId !== current.windowId) return null;
+        return {
+            ...latest,
+            selectedSlot: slotId,
+            slots: {
+                ...latest.slots,
+                [slotId]: {
+                    ...slot,
+                    id: slotId,
+                    kind: normalized.kind,
+                    kindSource: normalized.kindSource,
+                    url: normalized.url,
+                    label,
+                    windowId,
+                    tabId,
+                    updatedAt: Date.now()
+                }
             }
-        }
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
+        };
+    });
+    if (!record) throw new Error("Twitch workspace slot changed during assignment.");
 
     const ensured = await ensureTwitchWorkspaceV2Slot(record, slotId, false);
     record = ensured.record;
@@ -6300,39 +6703,48 @@ async function assignTwitchWorkspaceV2Slot(slotId, input, preferredKind = null, 
     }
     scheduleTwitchWorkspaceV2Claims(record);
     await syncTwitchWorkspaceV2StreamRefreshAlarms(record).catch(() => {});
-    await broadcastState().catch(() => {});
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
     return record;
 }
 
-async function clearTwitchWorkspaceV2Slot(slotId) {
+function clearTwitchWorkspaceV2Slot(slotId) {
+    return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)(
+        "twitch-slot:clear",
+        () => _clearTwitchWorkspaceV2Slot(slotId)
+    );
+}
+
+async function _clearTwitchWorkspaceV2Slot(slotId) {
     if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) return false;
     let record = await getTwitchWorkspaceV2Record();
     if (!record) return false;
 
     const slot = record.slots?.[slotId] || twitchWorkspaceV2EmptySlot(slotId);
-    if (record.paneFullscreenSlot === slotId) {
-        record = { ...record, paneFullscreenSlot: null, updatedAt: Date.now() };
-        await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
-        await restoreTwitchWorkspaceV2GridGeometry(record, slotId, true).catch(() => false);
-    }
     const liveWindow = await getTwitchWorkspaceV2Window(slot.windowId);
     const tab = liveWindow?.tabs?.find(candidate => candidate.active) || liveWindow?.tabs?.[0] || null;
 
-    const empty = {
-        ...twitchWorkspaceV2EmptySlot(slotId),
-        audioMuted: slot.audioMuted !== false,
-        raidProtectionEnabled: slot.raidProtectionEnabled === true,
-        windowId: Number.isInteger(liveWindow?.id) ? liveWindow.id : null,
-        tabId: Number.isInteger(tab?.id) ? tab.id : null,
-        createdAt: slot.createdAt || Date.now()
-    };
-
-    record = {
-        ...record,
-        selectedSlot: record.selectedSlot === slotId ? "a" : record.selectedSlot,
-        slots: { ...record.slots, [slotId]: empty }
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
+    let restoreGrid = false;
+    record = await updateTwitchWorkspaceV2Record(current => {
+        const latestSlot = current.slots?.[slotId];
+        if (!latestSlot || latestSlot.windowId !== slot.windowId) return null;
+        restoreGrid = current.paneFullscreenSlot === slotId;
+        const empty = {
+            ...twitchWorkspaceV2EmptySlot(slotId),
+            audioMuted: latestSlot.audioMuted !== false,
+            raidProtectionEnabled: latestSlot.raidProtectionEnabled === true,
+            windowId: Number.isInteger(liveWindow?.id) ? liveWindow.id : null,
+            tabId: Number.isInteger(tab?.id) ? tab.id : null,
+            createdAt: latestSlot.createdAt || Date.now()
+        };
+        return {
+            ...current,
+            paneFullscreenSlot: restoreGrid ? null : current.paneFullscreenSlot,
+            selectedSlot: current.selectedSlot === slotId ? "a" : current.selectedSlot,
+            slots: { ...current.slots, [slotId]: empty }
+        };
+    });
+    if (!record) return false;
+    if (restoreGrid) await restoreTwitchWorkspaceV2GridGeometry(record, slotId, true).catch(() => false);
 
     if (Number.isInteger(tab?.id)) {
         await chrome.tabs.update(tab.id, {
@@ -6351,31 +6763,33 @@ async function clearTwitchWorkspaceV2Slot(slotId) {
     }
     raiseTwitchWorkspaceV2NativeCluster(slotId);
     await syncTwitchWorkspaceV2StreamRefreshAlarms(record).catch(() => {});
-    await broadcastState().catch(() => {});
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
     return true;
+}
+
+function updateTwitchWorkspaceV2SlotPreference(slotId, preference) {
+    return withTwitchWorkspaceV2RecordWrite(async record => {
+        if (!record) throw new Error("Twitch Workspace is not initialized.");
+
+        const slot = record.slots?.[slotId];
+        if (!slot) throw new Error("Twitch workspace slot is missing.");
+
+        const nextSlot = { ...slot, ...preference, updatedAt: Date.now() };
+        await setTwitchWorkspaceV2Record({
+            ...record,
+            slots: { ...record.slots, [slotId]: nextSlot }
+        }, false);
+        return nextSlot;
+    });
 }
 
 async function setTwitchWorkspaceV2SlotMuted(slotId, muted) {
     if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) {
         throw new Error("Invalid Twitch workspace slot.");
     }
-    let record = await getTwitchWorkspaceV2Record();
-    if (!record) throw new Error("Twitch Workspace is not initialized.");
-
     const desired = muted === true;
-    const slot = record.slots?.[slotId];
-    if (!slot) throw new Error("Twitch workspace slot is missing.");
-
-    record = {
-        ...record,
-        slots: {
-            ...record.slots,
-            [slotId]: { ...slot, audioMuted: desired, updatedAt: Date.now() }
-        }
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
-
-    const tab = await getTwitchWorkspaceV2SlotTab(record.slots[slotId]);
+    const slot = await updateTwitchWorkspaceV2SlotPreference(slotId, { audioMuted: desired });
+    const tab = await getTwitchWorkspaceV2SlotTab(slot);
     if (Number.isInteger(tab?.id)) {
         await chrome.tabs.update(tab.id, { muted: desired, autoDiscardable: false }).catch(() => {});
     }
@@ -6387,24 +6801,11 @@ async function setTwitchWorkspaceV2SlotRaidProtection(slotId, enabled) {
         throw new Error("Invalid Twitch workspace slot.");
     }
 
-    let record = await getTwitchWorkspaceV2Record();
-    if (!record) throw new Error("Twitch Workspace is not initialized.");
-
-    const slot = record.slots?.[slotId];
-    if (!slot) throw new Error("Twitch workspace slot is missing.");
-
     const desired = enabled === true;
-    record = {
-        ...record,
-        slots: {
-            ...record.slots,
-            [slotId]: { ...slot, raidProtectionEnabled: desired, updatedAt: Date.now() }
-        }
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
+    const slot = await updateTwitchWorkspaceV2SlotPreference(slotId, { raidProtectionEnabled: desired });
 
     if (!desired) {
-        const tab = await getTwitchWorkspaceV2SlotTab(record.slots[slotId]);
+        const tab = await getTwitchWorkspaceV2SlotTab(slot);
         if (Number.isInteger(tab?.id)) {
             await disarmTwitchRaidGuard(tab).catch(() => {});
         }
@@ -6424,7 +6825,14 @@ async function reloadTwitchWorkspaceV2Slot(slotId) {
     return true;
 }
 
-async function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
+function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
+    return (0, ssBackgroundPorts.admission.runStreamShellWindowTransition)(
+        "twitch-slot:fullscreen",
+        () => _toggleTwitchWorkspaceV2PaneFullscreen(slotId)
+    );
+}
+
+async function _toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
     if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) throw new Error("Invalid Twitch workspace slot.");
     let record = await getTwitchWorkspaceV2Record();
     if (!record) throw new Error("Twitch Workspace is not initialized.");
@@ -6438,8 +6846,9 @@ async function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
     if (currentFullscreen) {
         const previous = record.slots?.[currentFullscreen];
         const previousWindowId = previous?.windowId;
-        record = { ...record, paneFullscreenSlot: null, updatedAt: Date.now() };
-        await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
+        record = await updateTwitchWorkspaceV2Record(current =>
+            current.paneFullscreenSlot === currentFullscreen ? { ...current, paneFullscreenSlot: null } : current);
+        if (!record) throw new Error("Twitch Workspace is not available.");
         if (Number.isInteger(previousWindowId)) {
             await restoreTwitchWorkspaceV2GridGeometry(
                 record,
@@ -6450,7 +6859,7 @@ async function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
 
         if (currentFullscreen === slotId) {
             raiseTwitchWorkspaceV2NativeCluster(slotId);
-            await broadcastState().catch(() => {});
+            await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
             return { fullscreen: false, slotId };
         }
     }
@@ -6458,13 +6867,11 @@ async function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
     const slot = record.slots?.[slotId];
     if (!slot || !Number.isInteger(slot.windowId)) throw new Error("Twitch workspace slot has no live window.");
 
-    record = {
-        ...record,
-        selectedSlot: slotId,
-        paneFullscreenSlot: slotId,
-        updatedAt: Date.now()
-    };
-    await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
+    record = await updateTwitchWorkspaceV2Record(current => {
+        if (current.slots?.[slotId]?.windowId !== slot.windowId) return null;
+        return { ...current, selectedSlot: slotId, paneFullscreenSlot: slotId };
+    });
+    if (!record) throw new Error("Twitch workspace slot changed during fullscreen.");
 
     /* Storage changes make Stream slots expose their normal Page chrome before
      * the window grows. The persisted kind itself is untouched, so leaving
@@ -6472,8 +6879,36 @@ async function toggleTwitchWorkspaceV2PaneFullscreen(slotId) {
     await new Promise(resolve => setTimeout(resolve, 70));
     await applyTwitchWorkspaceV2PaneFullscreenGeometry(record, slotId);
     raiseTwitchWorkspaceV2NativeCluster(slotId);
-    await broadcastState().catch(() => {});
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
     return { fullscreen: true, slotId };
+}
+
+// Optional modules are attached only to verified slots in the requesting document.
+async function loadTwitchWorkspaceV2Content(sender, kind) {
+    const automation = kind === "automation";
+    if (!automation && kind !== "hud") {
+        return { ok: false, error: "Unknown Twitch content module." };
+    }
+    const tab = sender.tab;
+    if (!Number.isInteger(tab?.id) || !Number.isInteger(tab?.windowId) ||
+        sender.frameId !== 0 || !isTwitchUrl(tab.url) || (automation && !sender.documentId)) {
+        return { ok: false, error: automation ? "Invalid Twitch automation sender." : "Invalid Twitch HUD sender." };
+    }
+    const context = await getTwitchWorkspaceV2Context(tab.windowId);
+    if (!context?.managed || context.role !== "slot" ||
+        !TWITCH_WORKSPACE_V2_SLOT_IDS.includes(context.slotId)) {
+        return { ok: false, error: "Not a managed Twitch V2 slot." };
+    }
+
+    // Keep the existing top-frame fallback for HUD hosts without documentId.
+    const target = sender.documentId
+        ? { tabId: tab.id, documentIds: [sender.documentId] }
+        : { tabId: tab.id, frameIds: [0] };
+    const files = automation
+        ? ["providers/player/twitch-error-recovery.js", "providers/player/twitch-automation.js"]
+        : ["providers/player/twitch-workspace-v2.js"];
+    await chrome.scripting.executeScript({ target, files });
+    return { ok: true };
 }
 
 async function getTwitchWorkspaceV2Context(windowId) {
@@ -6500,7 +6935,7 @@ async function getTwitchWorkspaceV2Context(windowId) {
         url: slot.url,
         channel: twitchWorkspaceV2ChannelFromUrl(slot.url),
         muted,
-        raidControlVisible: await getTwitchSetting("streamShellTwitchPreventRaids", true),
+        raidControlVisible: await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchPreventRaids", true),
         raidProtectionEnabled: slot.raidProtectionEnabled === true,
         selected: record.selectedSlot === slotId,
         slots: TWITCH_WORKSPACE_V2_SLOT_IDS.map(id => ({
@@ -6531,30 +6966,48 @@ async function syncTwitchWorkspaceV2Location(tab) {
     const url = String(tab.url || tab.pendingUrl || "");
     if (!isTwitchUrl(url)) return false;
 
-    let record = await getTwitchWorkspaceV2Record();
-    if (!record) return false;
-    const slotId = getTwitchWorkspaceV2SlotByWindowId(record, tab.windowId);
-    if (!slotId) return false;
-    const slot = record.slots[slotId];
-    if (!slot) return false;
+    let changed = false;
+    let raidRecovery = null;
+    const record = await updateTwitchWorkspaceV2Record(current => {
+        const slotId = getTwitchWorkspaceV2SlotByWindowId(current, tab.windowId);
+        if (!slotId) return null;
+        const slot = current.slots[slotId];
 
-    // Twitch annotates some automatic raid destinations with ?referrer=raid.
-    // Only that positive signal may trigger restoration of the pre-raid slot.
-    // Unmarked Twitch links, UI navigation, and explicit slot edits remain free.
-    if (slot.raidProtectionEnabled === true &&
-        isExplicitTwitchRaidReferral(url) &&
-        isTwitchUrl(slot.url) && !isExplicitTwitchRaidReferral(slot.url) &&
-        twitchWorkspaceV2ChannelFromUrl(slot.url) &&
-        twitchWorkspaceV2ChannelFromUrl(slot.url) !== twitchWorkspaceV2ChannelFromUrl(url)) {
+        // Only a tagged Twitch raid may trigger restoration of the previous channel.
+        if (slot.raidProtectionEnabled === true &&
+            isExplicitTwitchRaidReferral(url) &&
+            isTwitchUrl(slot.url) && !isExplicitTwitchRaidReferral(slot.url) &&
+            twitchWorkspaceV2ChannelFromUrl(slot.url) &&
+            twitchWorkspaceV2ChannelFromUrl(slot.url) !== twitchWorkspaceV2ChannelFromUrl(url)) {
+            raidRecovery = { slotId, url: slot.url };
+            return current;
+        }
+
+        const kind = slot.kindSource === "explicit" && (slot.kind === "stream" || slot.kind === "page")
+            ? slot.kind
+            : inferTwitchWorkspaceV2Kind(url);
+        const label = twitchWorkspaceV2ChannelFromUrl(url) || (isTwitchDropsUrl(url) ? "Drops" : "Twitch Page");
+        if (slot.url === url && slot.kind === kind && slot.tabId === tab.id && slot.label === label) return current;
+
+        changed = true;
+        return {
+            ...current,
+            slots: {
+                ...current.slots,
+                [slotId]: { ...slot, url, kind, label, tabId: tab.id, updatedAt: Date.now() }
+            }
+        };
+    });
+    if (raidRecovery) {
         const previous = twitchWorkspaceV2RaidRedirectRecoveries.get(tab.id);
         if (previous?.url === url && Date.now() - previous.at < 10000) return true;
         twitchWorkspaceV2RaidRedirectRecoveries.set(tab.id, { url, at: Date.now() });
         try {
-            await chrome.tabs.update(tab.id, { url: slot.url });
-            void recordFlightEvent({
+            await chrome.tabs.update(tab.id, { url: raidRecovery.url });
+            void (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                 source: "background", category: "twitch-raid-guard",
                 action: "tagged-raid-redirect-recovered", provider: "twitch",
-                detail: { slotId, evidence: "referrer=raid" }
+                detail: { slotId: raidRecovery.slotId, evidence: "referrer=raid" }
             }).catch(() => {});
             return true;
         } catch {
@@ -6562,28 +7015,7 @@ async function syncTwitchWorkspaceV2Location(tab) {
             return false;
         }
     }
-
-    const kind = slot.kindSource === "explicit" && (slot.kind === "stream" || slot.kind === "page")
-        ? slot.kind
-        : inferTwitchWorkspaceV2Kind(url);
-    const label = twitchWorkspaceV2ChannelFromUrl(url) || (isTwitchDropsUrl(url) ? "Drops" : "Twitch Page");
-    if (slot.url === url && slot.kind === kind && slot.tabId === tab.id && slot.label === label) return true;
-
-    record = {
-        ...record,
-        slots: {
-            ...record.slots,
-            [slotId]: {
-                ...slot,
-                url,
-                kind,
-                label,
-                tabId: tab.id,
-                updatedAt: Date.now()
-            }
-        }
-    };
-    record = await setTwitchWorkspaceV2Record(record, false);
+    if (!changed) return !!record;
     await syncTwitchWorkspaceV2StreamRefreshAlarms(record).catch(() => {});
     if (!isTwitchDropsUrl(url)) await rememberTwitchContentUrl(url);
     return true;
@@ -6593,79 +7025,71 @@ async function reconcileClosedTwitchWorkspaceV2Window(windowId) {
     if (!Number.isInteger(windowId)) return;
     resetTwitchWorkspaceV2ClaimCache(windowId);
     twitchWorkspaceV2ForceRebindIds.delete(windowId);
-    let record = await getTwitchWorkspaceV2Record();
-    if (!record) return;
-
-    const slotId = getTwitchWorkspaceV2SlotByWindowId(record, windowId);
-    if (!slotId) return;
-    // Distinguish native claim loss from Opera actually closing a popup.
-    // A closed slot is rebuilt on the next deliberate Twitch activation;
-    // never launch a new browser window as a side effect of onRemoved.
-    void recordFlightEvent({
+    const removed = await withTwitchWorkspaceV2RecordWrite(async record => {
+        const slotId = getTwitchWorkspaceV2SlotByWindowId(record, windowId);
+        if (!slotId) return null;
+        const slot = record.slots[slotId];
+        // Rebuild only on the next deliberate Twitch activation.
+        await setTwitchWorkspaceV2Record({
+            ...record,
+            paneFullscreenSlot: record.paneFullscreenSlot === slotId ? null : record.paneFullscreenSlot,
+            slots: {
+                ...record.slots,
+                [slotId]: { ...slot, windowId: null, tabId: null, updatedAt: Date.now() }
+            }
+        }, false);
+        return { slotId, windowId, previousTabId: slot.tabId ?? null };
+    });
+    if (!removed) return;
+    void (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: 'background', category: 'twitch-workspace-v2',
         action: 'slot-window-removed', level: 'warn',
-        detail: { slotId, windowId, previousTabId: record.slots?.[slotId]?.tabId ?? null }
+        detail: removed
     }).catch(() => {});
-    record = {
-        ...record,
-        paneFullscreenSlot: record.paneFullscreenSlot === slotId ? null : record.paneFullscreenSlot,
-        slots: {
-            ...record.slots,
-            [slotId]: { ...record.slots[slotId], windowId: null, tabId: null, updatedAt: Date.now() }
-        }
-    };
-    await setTwitchWorkspaceV2Record(record);
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)().catch(() => {});
 }
 
 async function deactivateTwitchWorkspaceV2(options = {}) {
     const forceMinimize = options.forceMinimize === true;
-    const keepActive = await getTwitchSetting("streamShellTwitchKeepActive", true);
+    const keepActive = await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchKeepActive", true);
     if (!forceMinimize && keepActive) return;
 
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return;
     for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
         if (Number.isInteger(record.slots?.[id]?.windowId)) {
-            await safelyMinimizeWindow(record.slots[id].windowId);
+            await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(record.slots[id].windowId);
         }
     }
 }
 
 async function closeTwitchWorkspaceV2Windows(preserveDefinition = true) {
-    let record = await getTwitchWorkspaceV2Record();
-    if (!record) return;
+    const windowIds = await withTwitchWorkspaceV2RecordWrite(async record => {
+        if (!record) return [];
 
-    const windowIds = TWITCH_WORKSPACE_V2_SLOT_IDS
-        .map(id => record.slots?.[id]?.windowId)
-        .filter(Number.isInteger);
-    if (Number.isInteger(record.chat?.windowId)) windowIds.push(record.chat.windowId);
+        const ids = TWITCH_WORKSPACE_V2_SLOT_IDS
+            .map(id => record.slots?.[id]?.windowId)
+            .filter(Number.isInteger);
+        if (Number.isInteger(record.chat?.windowId)) ids.push(record.chat.windowId);
 
-    /* Detach runtime ids first. During shutdown onRemoved is suppressed, and this
-     * lets all physical windows close concurrently instead of serially waiting
-     * for four independent Opera teardown round-trips. */
-    if (!preserveDefinition) {
-        await chrome.storage.local.remove(TWITCH_WORKSPACE_V2_STORAGE_KEY);
-    } else {
-        const slots = {};
-        for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
-            slots[id] = { ...record.slots[id], windowId: null, tabId: null, updatedAt: Date.now() };
+        // Detach persisted IDs before closing the windows outside the write queue.
+        if (!preserveDefinition) {
+            await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY);
+        } else {
+            const slots = {};
+            for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
+                slots[id] = { ...record.slots[id], windowId: null, tabId: null, updatedAt: Date.now() };
+            }
+            await setTwitchWorkspaceV2Record({ ...record, paneFullscreenSlot: null, slots, chat: null }, false);
         }
-        record = {
-            ...record,
-            lifecycle: TWITCH_WORKSPACE_V2_LIFECYCLE,
-            paneFullscreenSlot: null,
-            slots,
-            chat: null,
-            updatedAt: Date.now()
-        };
-        await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
-    }
+        return ids;
+    });
 
     for (const windowId of windowIds) {
         resetTwitchWorkspaceV2ClaimCache(windowId);
         twitchWorkspaceV2ForceRebindIds.delete(windowId);
     }
-    await Promise.allSettled(windowIds.map(windowId => safelyRemoveWindow(windowId)));
+    await Promise.allSettled(windowIds.map(windowId => (0, ssBackgroundPorts.windows.safelyRemoveWindow)(windowId)));
 }
 
 function twitchWorkspaceV2SummaryFromRecord(record) {
@@ -6698,7 +7122,7 @@ async function getTwitchWorkspaceV2Summary() {
 async function getTwitchWorkspaceV2Diagnostics() {
     const record = await getTwitchWorkspaceV2Record();
     if (!record) return { active: false, version: TWITCH_WORKSPACE_V2_VERSION, windows: [] };
-    const rects = getTwitchWorkspaceV2Rects();
+    const rects = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)();
     const windows = [];
 
     for (const id of TWITCH_WORKSPACE_V2_SLOT_IDS) {
@@ -6798,11 +7222,8 @@ async function getTwitchWorkspaceV2Diagnostics() {
         updatedAt: record.updatedAt,
         selectedSlot: record.selectedSlot,
         activationCount: Number(record.activationCount || 0),
-        nativeClusterMembers: Number.isInteger(titlebarLastNativeStatus?.twitchClusterMembers)
-            ? titlebarLastNativeStatus.twitchClusterMembers
-            : null,
-        nativeClusterMap: titlebarLastNativeStatus?.twitchClusterMap || null,
-        layout: { rightPane: { ...RIGHT }, ...rects },
+        ...(0, ssBackgroundPorts.titlebar.getTitlebarTwitchClusterDiagnostics)(),
+        layout: { rightPane: { ...ssBackgroundPorts.display.RIGHT }, ...rects },
         windows
     };
 }
@@ -6816,6 +7237,82 @@ chrome.alarms.onAlarm.addListener(alarm => {
 getTwitchWorkspaceV2Record()
     .then(record => syncTwitchWorkspaceV2StreamRefreshAlarms(record))
     .catch(() => {});
+
+async function reconcileClosedTwitchSplitLabWindow(windowId) {
+    if (!Number.isInteger(windowId)) return;
+
+    const record = await (0, ssBackgroundPorts.twitch.getTwitchSplitLabRecord)();
+    if (!Array.isArray(record?.windowIds) || !record.windowIds.includes(windowId)) {
+        return;
+    }
+
+    const remaining = record.windowIds.filter(id => id !== windowId && Number.isInteger(id));
+
+    await (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
+        source: "background",
+        category: "twitch-split-lab",
+        action: "window-closed",
+        provider: "twitch",
+        detail: {
+            windowId,
+            remainingWindowIds: remaining
+        }
+    }).catch(() => {});
+
+    if (remaining.length) {
+        await chrome.storage.local.set({
+            [ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY]: {
+                ...record,
+                windowIds: remaining
+            }
+        });
+        return;
+    }
+
+    await chrome.storage.local.remove(ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY).catch(() => {});
+
+    const state = await chrome.storage.local.get(["rightMode", ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY]);
+    if (
+        state.rightMode === "twitch" &&
+        !Number.isInteger(state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY])
+    ) {
+        await (0, ssBackgroundPorts.dashboard.showDashboard)().catch(async () => {
+            await chrome.storage.local.set({ rightMode: "dashboard" });
+            await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
+        });
+    }
+}
+
+
+chrome.windows.onRemoved.addListener(windowId => {
+    reconcileClosedTwitchSplitLabWindow(windowId).catch(() => {});
+    (0, ssBackgroundPorts.twitch.reconcileClosedTwitchWorkspaceV2Window)(windowId).catch(() => {});
+});
+
+let titlebarPort = null;
+let titlebarConnectPromise = null;
+let titlebarProtocolReady = false;
+let titlebarLastStateKey = null;
+let titlebarSettingsOpen = false;
+
+// Invalidates outstanding claim retries when native focus returns to unmanaged windows.
+let titlebarClaimRetryGeneration = 0;
+let titlebarReconcileTimer = null;
+
+let titlebarLastNativeStatus = null;
+let titlebarFullscreenWindowId = null;
+
+function clearTitlebarFullscreenState(windowId = null) {
+    if (windowId === null || windowId === titlebarFullscreenWindowId) {
+        titlebarFullscreenWindowId = null;
+    }
+}
+
+async function updateTitlebarFullscreenState(windowId, active) {
+    if (active) titlebarFullscreenWindowId = windowId;
+    else clearTitlebarFullscreenState(windowId);
+    await syncConnectedTitlebarNative().catch(() => {});
+}
 
 /*
  * ================================================================
@@ -6853,18 +7350,15 @@ const streamShellTitlebarRasterCache = new Map();
 const streamShellTitlebarArtworkStatus = new Map();
 
 function streamShellTitlebarButtons(registryValue, sevenSeas = false) {
-    const registry = normalizeStreamShellProviderRegistry(registryValue);
-    const byId = new Map(registry.providers.map(provider => [provider.id, provider]));
-    return registry.titlebarOrder.map(id => byId.get(id))
-        .filter(provider => provider?.enabled && provider?.showInTitlebar &&
-            (provider.id !== "mangayomi" || sevenSeas))
+    const registry = (0, ssBackgroundPorts.shared.normalizeStreamShellProviderRegistry)(registryValue);
+    return (0, ssBackgroundPorts.shared.streamShellVisibleProviders)(registry, "titlebar", sevenSeas)
         .map(provider => {
             const name = provider.name.replace(/[\r\n\t]/g, " ").slice(0, 48).trim() || provider.id;
             const icon = (STREAM_SHELL_TITLEBAR_BUILTIN_LABELS[provider.id] || provider.icon ||
                 name.slice(0, 2).toUpperCase()).replace(/[\r\n\t]/g, " ").slice(0, 8).trim() || "?";
             return { id: provider.id, icon, name, kind: provider.kind,
                 artKey: provider.artKey || "",
-                color: streamShellValidatedTitlebarColor(provider.titlebarColor) };
+                color: (0, ssBackgroundPorts.shared.streamShellValidatedTitlebarColor)(provider.titlebarColor) };
         }).slice(0, 128);
 }
 
@@ -6922,7 +7416,7 @@ async function streamShellRasterizeTitlebarIcon(relativePath) {
     const pending = (async () => {
         try {
             const result = await streamShellWithTimeout(async () => {
-                await ensureVolumeOffscreenDocument();
+                await (0, ssBackgroundPorts.audio.ensureVolumeOffscreenDocument)();
                 const response = await chrome.runtime.sendMessage({
                     target:"stream-shell-titlebar-svg-offscreen",
                     type:"titlebar-render-icon", path:relativePath
@@ -6951,13 +7445,13 @@ async function streamShellTitlebarIconData(button) {
         streamShellTitlebarArtworkStatus.set(button.id,{source:"text",reason:"artwork-key-not-set"});
         return "";
     }
-    const primaryPath = streamShellNativeCustomIconPath(button.artKey);
+    const primaryPath = (0, ssBackgroundPorts.shared.streamShellNativeCustomIconPath)(button.artKey);
     const primary = await streamShellReadNativeTitlebarPng(primaryPath);
     if (primary.pngBase64) {
         streamShellTitlebarArtworkStatus.set(button.id,{source:"native-png",reason:"raw-png-direct",path:primaryPath});
         return primary.pngBase64;
     }
-    const fallbackPath = streamShellCustomArtworkPath(button.artKey, "icon");
+    const fallbackPath = (0, ssBackgroundPorts.shared.streamShellCustomArtworkPath)(button.artKey, "icon");
     const fallback = await streamShellRasterizeTitlebarIcon(fallbackPath);
     if (fallback.pngBase64) {
         streamShellTitlebarArtworkStatus.set(button.id,{source:"provider-svg",reason:"ok",path:fallbackPath,primaryFailure:primary.reason});
@@ -6987,7 +7481,7 @@ function sendTitlebarProviderPayload() {
     if (!titlebarPort || !titlebarProtocolReady || titlebarProviderPayloadB64 === null) return;
     try {
         titlebarPort.postMessage({
-            type: "provider-buttons", protocolVersion: TITLEBAR_PROTOCOL_VERSION,
+            type: "provider-buttons", protocolVersion: ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
             generation: titlebarProviderGeneration, payloadB64: titlebarProviderPayloadB64
         });
         titlebarProviderLastSentAt = Date.now();
@@ -7011,12 +7505,12 @@ function streamShellApplyTitlebarPayload(payload, phase) {
 }
 
 async function syncTitlebarProviderRegistry(registryValue = undefined) {
-    if (shuttingDown) return;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
     if (registryValue === undefined) {
         const expectedEpoch = titlebarProviderStorageEpoch;
-        const stored = await chrome.storage.local.get(STREAM_SHELL_PROVIDER_REGISTRY_KEY);
+        const stored = await chrome.storage.local.get(ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY);
         if (expectedEpoch !== titlebarProviderStorageEpoch) return;
-        registryValue = stored[STREAM_SHELL_PROVIDER_REGISTRY_KEY];
+        registryValue = stored[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY];
     }
     const gateValue = await chrome.storage.local.get("streamShellSevenSeasAcknowledged");
     const sevenSeas = gateValue.streamShellSevenSeasAcknowledged === true;
@@ -7039,14 +7533,14 @@ async function syncTitlebarProviderRegistry(registryValue = undefined) {
     // Phase 1: send ALL buttons immediately, with text/initials. This has no
     // dependency on PNG/SVG decoding or on the offscreen audio document.
     const textPayload = await streamShellTitlebarPayload(registryValue, {includeArtwork:false, sevenSeas});
-    if (shuttingDown || renderEpoch !== titlebarProviderStorageEpoch ||
+    if (ssBackgroundPorts.admission.shuttingDown || renderEpoch !== titlebarProviderStorageEpoch ||
         sequence !== titlebarProviderRenderSequence) return;
     streamShellApplyTitlebarPayload(textPayload,"buttons-ready");
 
     // Phase 2: enhance the same buttons with icons. If rasterization fails,
     // the native helper keeps the valid text-only list instead of losing a provider.
     void streamShellTitlebarPayload(registryValue, {sevenSeas}).then(payload => {
-        if (shuttingDown || renderEpoch !== titlebarProviderStorageEpoch ||
+        if (ssBackgroundPorts.admission.shuttingDown || renderEpoch !== titlebarProviderStorageEpoch ||
             sequence !== titlebarProviderRenderSequence) return;
         streamShellApplyTitlebarPayload(payload,"artwork-ready");
     }).catch(error => {
@@ -7059,29 +7553,29 @@ async function syncTitlebarProviderRegistry(registryValue = undefined) {
 // Provider changes affect only the LEFT titlebar buttons. No focus, restore,
 // native claims, pane reassert or rightMode updates occur on this path.
 chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "local" || (!changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY] && !changes.streamShellSevenSeasAcknowledged)) return;
+    if (area !== "local" || (!changes[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY] && !changes.streamShellSevenSeasAcknowledged)) return;
     titlebarProviderStorageEpoch++;
-    void syncTitlebarProviderRegistry(changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY]?.newValue)
+    void syncTitlebarProviderRegistry(changes[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]?.newValue)
         .catch(error => console.warn("Native provider sync failed:", error));
 });
 
 function getTitlebarGeometryStateKey() {
     return [
-        LEFT.left,
-        LEFT.top,
-        LEFT.width,
-        LEFT.height,
-        RIGHT.left,
-        RIGHT.top,
-        RIGHT.width,
-        RIGHT.height
+        ssBackgroundPorts.display.LEFT.left,
+        ssBackgroundPorts.display.LEFT.top,
+        ssBackgroundPorts.display.LEFT.width,
+        ssBackgroundPorts.display.LEFT.height,
+        ssBackgroundPorts.display.RIGHT.left,
+        ssBackgroundPorts.display.RIGHT.top,
+        ssBackgroundPorts.display.RIGHT.width,
+        ssBackgroundPorts.display.RIGHT.height
     ].join(",");
 }
 
 
 async function syncConnectedTitlebarNative() {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !titlebarPort ||
         !titlebarProtocolReady
     ) {
@@ -7095,7 +7589,7 @@ async function syncConnectedTitlebarNative() {
             "twitchTarget"
         ]);
 
-    await refreshTitlebarVolumeActive(
+    await (0, ssBackgroundPorts.audio.refreshTitlebarVolumeActive)(
         state.leftMode ||
             "landing",
         state.rightMode ||
@@ -7126,7 +7620,7 @@ function scheduleWideRightPaneReassert(expectedRightMode) {
 
     for (const delay of [0, 180, 480]) {
         setTimeout(async () => {
-            if (shuttingDown || !titlebarPort || !titlebarProtocolReady) return;
+            if (ssBackgroundPorts.admission.shuttingDown || !titlebarPort || !titlebarProtocolReady) return;
             try {
                 const current = await chrome.storage.local.get("rightMode");
                 if (current.rightMode !== expectedRightMode) return;
@@ -7137,7 +7631,7 @@ function scheduleWideRightPaneReassert(expectedRightMode) {
                 if (latest.rightMode !== expectedRightMode || !titlebarPort || !titlebarProtocolReady) return;
                 titlebarPort.postMessage({
                     type: "reassert-right-pane",
-                    protocolVersion: TITLEBAR_PROTOCOL_VERSION,
+                    protocolVersion: ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
                     rightMode: expectedRightMode
                 });
             } catch {
@@ -7149,7 +7643,7 @@ function scheduleWideRightPaneReassert(expectedRightMode) {
 
 async function ensureTitlebarNative() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
@@ -7187,7 +7681,7 @@ async function connectTitlebarNative() {
     try {
         port =
             chrome.runtime.connectNative(
-                TITLEBAR_NATIVE_HOST
+                ssBackgroundPorts.config.TITLEBAR_NATIVE_HOST
             );
     } catch {
         return;
@@ -7222,7 +7716,7 @@ async function connectTitlebarNative() {
                 titlebarPort =
                     null;
 
-                resetTwitchWorkspaceV2ClaimCache();
+                titlebarTwitchLifecycle?.reset();
                 titlebarLastNativeStatus = null;
                 titlebarLastStateKey =
                     null;
@@ -7275,7 +7769,7 @@ async function connectTitlebarNative() {
                         ) {
                             finish(
                                 message.protocolVersion ===
-                                    TITLEBAR_PROTOCOL_VERSION
+                                    ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
                             );
                         }
                     };
@@ -7296,7 +7790,7 @@ async function connectTitlebarNative() {
                             "hello",
 
                         protocolVersion:
-                            TITLEBAR_PROTOCOL_VERSION
+                            ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
                     });
                 } catch {
                     finish(false);
@@ -7306,13 +7800,13 @@ async function connectTitlebarNative() {
 
     if (
         !protocolAccepted ||
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         titlebarLastNativeStatus = {
             event:
                 "protocol-unavailable",
             expected:
-                TITLEBAR_PROTOCOL_VERSION
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
         };
 
         try {
@@ -7326,7 +7820,7 @@ async function connectTitlebarNative() {
         port;
     titlebarProtocolReady =
         true;
-    resetTwitchWorkspaceV2ClaimCache();
+    titlebarTwitchLifecycle?.reset();
 
     const state =
         await chrome.storage.local.get([
@@ -7351,7 +7845,7 @@ async function connectTitlebarNative() {
     } catch {
     }
 
-    await refreshTitlebarVolumeActive(
+    await (0, ssBackgroundPorts.audio.refreshTitlebarVolumeActive)(
         state.leftMode ||
             "landing",
         state.rightMode ||
@@ -7365,45 +7859,46 @@ async function connectTitlebarNative() {
         titlebarPort !==
             port ||
         !titlebarProtocolReady ||
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
+    const volumeActive = (0, ssBackgroundPorts.audio.isTitlebarVolumeActive)();
     try {
         port.postMessage({
             type:
                 "init",
 
             protocolVersion:
-                TITLEBAR_PROTOCOL_VERSION,
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
 
             left:
-                LEFT.left,
+                ssBackgroundPorts.display.LEFT.left,
 
             top:
-                LEFT.top,
+                ssBackgroundPorts.display.LEFT.top,
 
             width:
-                LEFT.width,
+                ssBackgroundPorts.display.LEFT.width,
 
             height:
-                LEFT.height,
+                ssBackgroundPorts.display.LEFT.height,
 
             rightLeft:
-                RIGHT.left,
+                ssBackgroundPorts.display.RIGHT.left,
 
             rightTop:
-                RIGHT.top,
+                ssBackgroundPorts.display.RIGHT.top,
 
             rightWidth:
-                RIGHT.width,
+                ssBackgroundPorts.display.RIGHT.width,
 
             rightHeight:
-                RIGHT.height,
+                ssBackgroundPorts.display.RIGHT.height,
 
             layoutProfile:
-                streamShellDisplayProfileCache?.mode || "wide",
+                (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() || "wide",
 
             leftMode:
                 state.leftMode ||
@@ -7422,17 +7917,16 @@ async function connectTitlebarNative() {
             settingsOpen:
                 titlebarSettingsOpen,
 
-            volumeActive:
-                titlebarVolumeActive,
+            volumeActive,
 
             fullscreenActive:
-                titlebarFullscreenActive,
+                (titlebarFullscreenWindowId !== null),
 
             volumeShortcut
         });
 
         titlebarLastStateKey =
-            `${state.leftMode || "landing"}|${state.rightMode || "dashboard"}|${state.twitchTarget || "resume"}|${visibilityMode}|${streamShellDisplayProfileCache?.mode || "wide"}|${titlebarSettingsOpen ? "1" : "0"}|${titlebarVolumeActive ? "1" : "0"}|${titlebarFullscreenActive ? "1" : "0"}|${getTitlebarGeometryStateKey()}`;
+            `${state.leftMode || "landing"}|${state.rightMode || "dashboard"}|${state.twitchTarget || "resume"}|${visibilityMode}|${(0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() || "wide"}|${titlebarSettingsOpen ? "1" : "0"}|${volumeActive ? "1" : "0"}|${(titlebarFullscreenWindowId !== null) ? "1" : "0"}|${getTitlebarGeometryStateKey()}`;
 
         // Rehydrate native buttons after every successful helper handshake.
         void syncTitlebarProviderRegistry();
@@ -7441,11 +7935,7 @@ async function connectTitlebarNative() {
 
         /* A native-host restart loses the HWND member map while the browser
          * windows themselves survive. Re-announce A-D once after reconnect. */
-        getTwitchWorkspaceV2Record()
-            .then(record => {
-                if (record) scheduleTwitchWorkspaceV2Claims(record);
-            })
-            .catch(() => {});
+        void titlebarTwitchLifecycle?.reconnected().catch(() => {});
     } catch {
         try {
             port.disconnect();
@@ -7471,16 +7961,11 @@ function stopTitlebarNative() {
     titlebarSettingsOpen =
         false;
 
-    titlebarVolumeActive =
-        false;
+    (0, ssBackgroundPorts.audio.resetTitlebarVolumeActive)();
 
-    titlebarFullscreenActive =
-        false;
+    clearTitlebarFullscreenState();
 
-    titlebarFullscreenWindowId =
-        null;
-
-    resetTwitchWorkspaceV2ClaimCache();
+    titlebarTwitchLifecycle?.reset();
     stopTitlebarReconcileLoop();
 
     if (
@@ -7506,7 +7991,7 @@ function stopTitlebarNative() {
 
 async function getTitlebarVisibilityMode() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return "none";
     }
@@ -7521,9 +8006,9 @@ async function getTitlebarVisibilityMode() {
                     "providerWindows",
                     "landingWindowId",
                     "dashboardWindowId",
-                    TWITCH_WINDOW_STORAGE_KEY,
-                    TWITCH_SPLIT_LAB_STORAGE_KEY,
-                    TWITCH_WORKSPACE_V2_STORAGE_KEY,
+                    ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY,
+                    ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY,
+                    ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY,
                     "rightMode"
                 ]),
                 chrome.windows.getAll({
@@ -7557,17 +8042,17 @@ async function getTitlebarVisibilityMode() {
 
         if (
             Number.isInteger(
-                state[TWITCH_WINDOW_STORAGE_KEY]
+                state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY]
             )
         ) {
             shellWindowIds.add(
-                state[TWITCH_WINDOW_STORAGE_KEY]
+                state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY]
             );
         }
 
         const splitWindowIds =
-            Array.isArray(state[TWITCH_SPLIT_LAB_STORAGE_KEY]?.windowIds)
-                ? state[TWITCH_SPLIT_LAB_STORAGE_KEY].windowIds
+            Array.isArray(state[ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY]?.windowIds)
+                ? state[ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY].windowIds
                 : [];
 
         for (const windowId of splitWindowIds) {
@@ -7576,7 +8061,7 @@ async function getTitlebarVisibilityMode() {
             }
         }
 
-        const workspaceRecord = state[TWITCH_WORKSPACE_V2_STORAGE_KEY];
+        const workspaceRecord = state[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
         for (const slotId of ["a", "b", "c", "d"]) {
             const windowId = workspaceRecord?.slots?.[slotId]?.windowId;
             if (Number.isInteger(windowId)) shellWindowIds.add(windowId);
@@ -7632,7 +8117,7 @@ async function claimFocusedTitlebarSurface(
     expectedWindowId = null
 ) {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return false;
     }
@@ -7650,15 +8135,15 @@ async function claimFocusedTitlebarSurface(
 
     try {
         const layoutProfile =
-            streamShellDisplayProfileCache?.mode || "wide";
+            (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() || "wide";
 
         const state =
             await chrome.storage.local.get([
                 "providerWindows",
                 "landingWindowId",
                 "dashboardWindowId",
-                TWITCH_WINDOW_STORAGE_KEY,
-                TWITCH_WORKSPACE_V2_STORAGE_KEY,
+                ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY,
+                ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY,
                 "leftMode",
                 "rightMode"
             ]);
@@ -7731,13 +8216,13 @@ async function claimFocusedTitlebarSurface(
                     : "right";
         } else if (
             layoutProfile === "wide" &&
-            focusedWindow.id === state[TWITCH_WINDOW_STORAGE_KEY]
+            focusedWindow.id === state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY]
         ) {
             surfaceMode = "twitch";
             surfaceSide = "right";
         } else {
             if (layoutProfile === "wide") {
-                const workspaceRecord = state[TWITCH_WORKSPACE_V2_STORAGE_KEY];
+                const workspaceRecord = state[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
                 for (const slotId of ["a", "b", "c", "d"]) {
                     if (workspaceRecord?.slots?.[slotId]?.windowId === focusedWindow.id) {
                         surfaceMode = "twitch";
@@ -7760,7 +8245,7 @@ async function claimFocusedTitlebarSurface(
                     )
                         .find(
                             ([provider, windowId]) =>
-                                PROVIDERS[provider] &&
+                                (0, ssBackgroundPorts.providerTargets.getProviderTarget)(provider) &&
                                 windowId === focusedWindow.id
                         );
 
@@ -7822,7 +8307,7 @@ async function claimFocusedTitlebarSurface(
                 "claim",
 
             protocolVersion:
-                TITLEBAR_PROTOCOL_VERSION,
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
 
             layoutProfile,
 
@@ -7836,7 +8321,7 @@ async function claimFocusedTitlebarSurface(
         };
 
         if (surfaceMember) {
-            const rect = getTwitchWorkspaceV2Rects()[surfaceMember];
+            const rect = (0, ssBackgroundPorts.twitchGeometry.getTwitchWorkspaceV2Rects)()[surfaceMember];
             if (rect) {
                 claim.member = surfaceMember;
                 claim.left = rect.left;
@@ -7874,7 +8359,7 @@ function cancelTitlebarClaimRetries(
                 "claim-cancel",
 
             protocolVersion:
-                TITLEBAR_PROTOCOL_VERSION
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
         });
     } catch {
     }
@@ -7885,7 +8370,7 @@ function scheduleTitlebarClaimRetries(
     expectedWindowId
 ) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !Number.isInteger(
             expectedWindowId
         )
@@ -7908,7 +8393,7 @@ function scheduleTitlebarClaimRetries(
         setTimeout(
             () => {
                 if (
-                    shuttingDown ||
+                    ssBackgroundPorts.admission.shuttingDown ||
                     generation !==
                         titlebarClaimRetryGeneration
                 ) {
@@ -7950,12 +8435,108 @@ let titlebarSlowReconcileInFlight = false;
 let titlebarSlowReconcileSkippedUnmanaged = 0;
 let titlebarSlowReconcileLastRanAt = null;
 function shouldDeferTitlebarSlowReconcile() {
-    return streamShellDisplayProfileCache?.mode === 'wide' &&
-        shellWideFocusCacheReady === true && shellWideFocusVisibility === 'none';
+    return (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() === 'wide' &&
+        ssBackgroundPorts.focusCache.shellWideFocusCacheReady === true && ssBackgroundPorts.focusCache.shellWideFocusVisibility === 'none';
+}
+
+function isTitlebarConnected() {
+    return Boolean(titlebarPort);
+}
+
+function isTitlebarTwitchCommandReady() {
+    return !ssBackgroundPorts.admission.shuttingDown && isTitlebarConnected() &&
+        Boolean(titlebarProtocolReady);
+}
+
+function postTitlebarTwitchCommand(command) {
+    if (!isTitlebarTwitchCommandReady()) return false;
+    try {
+        titlebarPort.postMessage({
+            ...command,
+            protocolVersion: ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
+        });
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function postTitlebarTwitchWindowClaim(member, titleHint, {left, top, width, height},
+    {browserWindowId, forceRebind} = {}) {
+    return postTitlebarTwitchCommand({
+        type: "claim",
+        layoutProfile: "wide",
+        side: "right",
+        mode: "twitch",
+        member,
+        titleHint,
+        // The legacy Split Lab sends no browser-window identity.
+        ...(browserWindowId === undefined ? {} : {browserWindowId, forceRebind}),
+        left, top, width, height
+    });
+}
+
+function postTitlebarTwitchClusterRaise(selectedMember) {
+    return postTitlebarTwitchCommand({type: "raise-twitch-cluster", selectedMember});
+}
+
+function postTitlebarTwitchPaneFullscreen(member, enabled, {left, top, width, height}) {
+    return postTitlebarTwitchCommand({
+        type: "set-twitch-pane-fullscreen",
+        member,
+        enabled: enabled === true,
+        left, top, width, height
+    });
+}
+
+function getTitlebarTwitchClusterDiagnostics() {
+    return {
+        nativeClusterMembers: Number.isInteger(titlebarLastNativeStatus?.twitchClusterMembers)
+            ? titlebarLastNativeStatus.twitchClusterMembers
+            : null,
+        nativeClusterMap: titlebarLastNativeStatus?.twitchClusterMap || null
+    };
+}
+
+function getFreshTitlebarTwitchMemberIds() {
+    const status = titlebarLastNativeStatus;
+    if (status?.event !== "status" || status.heartbeatFresh !== true) return null;
+
+    // A fresh empty map means the helper reports no members. A stale
+    // heartbeat cannot be used to invalidate a previously confirmed claim.
+    return new Set(String(status.twitchClusterMap || "")
+        .split(";").map(entry => entry.split("=")[0].toLowerCase()).filter(Boolean));
+}
+
+function getTitlebarDiagnosticsSnapshot() {
+    return {
+        titlebarConnected: isTitlebarConnected(),
+        titlebarProtocolReady: titlebarProtocolReady === true,
+        titlebarProtocolVersion: ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
+        titlebarReconcileIntervalMs: ssBackgroundPorts.config.TITLEBAR_RECONCILE_INTERVAL_MS,
+        titlebarNativeStatus: structuredClone(titlebarLastNativeStatus),
+        titlebarSettingsOpen: titlebarSettingsOpen === true,
+        titlebarVolumeActive: (0, ssBackgroundPorts.audio.isTitlebarVolumeActive)() === true,
+        titlebarArtwork: structuredClone(Object.fromEntries(streamShellTitlebarArtworkStatus)),
+        titlebarProviderSync: {
+            phase: titlebarProviderSyncPhase,
+            generation: titlebarProviderGeneration,
+            acknowledgedGeneration: titlebarProviderAckGeneration,
+            lastSentAt: titlebarProviderLastSentAt,
+            lastAcknowledgedAt: titlebarProviderLastAckAt,
+            skippedIcons: titlebarProviderLastRejectedIconCount,
+            lastError: titlebarProviderLastError
+        },
+        runtimeCounters: {
+            nativeSlowAuditSkippedUnmanaged: titlebarSlowReconcileSkippedUnmanaged,
+            nativeSlowAuditLastRunAt: titlebarSlowReconcileLastRanAt,
+            nativeSlowAuditDeferred: shouldDeferTitlebarSlowReconcile()
+        }
+    };
 }
 
 async function titlebarReconcileSlowPass() {
-    if (titlebarSlowReconcileInFlight || shuttingDown || !titlebarProtocolReady) return;
+    if (titlebarSlowReconcileInFlight || ssBackgroundPorts.admission.shuttingDown || !titlebarProtocolReady) return;
     if (shouldDeferTitlebarSlowReconcile()) {
         titlebarSlowReconcileSkippedUnmanaged++;
         return;
@@ -7964,7 +8545,7 @@ async function titlebarReconcileSlowPass() {
     titlebarSlowReconcileLastRanAt = Date.now();
     try {
         await claimFocusedTitlebarSurface();
-        await reconcileTwitchWorkspaceV2Claims();
+        await titlebarTwitchLifecycle?.audit();
     } catch (error) {
         console.warn("Stream Shell native surface reconciliation failed:", error);
     } finally {
@@ -7972,11 +8553,31 @@ async function titlebarReconcileSlowPass() {
     }
 }
 
+function reportStreamShellPerformanceIncident(input) {
+    const incident = (0, ssBackgroundPorts.telemetry.queueStreamShellPerformanceIncident)(input);
+    if (!incident || ssBackgroundPorts.admission.shuttingDown ||
+        !titlebarProtocolReady) return;
+
+    try {
+        titlebarPort?.postMessage({
+            type: 'performance-event',
+            protocolVersion: ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
+            source: incident.source,
+            kind: incident.kind,
+            durationMs: incident.durationMs,
+            visible: incident.visible
+        });
+    } catch {
+        // The worker has already queued the local copy.
+    }
+}
+
+
 function startTitlebarReconcileLoop() {
     stopTitlebarReconcileLoop();
 
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !titlebarPort ||
         !titlebarProtocolReady
     ) {
@@ -7991,7 +8592,7 @@ function startTitlebarReconcileLoop() {
         setInterval(
             () => {
                 if (
-                    shuttingDown ||
+                    ssBackgroundPorts.admission.shuttingDown ||
                     !titlebarPort ||
                     !titlebarProtocolReady
                 ) {
@@ -8003,10 +8604,10 @@ function startTitlebarReconcileLoop() {
                 // Delayed service-worker callbacks are evidence of a stall,
                 // though browser power management can cause similar gaps.
                 const tickNow = performance.now();
-                const lag = tickNow - lastPerformanceTick - TITLEBAR_RECONCILE_INTERVAL_MS;
+                const lag = tickNow - lastPerformanceTick - ssBackgroundPorts.config.TITLEBAR_RECONCILE_INTERVAL_MS;
                 lastPerformanceTick = tickNow;
                 if (lag >= 2000 && lag < 86400000) {
-                    void recordStreamShellPerformanceIncident({
+                    reportStreamShellPerformanceIncident({
                         source: 'background', kind: 'background-timer-gap',
                         durationMs: lag, visible: true
                     });
@@ -8020,7 +8621,7 @@ function startTitlebarReconcileLoop() {
                         sentAtUtc: new Date().toISOString(),
 
                         protocolVersion:
-                            TITLEBAR_PROTOCOL_VERSION
+                            ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION
                     });
                 } catch {
                     return;
@@ -8044,7 +8645,7 @@ function startTitlebarReconcileLoop() {
                     void titlebarReconcileSlowPass();
                 }
             },
-            TITLEBAR_RECONCILE_INTERVAL_MS
+            ssBackgroundPorts.config.TITLEBAR_RECONCILE_INTERVAL_MS
         );
 }
 
@@ -8069,7 +8670,7 @@ function requestTitlebarFocus(
                 "focus",
 
             protocolVersion:
-                TITLEBAR_PROTOCOL_VERSION,
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
 
             side
         });
@@ -8109,10 +8710,11 @@ function sendTitlebarState(
             : "resume";
 
     const layoutProfile =
-        streamShellDisplayProfileCache?.mode || "wide";
+        (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() || "wide";
 
+    const volumeActive = (0, ssBackgroundPorts.audio.isTitlebarVolumeActive)();
     const key =
-        `${nextLeft}|${nextRight}|${nextTwitchTarget}|${nextVisibility}|${layoutProfile}|${titlebarSettingsOpen ? "1" : "0"}|${titlebarVolumeActive ? "1" : "0"}|${titlebarFullscreenActive ? "1" : "0"}|${getTitlebarGeometryStateKey()}`;
+        `${nextLeft}|${nextRight}|${nextTwitchTarget}|${nextVisibility}|${layoutProfile}|${titlebarSettingsOpen ? "1" : "0"}|${volumeActive ? "1" : "0"}|${(titlebarFullscreenWindowId !== null) ? "1" : "0"}|${getTitlebarGeometryStateKey()}`;
 
     if (
         key ===
@@ -8127,7 +8729,7 @@ function sendTitlebarState(
                 "state",
 
             protocolVersion:
-                TITLEBAR_PROTOCOL_VERSION,
+                ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION,
 
             layoutProfile,
 
@@ -8146,35 +8748,34 @@ function sendTitlebarState(
             settingsOpen:
                 titlebarSettingsOpen,
 
-            volumeActive:
-                titlebarVolumeActive,
+            volumeActive,
 
             fullscreenActive:
-                titlebarFullscreenActive,
+                (titlebarFullscreenWindowId !== null),
 
             left:
-                LEFT.left,
+                ssBackgroundPorts.display.LEFT.left,
 
             top:
-                LEFT.top,
+                ssBackgroundPorts.display.LEFT.top,
 
             width:
-                LEFT.width,
+                ssBackgroundPorts.display.LEFT.width,
 
             height:
-                LEFT.height,
+                ssBackgroundPorts.display.LEFT.height,
 
             rightLeft:
-                RIGHT.left,
+                ssBackgroundPorts.display.RIGHT.left,
 
             rightTop:
-                RIGHT.top,
+                ssBackgroundPorts.display.RIGHT.top,
 
             rightWidth:
-                RIGHT.width,
+                ssBackgroundPorts.display.RIGHT.width,
 
             rightHeight:
-                RIGHT.height
+                ssBackgroundPorts.display.RIGHT.height
         });
 
         titlebarLastStateKey =
@@ -8225,11 +8826,29 @@ async function setTitlebarSettingsOpen(
 }
 
 
+let titlebarTwitchLifecycle = null;
+
+function bindTitlebarTwitchLifecycle({ reset, reconnected, audit, accepted, expired }) {
+    if (titlebarTwitchLifecycle || [reset, reconnected, audit, accepted, expired].some(handler => typeof handler !== "function")) {
+        throw new Error("The native Twitch claim lifecycle must be bound exactly once.");
+    }
+    titlebarTwitchLifecycle = Object.freeze({ reset, reconnected, audit, accepted, expired });
+}
+
+let titlebarActionHandler = null;
+
+function bindTitlebarActionHandler(handler) {
+    if (titlebarActionHandler || typeof handler !== "function") {
+        throw new Error("Native titlebar action handler must be bound exactly once.");
+    }
+    titlebarActionHandler = handler;
+}
+
 function handleTitlebarNativeMessage(
     message
 ) {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
@@ -8260,7 +8879,7 @@ function handleTitlebarNativeMessage(
     }
 
     if (message?.event === "provider-buttons-ack") {
-        if (message.accepted === true && message.protocolVersion === TITLEBAR_PROTOCOL_VERSION &&
+        if (message.accepted === true && message.protocolVersion === ssBackgroundPorts.config.TITLEBAR_PROTOCOL_VERSION &&
             message.generation === titlebarProviderGeneration) {
             titlebarProviderAckGeneration = message.generation;
             titlebarProviderLastAckAt = Date.now();
@@ -8278,8 +8897,7 @@ function handleTitlebarNativeMessage(
             "claim-accepted"
     ) {
         try {
-            rememberTwitchWorkspaceV2NativeCaption(message);
-            acknowledgeTwitchWorkspaceV2Claim(message);
+            titlebarTwitchLifecycle?.accepted(message);
         } catch {
         }
         /*
@@ -8291,7 +8909,7 @@ function handleTitlebarNativeMessage(
     }
 
     if (message?.event === "claim-expired") {
-        invalidateTwitchWorkspaceV2Claim(message);
+        titlebarTwitchLifecycle?.expired(message);
         return;
     }
 
@@ -8302,135 +8920,8 @@ function handleTitlebarNativeMessage(
         return;
     }
 
-    const action =
-        message.action;
-
-    Promise.resolve()
-        .then(
-            async () => {
-                if (
-                    action ===
-                    "landing"
-                ) {
-                    if (streamShellDisplayProfileCache?.mode === "compact") {
-                        await showDashboard();
-                    } else {
-                        await showLanding(true);
-                    }
-                    return;
-                }
-
-                if (action === "reload") {
-                    await reloadLeft();
-                    return;
-                }
-
-                if (typeof action === "string" && action.startsWith("custom-") && !PROVIDERS[action]) {
-                    await refreshStreamShellProviderTargets();
-                }
-                if (action === "mangayomi") {
-                    await switchProvider("mangayomi");
-                    return;
-                }
-                if (
-                    PROVIDERS[
-                        action
-                    ]
-                ) {
-                    await switchProvider(
-                        action
-                    );
-                    return;
-                }
-
-                if (
-                    action ===
-                    "dashboard"
-                ) {
-                    await showDashboard();
-                    requestTitlebarFocus(
-                        streamShellDisplayProfileCache?.mode === "compact" ? "left" : "right"
-                    );
-                    return;
-                }
-
-                if (
-                    action ===
-                    "settings"
-                ) {
-                    await showDashboard();
-                    requestTitlebarFocus(
-                        streamShellDisplayProfileCache?.mode === "compact" ? "left" : "right"
-                    );
-
-                    const state =
-                        await chrome.storage.local.get([
-                            "leftMode",
-                            "activeProvider"
-                        ]);
-
-                    const provider =
-                        PROVIDERS[state.leftMode]
-                            ? state.leftMode
-                            : (
-                                PROVIDERS[state.activeProvider]
-                                    ? state.activeProvider
-                                    : "youtube"
-                            );
-
-                    try {
-                        await chrome.runtime.sendMessage({
-                            type:
-                                "dashboard-toggle-settings",
-
-                            provider
-                        });
-                    } catch {
-                    }
-
-                    return;
-                }
-
-                if (
-                    action ===
-                    "discord"
-                ) {
-                    await showDiscord();
-                    return;
-                }
-
-                if (
-                    action ===
-                    "twitch"
-                ) {
-                    await showTwitch("resume");
-                    return;
-                }
-
-                if (
-                    action ===
-                    "twitch-drops"
-                ) {
-                    await showTwitch("drops");
-                    return;
-                }
-
-                if (
-                    action ===
-                    "kill"
-                ) {
-                    await killStreamShell();
-                }
-            }
-        )
-        .catch(
-            error => {
-                console.error(
-                    "Native titlebar action failed:",
-                    error
-                );
-            }
-        );
+    if (typeof message.action !== "string" || !titlebarActionHandler) return;
+    titlebarActionHandler(message.action);
 }
 
 
@@ -8445,6 +8936,16 @@ function handleTitlebarNativeMessage(
  * The native titlebar button is bridged through a Chromium command so the
  * tabCapture API receives the activeTab grant it explicitly requires.
  */
+
+let titlebarVolumeActive = false;
+
+function isTitlebarVolumeActive() {
+    return titlebarVolumeActive;
+}
+
+function resetTitlebarVolumeActive() {
+    titlebarVolumeActive = false;
+}
 
 const VOLUME_CAPTURE_SESSION_KEY =
     "streamShellVolumeCaptureSession";
@@ -8508,11 +9009,11 @@ function normalizeVolumeCaptureProfile(value) {
 
 
 function isVolumeCaptureProvider(provider) {
-    return Boolean(PROVIDERS[provider] || provider === "twitch");
+    return Boolean((0, ssBackgroundPorts.providerTargets.getProviderTarget)(provider) || provider === "twitch");
 }
 
 function volumeCaptureProviders() {
-    return [...Object.keys(PROVIDERS), "twitch"];
+    return [...(0, ssBackgroundPorts.providerTargets.listProviderTargetIds)(), "twitch"];
 }
 
 function providerFromVolumeTabUrl(url) {
@@ -8768,7 +9269,7 @@ async function resumeVolumeCaptureAfterFullscreen(tabId) {
     if (!tab?.id || provider !== session.provider) {
         await setVolumeCaptureSession(null);
         titlebarVolumeActive = false;
-        if (!shuttingDown) await broadcastState();
+        if (!ssBackgroundPorts.admission.shuttingDown) await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
         return {
             ok: false,
             resumed: false,
@@ -8803,7 +9304,7 @@ async function resumeVolumeCaptureAfterFullscreen(tabId) {
         await closeVolumeOffscreenDocument();
         await setVolumeCaptureSession(null);
         titlebarVolumeActive = false;
-        if (!shuttingDown) await broadcastState();
+        if (!ssBackgroundPorts.admission.shuttingDown) await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
         return {
             ok: false,
             resumed: false,
@@ -8824,7 +9325,7 @@ async function resumeVolumeCaptureAfterFullscreen(tabId) {
         await closeVolumeOffscreenDocument();
         await setVolumeCaptureSession(null);
         titlebarVolumeActive = false;
-        if (!shuttingDown) await broadcastState();
+        if (!ssBackgroundPorts.admission.shuttingDown) await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
         return {
             ok: false,
             resumed: false,
@@ -8839,8 +9340,8 @@ async function resumeVolumeCaptureAfterFullscreen(tabId) {
 
     titlebarVolumeActive = true;
 
-    if (!shuttingDown) {
-        await broadcastState();
+    if (!ssBackgroundPorts.admission.shuttingDown) {
+        await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
     }
 
     return {
@@ -9007,9 +9508,9 @@ async function stopVolumeCapture(shouldBroadcast = true) {
 
     if (
         shouldBroadcast &&
-        !shuttingDown
+        !ssBackgroundPorts.admission.shuttingDown
     ) {
-        await broadcastState();
+        await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
     }
 }
 
@@ -9029,7 +9530,7 @@ async function stopVolumeCaptureForProviderChange(nextProvider) {
 
 async function startVolumeCapture(tab, provider) {
     if (
-        shuttingDown ||
+        ssBackgroundPorts.admission.shuttingDown ||
         !tab?.id ||
         !isVolumeCaptureProvider(provider)
     ) {
@@ -9108,13 +9609,13 @@ async function startVolumeCapture(tab, provider) {
     titlebarVolumeActive =
         true;
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
     return true;
 }
 
 
 async function toggleVolumeCaptureFromCommand(tab) {
-    if (shuttingDown) {
+    if (ssBackgroundPorts.admission.shuttingDown) {
         return;
     }
 
@@ -9123,7 +9624,7 @@ async function toggleVolumeCaptureFromCommand(tab) {
             "leftMode",
             "rightMode",
             "providerWindows",
-            TWITCH_WINDOW_STORAGE_KEY
+            ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY
         ]);
 
     const tabProvider = providerFromVolumeTabUrl(tab?.url);
@@ -9133,11 +9634,11 @@ async function toggleVolumeCaptureFromCommand(tab) {
     if (
         tabProvider === "twitch" &&
         state.rightMode === "twitch" &&
-        tab?.windowId === state[TWITCH_WINDOW_STORAGE_KEY]
+        tab?.windowId === state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY]
     ) {
         provider = "twitch";
-        expectedWindowId = state[TWITCH_WINDOW_STORAGE_KEY];
-    } else if (PROVIDERS[state.leftMode]) {
+        expectedWindowId = state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY];
+    } else if ((0, ssBackgroundPorts.providerTargets.getProviderTarget)(state.leftMode)) {
         provider = state.leftMode;
         expectedWindowId = state.providerWindows?.[provider];
     } else if (tabProvider && tabProvider !== "twitch") {
@@ -9151,7 +9652,7 @@ async function toggleVolumeCaptureFromCommand(tab) {
 
     if (
         provider === "twitch" &&
-        await getTwitchSetting("streamShellTwitchAutoMute", true)
+        await (0, ssBackgroundPorts.twitchSettings.getTwitchSetting)("streamShellTwitchAutoMute", true)
     ) {
         const session = await getVolumeCaptureSession();
         if (session?.provider === "twitch") {
@@ -9307,8 +9808,8 @@ chrome.tabCapture.onStatusChanged.addListener(
                     titlebarVolumeActive =
                         false;
 
-                    if (!shuttingDown) {
-                        await broadcastState();
+                    if (!ssBackgroundPorts.admission.shuttingDown) {
+                        await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
                     }
                 }
             )
@@ -9344,8 +9845,8 @@ chrome.runtime.onMessage.addListener(
                     titlebarVolumeActive =
                         false;
 
-                    if (!shuttingDown) {
-                        await broadcastState();
+                    if (!ssBackgroundPorts.admission.shuttingDown) {
+                        await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
                     }
                 }
             )
@@ -9432,7 +9933,7 @@ async function getSleepTimerSession() {
     try {
         const stored = await chrome.storage.session.get(SLEEP_TIMER_SESSION_KEY);
         const session = stored[SLEEP_TIMER_SESSION_KEY];
-        return session && PROVIDERS[session.provider] && Number.isInteger(session.tabId)
+        return session && (0, ssBackgroundPorts.providerTargets.getProviderTarget)(session.provider) && Number.isInteger(session.tabId)
             ? session
             : null;
     } catch {
@@ -9460,7 +9961,7 @@ async function broadcastSleepTimerState(session = null) {
 }
 
 async function getProviderActiveTab(provider) {
-    const windows = await getProviderWindows();
+    const windows = await (0, ssBackgroundPorts.providers.getProviderWindows)();
     const windowId = windows?.[provider];
     if (!Number.isInteger(windowId)) return null;
 
@@ -9501,8 +10002,8 @@ async function executeSleepTimer(session) {
 
     await clearSleepTimer(false);
 
-    if (session.action === "dashboard" && !shuttingDown) {
-        try { await showDashboard(); } catch {}
+    if (session.action === "dashboard" && !ssBackgroundPorts.admission.shuttingDown) {
+        try { await (0, ssBackgroundPorts.dashboard.showDashboard)(); } catch {}
     }
 
     await broadcastSleepTimerState(null);
@@ -9637,73 +10138,74 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         }).catch(() => {});
     }
 });
-async function killStreamShell() {
-    if (shuttingDown) return;
+function killStreamShell() {
+    return (0, ssBackgroundPorts.admission.runWorkspaceShutdown)(closeStreamShellResources);
+}
 
-    await stopVolumeCapture(false);
-    shuttingDown = true;
+async function closeStreamShellResources() {
+    await (0, ssBackgroundPorts.audio.stopVolumeCapture)(false).catch(error => {
+        console.warn("Volume capture cleanup failed:", error?.message || error);
+    });
 
-    providerCreationLocks.clear();
-    landingCreationLock = null;
-    dashboardCreationLock = null;
-    stopTitlebarNative();
+    (0, ssBackgroundPorts.providers.clearProviderCreationLocks)();
+    (0, ssBackgroundPorts.landingSurface.clearLandingCreationLock)();
+    (0, ssBackgroundPorts.dashboardSurface.clearDashboardCreationLock)();
+    (0, ssBackgroundPorts.titlebar.stopTitlebarNative)();
 
     // The global skull Kill is an explicit termination request, not a provider
     // switch. Shut down an external Mangayomi process too, so it cannot stay
     // alive invisibly after all Stream Shell windows have gone away.
     // Never launch Mangayomi while shutting down; the native 'kill' action
     // refuses to target an unconfigured/unrelated EXE.
-    await mangayomiNativeCommand("kill").catch(error => {
+    await (0, ssBackgroundPorts.mangayomiNative.mangayomiNativeCommand)("kill").catch(error => {
         console.warn("Mangayomi remained running or native Kill was unavailable:", error?.message || error);
     });
 
     /* Keep the logical A-D definition but close all four physical Twitch
      * windows concurrently. */
-    await closeTwitchWorkspaceV2Windows(true).catch(() => {});
+    await (0, ssBackgroundPorts.twitch.closeTwitchWorkspaceV2Windows)(true).catch(() => {});
 
     const stored = await chrome.storage.local.get([
-        "providerWindows",
         "landingWindowId",
         "dashboardWindowId",
-        TWITCH_WINDOW_STORAGE_KEY,
-        TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY,
-        TWITCH_SPLIT_LAB_STORAGE_KEY
+        ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY,
+        ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY,
+        ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY
     ]);
 
-    const providerWindows = stored.providerWindows || {};
+    const providerWindows = await (0, ssBackgroundPorts.providers.takeProviderWindowsForShutdown)();
 
     await chrome.storage.local.remove([
-        "providerWindows",
         "landingWindowId",
         "dashboardWindowId",
-        TWITCH_WINDOW_STORAGE_KEY,
-        TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY,
-        TWITCH_SPLIT_LAB_STORAGE_KEY,
+        ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY,
+        ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY,
+        ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY,
         "leftMode",
         "rightMode"
     ]);
 
-    const splitLabWindowIds = Array.isArray(stored[TWITCH_SPLIT_LAB_STORAGE_KEY]?.windowIds)
-        ? stored[TWITCH_SPLIT_LAB_STORAGE_KEY].windowIds
+    const splitLabWindowIds = Array.isArray(stored[ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY]?.windowIds)
+        ? stored[ssBackgroundPorts.config.TWITCH_SPLIT_LAB_STORAGE_KEY].windowIds
         : [];
 
     const windowIds = new Set([
         ...Object.values(providerWindows),
         stored.landingWindowId,
         stored.dashboardWindowId,
-        stored[TWITCH_WINDOW_STORAGE_KEY],
-        stored[TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY],
+        stored[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY],
+        stored[ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY],
         ...splitLabWindowIds
     ].filter(Number.isInteger));
 
     /* Once shuttingDown is true all window removal listeners are inert, so there
      * is no reason to serialize independent Opera close round-trips. */
     await Promise.allSettled(
-        [...windowIds].map(windowId => safelyRemoveWindow(windowId))
+        [...windowIds].map(windowId => (0, ssBackgroundPorts.windows.safelyRemoveWindow)(windowId))
     );
 
     /* Stream Shell does not own Discord's lifetime. */
-    await chrome.storage.session.remove(TWITCH_RAID_GUARD_SESSION_KEY).catch(() => {});
+    await chrome.storage.session.remove(ssBackgroundPorts.config.TWITCH_RAID_GUARD_SESSION_KEY).catch(() => {});
 }
 
 function wait(
@@ -9971,7 +10473,7 @@ async function waitForPrimeVerification(
     tabId,
     initialResult,
     timeoutMs = 120000,
-    billingUrl = PRIME_CENTRAL_URL
+    billingUrl = ssBackgroundPorts.config.PRIME_CENTRAL_URL
 ) {
     await setSubscriptionSyncWindowInteractive(
         windowId
@@ -10451,7 +10953,7 @@ function mergeGooglePlaySubscriptionData(
 
 async function createSubscriptionSyncWindow() {
     const profile =
-        await getStreamShellDisplayProfile()
+        await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)()
             .catch(() => null);
 
     if (
@@ -10471,7 +10973,7 @@ async function createSubscriptionSyncWindow() {
                 420,
                 Math.min(
                     720,
-                    LEFT.width - 80
+                    ssBackgroundPorts.display.LEFT.width - 80
                 )
             );
 
@@ -10480,7 +10982,7 @@ async function createSubscriptionSyncWindow() {
                 360,
                 Math.min(
                     620,
-                    LEFT.height - 100
+                    ssBackgroundPorts.display.LEFT.height - 100
                 )
             );
 
@@ -10495,20 +10997,20 @@ async function createSubscriptionSyncWindow() {
                 false,
 
             left:
-                LEFT.left +
+                ssBackgroundPorts.display.LEFT.left +
                 Math.max(
                     20,
                     Math.floor(
-                        (LEFT.width - width) / 2
+                        (ssBackgroundPorts.display.LEFT.width - width) / 2
                     )
                 ),
 
             top:
-                LEFT.top +
+                ssBackgroundPorts.display.LEFT.top +
                 Math.max(
                     40,
                     Math.floor(
-                        (LEFT.height - height) / 2
+                        (ssBackgroundPorts.display.LEFT.height - height) / 2
                     )
                 ),
 
@@ -10568,19 +11070,19 @@ async function createSubscriptionSyncWindow() {
 
 
 async function _syncSubscriptions(providerId = null) {
-    const stored = await chrome.storage.local.get([STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY,
-        STREAM_SHELL_PROVIDER_REGISTRY_KEY, SUBSCRIPTION_STORAGE_KEY]);
-    const entries = streamShellSubscriptionEntries(
-        normalizeStreamShellProviderRegistry(stored[STREAM_SHELL_PROVIDER_REGISTRY_KEY]),
-        stored[STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY]);
+    const stored = await chrome.storage.local.get([ssBackgroundPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY,
+        ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY, ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY]);
+    const entries = (0, ssBackgroundPorts.shared.streamShellSubscriptionEntries)(
+        (0, ssBackgroundPorts.shared.normalizeStreamShellProviderRegistry)(stored[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]),
+        stored[ssBackgroundPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY]);
     const selected = entries.filter(p => p.visible && p.mode === "auto" && (!providerId || p.id === providerId));
-    if (!selected.length) return stored[SUBSCRIPTION_STORAGE_KEY] || {items:{}};
+    if (!selected.length) return stored[ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY] || {items:{}};
     const selectedIds = new Set(selected.map(p=>p.id));
     let syncWindowId =
         null;
 
 
-    const items = {...stored[SUBSCRIPTION_STORAGE_KEY]?.items};
+    const items = {...stored[ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY]?.items};
 
 
     try {
@@ -10669,7 +11171,7 @@ async function _syncSubscriptions(providerId = null) {
 
 
                 result.lastSuccessAt = ["active","ending","inactive"].includes(result.status)
-                    ? Date.now() : stored[SUBSCRIPTION_STORAGE_KEY]?.items?.[provider.id]?.lastSuccessAt || null;
+                    ? Date.now() : stored[ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY]?.items?.[provider.id]?.lastSuccessAt || null;
                 items[provider.id] =
                     result;
             } catch (error) {
@@ -10702,7 +11204,7 @@ async function _syncSubscriptions(providerId = null) {
         try {
             await navigateSubscriptionTab(
                 tabId,
-                GOOGLE_PLAY_SUBSCRIPTIONS_URL,
+                ssBackgroundPorts.config.GOOGLE_PLAY_SUBSCRIPTIONS_URL,
                 18000
             );
 
@@ -10756,7 +11258,7 @@ async function _syncSubscriptions(providerId = null) {
                 syncWindowId
             )
         ) {
-            await safelyRemoveWindow(
+            await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(
                 syncWindowId
             );
         }
@@ -10766,8 +11268,8 @@ async function _syncSubscriptions(providerId = null) {
     // Google Play can report other services; retain only requested automatic entries.
     for (const id of Object.keys(items)) {
         if (!selectedIds.has(id)) {
-            if (stored[SUBSCRIPTION_STORAGE_KEY]?.items?.[id])
-                items[id] = stored[SUBSCRIPTION_STORAGE_KEY].items[id];
+            if (stored[ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY]?.items?.[id])
+                items[id] = stored[ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY].items[id];
             else delete items[id];
         }
     }
@@ -10780,7 +11282,7 @@ async function _syncSubscriptions(providerId = null) {
 
 
     await chrome.storage.local.set({
-        [SUBSCRIPTION_STORAGE_KEY]:
+        [ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY]:
             state
     });
 
@@ -10789,28 +11291,67 @@ async function _syncSubscriptions(providerId = null) {
 }
 
 
+let subscriptionSyncLock = null;
+
 async function syncSubscriptions(providerId = null) {
-    if (
-        subscriptionSyncLock
-    ) {
-        return subscriptionSyncLock;
-    }
+    if (subscriptionSyncLock) return subscriptionSyncLock;
 
-
-    subscriptionSyncLock =
-        _syncSubscriptions(providerId)
-            .finally(
-                () => {
-                    subscriptionSyncLock =
-                        null;
-                }
-            );
-
-
+    subscriptionSyncLock = _syncSubscriptions(providerId).finally(() => {
+        subscriptionSyncLock = null;
+    });
     return subscriptionSyncLock;
 }
+const CONTINUE_LIST_KEY = "streamShellContinueWatching";
+const CONTINUE_LIMIT_KEY = "streamShellContinueWatchingCompletePercent";
+const CONTINUE_POLICY_KEY = "streamShellContinueWatchingPolicy";
+let continueListWriteQueue = Promise.resolve();
 
-
+function writeContinueWatchingList(action, payload) {
+    const pending = continueListWriteQueue.catch(() => {}).then(async () => {
+        if (action === "clear") {
+            await chrome.storage.local.remove(CONTINUE_LIST_KEY);
+            return;
+        }
+        const stored = await chrome.storage.local.get([CONTINUE_LIST_KEY, CONTINUE_LIMIT_KEY, CONTINUE_POLICY_KEY]);
+        const threshold = (0, ssBackgroundPorts.shared.normalizeContinueWatchingCompletePercent)(stored[CONTINUE_LIMIT_KEY]);
+        const sanitize = list => (0, ssBackgroundPorts.shared.sanitizeContinueWatchingEntries)(list, threshold);
+        const current = sanitize(stored[CONTINUE_LIST_KEY]);
+        let items = current;
+        if (action === "progress") {
+            const item = (0, ssBackgroundPorts.shared.normalizeContinueWatchingEntry)(payload);
+            const identity = ssBackgroundPorts.shared.getProviderMediaIdentity;
+            item.id = String(payload?.id || identity(item.provider, item.url));
+            item.updatedAt = Date.now();
+            const policy = stored[CONTINUE_POLICY_KEY];
+            const minimum = (0, ssBackgroundPorts.shared.getContinueWatchingMinimumPercent)(policy?.minPercent, threshold);
+            if (!(0, ssBackgroundPorts.shared.isValidContinueWatchingEntry)(item) ||
+                (Array.isArray(policy?.disabledProviders) && policy.disabledProviders.includes(item.provider)) ||
+                item.progressPercent < minimum) return;
+            items = items.filter(other => other.id !== item.id && identity(other.provider, other.url) !== item.id);
+            if (item.progressPercent < threshold) items.unshift(item);
+        } else if (action === "remove") {
+            items = items.filter(item => item.id !== payload);
+        } else if (action === "replace") {
+            items = payload;
+        } else if (action === "merge" || action === "import") {
+            const byId = new Map(items.map(item => [item.id, item]));
+            for (const item of sanitize(payload)) {
+                const previous = byId.get(item.id);
+                if (!previous || item.updatedAt > previous.updatedAt) byId.set(item.id, item);
+            }
+            items = [...byId.values()];
+        }
+        const next = sanitize(items);
+        await chrome.storage.local.set({ [CONTINUE_LIST_KEY]: next });
+        if (action === "import") {
+            const existingIds = new Set(current.map(item => item.id));
+            return { added: next.filter(item => !existingIds.has(item.id)).length };
+        }
+        return action === "progress" ? undefined : next;
+    });
+    continueListWriteQueue = pending;
+    return pending;
+}
 // Shared response boundary for low-risk runtime messages. Keep sender checks in
 // the router BEFORE entering this helper; this never grants permissions.
 // Returning true holds the MV3 sendResponse channel open while work settles.
@@ -10857,13 +11398,13 @@ async function isManagedProviderWindow(
     windowId
 ) {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return false;
     }
 
     const windows =
-        await getProviderWindows();
+        await (0, ssBackgroundPorts.providers.getProviderWindows)();
 
     return Object.values(
         windows
@@ -10878,10 +11419,10 @@ function isLandingSender(
 ) {
     return (
         sender?.url ===
-            LANDING_URL ||
+            ssBackgroundPorts.config.LANDING_URL ||
 
         sender?.tab?.url ===
-            LANDING_URL
+            ssBackgroundPorts.config.LANDING_URL
     );
 }
 
@@ -10891,10 +11432,10 @@ function isDashboardSender(
 ) {
     return (
         sender?.url ===
-            DASHBOARD_URL ||
+            ssBackgroundPorts.config.DASHBOARD_URL ||
 
         sender?.tab?.url ===
-            DASHBOARD_URL
+            ssBackgroundPorts.config.DASHBOARD_URL
     );
 }
 
@@ -10908,7 +11449,7 @@ function isShellHomeUiSender(
 
 function isTwitchWorkspaceSlotUiSender(sender, expectedSlotId = null) {
     const url = String(sender?.url || sender?.tab?.url || "");
-    if (!url.startsWith(TWITCH_WORKSPACE_SLOT_URL)) return false;
+    if (!url.startsWith(ssBackgroundPorts.config.TWITCH_WORKSPACE_SLOT_URL)) return false;
 
     if (!expectedSlotId) return true;
     try {
@@ -10926,7 +11467,7 @@ function isPopupSender(
 ) {
     return (
         sender?.url ===
-            POPUP_URL
+            ssBackgroundPorts.config.POPUP_URL
     );
 }
 
@@ -11079,86 +11620,6 @@ function applyYouTubeQualityInMainWorld(
         };
     }
 }
-
-
-
-async function collectProviderDiagnosticsForDashboard(
-    providerWindows,
-    browserWindows,
-    options = {}
-) {
-    const activeProvider = PROVIDERS[options.activeProvider]
-        ? options.activeProvider
-        : null;
-    const full = options.full === true;
-    const byWindowId = new Map(
-        browserWindows
-            .filter(window => Number.isInteger(window.id))
-            .map(window => [window.id, window])
-    );
-    const result = {};
-
-    for (const provider of Object.keys(PROVIDERS)) {
-        const windowId = Number.isInteger(providerWindows?.[provider])
-            ? providerWindows[provider]
-            : null;
-        const browserWindow = windowId !== null ? byWindowId.get(windowId) || null : null;
-        const entry = {
-            known: windowId !== null,
-            alive: Boolean(browserWindow),
-            windowState: browserWindow?.state || null,
-            focused: browserWindow?.focused === true,
-            bounds: browserWindow ? {
-                left: browserWindow.left ?? null,
-                top: browserWindow.top ?? null,
-                width: browserWindow.width ?? null,
-                height: browserWindow.height ?? null
-            } : null,
-            tab: null,
-            page: null,
-            liveProbe: false
-        };
-
-        if (browserWindow && windowId !== null) {
-            try {
-                const tabs = await chrome.tabs.query({ windowId, active: true });
-                const tab = tabs[0] || null;
-                if (tab) {
-                    entry.tab = {
-                        id: Number.isInteger(tab.id) ? tab.id : null,
-                        status: tab.status || null,
-                        audible: tab.audible === true,
-                        muted: tab.mutedInfo?.muted === true,
-                        discarded: tab.discarded === true
-                    };
-
-                    const shouldProbePage =
-                        Number.isInteger(tab.id) &&
-                        (full || provider === activeProvider);
-
-                    if (shouldProbePage) {
-                        entry.liveProbe = true;
-                        try {
-                            entry.page = await chrome.tabs.sendMessage(tab.id, {
-                                type: "stream-shell-provider-diagnostics"
-                            });
-                        } catch {
-                            entry.page = {
-                                ok: false,
-                                error: "Content diagnostics unavailable"
-                            };
-                        }
-                    }
-                }
-            } catch {
-            }
-        }
-
-        result[provider] = entry;
-    }
-
-    return result;
-}
 chrome.runtime.onMessage.addListener(
     (
         message,
@@ -11167,6 +11628,41 @@ chrome.runtime.onMessage.addListener(
     ) => {
         // Unexpected or malformed extension messages must not throw from the
         // background listener. Unknown message types are left to other listeners.
+        if (message?.type === "library-storage") {
+            if (!isShellHomeUiSender(sender)) {
+                sendResponse({ ok: false, error: "Invalid library storage sender." });
+                return false;
+            }
+            return streamShellRespondAsync(sendResponse, () =>
+                (0, ssBackgroundPorts.libraryStorage.requestLibraryStorage)(message.store, message.action, message.args),
+                { success: result => ({ ok: true, result }) });
+        }
+
+        if (message?.type === "direct-links") {
+            if (!isShellHomeUiSender(sender) || !["get", "merge", "import", "remove"].includes(message.action)) {
+                sendResponse({ ok: false, error: "Invalid Direct Links request." });
+                return false;
+            }
+            return streamShellRespondAsync(sendResponse, () =>
+                (0, ssBackgroundPorts.links.requestDirectLinks)(message.action, message.payload),
+                { success: result => ({ ok: true, result }) });
+        }
+
+        if (message?.type === "continue-watching-write") {
+            const { action, payload } = message;
+            const senderUrl = sender.url || sender.tab?.url;
+            const allowed = action === "progress"
+                ? sender.frameId === 0 && (0, ssBackgroundPorts.shared.isProviderOwnedMediaUrl)(payload?.provider, senderUrl)
+                : isShellHomeUiSender(sender) && ["prune", "remove", "replace", "merge", "import", "clear"].includes(action);
+            if (!allowed) {
+                sendResponse({ ok: false, error: "Invalid Continue Watching request." });
+                return false;
+            }
+            return streamShellRespondAsync(sendResponse, () =>
+                (0, ssBackgroundPorts.continueStore.writeContinueWatchingList)(action, payload),
+                { success: result => ({ ok: true, result }) });
+        }
+
         if (!message || typeof message !== "object" || typeof message.type !== "string") {
             return false;
         }
@@ -11194,7 +11690,7 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            killStreamShell()
+            (0, ssBackgroundPorts.shutdown.killStreamShell)()
                 .catch(
                     error => {
                         console.error(
@@ -11209,6 +11705,7 @@ chrome.runtime.onMessage.addListener(
 
 
         if (
+            message.type === "popup-has-direct-link" ||
             message.type ===
                 "popup-open-shell" ||
             message.type ===
@@ -11233,11 +11730,17 @@ chrome.runtime.onMessage.addListener(
             }
 
 
+            if (message.type === "popup-has-direct-link") {
+                return streamShellRespondAsync(sendResponse, () =>
+                    (0, ssBackgroundPorts.links.requestDirectLinks)("has", message.url),
+                    { success: exists => ({ ok: true, exists }) });
+            }
+
             if (
                 message.type ===
                 "popup-save-direct-link"
             ) {
-                saveDirectLinkFromBrowser(
+                (0, ssBackgroundPorts.links.saveDirectLinkFromBrowser)(
                     message.url,
                     message.title
                 )
@@ -11267,48 +11770,9 @@ chrome.runtime.onMessage.addListener(
             }
 
 
-            shuttingDown =
-                false;
-
-
-            const opening =
-                message.type ===
-                    "popup-open-direct"
-                    ? chrome.storage.local
-                        .set({
-                            streamShellPendingLandingPanel:
-                                "direct"
-                        })
-                        .then(
-                            () =>
-                                openShellHome()
-                        )
-                    : openShellWarmLastProvider();
-
-
-            opening
-                .then(
-                    () => {
-                        sendResponse({
-                            ok:
-                                true
-                        });
-                    }
-                )
-                .catch(
-                    error => {
-                        sendResponse({
-                            ok:
-                                false,
-
-                            error:
-                                error.message
-                        });
-                    }
-                );
-
-
-            return true;
+            return streamShellRespondAsync(sendResponse, () =>
+                (0, ssBackgroundPorts.workspace.openWorkspaceFromPopup)(message.type === "popup-open-direct"),
+                { success: () => ({ ok: true }) });
         }
 
 
@@ -11319,7 +11783,7 @@ chrome.runtime.onMessage.addListener(
             }
             return streamShellRespondAsync(
                 sendResponse,
-                () => setTitlebarSettingsOpen(message.open === true),
+                () => (0, ssBackgroundPorts.titlebar.setTitlebarSettingsOpen)(message.open === true),
                 { success: () => ({ ok: true }), failure: () => ({ ok: false }) }
             );
         }
@@ -11344,19 +11808,8 @@ chrome.runtime.onMessage.addListener(
                         return;
                     }
 
-                    const active = message.active === true;
-
-                    if (active) {
-                        titlebarFullscreenWindowId = sender.tab.windowId;
-                        titlebarFullscreenActive = true;
-                    } else if (
-                        titlebarFullscreenWindowId === sender.tab.windowId
-                    ) {
-                        titlebarFullscreenWindowId = null;
-                        titlebarFullscreenActive = false;
-                    }
-
-                    await syncConnectedTitlebarNative().catch(() => {});
+                    await (0, ssBackgroundPorts.titlebar.updateTitlebarFullscreenState)(
+                        sender.tab.windowId, message.active === true);
                     sendResponse({ ok: true });
                 })
                 .catch(() => sendResponse({ ok: false }));
@@ -11399,8 +11852,8 @@ chrome.runtime.onMessage.addListener(
 
                     const operation =
                         message.action === "suspend"
-                            ? suspendVolumeCaptureForFullscreen(sender.tab.id)
-                            : resumeVolumeCaptureAfterFullscreen(sender.tab.id);
+                            ? (0, ssBackgroundPorts.audio.suspendVolumeCaptureForFullscreen)(sender.tab.id)
+                            : (0, ssBackgroundPorts.audio.resumeVolumeCaptureAfterFullscreen)(sender.tab.id);
 
                     return operation.then(sendResponse);
                 })
@@ -11425,7 +11878,7 @@ chrome.runtime.onMessage.addListener(
             if (
                 !sender.tab ||
                 !Number.isInteger(sender.tab.windowId) ||
-                !PROVIDERS[event.provider]
+                !(0, ssBackgroundPorts.providerTargets.getProviderTarget)(event.provider)
             ) {
                 sendResponse({ ok: false });
                 return;
@@ -11438,7 +11891,7 @@ chrome.runtime.onMessage.addListener(
                         return;
                     }
 
-                    return recordFlightEvent({
+                    return (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                         source: "provider",
                         category: event.category,
                         action: event.action,
@@ -11461,7 +11914,7 @@ chrome.runtime.onMessage.addListener(
             const origin = isDashboardSender(sender) ? 'dashboard' : 'landing';
             const raw = message.incident || {};
             return streamShellRespondAsync(sendResponse, () =>
-                recordStreamShellPerformanceIncident({
+                (0, ssBackgroundPorts.titlebar.reportStreamShellPerformanceIncident)({
                     source: origin, kind: raw.kind,
                     durationMs: raw.durationMs,
                     visible: raw.visible
@@ -11477,7 +11930,7 @@ chrome.runtime.onMessage.addListener(
             const event = message.event || {};
             return streamShellRespondAsync(
                 sendResponse,
-                () => recordFlightEvent({
+                () => (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                     source: "dashboard",
                     category: event.category,
                     action: event.action,
@@ -11497,7 +11950,7 @@ chrome.runtime.onMessage.addListener(
             }
             return streamShellRespondAsync(
                 sendResponse,
-                () => runStreamShellProviderRepair(message.provider, message.action),
+                () => (0, ssBackgroundPorts.health.runStreamShellProviderRepair)(message.provider, message.action),
                 { fallback: "Repair failed." }
             );
         }
@@ -11511,128 +11964,7 @@ chrome.runtime.onMessage.addListener(
                 sendResponse({ ok: false });
                 return;
             }
-            const cached = shellWideFocusCache;
-            const workspace = cached[TWITCH_WORKSPACE_V2_STORAGE_KEY];
-            const selfTest = cached[STREAM_SHELL_SELF_TEST_KEY] || null;
-            const registeredProviderWindows = cached.providerWindows || {};
-            const providerDiagnostics = Object.fromEntries(
-                Object.keys(PROVIDERS).map(provider => {
-                    const windowId = registeredProviderWindows[provider];
-                    const known = Number.isInteger(windowId);
-                    const reportEntry = selfTest?.providers?.[provider];
-                    // Window liveness must not be inferred from an ID: only a
-                    // cached test is available, not a current live probe.
-                    return [provider, {
-                        known,
-                        alive: known && reportEntry?.windowAlive === true ? true : null,
-                        windowId: known ? windowId : null,
-                        cached: true,
-                        page: null
-                    }];
-                })
-            );
-            const workspaceWindows = TWITCH_WORKSPACE_V2_SLOT_IDS.map(id => {
-                const slot = workspace?.slots?.[id];
-                const windowId = slot?.windowId;
-                const claim = Number.isInteger(windowId)
-                    ? twitchWorkspaceV2ClaimStates.get(windowId)
-                    : null;
-                return {
-                    slot: id,
-                    id: Number.isInteger(windowId) ? windowId : null,
-                    kind: slot?.kind || 'empty',
-                    configuredUrl: slot?.url || null,
-                    configuredMuted: slot?.audioMuted !== false,
-                    state: Number.isInteger(windowId) ? 'registered' : null,
-                    twitchRuntimeStatus: Number.isInteger(windowId) ? 'not-probed' : 'not-opened',
-                    cached: true,
-                    nativeClaim: claim ? {
-                        phase: claim.phase,
-                        member: claim.member,
-                        attempts: claim.attempts,
-                        sentAgoMs: Math.max(0, Date.now() - claim.sentAt),
-                        acknowledgedAgoMs: claim.acknowledgedAt
-                            ? Math.max(0, Date.now() - claim.acknowledgedAt) : null,
-                        forceRebindPending: twitchWorkspaceV2ForceRebindIds.has(windowId)
-                    } : null
-                };
-            });
-            const providerIds = Object.values(registeredProviderWindows).filter(Number.isInteger);
-            const knownShellWindows = [cached.landingWindowId, cached.dashboardWindowId, ...providerIds,
-                ...workspaceWindows.map(item => item.id)].filter(Number.isInteger);
-            sendResponse({
-                ok: true,
-                diagnosticsMode: 'runtime-cached',
-                cacheReady: shellWideFocusCacheReady,
-                activeProvider: cached.activeProvider || null,
-                leftMode: cached.leftMode || 'landing',
-                rightMode: cached.rightMode || 'dashboard',
-                // This is managed-window count, not Opera's browser-wide total.
-                managedWindowsRegistered: new Set(knownShellWindows).size,
-                browserWindowsTotal: null,
-                providerWindowsKnown: providerIds.length,
-                providerWindowsAlive: null,
-                providerWindows: providerDiagnostics,
-                landingWindowRegistered: Number.isInteger(cached.landingWindowId),
-                dashboardWindowRegistered: Number.isInteger(cached.dashboardWindowId),
-                launchSelfTest: selfTest,
-                displayProfile: streamShellDisplayProfileCache || null,
-                twitchWorkspaceV2: {
-                    active: !!workspace,
-                    version: workspace?.version || TWITCH_WORKSPACE_V2_VERSION,
-                    visible: cached.rightMode === 'twitch',
-                    covered: cached.rightMode !== 'twitch',
-                    selectedSlot: workspace?.selectedSlot || null,
-                    activationCount: workspace?.activationCount || 0,
-                    nativeClusterMembers: titlebarLastNativeStatus?.twitchClusterMembers ?? null,
-                    nativeClusterMap: titlebarLastNativeStatus?.twitchClusterMap || null,
-                    updatedAt: workspace?.updatedAt || null,
-                    windows: workspaceWindows
-                },
-                titlebarConnected: Boolean(titlebarPort),
-                titlebarProtocolReady: titlebarProtocolReady === true,
-                titlebarProtocolVersion: TITLEBAR_PROTOCOL_VERSION,
-                titlebarReconcileIntervalMs: TITLEBAR_RECONCILE_INTERVAL_MS,
-                titlebarNativeStatus: titlebarLastNativeStatus,
-                titlebarVisibilityMode: shellWideFocusVisibility || 'unknown',
-                titlebarSettingsOpen: titlebarSettingsOpen === true,
-                titlebarVolumeActive: titlebarVolumeActive === true,
-                titlebarArtwork: Object.fromEntries(streamShellTitlebarArtworkStatus),
-                titlebarProviderSync: {
-                    phase: titlebarProviderSyncPhase,
-                    generation: titlebarProviderGeneration,
-                    acknowledgedGeneration: titlebarProviderAckGeneration,
-                    lastSentAt: titlebarProviderLastSentAt,
-                    lastAcknowledgedAt: titlebarProviderLastAckAt,
-                    skippedIcons: titlebarProviderLastRejectedIconCount,
-                    lastError: titlebarProviderLastError
-                },
-                // Absence of an IPC probe does NOT mean Discord has failed.
-                discord: null,
-                offscreenDocumentAlive: null,
-                audio: null,
-                flightRecorder: {
-                    format: 'stream-shell-flight-recorder', version: 1,
-                    count: flightRecorderEvents.length,
-                    maxEvents: STREAM_SHELL_FLIGHT_RECORDER_MAX_EVENTS,
-                    updatedAt: flightRecorderEvents.at(-1)?.at || null,
-                    events: flightRecorderEvents.slice(-60)
-                },
-                runtimeCounters: {
-                    focusEvents: shellWideFocusEventCount,
-                    lastFocusId: shellWideFocusLastId,
-                    focusCacheReady: shellWideFocusCacheReady,
-                    eventQueuePending: shellWindowEventPendingCount,
-                    eventQueueRunning: shellWindowEventRunning,
-                    transitionActive: streamShellTransitionActive,
-                    transitionWaiters: streamShellTransitionWaiters,
-                    rendererLaunchKind: streamShellLastRendererLaunchKind,
-                    rendererLastLaunchAt: streamShellLastRendererLaunchFinishedAt,
-                    nativeSlowAuditSkippedUnmanaged: titlebarSlowReconcileSkippedUnmanaged,
-                    nativeSlowAuditLastRunAt: titlebarSlowReconcileLastRanAt,
-                    nativeSlowAuditDeferred: shouldDeferTitlebarSlowReconcile()
-                }
-            });
+            sendResponse((0, ssBackgroundPorts.health.getCachedDashboardDiagnostics)());
             return;
         }
 
@@ -11653,168 +11985,11 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            Promise.all([
-                chrome.storage.local.get([
-                    "activeProvider",
-                    "leftMode",
-                    "rightMode",
-                    "providerWindows",
-                    "landingWindowId",
-                    "dashboardWindowId",
-                    "streamShellLaunchSelfTest"
-                ]),
-                chrome.windows.getAll({
-                    populate:
-                        false
-                }),
-                getDiscordNativeStatus(),
-                getVolumeCaptureSession(),
-                getTitlebarVisibilityMode(),
-                getFlightRecorderSnapshot(message.full === true ? null : 60),
-                getStreamShellDisplayProfile()
-            ])
-                .then(
-                    async ([
-                        state,
-                        browserWindows,
-                        discord,
-                        volumeSession,
-                        titlebarVisibilityMode,
-                        flightRecorder,
-                        displayProfile
-                    ]) => {
-                        const aliveIds =
-                            new Set(
-                                browserWindows
-                                    .map(window => window.id)
-                                    .filter(Number.isInteger)
-                            );
-
-                        const providerWindowIds =
-                            Object.values(
-                                state.providerWindows ||
-                                {}
-                            )
-                                .filter(Number.isInteger);
-
-                        const fullDiagnostics = message.full === true;
-                        const diagnosticsActiveProvider = PROVIDERS[state.activeProvider]
-                            ? state.activeProvider
-                            : (PROVIDERS[state.leftMode] ? state.leftMode : null);
-                        const providerDiagnostics =
-                            await collectProviderDiagnosticsForDashboard(
-                                state.providerWindows || {},
-                                browserWindows,
-                                {
-                                    activeProvider: diagnosticsActiveProvider,
-                                    full: fullDiagnostics
-                                }
-                            );
-
-                        const launchSelfTest =
-                            state.streamShellLaunchSelfTest ||
-                            null;
-
-                        const twitchSplitLab =
-                            await getTwitchSplitLabDiagnostics();
-
-                        const twitchWorkspaceV2 =
-                            await getTwitchWorkspaceV2Diagnostics();
-
-                        let offscreenDocumentAlive = false;
-                        try {
-                            const contexts = await chrome.runtime.getContexts({
-                                contextTypes: ["OFFSCREEN_DOCUMENT"]
-                            });
-                            offscreenDocumentAlive = contexts.length > 0;
-                        } catch {
-                        }
-
-                        sendResponse({
-                            ok: true,
-                            diagnosticsMode: fullDiagnostics ? "full" : "panel",
-                            activeProvider: state.activeProvider || null,
-                            leftMode: state.leftMode || "landing",
-                            rightMode: state.rightMode || "dashboard",
-                            browserWindowsTotal: browserWindows.length,
-                            providerWindowsKnown: providerWindowIds.length,
-                            providerWindowsAlive: providerWindowIds.filter(id => aliveIds.has(id)).length,
-                            providerWindows: providerDiagnostics,
-                            launchSelfTest,
-                            landingWindowAlive:
-                                Number.isInteger(state.landingWindowId) &&
-                                aliveIds.has(state.landingWindowId),
-                            dashboardWindowAlive:
-                                Number.isInteger(state.dashboardWindowId) &&
-                                aliveIds.has(state.dashboardWindowId),
-                            titlebarConnected: Boolean(titlebarPort),
-                            titlebarProtocolReady: titlebarProtocolReady === true,
-                            titlebarProtocolVersion: TITLEBAR_PROTOCOL_VERSION,
-                            titlebarReconcileIntervalMs: TITLEBAR_RECONCILE_INTERVAL_MS,
-                            titlebarNativeStatus: titlebarLastNativeStatus,
-                            titlebarArtwork: Object.fromEntries(streamShellTitlebarArtworkStatus),
-                            titlebarProviderSync: {
-                                phase: titlebarProviderSyncPhase,
-                                generation: titlebarProviderGeneration,
-                                acknowledgedGeneration: titlebarProviderAckGeneration,
-                                lastSentAt: titlebarProviderLastSentAt,
-                                lastAcknowledgedAt: titlebarProviderLastAckAt,
-                                skippedIcons: titlebarProviderLastRejectedIconCount,
-                                lastError: titlebarProviderLastError
-                            },
-                            titlebarVisibilityMode: titlebarVisibilityMode || "unknown",
-                            titlebarSettingsOpen: titlebarSettingsOpen === true,
-                            titlebarVolumeActive: titlebarVolumeActive === true,
-                            discord,
-                            offscreenDocumentAlive,
-                            flightRecorder,
-                            displayProfile,
-                            twitchSplitLab,
-                            twitchWorkspaceV2,
-                            cacheReady: shellWideFocusCacheReady,
-                            runtimeCounters: {
-                                focusEvents: shellWideFocusEventCount,
-                                lastFocusId: shellWideFocusLastId,
-                                focusCacheReady: shellWideFocusCacheReady,
-                                eventQueuePending: shellWindowEventPendingCount,
-                                eventQueueRunning: shellWindowEventRunning,
-                                transitionActive: streamShellTransitionActive,
-                                transitionWaiters: streamShellTransitionWaiters,
-                                rendererLaunchKind: streamShellLastRendererLaunchKind,
-                                rendererLastLaunchAt: streamShellLastRendererLaunchFinishedAt,
-                                nativeSlowAuditSkippedUnmanaged: titlebarSlowReconcileSkippedUnmanaged,
-                                nativeSlowAuditLastRunAt: titlebarSlowReconcileLastRanAt,
-                                nativeSlowAuditDeferred: shouldDeferTitlebarSlowReconcile()
-                            },
-                            audio:
-                                volumeSession
-                                    ? {
-                                        active: true,
-                                        provider: volumeSession.provider || null,
-                                        percent: volumeSession.percent ?? null,
-                                        profile: volumeSession.profile || null,
-                                        tabId: Number.isInteger(volumeSession.tabId) ? volumeSession.tabId : null
-                                    }
-                                    : {
-                                        active: false,
-                                        provider: null,
-                                        percent: null,
-                                        profile: null,
-                                        tabId: null
-                                    }
-                        });
-                    }
-                )
-                .catch(
-                    error => {
-                        sendResponse({
-                            ok: false,
-                            error: error?.message || "Diagnostics failed."
-                        });
-                    }
-                );
-
-            return true;
+            return streamShellRespondAsync(
+                sendResponse,
+                () => (0, ssBackgroundPorts.health.getDashboardDiagnostics)(message.full === true),
+                { failure: error => ({ ok: false, error: error?.message || "Diagnostics failed." }) }
+            );
         }
 
 
@@ -11827,9 +12002,7 @@ chrome.runtime.onMessage.addListener(
                 !Number.isInteger(
                     sender.tab.windowId
                 ) ||
-                !PROVIDERS[
-                    message.provider
-                ]
+                !(0, ssBackgroundPorts.providerTargets.getProviderTarget)(message.provider)
             ) {
                 sendResponse({ ok: false });
                 return;
@@ -11845,9 +12018,10 @@ chrome.runtime.onMessage.addListener(
                             return;
                         }
 
-                        return updateProviderSelfTestReport(
+                        return (0, ssBackgroundPorts.selfTest.updateProviderSelfTestReport)(
                             message.provider,
-                            message.report
+                            message.report,
+                            ssBackgroundPorts.titlebar.isTitlebarConnected
                         )
                             .then(
                                 ok => {
@@ -11867,7 +12041,7 @@ chrome.runtime.onMessage.addListener(
 
 
         if (
-            shuttingDown
+            ssBackgroundPorts.admission.shuttingDown
         ) {
             sendResponse({
                 ok:
@@ -11898,7 +12072,7 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            getProviderResourceWindowState(
+            (0, ssBackgroundPorts.resources.getProviderResourceWindowState)(
                 sender.tab.windowId
             )
                 .then(sendResponse)
@@ -11971,12 +12145,12 @@ chrome.runtime.onMessage.addListener(
             message.type ===
             "is-stream-shell-twitch-window"
         ) {
-            if (!sender.tab || !isTwitchUrl(sender.tab.url)) {
+            if (!sender.tab || !(0, ssBackgroundPorts.twitch.isTwitchUrl)(sender.tab.url)) {
                 sendResponse({ managed: false });
                 return;
             }
 
-            isStreamShellTwitchAutomationWindow(sender.tab.windowId)
+            (0, ssBackgroundPorts.twitch.isStreamShellTwitchAutomationWindow)(sender.tab.windowId)
                 .then(managed => sendResponse({ managed }))
                 .catch(() => sendResponse({ managed: false }));
 
@@ -12057,7 +12231,7 @@ chrome.runtime.onMessage.addListener(
                         }
 
                         const events =
-                            await fetchCrunchyrollSkipEvents(
+                            await (0, ssBackgroundPorts.skip.fetchCrunchyrollSkipEvents)(
                                 message.episodeId
                             );
 
@@ -12200,7 +12374,7 @@ chrome.runtime.onMessage.addListener(
             Promise.resolve()
                 .then(
                     async () => {
-                        const compact = streamShellDisplayProfileCache?.mode === "compact";
+                        const compact = (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() === "compact";
                         // A provider button (including Now Playing) changes the
                         // LEFT pane only. Do not touch the Discord native host
                         // on the right in Wide mode; even a no-op hide call can
@@ -12208,11 +12382,11 @@ chrome.runtime.onMessage.addListener(
                         if (compact) {
                             const rightState = await chrome.storage.local.get("rightMode");
                             if (rightState.rightMode === "discord") {
-                                await hideDiscordForDashboard();
+                                await (0, ssBackgroundPorts.discordNative.hideDiscordForDashboard)();
                             }
                         }
 
-                        await switchProvider(
+                        await (0, ssBackgroundPorts.providerSelection.switchProvider)(
                             message.provider
                         );
                     }
@@ -12280,7 +12454,7 @@ chrome.runtime.onMessage.addListener(
                             return;
                         }
 
-                        return switchProvider(
+                        return (0, ssBackgroundPorts.providerSelection.switchProvider)(
                             message.provider
                         )
                             .then(
@@ -12323,7 +12497,7 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            showTwitchWorkspaceV2("workspace")
+            (0, ssBackgroundPorts.twitch.showTwitchWorkspaceV2)("workspace")
                 .then(status => sendResponse({ ok: true, status }))
                 .catch(error => {
                     console.error("Twitch workspace failed:", error);
@@ -12344,7 +12518,7 @@ chrome.runtime.onMessage.addListener(
             }
 
             const target = message.target === "drops" ? "drops" : "resume";
-            showTwitch(target)
+            (0, ssBackgroundPorts.twitch.showTwitch)(target)
                 .then(() => sendResponse({ ok: true }))
                 .catch(error => {
                     console.error("Twitch utility failed:", error);
@@ -12355,84 +12529,25 @@ chrome.runtime.onMessage.addListener(
         }
 
 
-        // The heavy Twitch automation is optional; the early utility requests
-        // it only after slot-staggering. The injection is document- and frame-
-        // scoped, like the lazy HUD, to avoid stale work after navigation.
-        if (message.type === "twitch-workspace-v2-load-automation") {
-            const tab = sender.tab;
-            if (!Number.isInteger(tab?.id) || !Number.isInteger(tab?.windowId) ||
-                sender.frameId !== 0 || !sender.documentId || !isTwitchUrl(tab.url)) {
-                sendResponse({ ok: false, error: "Invalid Twitch automation sender." });
-                return;
-            }
-            getTwitchWorkspaceV2Context(tab.windowId).then(async context => {
-                if (!context?.managed || context?.role !== "slot" ||
-                    !["a", "b", "c", "d"].includes(context.slotId)) {
-                    sendResponse({ ok: false, error: "Not a managed Twitch V2 slot." });
-                    return;
-                }
-                // Fail closed if the Chromium document identifier is absent:
-                // never inject an old slot's deferred script into a new page.
-                const target = { tabId: tab.id, documentIds: [sender.documentId] };
-                try {
-                    await chrome.scripting.executeScript({
-                        target,
-                        files: ["providers/player/twitch-automation.js"]
-                    });
-                    sendResponse({ ok: true });
-                } catch (error) {
-                    sendResponse({ ok: false, error: String(error?.message || error) });
-                }
-            }).catch(error => sendResponse({ ok: false, error: String(error?.message || error) }));
+        if (message.type === "twitch-workspace-v2-load-automation" ||
+            message.type === "twitch-workspace-v2-load-hud") {
+            const kind = message.type === "twitch-workspace-v2-load-automation" ? "automation" : "hud";
+            (0, ssBackgroundPorts.twitch.loadTwitchWorkspaceV2Content)(sender, kind)
+                .then(sendResponse)
+                .catch(error => sendResponse({ ok: false, error: String(error?.message || error) }));
             return true;
         }
-
-        // The large Twitch HUD is optional; inject only after a small
-        // document_idle admission script verifies its managed V2 slot.
-        if (message.type === "twitch-workspace-v2-load-hud") {
-            const tab = sender.tab;
-            if (!Number.isInteger(tab?.id) || !Number.isInteger(tab?.windowId) ||
-                sender.frameId !== 0 || !isTwitchUrl(tab.url)) {
-                sendResponse({ ok: false, error: "Invalid Twitch HUD sender." });
-                return;
-            }
-
-            getTwitchWorkspaceV2Context(tab.windowId).then(async context => {
-                if (!context?.managed || context?.role !== "slot" ||
-                    !["a", "b", "c", "d"].includes(context.slotId)) {
-                    sendResponse({ ok: false, error: "Not a managed Twitch V2 slot." });
-                    return;
-                }
-                // documentIds pins injection to the requesting document,
-                // preventing a quick navigation from receiving stale HUD work.
-                // Chromium/Opera GX MV3 exposes sender.documentId.
-                const target = sender.documentId
-                    ? { tabId: tab.id, documentIds: [sender.documentId] }
-                    : { tabId: tab.id, frameIds: [0] };
-                try {
-                    await chrome.scripting.executeScript({
-                        target,
-                        files: ["providers/player/twitch-workspace-v2.js"]
-                    });
-                    sendResponse({ ok: true });
-                } catch (error) {
-                    sendResponse({ ok: false, error: String(error?.message || error) });
-                }
-            }).catch(error => sendResponse({ ok: false, error: String(error?.message || error) }));
-            return true;
-        }
-
 
         if (
             message.type ===
             "get-stream-shell-twitch-workspace-context"
         ) {
-            if (!sender.tab || !isTwitchUrl(sender.tab.url)) {
+            if (!sender.tab || !(0, ssBackgroundPorts.twitch.isTwitchUrl)(sender.tab.url)) {
                 sendResponse({ managed: false });
                 return;
             }
 
-            getTwitchWorkspaceV2Context(sender.tab.windowId)
+            (0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2Context)(sender.tab.windowId)
                 .then(context => sendResponse(context))
                 .catch(() => sendResponse({ managed: false }));
             return true;
@@ -12448,7 +12563,7 @@ chrome.runtime.onMessage.addListener(
                 isShellHomeUiSender(sender) ||
                 isTwitchWorkspaceSlotUiSender(sender, requestedSlotId)
             ) {
-                assignTwitchWorkspaceV2Slot(
+                (0, ssBackgroundPorts.twitch.assignTwitchWorkspaceV2Slot)(
                     requestedSlotId,
                     message.input,
                     message.kind,
@@ -12464,10 +12579,10 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            isTwitchWorkspaceV2WindowId(sender.tab.windowId)
+            (0, ssBackgroundPorts.twitch.isTwitchWorkspaceV2WindowId)(sender.tab.windowId)
                 .then(managed => {
                     if (!managed) throw new Error("Unmanaged Twitch workspace sender.");
-                    return assignTwitchWorkspaceV2Slot(
+                    return (0, ssBackgroundPorts.twitch.assignTwitchWorkspaceV2Slot)(
                         String(message.slotId || "").toLowerCase(),
                         message.input,
                         message.kind,
@@ -12489,10 +12604,10 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            isTwitchWorkspaceV2WindowId(sender.tab.windowId)
+            (0, ssBackgroundPorts.twitch.isTwitchWorkspaceV2WindowId)(sender.tab.windowId)
                 .then(managed => {
                     if (!managed) throw new Error("Unmanaged Twitch workspace sender.");
-                    return clearTwitchWorkspaceV2Slot(String(message.slotId || "").toLowerCase());
+                    return (0, ssBackgroundPorts.twitch.clearTwitchWorkspaceV2Slot)(String(message.slotId || "").toLowerCase());
                 })
                 .then(ok => sendResponse({ ok }))
                 .catch(error => sendResponse({ ok: false, error: error.message }));
@@ -12510,10 +12625,10 @@ chrome.runtime.onMessage.addListener(
             }
 
             const slotId = String(message.slotId || "").toLowerCase();
-            isTwitchWorkspaceV2WindowId(sender.tab.windowId)
+            (0, ssBackgroundPorts.twitch.isTwitchWorkspaceV2WindowId)(sender.tab.windowId)
                 .then(managed => {
                     if (!managed) throw new Error("Unmanaged Twitch workspace sender.");
-                    return setTwitchWorkspaceV2SlotMuted(slotId, message.muted === true);
+                    return (0, ssBackgroundPorts.twitch.setTwitchWorkspaceV2SlotMuted)(slotId, message.muted === true);
                 })
                 .then(muted => sendResponse({ ok: true, muted }))
                 .catch(error => sendResponse({ ok: false, error: error.message }));
@@ -12531,14 +12646,14 @@ chrome.runtime.onMessage.addListener(
             }
 
             const slotId = String(message.slotId || "").toLowerCase();
-            isTwitchWorkspaceV2WindowId(sender.tab.windowId)
+            (0, ssBackgroundPorts.twitch.isTwitchWorkspaceV2WindowId)(sender.tab.windowId)
                 .then(async managed => {
                     if (!managed) throw new Error("Unmanaged Twitch workspace sender.");
-                    const record = await getTwitchWorkspaceV2Record();
-                    if (getTwitchWorkspaceV2SlotByWindowId(record, sender.tab.windowId) !== slotId) {
+                    const record = await (0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2Record)();
+                    if ((0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2SlotByWindowId)(record, sender.tab.windowId) !== slotId) {
                         throw new Error("Twitch workspace slot mismatch.");
                     }
-                    return setTwitchWorkspaceV2SlotRaidProtection(
+                    return (0, ssBackgroundPorts.twitch.setTwitchWorkspaceV2SlotRaidProtection)(
                         slotId,
                         message.enabled === true
                     );
@@ -12559,14 +12674,14 @@ chrome.runtime.onMessage.addListener(
             }
 
             const slotId = String(message.slotId || "").toLowerCase();
-            isTwitchWorkspaceV2WindowId(sender.tab.windowId)
+            (0, ssBackgroundPorts.twitch.isTwitchWorkspaceV2WindowId)(sender.tab.windowId)
                 .then(async managed => {
                     if (!managed) throw new Error("Unmanaged Twitch workspace sender.");
-                    const record = await getTwitchWorkspaceV2Record();
-                    if (getTwitchWorkspaceV2SlotByWindowId(record, sender.tab.windowId) !== slotId) {
+                    const record = await (0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2Record)();
+                    if ((0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2SlotByWindowId)(record, sender.tab.windowId) !== slotId) {
                         throw new Error("Twitch workspace slot mismatch.");
                     }
-                    return reloadTwitchWorkspaceV2Slot(slotId);
+                    return (0, ssBackgroundPorts.twitch.reloadTwitchWorkspaceV2Slot)(slotId);
                 })
                 .then(ok => sendResponse({ ok }))
                 .catch(error => sendResponse({ ok: false, error: error.message }));
@@ -12584,14 +12699,14 @@ chrome.runtime.onMessage.addListener(
             }
 
             const slotId = String(message.slotId || "").toLowerCase();
-            isTwitchWorkspaceV2WindowId(sender.tab.windowId)
+            (0, ssBackgroundPorts.twitch.isTwitchWorkspaceV2WindowId)(sender.tab.windowId)
                 .then(async managed => {
                     if (!managed) throw new Error("Unmanaged Twitch workspace sender.");
-                    const record = await getTwitchWorkspaceV2Record();
-                    if (getTwitchWorkspaceV2SlotByWindowId(record, sender.tab.windowId) !== slotId) {
+                    const record = await (0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2Record)();
+                    if ((0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2SlotByWindowId)(record, sender.tab.windowId) !== slotId) {
                         throw new Error("Twitch workspace slot mismatch.");
                     }
-                    return toggleTwitchWorkspaceV2PaneFullscreen(slotId);
+                    return (0, ssBackgroundPorts.twitch.toggleTwitchWorkspaceV2PaneFullscreen)(slotId);
                 })
                 .then(result => sendResponse({ ok: true, ...result }))
                 .catch(error => sendResponse({ ok: false, error: error.message }));
@@ -12609,20 +12724,10 @@ chrome.runtime.onMessage.addListener(
             }
 
             const slotId = String(message.slotId || "").toLowerCase();
-            isTwitchWorkspaceV2WindowId(sender.tab.windowId)
+            (0, ssBackgroundPorts.twitch.isTwitchWorkspaceV2WindowId)(sender.tab.windowId)
                 .then(async managed => {
                     if (!managed) throw new Error("Unmanaged Twitch workspace sender.");
-                    if (!TWITCH_WORKSPACE_V2_SLOT_IDS.includes(slotId)) throw new Error("Invalid Twitch workspace slot.");
-                    let record = await getTwitchWorkspaceV2Record();
-                    const targetId = record?.slots?.[slotId]?.windowId;
-                    if (!Number.isInteger(targetId)) return false;
-                    if (record.selectedSlot !== slotId) {
-                        record = { ...record, selectedSlot: slotId, updatedAt: Date.now() };
-                        await chrome.storage.local.set({ [TWITCH_WORKSPACE_V2_STORAGE_KEY]: record });
-                    }
-                    await chrome.windows.update(targetId, { focused: true }).catch(() => {});
-                    raiseTwitchWorkspaceV2NativeCluster(slotId);
-                    return true;
+                    return (0, ssBackgroundPorts.twitch.focusTwitchWorkspaceV2Slot)(slotId);
                 })
                 .then(ok => sendResponse({ ok }))
                 .catch(error => sendResponse({ ok: false, error: error.message }));
@@ -12639,10 +12744,10 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            isTwitchWorkspaceV2WindowId(sender.tab.windowId)
+            (0, ssBackgroundPorts.twitch.isTwitchWorkspaceV2WindowId)(sender.tab.windowId)
                 .then(managed => {
                     if (!managed) throw new Error("Unmanaged Twitch workspace sender.");
-                    return raiseExistingTwitchWorkspaceV2(String(message.slotId || "").toLowerCase());
+                    return (0, ssBackgroundPorts.twitch.raiseExistingTwitchWorkspaceV2)(String(message.slotId || "").toLowerCase());
                 })
                 .then(ok => sendResponse({ ok }))
                 .catch(error => sendResponse({ ok: false, error: error.message }));
@@ -12659,10 +12764,10 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            isTwitchWorkspaceV2WindowId(sender.tab.windowId)
+            (0, ssBackgroundPorts.twitch.isTwitchWorkspaceV2WindowId)(sender.tab.windowId)
                 .then(managed => {
                     if (!managed) throw new Error("Unmanaged Twitch workspace sender.");
-                    return showTwitchWorkspaceV2("workspace");
+                    return (0, ssBackgroundPorts.twitch.showTwitchWorkspaceV2)("workspace");
                 })
                 .then(() => sendResponse({ ok: true }))
                 .catch(error => sendResponse({ ok: false, error: error.message }));
@@ -12674,12 +12779,12 @@ chrome.runtime.onMessage.addListener(
             message.type ===
             "twitch-user-interaction"
         ) {
-            if (!sender.tab || !isTwitchUrl(sender.tab.url)) {
+            if (!sender.tab || !(0, ssBackgroundPorts.twitch.isTwitchUrl)(sender.tab.url)) {
                 sendResponse({ ok: false });
                 return;
             }
 
-            markTwitchUserInteraction(sender.tab)
+            (0, ssBackgroundPorts.twitch.markTwitchUserInteraction)(sender.tab)
                 .then(ok => sendResponse({ ok }))
                 .catch(() => sendResponse({ ok: false }));
 
@@ -12691,12 +12796,12 @@ chrome.runtime.onMessage.addListener(
             message.type ===
             "twitch-arm-raid-guard"
         ) {
-            if (!sender.tab || !isTwitchUrl(sender.tab.url)) {
+            if (!sender.tab || !(0, ssBackgroundPorts.twitch.isTwitchUrl)(sender.tab.url)) {
                 sendResponse({ ok: false });
                 return;
             }
 
-            armTwitchRaidGuard(sender.tab, message.sourceUrl || sender.tab.url)
+            (0, ssBackgroundPorts.twitch.armTwitchRaidGuard)(sender.tab, message.sourceUrl || sender.tab.url)
                 .then(ok => sendResponse({ ok }))
                 .catch(() => sendResponse({ ok: false }));
 
@@ -12708,12 +12813,12 @@ chrome.runtime.onMessage.addListener(
             message.type ===
             "twitch-disarm-raid-guard"
         ) {
-            if (!sender.tab || !isTwitchUrl(sender.tab.url)) {
+            if (!sender.tab || !(0, ssBackgroundPorts.twitch.isTwitchUrl)(sender.tab.url)) {
                 sendResponse({ ok: false });
                 return;
             }
 
-            disarmTwitchRaidGuard(sender.tab)
+            (0, ssBackgroundPorts.twitch.disarmTwitchRaidGuard)(sender.tab)
                 .then(ok => sendResponse({ ok }))
                 .catch(() => sendResponse({ ok: false }));
 
@@ -12726,7 +12831,7 @@ chrome.runtime.onMessage.addListener(
                 sendResponse({ok:false,error:"Only Stream Shell Dashboard can terminate Mangayomi."});
                 return false;
             }
-            killMangayomiByUserRequest()
+            (0, ssBackgroundPorts.mangayomi.killMangayomiByUserRequest)()
                 .then(() => sendResponse({ok:true}))
                 .catch(error => sendResponse({ok:false,error:String(error?.message || error)}));
             return true;
@@ -12736,7 +12841,7 @@ chrome.runtime.onMessage.addListener(
                 sendResponse({ok:false,error:"Only Stream Shell may open Mangayomi results."});
                 return false;
             }
-            streamShellMangayomiOpenSourceResult(message.resultId)
+            (0, ssBackgroundPorts.mangayomi.streamShellMangayomiOpenSourceResult)(message.resultId)
                 .then(result => sendResponse({ok:true, ...result}))
                 .catch(error => sendResponse({ok:false,error:String(error?.message || error)}));
             return true;
@@ -12746,7 +12851,7 @@ chrome.runtime.onMessage.addListener(
                 sendResponse({ok:false,error:"Only the managed Stream Shell UI may search Mangayomi."});
                 return false;
             }
-            streamShellMangayomiDirectSearch(message.query, message.itemType)
+            (0, ssBackgroundPorts.mangayomi.streamShellMangayomiDirectSearch)(message.query, message.itemType)
                 .then(result => sendResponse({ok:true, dispatched:result.dispatched, fallback:result.fallback === true, reason:result.reason || null, searchResults:result.searchResults || null}))
                 .catch(error => sendResponse({ok:false,error:String(error?.message || error)}));
             return true;
@@ -12756,7 +12861,7 @@ chrome.runtime.onMessage.addListener(
                 sendResponse({ok:false,error:"Only a managed Landing/Dashboard may launch Mangayomi."});
                 return false;
             }
-            switchProvider("mangayomi")
+            (0, ssBackgroundPorts.providerSelection.switchProvider)("mangayomi")
                 .then(() => sendResponse({ok:true}))
                 .catch(error => sendResponse({ok:false,error:error.message}));
             return true;
@@ -12781,7 +12886,7 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            showDiscord()
+            (0, ssBackgroundPorts.discord.showDiscord)()
                 .then(
                     () => {
                         sendResponse({
@@ -12835,7 +12940,7 @@ chrome.runtime.onMessage.addListener(
             }
 
 
-            syncDiscordVisibilityState()
+            (0, ssBackgroundPorts.discord.syncDiscordVisibilityState)()
                 .then(
                     status => {
                         sendResponse(
@@ -12891,7 +12996,7 @@ chrome.runtime.onMessage.addListener(
                             return;
                         }
 
-                        return showDiscord()
+                        return (0, ssBackgroundPorts.discord.showDiscord)()
                             .then(
                                 () => {
                                     sendResponse({
@@ -12952,7 +13057,7 @@ chrome.runtime.onMessage.addListener(
                             return;
                         }
 
-                        return showLanding(
+                        return (0, ssBackgroundPorts.landing.showLanding)(
                             true
                         )
                             .then(
@@ -13007,7 +13112,7 @@ chrome.runtime.onMessage.addListener(
             }
 
 
-            syncSubscriptions(typeof message.providerId === "string" ? message.providerId : null)
+            (0, ssBackgroundPorts.subscriptions.syncSubscriptions)(typeof message.providerId === "string" ? message.providerId : null)
                 .then(
                     state => {
                         sendResponse({
@@ -13061,7 +13166,7 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            openShellHome()
+            (0, ssBackgroundPorts.workspace.openShellHome)()
                 .then(
                     () => {
                         sendResponse({
@@ -13095,7 +13200,7 @@ chrome.runtime.onMessage.addListener(
             message.type ===
             "show-dashboard"
         ) {
-            showDashboard()
+            (0, ssBackgroundPorts.dashboard.showDashboard)()
                 .then(
                     () => {
                         sendResponse({
@@ -13137,7 +13242,7 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            reloadLeft()
+            (0, ssBackgroundPorts.landing.reloadLeft)()
                 .then(
                     () => {
                         sendResponse({
@@ -13178,7 +13283,7 @@ chrome.runtime.onMessage.addListener(
                 return;
             }
 
-            resumeProviderFromContinue(
+            (0, ssBackgroundPorts.providers.resumeProviderFromContinue)(
                 message.provider,
                 message.url,
                 message.currentTime,
@@ -13224,7 +13329,7 @@ chrome.runtime.onMessage.addListener(
             }
 
 
-            openDirectLinkInBrowser(
+            (0, ssBackgroundPorts.links.openDirectLinkInBrowser)(
                 message.url
             )
                 .then(
@@ -13255,25 +13360,8 @@ chrome.runtime.onMessage.addListener(
         if (message.type === "get-state") {
             return streamShellRespondAsync(
                 sendResponse,
-                () => Promise.all([
-                    chrome.storage.local.get(["activeProvider", "leftMode", "rightMode"]),
-                    isLandingExposed(),
-                    getStreamShellDisplayProfile(),
-                    getTwitchWorkspaceV2Summary()
-                ]),
-                {
-                    success: ([state, landingExposed, displayProfile, twitchWorkspace]) => ({
-                        activeProvider: state.activeProvider || "netflix",
-                        leftMode: state.leftMode || "landing",
-                        rightMode: state.rightMode || "dashboard",
-                        layoutProfile: displayProfile?.mode || "wide",
-                        displayProfileOverride: displayProfile?.override || "auto",
-                        displayTarget: displayProfile?.targetDisplay?.referenceTarget || null,
-                        twitchWorkspace,
-                        landingExposed
-                    }),
-                    fallback: "Unable to read shell state."
-                }
+                () => (0, ssBackgroundPorts.events.readShellUiState)(),
+                { fallback: "Unable to read shell state." }
             );
         }
 
@@ -13286,16 +13374,19 @@ const YOUTUBE_BLOCKLIST_KEY = 'streamShellYoutubeBlocklistV1';
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
     if (message?.type !== 'youtube-blocklist-api') return false;
     const run = async () => {
-        const dashboard = isDashboardSender(sender);
+        const dashboard = (0, ssBackgroundPorts.gateway.isDashboardSender)(sender);
         let youtube = false;
         try { youtube = /(^|\.)youtube\.com$/.test(new URL(sender.url || sender.tab?.url).hostname); } catch {}
         if (sender.id !== chrome.runtime.id || (!dashboard && !(youtube && message.action === 'get'))) throw new Error('Unsupported sender.');
         const stored = await chrome.storage.local.get(YOUTUBE_BLOCKLIST_KEY);
-        let state = normalizeYoutubeFilterState(stored[YOUTUBE_BLOCKLIST_KEY]);
+        let state = (0, ssBackgroundPorts.shared.normalizeYoutubeFilterState)(stored[YOUTUBE_BLOCKLIST_KEY]);
         if (message.action === 'import') {
             if (state.lists.length >= 30) throw new Error('Maximum 30 filter lists.');
-            state.lists.push({id:crypto.randomUUID(),enabled:true,mode:'blur',text:'on blocklist',list:normalizeYoutubeBlocklist(message.data)});
+            state.lists.push({id:crypto.randomUUID(),enabled:true,mode:'blur',text:'on blocklist',list:(0, ssBackgroundPorts.shared.normalizeYoutubeBlocklist)(message.data)});
             state.enabled = true;
+        } else if (message.action === 'members') {
+            if (!['off','blur','remove'].includes(message.mode)) throw new Error('Invalid members-only action.');
+            state.members = {mode:message.mode,text:typeof message.text === 'string' ? message.text : state.members.text};
         } else if (message.action === 'enable') {
             state = {...state, enabled: message.enabled === true};
         } else if (message.action === 'remove') {
@@ -13307,7 +13398,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
             if (['blur','remove'].includes(message.mode)) entry.mode = message.mode;
             if (typeof message.text === 'string') entry.text = message.text.slice(0,200);
         } else if (message.action !== 'get') throw new Error('Unknown blocklist action.');
-        state = normalizeYoutubeFilterState(state);
+        state = (0, ssBackgroundPorts.shared.normalizeYoutubeFilterState)(state);
         if (message.action !== 'get') await chrome.storage.local.set({[YOUTUBE_BLOCKLIST_KEY]: state});
         return {ok: true, state};
     };
@@ -13346,8 +13437,8 @@ async function ssResolveShortIdentity(videoId) {
     if (ssShortsPending.has(videoId)) return ssShortsPending.get(videoId);
     if (ssShortsPending.size >= 32) return {channelId: null, retryAfterMs: 30000};
     const task = ssShortsChain.then(async () => {
-        const stored = await chrome.storage.local.get([SS_SHORTS_CACHE_KEY, YOUTUBE_BLOCKLIST_KEY]);
-        const state = stored[YOUTUBE_BLOCKLIST_KEY];
+        const stored = await chrome.storage.local.get([SS_SHORTS_CACHE_KEY, ssBackgroundPorts.filters.YOUTUBE_BLOCKLIST_KEY]);
+        const state = stored[ssBackgroundPorts.filters.YOUTUBE_BLOCKLIST_KEY];
         if (!state?.enabled || !state.list?.channels?.length) return {channelId: null, retryAfterMs: 600000};
         const cache = stored[SS_SHORTS_CACHE_KEY] || {};
         const hit = cache[videoId];
@@ -13355,7 +13446,7 @@ async function ssResolveShortIdentity(videoId) {
         const wait = Math.max(0, 1500 - (Date.now() - ssShortsLastRequest));
         if (wait) await new Promise(resolve => setTimeout(resolve, wait));
         // Recheck after waiting so disabling the feature stops queued network work.
-        const latest = (await chrome.storage.local.get(YOUTUBE_BLOCKLIST_KEY))[YOUTUBE_BLOCKLIST_KEY];
+        const latest = (await chrome.storage.local.get(ssBackgroundPorts.filters.YOUTUBE_BLOCKLIST_KEY))[ssBackgroundPorts.filters.YOUTUBE_BLOCKLIST_KEY];
         if (!latest?.enabled || !latest.list?.channels?.length) return {channelId: null, retryAfterMs: 600000};
         ssShortsLastRequest = Date.now();
         let channelId = null;
@@ -13443,45 +13534,7 @@ function windowsOverlap(
 }
 
 
-async function getNativeForegroundBounds() {
-    try {
-        const response =
-            await chrome.runtime.sendNativeMessage(
-                DISCORD_NATIVE_HOST,
-                {
-                    action:
-                        "foreground"
-                }
-            );
-
-        if (
-            !response?.ok ||
-            !response?.hasWindow
-        ) {
-            return null;
-        }
-
-        return windowBounds(
-            response
-        );
-    } catch {
-        /*
-         * Older helper builds do not know the foreground action yet.
-         * In that case the caller safely treats external focus as
-         * potentially covering Landing.
-         */
-        return null;
-    }
-}
-
-
 async function isLandingExposed() {
-    if (
-        shuttingDown
-    ) {
-        return false;
-    }
-
     const stored =
         await chrome.storage.local.get([
             "leftMode",
@@ -13623,7 +13676,7 @@ async function isLandingExposed() {
          * Landing restores the normal Stream Shell brand.
          */
         const foregroundBounds =
-            await getNativeForegroundBounds();
+            windowBounds(await (0, ssBackgroundPorts.discordNative.readNativeForegroundWindow)());
 
         if (
             foregroundBounds &&
@@ -13743,23 +13796,250 @@ async function sendProviderResourceWindowState(windowId) {
     return true;
 }
 
-async function broadcastProviderResourceWindowStates() {
-    if (shuttingDown) return;
-
-    const providerWindows = await getProviderWindows();
-    await Promise.allSettled(
-        Object.values(providerWindows)
-            .filter(Number.isInteger)
-            .map(windowId => sendProviderResourceWindowState(windowId))
-    );
+async function broadcastProviderResourceWindowStates(windowIds) {
+    await Promise.allSettled(windowIds.filter(Number.isInteger).map(sendProviderResourceWindowState));
 }
+
+async function syncManagedProviderResources() {
+    if (ssBackgroundPorts.admission.shuttingDown) return;
+
+    const providerWindows = await (0, ssBackgroundPorts.providers.getProviderWindows)();
+    await broadcastProviderResourceWindowStates(Object.values(providerWindows));
+}
+
+
+const shellWideFocusCacheKeys = [
+    'providerWindows', 'landingWindowId', 'dashboardWindowId',
+    ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY, ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY,
+    'leftMode', 'rightMode', 'activeProvider', 'twitchTarget',
+    'streamShellLaunchSelfTest'
+];
+let shellWideFocusCache = Object.freeze({});
+
+function freezeFocusCacheValue(value) {
+    if (value && typeof value === "object") {
+        for (const child of Object.values(value)) freezeFocusCacheValue(child);
+        Object.freeze(value);
+    }
+    return value;
+}
+
+function readWideFocusCache() {
+    return shellWideFocusCache;
+}
+let shellWideFocusCacheReady = false;
+function readCachedRendererWindowIds(kind, name) {
+    if (!shellWideFocusCacheReady) return null;
+    if (kind === 'twitch') {
+        const record = shellWideFocusCache[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
+        return ['a', 'b', 'c', 'd'].map(slot => record?.slots?.[slot]?.windowId);
+    }
+    if (kind === 'provider') {
+        const provider = name.slice('provider:'.length);
+        return [shellWideFocusCache.providerWindows?.[provider]];
+    }
+    return [];
+}
+
+function readCachedFocusDiagnostics() {
+    const cache = shellWideFocusCache;
+    const workspace = cache[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
+    return {
+        activeProvider: cache.activeProvider,
+        leftMode: cache.leftMode,
+        rightMode: cache.rightMode,
+        landingWindowId: cache.landingWindowId,
+        dashboardWindowId: cache.dashboardWindowId,
+        providerWindows: { ...cache.providerWindows },
+        workspace: workspace ? {
+            version: workspace.version,
+            selectedSlot: workspace.selectedSlot,
+            activationCount: workspace.activationCount,
+            updatedAt: workspace.updatedAt,
+            slots: Object.fromEntries(Object.entries(workspace.slots || {}).map(([id, slot]) => [id, {
+                windowId: slot?.windowId,
+                kind: slot?.kind,
+                url: slot?.url,
+                audioMuted: slot?.audioMuted
+            }]))
+        } : null,
+        launchSelfTest: structuredClone(cache.streamShellLaunchSelfTest) || null
+    };
+}
+
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local') return;
+    const updated = {};
+    for (const key of shellWideFocusCacheKeys) {
+        if (Object.hasOwn(changes, key)) {
+            updated[key] = freezeFocusCacheValue(changes[key].newValue);
+        }
+    }
+    shellWideFocusCache = Object.freeze({ ...shellWideFocusCache, ...updated });
+});
+void chrome.storage.local.get(shellWideFocusCacheKeys).then(initial => {
+    // Preserve more recent notifications that arrived during the initial read.
+    shellWideFocusCache = Object.freeze({ ...freezeFocusCacheValue(initial), ...shellWideFocusCache });
+    shellWideFocusCacheReady = true;
+}).catch(() => { /* Initial cache is best-effort; explicit navigation still works. */ });
+
+
+let shellWideFocusVisibility = null;
+
+function updateWideFocusVisibility(visibility) {
+    if (visibility === shellWideFocusVisibility) return false;
+    shellWideFocusVisibility = visibility;
+    return true;
+}
+let shellStatePublisher = null;
+let twitchLaunchPublisher = null;
+
+function bindShellStatePublisher(publishState, publishLaunch) {
+    if (shellStatePublisher || typeof publishState !== "function" || typeof publishLaunch !== "function") {
+        throw new Error("The shell state publisher must be bound exactly once.");
+    }
+    shellStatePublisher = publishState;
+    twitchLaunchPublisher = publishLaunch;
+}
+
+async function broadcastState() {
+    if (shellStatePublisher) await shellStatePublisher();
+}
+
+async function broadcastTwitchWorkspaceV2LaunchState(record) {
+    if (twitchLaunchPublisher) await twitchLaunchPublisher(record);
+}
+async function publishShellState() {
+    if (
+        ssBackgroundPorts.admission.shuttingDown
+    ) {
+        return;
+    }
+
+    const [
+        state,
+        landingExposed,
+        titlebarVisibilityMode
+    ] =
+        await Promise.all([
+            chrome.storage.local.get([
+                "activeProvider",
+                "leftMode",
+                "rightMode",
+                "twitchTarget"
+            ]),
+            (0, ssBackgroundPorts.visibility.isLandingExposed)(),
+            (0, ssBackgroundPorts.titlebar.getTitlebarVisibilityMode)()
+        ]);
+
+    if (
+        ssBackgroundPorts.admission.shuttingDown
+    ) {
+        return;
+    }
+
+    await (0, ssBackgroundPorts.audio.refreshTitlebarVolumeActive)(
+        state.leftMode ||
+            "landing",
+        state.rightMode ||
+            "dashboard"
+    );
+
+    // Broadcasts can overlap (Twitch claims, provider focus, titlebar).
+    // The final native state must use the latest persisted pane selection.
+    const nativeIntent = await chrome.storage.local.get(["leftMode", "rightMode", "twitchTarget"]);
+    (0, ssBackgroundPorts.titlebar.sendTitlebarState)(
+        nativeIntent.leftMode || "landing",
+        nativeIntent.rightMode || "dashboard",
+        titlebarVisibilityMode,
+        nativeIntent.twitchTarget || "resume"
+    );
+
+    const twitchWorkspace =
+        await (0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2Summary)().catch(() => ({ active: false, slots: [] }));
+
+    try {
+        await chrome.runtime.sendMessage({
+            type:
+                "state-changed",
+
+            activeProvider:
+                state.activeProvider ||
+                "netflix",
+
+            leftMode:
+                state.leftMode ||
+                "landing",
+
+            rightMode:
+                state.rightMode ||
+                "dashboard",
+
+            twitchTarget:
+                state.twitchTarget ||
+                "resume",
+
+            twitchWorkspace,
+
+            landingExposed
+        });
+    } catch {
+    }
+
+    (0, ssBackgroundPorts.resources.syncManagedProviderResources)()
+        .catch(() => {});
+}
+
+
+/* v0.20.3: The A-D windows are already launched and native chrome is
+ * synchronized before this runs. Use one cheap storage snapshot to update
+ * Landing/Dashboard, without repeating browser-wide window enumeration or
+ * awaiting UI message delivery under the global window-transition lock.
+ * The full broadcastState() remains the authoritative reconciliation path. */
+async function publishTwitchWorkspaceLaunchState(record) {
+    if (ssBackgroundPorts.admission.shuttingDown) return;
+    const startedAt = Date.now();
+    const state = await chrome.storage.local.get([
+        "activeProvider", "leftMode", "rightMode", "twitchTarget"
+    ]);
+    if (ssBackgroundPorts.admission.shuttingDown) return;
+    try {
+        const notification = chrome.runtime.sendMessage({
+            type: "state-changed",
+            activeProvider: state.activeProvider || "netflix",
+            leftMode: state.leftMode || "landing",
+            rightMode: state.rightMode || "dashboard",
+            twitchTarget: state.twitchTarget || "resume",
+            twitchWorkspace: (0, ssBackgroundPorts.twitch.twitchWorkspaceV2SummaryFromRecord)(record),
+            /* The left landing pane is normally exposed only in landing mode.
+             * Accurate window-occlusion checks remain in the normal broadcast. */
+            landingExposed: (state.leftMode || "landing") === "landing"
+        });
+        if (notification && typeof notification.catch === "function") {
+            notification.catch(() => {});
+        }
+    } catch (error) {
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
+            category: "twitch-workspace-v2", action: "launch-notify-failed", level: "warn",
+            detail: { error: String(error?.message || error).slice(0, 160) }
+        }).catch(() => {});
+    }
+    const durationMs = Date.now() - startedAt;
+    if (durationMs > 500) {
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
+            category: "twitch-workspace-v2", action: "slow-launch-notify",
+            level: "warn", detail: { durationMs }
+        }).catch(() => {});
+    }
+}
+
+// State producers request publication. This module owns how the UI and titlebar receive the resulting snapshot.
+(0, ssBackgroundPorts.stateNotifications.bindShellStatePublisher)(publishShellState, publishTwitchWorkspaceLaunchState);
 async function reconcileCompactFocusedSurface(
-    focusedWindowId
+    focusedWindowId, focusGeneration
 ) {
     if (
-        shuttingDown ||
-        streamShellDisplayProfileCache?.mode !==
-            "compact" ||
+        !isCurrentCompactFocus(focusGeneration) ||
         !Number.isInteger(
             focusedWindowId
         ) ||
@@ -13777,6 +14057,8 @@ async function reconcileCompactFocusedSurface(
             "leftMode"
         ]);
 
+    if (!isCurrentCompactFocus(focusGeneration)) return false;
+
     const providerWindows =
         state.providerWindows ||
         {};
@@ -13792,7 +14074,7 @@ async function reconcileCompactFocusedSurface(
             state.dashboardWindowId
     ) {
         const intendedProvider =
-            PROVIDERS[state.leftMode]
+            (0, ssBackgroundPorts.providerTargets.getProviderTarget)(state.leftMode)
                 ? state.leftMode
                 : null;
 
@@ -13814,14 +14096,15 @@ async function reconcileCompactFocusedSurface(
                     await chrome.windows.get(
                         intendedWindowId
                     );
+                if (!isCurrentCompactFocus(focusGeneration)) return false;
 
                 if (
                     intendedWindow?.state !== "minimized" ||
-                    compactProviderActivationIsArmed(intendedWindowId)
+                    (0, ssBackgroundPorts.providers.compactProviderActivationIsArmed)(intendedWindowId)
                 ) {
-                    await restoreWindow(
+                    await (0, ssBackgroundPorts.windows.restoreWindow)(
                         intendedWindowId,
-                        LEFT,
+                        ssBackgroundPorts.display.LEFT,
                         true
                     );
 
@@ -13831,6 +14114,7 @@ async function reconcileCompactFocusedSurface(
             }
         }
 
+        if (!isCurrentCompactFocus(focusGeneration)) return false;
         if (
             state.leftMode !==
                 "dashboard"
@@ -13850,7 +14134,7 @@ async function reconcileCompactFocusedSurface(
         )
             .find(
                 ([provider, windowId]) =>
-                    PROVIDERS[provider] &&
+                    (0, ssBackgroundPorts.providerTargets.getProviderTarget)(provider) &&
                     windowId ===
                         focusedWindowId
             );
@@ -13865,7 +14149,7 @@ async function reconcileCompactFocusedSurface(
     const focusedProvider =
         focusedProviderEntry[0];
 
-    clearCompactProviderActivation(focusedWindowId);
+    (0, ssBackgroundPorts.providers.clearCompactProviderActivation)(focusedWindowId);
 
     if (
         state.leftMode !==
@@ -13887,14 +14171,14 @@ async function reconcileCompactFocusedSurface(
 
 async function reconcileProviderPlaybackWindows() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
 
     const providerWindows =
-        await getProviderWindows();
+        await (0, ssBackgroundPorts.providers.getProviderWindows)();
 
     const keysToRemove =
         [];
@@ -13940,145 +14224,21 @@ async function reconcileProviderPlaybackWindows() {
 }
 
 
-async function broadcastState() {
-    if (
-        shuttingDown
-    ) {
-        return;
-    }
-
-    const [
-        state,
-        landingExposed,
-        titlebarVisibilityMode
-    ] =
-        await Promise.all([
-            chrome.storage.local.get([
-                "activeProvider",
-                "leftMode",
-                "rightMode",
-                "twitchTarget"
-            ]),
-            isLandingExposed(),
-            getTitlebarVisibilityMode()
-        ]);
-
-    if (
-        shuttingDown
-    ) {
-        return;
-    }
-
-    await refreshTitlebarVolumeActive(
-        state.leftMode ||
-            "landing",
-        state.rightMode ||
-            "dashboard"
-    );
-
-    // Broadcasts can overlap (Twitch claims, provider focus, titlebar).
-    // The final native state must use the latest persisted pane selection.
-    const nativeIntent = await chrome.storage.local.get(["leftMode", "rightMode", "twitchTarget"]);
-    sendTitlebarState(
-        nativeIntent.leftMode || "landing",
-        nativeIntent.rightMode || "dashboard",
-        titlebarVisibilityMode,
-        nativeIntent.twitchTarget || "resume"
-    );
-
-    const twitchWorkspace =
-        await getTwitchWorkspaceV2Summary().catch(() => ({ active: false, slots: [] }));
-
-    try {
-        await chrome.runtime.sendMessage({
-            type:
-                "state-changed",
-
-            activeProvider:
-                state.activeProvider ||
-                "netflix",
-
-            leftMode:
-                state.leftMode ||
-                "landing",
-
-            rightMode:
-                state.rightMode ||
-                "dashboard",
-
-            twitchTarget:
-                state.twitchTarget ||
-                "resume",
-
-            twitchWorkspace,
-
-            landingExposed
-        });
-    } catch {
-    }
-
-    broadcastProviderResourceWindowStates()
-        .catch(() => {});
-}
-
-
-/* v0.20.3: The A-D windows are already launched and native chrome is
- * synchronized before this runs. Use one cheap storage snapshot to update
- * Landing/Dashboard, without repeating browser-wide window enumeration or
- * awaiting UI message delivery under the global window-transition lock.
- * The full broadcastState() remains the authoritative reconciliation path. */
-async function broadcastTwitchWorkspaceV2LaunchState(record) {
-    if (shuttingDown) return;
-    const startedAt = Date.now();
-    const state = await chrome.storage.local.get([
-        "activeProvider", "leftMode", "rightMode", "twitchTarget"
-    ]);
-    if (shuttingDown) return;
-    try {
-        const notification = chrome.runtime.sendMessage({
-            type: "state-changed",
-            activeProvider: state.activeProvider || "netflix",
-            leftMode: state.leftMode || "landing",
-            rightMode: state.rightMode || "dashboard",
-            twitchTarget: state.twitchTarget || "resume",
-            twitchWorkspace: twitchWorkspaceV2SummaryFromRecord(record),
-            /* The left landing pane is normally exposed only in landing mode.
-             * Accurate window-occlusion checks remain in the normal broadcast. */
-            landingExposed: (state.leftMode || "landing") === "landing"
-        });
-        if (notification && typeof notification.catch === "function") {
-            notification.catch(() => {});
-        }
-    } catch (error) {
-        recordFlightEvent({
-            category: "twitch-workspace-v2", action: "launch-notify-failed", level: "warn",
-            detail: { error: String(error?.message || error).slice(0, 160) }
-        }).catch(() => {});
-    }
-    const durationMs = Date.now() - startedAt;
-    if (durationMs > 500) {
-        recordFlightEvent({
-            category: "twitch-workspace-v2", action: "slow-launch-notify",
-            level: "warn", detail: { durationMs }
-        }).catch(() => {});
-    }
-}
-
 /* Twitch changes tab titles frequently (unread chat counters). Those title
  * updates must NOT trigger storage reads and native HWND reclaims. */
 const shellTitlebarClaimedTabs = new Map();
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-    if (shuttingDown || tab?.active !== true ||
+    if (ssBackgroundPorts.admission.shuttingDown || tab?.active !== true ||
         !Number.isInteger(tab?.windowId) || changeInfo?.status !== 'complete') return;
     const windowId = tab.windowId;
     if (shellTitlebarClaimedTabs.get(windowId) === tabId) return;
     shellTitlebarClaimedTabs.set(windowId, tabId);
     // A new window/tab is a real identity change. This branch is intentionally
     // independent of hot focus/bounds listeners.
-    isTwitchWorkspaceV2WindowId(windowId)
+    (0, ssBackgroundPorts.twitch.isTwitchWorkspaceV2WindowId)(windowId)
         .then(isWorkspaceWindow => isWorkspaceWindow
-            ? claimTwitchWorkspaceV2WindowById(windowId)
-            : claimFocusedTitlebarSurface(windowId))
+            ? (0, ssBackgroundPorts.twitch.claimTwitchWorkspaceV2WindowById)(windowId)
+            : (0, ssBackgroundPorts.titlebar.claimFocusedTitlebarSurface)(windowId))
         .catch(() => { shellTitlebarClaimedTabs.delete(windowId); });
 });
 
@@ -14088,71 +14248,18 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
  * It may be temporarily stale after a cold worker wake: that's safer than
  * blocking all browser UI for 15-40 seconds on a single focus callback.
  * Explicit navigation and the native helper still perform real reconciliation. */
-const shellWideFocusCacheKeys = [
-    'providerWindows', 'landingWindowId', 'dashboardWindowId',
-    TWITCH_WINDOW_STORAGE_KEY, TWITCH_WORKSPACE_V2_STORAGE_KEY,
-    'leftMode', 'rightMode', 'activeProvider', 'twitchTarget',
-    'streamShellLaunchSelfTest'
-];
-const shellWideFocusCache = Object.create(null);
-let shellWideFocusCacheReady = false;
-let shellWideFocusVisibility = null;
 let shellWideFocusEventCount = 0;
 let shellWideFocusLastId = null;
-chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'local') return;
-    for (const key of shellWideFocusCacheKeys) {
-        if (Object.prototype.hasOwnProperty.call(changes, key)) {
-            shellWideFocusCache[key] = changes[key].newValue;
-        }
-    }
-});
-void chrome.storage.local.get(shellWideFocusCacheKeys).then(initial => {
-    // Do not overwrite more recent onChanged updates with an old read response.
-    for (const key of shellWideFocusCacheKeys) {
-        if (!Object.prototype.hasOwnProperty.call(shellWideFocusCache, key)) {
-            shellWideFocusCache[key] = initial[key];
-        }
-    }
-    shellWideFocusCacheReady = true;
-}).catch(() => { /* Initial cache is best-effort; explicit navigation still works. */ });
 
 /* In Wide mode, restore the tiny but important functional side effects that
  * v0.20.8 removed from focus reconciliation: selected Twitch slot and provider
  * focus flags. Both are driven by browser event IDs already in memory. */
 let shellWideLastSelectedSlot = null;
-let shellWideSlotPersisting = false;
-let shellWideSlotPending = null;
-function rememberShellWideSelectedSlot(record, slotId) {
-    if (!record || record.selectedSlot === slotId) return;
-    shellWideFocusCache[TWITCH_WORKSPACE_V2_STORAGE_KEY] = {
-        ...record, selectedSlot: slotId, updatedAt: Date.now()
-    };
-    shellWideSlotPending = slotId;
-    if (shellWideSlotPersisting) return;
-    shellWideSlotPersisting = true;
-    void (async () => {
-        while (shellWideSlotPending && !shuttingDown) {
-            const selected = shellWideSlotPending;
-            shellWideSlotPending = null;
-            const current = shellWideFocusCache[TWITCH_WORKSPACE_V2_STORAGE_KEY];
-            if (!current) break;
-            try {
-                await chrome.storage.local.set({
-                    [TWITCH_WORKSPACE_V2_STORAGE_KEY]: {
-                        ...current, selectedSlot:selected, updatedAt:Date.now()
-                    }
-                });
-            } catch { /* Explicit slot navigation still provides recovery. */ }
-        }
-        shellWideSlotPersisting = false;
-    })();
-}
 
 const shellWideObservedTabs = new Map(); // windowId -> last observed active tabId
 let shellWideResourceNotifyPending = null;
 let shellWideResourceNotifyInFlight = false;
-let shellWideResourceLastFocused = null;
+let shellWideResourceLastDispatchedFocus = null;
 chrome.tabs.onUpdated.addListener((tabId, _change, tab) => {
     if (tab?.active === true && Number.isInteger(tab.windowId)) {
         shellWideObservedTabs.set(tab.windowId, tabId);
@@ -14166,20 +14273,21 @@ chrome.tabs.onActivated.addListener(({tabId,windowId}) => {
 chrome.windows.onRemoved.addListener(windowId => shellWideObservedTabs.delete(windowId));
 
 function notifyShellWideProviderFocus(state, focusedWindowId) {
-    const previous = shellWideResourceLastFocused;
-    shellWideResourceLastFocused = focusedWindowId;
-    shellWideResourceNotifyPending = {state, focusedWindowId, previous};
+    shellWideResourceNotifyPending = {state, focusedWindowId};
     if (shellWideResourceNotifyInFlight) return;
     shellWideResourceNotifyInFlight = true;
     void (async () => {
         try {
-            while (shellWideResourceNotifyPending && !shuttingDown) {
+            while (shellWideResourceNotifyPending && !ssBackgroundPorts.admission.shuttingDown) {
                 const next = shellWideResourceNotifyPending;
                 shellWideResourceNotifyPending = null;
+                // Intermediate events may have been replaced before any tab saw them.
+                const previous = shellWideResourceLastDispatchedFocus;
+                shellWideResourceLastDispatchedFocus = next.focusedWindowId;
                 const windows = next.state.providerWindows || {};
                 const messages = [];
                 for (const [provider,windowId] of Object.entries(windows)) {
-                    if (windowId !== next.focusedWindowId && windowId !== next.previous) continue;
+                    if (windowId !== next.focusedWindowId && windowId !== previous) continue;
                     const tabId = shellWideObservedTabs.get(windowId);
                     if (!Number.isInteger(tabId)) continue;
                     messages.push(chrome.tabs.sendMessage(tabId, {
@@ -14201,11 +14309,11 @@ function notifyShellWideProviderFocus(state, focusedWindowId) {
 function reconcileShellWideFocusFast(focusedWindowId) {
     shellWideFocusEventCount += 1;
     shellWideFocusLastId = focusedWindowId;
-    if (shuttingDown || !shellWideFocusCacheReady) return;
-    const state = shellWideFocusCache;
-    const record = state[TWITCH_WORKSPACE_V2_STORAGE_KEY];
+    if (ssBackgroundPorts.admission.shuttingDown || !ssBackgroundPorts.focusCache.shellWideFocusCacheReady) return;
+    const state = (0, ssBackgroundPorts.focusCache.readWideFocusCache)();
+    const record = state[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
     const managed = new Set([
-        state.landingWindowId, state.dashboardWindowId, state[TWITCH_WINDOW_STORAGE_KEY],
+        state.landingWindowId, state.dashboardWindowId, state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY],
         ...Object.values(state.providerWindows || {}),
         ...['a','b','c','d'].map(slot => record?.slots?.[slot]?.windowId),
         record?.chat?.windowId
@@ -14214,10 +14322,10 @@ function reconcileShellWideFocusFast(focusedWindowId) {
         (focusedWindowId === chrome.windows.WINDOW_ID_NONE && state.rightMode === 'discord' ? 'discord' : 'none');
     const slot = ['a','b','c','d'].find(id => record?.slots?.[id]?.windowId === focusedWindowId);
     if (slot) {
-        if (record?.selectedSlot !== slot) rememberShellWideSelectedSlot(record, slot);
         if (shellWideLastSelectedSlot !== slot) {
             shellWideLastSelectedSlot = slot;
-            raiseTwitchWorkspaceV2NativeCluster(slot);
+            (0, ssBackgroundPorts.twitch.rememberTwitchWorkspaceV2Focus)(slot, focusedWindowId);
+            (0, ssBackgroundPorts.twitch.raiseTwitchWorkspaceV2NativeCluster)(slot);
         }
     } else {
         shellWideLastSelectedSlot = null;
@@ -14227,13 +14335,12 @@ function reconcileShellWideFocusFast(focusedWindowId) {
     // Mangayomi on LEFT. Reassert the native app without focusing it.
     if (state.leftMode === 'mangayomi' && state.rightMode === 'dashboard' &&
         focusedWindowId === state.dashboardWindowId) {
-        scheduleMangayomiWideReassert();
+        (0, ssBackgroundPorts.mangayomiNative.scheduleMangayomiWideReassert)();
     }
     // Only notify native when the visibility actually changes. The full
     // state sender also deduplicates identical payloads.
-    if (visibility !== shellWideFocusVisibility) {
-        shellWideFocusVisibility = visibility;
-        sendTitlebarState(state.leftMode || 'landing', state.rightMode || 'dashboard',
+    if ((0, ssBackgroundPorts.focusCache.updateWideFocusVisibility)(visibility)) {
+        (0, ssBackgroundPorts.titlebar.sendTitlebarState)(state.leftMode || 'landing', state.rightMode || 'dashboard',
             visibility, state.twitchTarget || 'resume');
     }
 }
@@ -14248,6 +14355,14 @@ function reconcileShellWideFocusFast(focusedWindowId) {
  * and Twitch chat/automation remain on their original independent paths. */
 const STREAM_SHELL_WINDOW_EVENT_SETTLE_MS = 110;
 let shellWindowEventFocusId = null;
+let shellWindowFocusGeneration = 0;
+
+function isCurrentCompactFocus(generation) {
+    return generation === shellWindowFocusGeneration &&
+        !ssBackgroundPorts.admission.shuttingDown &&
+        (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() === 'compact';
+}
+
 const shellWindowEventBounds = new Set();
 let shellWindowEventTimer = null;
 let shellWindowEventRunning = false;
@@ -14256,11 +14371,11 @@ let shellUnmanagedResourceSyncPromise = null;
 
 function scheduleShellUnmanagedResourceSync() {
     /* Focus storms must not create unbounded fire-and-forget provider messages. */
-    if (shuttingDown || shellUnmanagedResourceSyncPromise) return;
+    if (ssBackgroundPorts.admission.shuttingDown || shellUnmanagedResourceSyncPromise) return;
     shellUnmanagedResourceSyncPromise = Promise.resolve()
-        .then(() => broadcastProviderResourceWindowStates())
+        .then(() => (0, ssBackgroundPorts.resources.syncManagedProviderResources)())
         .catch(error => {
-            recordFlightEvent({ category:'window-events',action:'resource-sync-failed',
+            (0, ssBackgroundPorts.telemetry.recordFlightEvent)({ category:'window-events',action:'resource-sync-failed',
                 level:'warn',detail:{message:String(error?.message || error).slice(0,180)}
             }).catch(() => {});
         })
@@ -14268,7 +14383,7 @@ function scheduleShellUnmanagedResourceSync() {
 }
 
 /* v0.20.7: Focus is NOT a reason to run the expensive authoritative
- * broadcastState(): it performs multiple storage reads, browser-wide window
+ * (0, ssBackgroundPorts.stateNotifications.broadcastState)(): it performs multiple storage reads, browser-wide window
  * enumeration, optional native foreground checks and waits for UI responses.
  * Under Opera load even a single focus notification blocked for 22.8 seconds.
  * Use the record already read for focus to notify the UI; keep one outstanding
@@ -14276,14 +14391,14 @@ function scheduleShellUnmanagedResourceSync() {
 let shellWindowUiNotifyRunning = false;
 let shellWindowUiNotifyLatest = null;
 function notifyShellWindowEventFromSnapshot(state, focusedWindowId) {
-    if (shuttingDown || !state) return;
+    if (ssBackgroundPorts.admission.shuttingDown || !state) return;
     const leftMode = state.leftMode || 'landing';
     const rightMode = state.rightMode || 'dashboard';
     const landingExposed = leftMode === 'landing' && (
         focusedWindowId === state.landingWindowId ||
         focusedWindowId === state.dashboardWindowId ||
-        (rightMode === 'twitch' && getTwitchWorkspaceV2SlotByWindowId(
-            state[TWITCH_WORKSPACE_V2_STORAGE_KEY], focusedWindowId))
+        (rightMode === 'twitch' && (0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2SlotByWindowId)(
+            state[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY], focusedWindowId))
     );
     shellWindowUiNotifyLatest = {
         message: {
@@ -14291,14 +14406,14 @@ function notifyShellWindowEventFromSnapshot(state, focusedWindowId) {
         activeProvider: state.activeProvider || 'netflix',
         leftMode, rightMode,
         twitchTarget: state.twitchTarget || 'resume',
-        twitchWorkspace: twitchWorkspaceV2SummaryFromRecord(state[TWITCH_WORKSPACE_V2_STORAGE_KEY]),
+        twitchWorkspace: (0, ssBackgroundPorts.twitch.twitchWorkspaceV2SummaryFromRecord)(state[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY]),
         landingExposed: !!landingExposed
         }, queuedAt: Date.now()
     };
     if (shellWindowUiNotifyRunning) return;
     shellWindowUiNotifyRunning = true;
     void (async () => {
-        while (shellWindowUiNotifyLatest && !shuttingDown) {
+        while (shellWindowUiNotifyLatest && !ssBackgroundPorts.admission.shuttingDown) {
             const queued = shellWindowUiNotifyLatest;
             shellWindowUiNotifyLatest = null;
             // A delayed old focus reply must not overwrite an explicit provider
@@ -14312,24 +14427,27 @@ function notifyShellWindowEventFromSnapshot(state, focusedWindowId) {
 
 let shellProviderPlaybackReconcileRunning = false;
 function scheduleShellProviderPlaybackReconcile() {
-    if (shuttingDown || shellProviderPlaybackReconcileRunning) return;
+    if (ssBackgroundPorts.admission.shuttingDown || shellProviderPlaybackReconcileRunning) return;
     shellProviderPlaybackReconcileRunning = true;
     void reconcileProviderPlaybackWindows()
-        .catch(error => recordFlightEvent({category:'window-events',action:'playback-scan-failed',
+        .catch(error => (0, ssBackgroundPorts.telemetry.recordFlightEvent)({category:'window-events',action:'playback-scan-failed',
             level:'warn',detail:{message:String(error?.message || error).slice(0,160)}}).catch(()=>{}))
         .finally(() => { shellProviderPlaybackReconcileRunning = false; });
 }
 
 function scheduleShellWindowEventReconcile(focusedWindowId = null, boundsWindowId = null) {
-    if (shuttingDown) return;
-    if (Number.isInteger(focusedWindowId)) shellWindowEventFocusId = focusedWindowId;
+    if (ssBackgroundPorts.admission.shuttingDown) return;
+    if (Number.isInteger(focusedWindowId)) {
+        shellWindowFocusGeneration += 1;
+        shellWindowEventFocusId = focusedWindowId;
+    }
     if (Number.isInteger(boundsWindowId)) shellWindowEventBounds.add(boundsWindowId);
     shellWindowEventPendingCount += 1;
     if (shellWindowEventRunning || shellWindowEventTimer !== null) return;
     shellWindowEventTimer = setTimeout(() => {
         shellWindowEventTimer = null;
         drainShellWindowEventReconcile().catch(error => {
-            recordFlightEvent({
+            (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                 category: 'window-events', action: 'drain-failed', level: 'error',
                 detail: { message: String(error?.message || error).slice(0, 180) }
             }).catch(() => {});
@@ -14337,15 +14455,16 @@ function scheduleShellWindowEventReconcile(focusedWindowId = null, boundsWindowI
     }, STREAM_SHELL_WINDOW_EVENT_SETTLE_MS);
 }
 
-async function reconcileShellFocusedWindow(focusedWindowId) {
+async function reconcileShellFocusedWindow(focusedWindowId, focusGeneration) {
     const startedAt = Date.now();
     const state = await chrome.storage.local.get([
         'providerWindows', 'landingWindowId', 'dashboardWindowId',
-        TWITCH_WINDOW_STORAGE_KEY, TWITCH_WORKSPACE_V2_STORAGE_KEY,
+        ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY, ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY,
         'leftMode', 'rightMode', 'activeProvider', 'twitchTarget'
     ]);
+    if (!isCurrentCompactFocus(focusGeneration)) return false;
     const storageMs = Date.now() - startedAt;
-    const workspaceRecord = state[TWITCH_WORKSPACE_V2_STORAGE_KEY];
+    const workspaceRecord = state[ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY];
     const workspaceWindowIds = [
         workspaceRecord?.slots?.a?.windowId,
         workspaceRecord?.slots?.b?.windowId,
@@ -14353,28 +14472,24 @@ async function reconcileShellFocusedWindow(focusedWindowId) {
         workspaceRecord?.slots?.d?.windowId,
         workspaceRecord?.chat?.windowId
     ];
-    const workspaceSlotId = getTwitchWorkspaceV2SlotByWindowId(workspaceRecord, focusedWindowId);
+    const workspaceSlotId = (0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2SlotByWindowId)(workspaceRecord, focusedWindowId);
     const workspaceChatFocused = workspaceRecord?.chat?.windowId === focusedWindowId;
     if (workspaceSlotId || workspaceChatFocused) {
-        if (workspaceSlotId && workspaceRecord?.selectedSlot !== workspaceSlotId) {
-            await chrome.storage.local.set({
-                [TWITCH_WORKSPACE_V2_STORAGE_KEY]: {
-                    ...workspaceRecord, selectedSlot: workspaceSlotId, updatedAt: Date.now()
-                }
-            }).catch(() => {});
+        if (workspaceSlotId) {
+            (0, ssBackgroundPorts.twitch.rememberTwitchWorkspaceV2Focus)(workspaceSlotId, focusedWindowId);
         }
         /* A normal Opera window may have set native visibility to 'none'.
          * Re-entering directly through a Twitch pane must restore it. */
-        sendTitlebarState(state.leftMode || 'landing', state.rightMode || 'dashboard',
+        (0, ssBackgroundPorts.titlebar.sendTitlebarState)(state.leftMode || 'landing', state.rightMode || 'dashboard',
             'shell', state.twitchTarget || 'resume');
-        raiseTwitchWorkspaceV2NativeCluster(workspaceSlotId || workspaceRecord?.selectedSlot || 'a');
+        (0, ssBackgroundPorts.twitch.raiseTwitchWorkspaceV2NativeCluster)(workspaceSlotId || workspaceRecord?.selectedSlot || 'a');
         notifyShellWindowEventFromSnapshot(state, focusedWindowId);
         scheduleShellUnmanagedResourceSync();
         return false; // A-D focus is not a global provider state transition
     }
 
     const managedWindowIds = new Set([
-        state.landingWindowId, state.dashboardWindowId, state[TWITCH_WINDOW_STORAGE_KEY],
+        state.landingWindowId, state.dashboardWindowId, state[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY],
         ...workspaceWindowIds, ...Object.values(state.providerWindows || {})
     ].filter(Number.isInteger));
     const isManaged = managedWindowIds.has(focusedWindowId);
@@ -14382,22 +14497,22 @@ async function reconcileShellFocusedWindow(focusedWindowId) {
         /* Ordinary Opera windows and WINDOW_ID_NONE (when WuWa or another
          * desktop app has focus) are NOT Shell navigation. They previously
          * triggered full provider scans, native tab-title claims and two
-         * browser-wide enumeration passes through broadcastState(). Avoid
+         * browser-wide enumeration passes through (0, ssBackgroundPorts.stateNotifications.broadcastState)(). Avoid
          * that work, but still hide managed titlebar chrome and update the
          * provider governor's focused-state asynchronously. */
         // Cancel only generic provider claim retries. Native claim-cancel is global
         // and would also discard pending Twitch A-D HWND claims while Opera/WuWa
         // receives focus. The helper's own state message hides the chrome.
-        cancelTitlebarClaimRetries(false);
+        (0, ssBackgroundPorts.titlebar.cancelTitlebarClaimRetries)(false);
         const nativeVisibility = focusedWindowId === chrome.windows.WINDOW_ID_NONE &&
             state.rightMode === 'discord' ? 'discord' : 'none';
-        sendTitlebarState(
+        (0, ssBackgroundPorts.titlebar.sendTitlebarState)(
             state.leftMode || 'landing', state.rightMode || 'dashboard',
             nativeVisibility, state.twitchTarget || 'resume'
         );
         scheduleShellUnmanagedResourceSync();
         notifyShellWindowEventFromSnapshot(state, focusedWindowId);
-        if (storageMs >= 500) recordFlightEvent({
+        if (storageMs >= 500) (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
             category:'window-events',action:'focus-phase',level:'warn',
             detail:{kind:'unmanaged',storageMs,fullReconcileSkipped:true}
         }).catch(()=>{});
@@ -14405,47 +14520,40 @@ async function reconcileShellFocusedWindow(focusedWindowId) {
     }
 
     const compactStarted = Date.now();
-    await reconcileCompactFocusedSurface(focusedWindowId);
+    await reconcileCompactFocusedSurface(focusedWindowId, focusGeneration);
+    if (!isCurrentCompactFocus(focusGeneration)) return false;
     const compactMs = Date.now() - compactStarted;
     /* Some managed windows may have been closed while an event was queued;
      * original browser-backed operations must continue to validate identity. */
     const operationsStarted = Date.now();
     // The provider playback scan is a window-lifecycle concern. Scanning all
     // provider windows on every focus click amplifies Opera's API backlog.
-    const operations = [claimFocusedTitlebarSurface(focusedWindowId)];
-    if (state.rightMode === 'discord') operations.push(syncDiscordVisibilityState());
+    const operations = [(0, ssBackgroundPorts.titlebar.claimFocusedTitlebarSurface)(focusedWindowId)];
+    if (state.rightMode === 'discord') operations.push((0, ssBackgroundPorts.discord.syncDiscordVisibilityState)());
     const results = await Promise.allSettled(operations);
     const operationsMs = Date.now() - operationsStarted;
     for (const result of results) {
         if (result.status === 'rejected') {
-            recordFlightEvent({
+            (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                 category: 'window-events', action: 'focus-reconcile-failed', level: 'warn',
                 detail: { message: String(result.reason?.message || result.reason).slice(0, 180) }
             }).catch(() => {});
         }
     }
-    if (streamShellDisplayProfileCache?.mode !== 'compact') {
-        // Switching back from ordinary Opera/WuWa must restore native visibility.
-        sendTitlebarState(state.leftMode || 'landing', state.rightMode || 'dashboard',
-            'shell', state.twitchTarget || 'resume');
-        notifyShellWindowEventFromSnapshot(state, focusedWindowId);
-        scheduleShellUnmanagedResourceSync();
-    }
-    if (Date.now() - startedAt >= 400) recordFlightEvent({
+    if (Date.now() - startedAt >= 400) (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         category:'window-events',action:'focus-phase',
         level: Date.now()-startedAt > 2000 ? 'warn' : 'info',
         detail:{kind:'managed',storageMs,compactMs,operationsMs,
             totalMs:Date.now()-startedAt,discordQueried:state.rightMode==='discord'}
     }).catch(()=>{});
-    // Compact can change its active provider on focus and still requires an
-    // authoritative pane update; Wide focus has already sent a cheap snapshot.
-    return streamShellDisplayProfileCache?.mode === 'compact';
+    return isCurrentCompactFocus(focusGeneration);
 }
 
 async function drainShellWindowEventReconcile() {
-    if (shellWindowEventRunning || shuttingDown) return;
+    if (shellWindowEventRunning || ssBackgroundPorts.admission.shuttingDown) return;
     shellWindowEventRunning = true;
     const focusedWindowId = shellWindowEventFocusId;
+    const focusGeneration = shellWindowFocusGeneration;
     const boundsIds = [...shellWindowEventBounds];
     const eventCount = shellWindowEventPendingCount;
     shellWindowEventFocusId = null;
@@ -14456,14 +14564,15 @@ async function drainShellWindowEventReconcile() {
     let boundsMs = 0;
     let broadcastMs = 0;
     try {
-        let shouldBroadcast = false;
+        let focusNeedsBroadcast = false;
+        let boundsNeedBroadcast = false;
         if (Number.isInteger(focusedWindowId)) {
             const focusStarted = Date.now();
             try {
-                shouldBroadcast = await reconcileShellFocusedWindow(focusedWindowId);
+                focusNeedsBroadcast = await reconcileShellFocusedWindow(focusedWindowId, focusGeneration);
             } catch (error) {
-                shouldBroadcast = streamShellDisplayProfileCache?.mode === 'compact';
-                recordFlightEvent({
+                focusNeedsBroadcast = isCurrentCompactFocus(focusGeneration);
+                (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                     category: 'window-events', action: 'focus-failed', level: 'warn',
                     detail: { message: String(error?.message || error).slice(0, 180) }
                 }).catch(() => {});
@@ -14478,19 +14587,19 @@ async function drainShellWindowEventReconcile() {
             // Stream Shell navigation event. Native geometry has its own loop.
             const stored = await chrome.storage.local.get([
                 'providerWindows', 'landingWindowId', 'dashboardWindowId',
-                TWITCH_WINDOW_STORAGE_KEY, TWITCH_WORKSPACE_V2_STORAGE_KEY,
+                ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY, ssBackgroundPorts.config.TWITCH_WORKSPACE_V2_STORAGE_KEY,
                 'leftMode', 'rightMode', 'activeProvider', 'twitchTarget'
             ]);
             const managedNonTwitch = new Set([
                 stored.landingWindowId, stored.dashboardWindowId,
-                stored[TWITCH_WINDOW_STORAGE_KEY],
+                stored[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY],
                 ...Object.values(stored.providerWindows || {})
             ].filter(Number.isInteger));
             const relevantBounds = boundsIds.some(id => managedNonTwitch.has(id));
             if (relevantBounds) {
                 scheduleShellProviderPlaybackReconcile();
-                if (streamShellDisplayProfileCache?.mode === 'compact') {
-                    shouldBroadcast = true;
+                if ((0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() === 'compact') {
+                    boundsNeedBroadcast = true;
                 } else if (!Number.isInteger(focusedWindowId)) {
                     // Only the newest event snapshot is delivered; no expensive
                     // landing occlusion scan or awaited runtime delivery.
@@ -14500,15 +14609,16 @@ async function drainShellWindowEventReconcile() {
             }
             boundsMs = Date.now() - boundsStarted;
         }
-        if (shouldBroadcast && !shuttingDown) {
+        if (!ssBackgroundPorts.admission.shuttingDown &&
+            (boundsNeedBroadcast || (focusNeedsBroadcast && isCurrentCompactFocus(focusGeneration)))) {
             const broadcastStarted = Date.now();
-            await broadcastState();
+            await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
             broadcastMs = Date.now() - broadcastStarted;
         }
     } finally {
         const durationMs = Date.now() - startedAt;
         if (eventCount >= 5 || durationMs >= 1400) {
-            recordFlightEvent({
+            (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                 category: 'window-events', action: 'reconciled',
                 level: durationMs > 2500 ? 'warn' : 'info',
                 detail: { received: eventCount, boundsWindows: boundsIds.length,
@@ -14517,14 +14627,14 @@ async function drainShellWindowEventReconcile() {
             }).catch(() => {});
         }
         shellWindowEventRunning = false;
-        if (!shuttingDown && shellWindowEventPendingCount) {
+        if (!ssBackgroundPorts.admission.shuttingDown && shellWindowEventPendingCount) {
             /* Changes that arrived while the previous batch was in flight
              * are settled once more. Never accumulate one Promise per event. */
             if (shellWindowEventTimer === null) {
                 shellWindowEventTimer = setTimeout(() => {
                     shellWindowEventTimer = null;
                     drainShellWindowEventReconcile().catch(error => {
-                        recordFlightEvent({
+                        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                             category: 'window-events', action: 'drain-failed', level: 'error',
                             detail: { message: String(error?.message || error).slice(0, 180) }
                         }).catch(() => {});
@@ -14536,7 +14646,9 @@ async function drainShellWindowEventReconcile() {
 }
 
 chrome.windows.onFocusChanged.addListener(focusedWindowId => {
-    if (streamShellDisplayProfileCache?.mode !== 'compact') {
+    if ((0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() !== 'compact') {
+        // A Wide event invalidates any Compact focus work still waiting on IPC.
+        shellWindowFocusGeneration += 1;
         reconcileShellWideFocusFast(focusedWindowId);
         return;
     }
@@ -14546,7 +14658,7 @@ chrome.windows.onFocusChanged.addListener(focusedWindowId => {
 chrome.windows.onBoundsChanged.addListener(changedWindow => {
     // Native HWND synchronization and explicit provider transitions already
     // handle Wide geometry. Don't turn Opera's resize event storm into API IPC.
-    if (streamShellDisplayProfileCache?.mode !== 'compact') return;
+    if ((0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() !== 'compact') return;
     scheduleShellWindowEventReconcile(null, changedWindow?.id);
 });
 
@@ -14554,70 +14666,23 @@ chrome.windows.onBoundsChanged.addListener(changedWindow => {
 chrome.windows.onRemoved.addListener(
     async removedWindowId => {
         if (
-            shuttingDown
+            ssBackgroundPorts.admission.shuttingDown
         ) {
             return;
         }
 
-        if (removedWindowId === titlebarFullscreenWindowId) {
-            titlebarFullscreenActive = false;
-            titlebarFullscreenWindowId = null;
-        }
+        (0, ssBackgroundPorts.titlebar.clearTitlebarFullscreenState)(removedWindowId);
 
         const stored =
             await chrome.storage.local.get([
-                "providerWindows",
                 "landingWindowId",
                 "dashboardWindowId",
-                TWITCH_WINDOW_STORAGE_KEY,
-                TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY
+                ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY,
+                ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY
             ]);
 
-        const providerWindows =
-            stored.providerWindows ||
-            {};
-
-        let providersChanged =
-            false;
-
-
-        const removedProviders =
-            [];
-
-
-        for (
-            const [name, windowId]
-            of Object.entries(
-                providerWindows
-            )
-        ) {
-            if (
-                windowId ===
-                removedWindowId
-            ) {
-                delete providerWindows[
-                    name
-                ];
-
-
-                removedProviders.push(
-                    name
-                );
-
-
-                providersChanged =
-                    true;
-            }
-        }
-
-        if (
-            providersChanged
-        ) {
-            await saveProviderWindows(
-                providerWindows
-            );
-
-
+        const removedProviders = await (0, ssBackgroundPorts.providers.forgetClosedProviderWindow)(removedWindowId);
+        if (removedProviders.length) {
             await chrome.storage.local.remove(
                 removedProviders.map(
                     name =>
@@ -14626,7 +14691,7 @@ chrome.windows.onRemoved.addListener(
             );
 
             for (const provider of removedProviders) {
-                recordFlightEvent({
+                (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                     source: "background",
                     category: "provider-window",
                     action: "closed",
@@ -14655,37 +14720,56 @@ chrome.windows.onRemoved.addListener(
         }
 
         if (
-            stored[TWITCH_WINDOW_STORAGE_KEY] ===
+            stored[ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY] ===
             removedWindowId
         ) {
             await chrome.storage.local.remove(
-                TWITCH_WINDOW_STORAGE_KEY
+                ssBackgroundPorts.config.TWITCH_WINDOW_STORAGE_KEY
             );
             await chrome.storage.session.remove(
-                TWITCH_RAID_GUARD_SESSION_KEY
+                ssBackgroundPorts.config.TWITCH_RAID_GUARD_SESSION_KEY
             ).catch(() => {});
 
 
             const rightState = await chrome.storage.local.get("rightMode");
             if (rightState.rightMode === "twitch") {
-                await showDashboard().catch(async () => {
+                await (0, ssBackgroundPorts.dashboard.showDashboard)().catch(async () => {
                     await chrome.storage.local.set({ rightMode: "dashboard" });
-                    await broadcastState();
+                    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
                 });
             }
         }
 
         if (
-            stored[TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY] ===
+            stored[ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY] ===
             removedWindowId
         ) {
             await chrome.storage.local.remove(
-                TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY
+                ssBackgroundPorts.config.TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY
             ).catch(() => {});
         }
 
     }
-);const DIRECT_LINK_STORAGE_KEY =
+);
+async function readShellUiState() {
+    const [state, landingExposed, displayProfile, twitchWorkspace] = await Promise.all([
+        chrome.storage.local.get(["activeProvider", "leftMode", "rightMode"]),
+        ssBackgroundPorts.admission.shuttingDown ? false : (0, ssBackgroundPorts.visibility.isLandingExposed)(),
+        (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)(),
+        (0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2Summary)()
+    ]);
+    return {
+        activeProvider: state.activeProvider || "netflix",
+        leftMode: state.leftMode || "landing",
+        rightMode: state.rightMode || "dashboard",
+        layoutProfile: displayProfile?.mode || "wide",
+        displayProfileOverride: displayProfile?.override || "auto",
+        displayTarget: displayProfile?.targetDisplay?.referenceTarget || null,
+        twitchWorkspace,
+        landingExposed
+    };
+}
+const DIRECT_LINK_STORAGE_KEY =
     "streamShellDirectLinks";
 
 
@@ -14716,94 +14800,57 @@ function normalizeDirectLinkUrl(
 }
 
 
-async function saveDirectLinkFromBrowser(
-    rawUrl,
-    rawTitle
-) {
-    const url =
-        normalizeDirectLinkUrl(
-            rawUrl
-        );
+let directLinkQueue = Promise.resolve();
 
-
-    if (
-        !url
-    ) {
-        return false;
+function normalizedDirectLinks(items) {
+    const seen = new Set();
+    const result = [];
+    for (const item of Array.isArray(items) ? items : []) {
+        const url = normalizeDirectLinkUrl(item?.url);
+        if (!url || seen.has(url)) continue;
+        seen.add(url);
+        const host = new URL(url).hostname.replace(/^www\./i, "");
+        const title = String(item.title || host || url).trim() || url;
+        const savedAt = Number(item.savedAt ?? Date.now()) || Date.now();
+        result.push({ url, title, host, savedAt });
     }
-
-
-    let host =
-        "";
-
-
-    try {
-        host =
-            new URL(
-                url
-            ).hostname.replace(
-                /^www\./i,
-                ""
-            );
-    } catch {
-    }
-
-
-    const title =
-        String(
-            rawTitle ||
-            host ||
-            url
-        ).trim() ||
-        url;
-
-
-    const stored =
-        await chrome.storage.local.get(
-            DIRECT_LINK_STORAGE_KEY
-        );
-
-
-    const existing =
-        Array.isArray(
-            stored[
-                DIRECT_LINK_STORAGE_KEY
-            ]
-        )
-            ? stored[
-                DIRECT_LINK_STORAGE_KEY
-            ]
-            : [];
-
-
-    const next = [
-        {
-            url,
-            title,
-            host,
-            savedAt:
-                Date.now()
-        },
-
-        ...existing.filter(
-            item =>
-                normalizeDirectLinkUrl(
-                    item?.url
-                ) !==
-                url
-        )
-    ];
-
-
-    await chrome.storage.local.set({
-        [DIRECT_LINK_STORAGE_KEY]:
-            next
-    });
-
-
-    return true;
+    return result;
 }
 
+function requestDirectLinks(action, payload) {
+    const operation = directLinkQueue.then(async () => {
+        const stored = await chrome.storage.local.get(DIRECT_LINK_STORAGE_KEY);
+        if (action === "has") {
+            const url = normalizeDirectLinkUrl(payload);
+            const rows = stored[DIRECT_LINK_STORAGE_KEY];
+            return Boolean(url && Array.isArray(rows) && rows.some(item => normalizeDirectLinkUrl(item?.url) === url));
+        }
+        const current = normalizedDirectLinks(stored[DIRECT_LINK_STORAGE_KEY])
+            .sort((left, right) => right.savedAt - left.savedAt);
+        let items;
+        if (action === "get") return current;
+        if (action === "remove") {
+            const url = normalizeDirectLinkUrl(payload);
+            if (!url) return current;
+            items = current.filter(item => item.url !== url);
+        } else if (action === "merge" || action === "import") {
+            items = normalizedDirectLinks([...normalizedDirectLinks(payload), ...current]);
+        } else {
+            throw new Error("Unknown Direct Links action");
+        }
+        await chrome.storage.local.set({ [DIRECT_LINK_STORAGE_KEY]: items });
+        return action === "import" ? { added: items.length - current.length } : items;
+    });
+    directLinkQueue = operation.catch(() => {});
+    return operation;
+}
+
+async function saveDirectLinkFromBrowser(rawUrl, title) {
+    const url = normalizeDirectLinkUrl(rawUrl);
+    if (!url) return false;
+    await requestDirectLinks("merge", [{ url, title, savedAt: Date.now() }]);
+    return true;
+}
 
 function removeLegacyDirectLinkContextMenu() {
     if (
@@ -14900,6 +14947,727 @@ async function openDirectLinkInBrowser(
             true
     });
 }
+const watchlistStore = (() => {
+    "use strict";
+
+
+    const STORAGE_KEY =
+        "streamShellWatchlist";
+
+
+    function getKey(
+        media
+    ) {
+        return `${media.mediaType}:${media.id}`;
+    }
+
+
+    function normalizeItem(
+        media,
+        addedAt = Date.now()
+    ) {
+        return {
+            id:
+                Number(
+                    media.id
+                ),
+
+            mediaType:
+                media.mediaType,
+
+            title:
+                String(
+                    media.title ||
+                    ""
+                ).trim(),
+
+            originalTitle:
+                String(
+                    media.originalTitle ||
+                    ""
+                ).trim(),
+
+            releaseDate:
+                String(
+                    media.releaseDate ||
+                    ""
+                ).trim(),
+
+            year:
+                String(
+                    media.year ||
+                    ""
+                ).trim(),
+
+            addedAt:
+                Number(
+                    addedAt
+                ) ||
+                Date.now()
+        };
+    }
+
+
+    function isValidItem(
+        item
+    ) {
+        return Boolean(
+            item &&
+
+            Number.isInteger(
+                Number(
+                    item.id
+                )
+            ) &&
+
+            (
+                item.mediaType === "movie" ||
+                item.mediaType === "tv"
+            ) &&
+
+            String(
+                item.title ||
+                ""
+            ).trim()
+        );
+    }
+
+
+    function sanitizeItems(
+        rawItems
+    ) {
+        const items =
+            Array.isArray(
+                rawItems
+            )
+                ? rawItems
+                : [];
+
+
+        const result =
+            [];
+
+
+        const seen =
+            new Set();
+
+
+        for (
+            const item
+            of items
+        ) {
+            if (
+                !isValidItem(
+                    item
+                )
+            ) {
+                continue;
+            }
+
+
+            const normalized =
+                normalizeItem(
+                    item,
+                    item.addedAt
+                );
+
+
+            const key =
+                getKey(
+                    normalized
+                );
+
+
+            if (
+                seen.has(
+                    key
+                )
+            ) {
+                continue;
+            }
+
+
+            seen.add(
+                key
+            );
+
+
+            result.push(
+                normalized
+            );
+        }
+
+
+        return result;
+    }
+
+
+    async function getAll() {
+        const stored =
+            await chrome.storage.local.get(
+                STORAGE_KEY
+            );
+
+
+        return sanitizeItems(
+            stored[
+                STORAGE_KEY
+            ]
+        )
+            .sort(
+                (
+                    left,
+                    right
+                ) =>
+                    right.addedAt -
+                    left.addedAt
+            );
+    }
+
+
+    async function saveAll(
+        items
+    ) {
+        const sanitized =
+            sanitizeItems(
+                items
+            );
+
+
+        await chrome.storage.local.set({
+            [STORAGE_KEY]:
+                sanitized
+        });
+
+
+        return sanitized;
+    }
+
+
+    async function contains(
+        media
+    ) {
+        const items =
+            await getAll();
+
+
+        const key =
+            getKey(
+                media
+            );
+
+
+        return items.some(
+            item =>
+                getKey(
+                    item
+                ) ===
+                key
+        );
+    }
+
+
+    async function add(
+        media
+    ) {
+        const items =
+            await getAll();
+
+
+        const key =
+            getKey(
+                media
+            );
+
+
+        if (
+            items.some(
+                item =>
+                    getKey(
+                        item
+                    ) ===
+                    key
+            )
+        ) {
+            return items;
+        }
+
+
+        items.unshift(
+            normalizeItem(
+                media
+            )
+        );
+
+
+        return saveAll(
+            items
+        );
+    }
+
+
+    async function remove(
+        media
+    ) {
+        const items =
+            await getAll();
+
+
+        const key =
+            getKey(
+                media
+            );
+
+
+        return saveAll(
+            items.filter(
+                item =>
+                    getKey(
+                        item
+                    ) !==
+                    key
+            )
+        );
+    }
+
+
+    async function toggle(
+        media
+    ) {
+        if (
+            await contains(
+                media
+            )
+        ) {
+            await remove(
+                media
+            );
+
+
+            return false;
+        }
+
+
+        await add(
+            media
+        );
+
+
+        return true;
+    }
+
+
+    function mergeItems(current, importedItems) {
+        const currentKeys =
+            new Set(
+                current.map(
+                    getKey
+                )
+            );
+
+
+        const result = [
+            ...current
+        ];
+
+
+        for (
+            const item
+            of sanitizeItems(
+                importedItems
+            )
+        ) {
+            const key =
+                getKey(
+                    item
+                );
+
+
+            if (
+                currentKeys.has(
+                    key
+                )
+            ) {
+                continue;
+            }
+
+
+            currentKeys.add(
+                key
+            );
+
+
+            result.push(
+                item
+            );
+        }
+
+
+        return sanitizeItems(result);
+    }
+
+    async function merge(importedItems) {
+        const items = mergeItems(await getAll(), importedItems);
+        await chrome.storage.local.set({ [STORAGE_KEY]: items });
+        return items;
+    }
+
+    return Object.freeze({ mergeItems, storageKey: STORAGE_KEY, getKey, getAll, saveAll, contains, add, remove, toggle, merge });
+})();
+/* Stream Shell's own mixed-media library; not a Mangayomi database bridge.
+ * Legacy manually entered records remain valid and keep their local IDs. */
+const externalLibraryStore = (() => {
+    "use strict";
+    const KEY = "streamShellExternalLibrary";
+    const TYPES = new Set(["anime", "manga", "novel"]);
+    const cleanText = (value, max = 240) => typeof value === "string"
+        ? value.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, max) : "";
+    const safeId = value => Number.isSafeInteger(Number(value)) && Number(value) > 0;
+    const safeCover = value => typeof value === "string" &&
+        /^https:\/\/(?:[a-z\d-]+\.)?anilist\.co\//i.test(value) ? value.slice(0, 600) : "";
+    const count = n => Number.isSafeInteger(Number(n)) && Number(n) > 0 && Number(n) < 100000 ? Number(n) : null;
+    const clean = item => {
+        if (!item || !TYPES.has(item.mediaType)) return null;
+        const title = cleanText(item.title);
+        const id = String(item.id || "").trim();
+        if (!title || !/^[a-z0-9-]{8,80}$/i.test(id)) return null;
+        const source = item.source === "anilist" && safeId(item.anilistId) ? "anilist" : "mangayomi";
+        const data = { id, source, mediaType:item.mediaType, title,
+            addedAt:Number(item.addedAt) || Date.now() };
+        if (source === "anilist") {
+            data.anilistId = Number(item.anilistId);
+            data.originalTitle = cleanText(item.originalTitle);
+            data.nativeTitle = cleanText(item.nativeTitle);
+            data.coverUrl = safeCover(item.coverUrl);
+            const year = Number(item.year);
+            data.year = Number.isInteger(year) && year >= 1900 && year <= 2100 ? year : null;
+            data.format = cleanText(item.format, 32);
+            data.episodes = count(item.episodes);
+            data.chapters = count(item.chapters);
+            const score = Number(item.score);
+            data.score = item.score !== null && item.score !== undefined && Number.isFinite(score) && score >= 0 && score <= 100 ? score : null;
+            data.description = cleanText(item.description, 1250);
+            data.genres = Array.isArray(item.genres) ? item.genres.map(v => cleanText(v,36)).filter(Boolean).slice(0, 8) : [];
+            data.status = cleanText(item.status, 40);
+        }
+        return data;
+    };
+    const dedupe = items => {
+        const seenIds = new Set(), seenAniList = new Set(), out = [];
+        for (const item of items) {
+            if (!item || seenIds.has(item.id)) continue;
+            const anilistKey = item.source === "anilist" ? `${item.mediaType}:${item.anilistId}` : null;
+            if (anilistKey && seenAniList.has(anilistKey)) continue;
+            seenIds.add(item.id);
+            if (anilistKey) seenAniList.add(anilistKey);
+            out.push(item);
+        }
+        return out.slice(0,5000);
+    };
+    const sanitize = input => dedupe((Array.isArray(input) ? input : []).map(clean).filter(Boolean));
+    async function getAll() {
+        const stored = await chrome.storage.local.get(KEY);
+        return sanitize(stored[KEY]).sort((a,b) => b.addedAt - a.addedAt);
+    }
+    async function add(title, mediaType) {
+        if (!TYPES.has(mediaType) || !String(title || "").trim()) throw new Error("Title and media type required.");
+        const current = await getAll();
+        const item = clean({id: crypto.randomUUID(), title, mediaType, addedAt:Date.now()});
+        if (!item) throw new Error("Invalid library item.");
+        await chrome.storage.local.set({[KEY]:dedupe([item,...current])});
+        return item;
+    }
+    async function upsertAniList(media) {
+        if (!media || !safeId(media.anilistId) || !TYPES.has(media.mediaType))
+            throw new Error("Invalid AniList title.");
+        const current = await getAll();
+        const title = cleanText(media.title);
+        if (!title) throw new Error("AniList title is missing.");
+        // A manually saved entry with the same title should gain its metadata,
+        // not become a second separate card. Original addedAt and UUID survive.
+        const existing = current.find(item => item.source === "anilist" &&
+            item.anilistId === Number(media.anilistId) && item.mediaType === media.mediaType) ||
+            current.find(item => item.source !== "anilist" && item.mediaType === media.mediaType &&
+                item.title.toLocaleLowerCase() === title.toLocaleLowerCase());
+        const item = clean({...media, id: existing?.id || crypto.randomUUID(), source:"anilist",
+            addedAt:existing?.addedAt || Date.now()});
+        if (!item || item.source !== "anilist") throw new Error("AniList entry could not be stored.");
+        await chrome.storage.local.set({[KEY]:dedupe([item,...current.filter(row => row.id !== item.id)])});
+        return item;
+    }
+    async function remove(id) {
+        const next = (await getAll()).filter(item => item.id !== id);
+        await chrome.storage.local.set({[KEY]:next});
+        return next;
+    }
+    function mergeItems(current, imported) {
+        const map = new Map(current.map(item => [item.id,item]));
+        for (const item of sanitize(imported)) map.set(item.id,item);
+        return dedupe([...map.values()]);
+    }
+    async function merge(imported) {
+        const items = mergeItems(await getAll(), imported);
+        await chrome.storage.local.set({ [KEY]: items });
+    }
+    return Object.freeze({ mergeItems, storageKey: KEY, getAll, add, upsertAniList, remove, merge });
+})();
+const historyStore = (() => {
+    "use strict";
+
+
+    const STORAGE_KEY =
+        "streamShellRecentMedia";
+
+
+    const MAX_ITEMS =
+        10;
+
+
+    function getKey(
+        media
+    ) {
+        return `${media.mediaType}:${media.id}`;
+    }
+
+
+    function normalizeItem(
+        media,
+        provider = "",
+        openedAt = Date.now()
+    ) {
+        return {
+            id:
+                Number(
+                    media.id
+                ),
+
+            mediaType:
+                media.mediaType,
+
+            title:
+                String(
+                    media.title ||
+                    ""
+                ).trim(),
+
+            originalTitle:
+                String(
+                    media.originalTitle ||
+                    ""
+                ).trim(),
+
+            releaseDate:
+                String(
+                    media.releaseDate ||
+                    ""
+                ).trim(),
+
+            year:
+                String(
+                    media.year ||
+                    ""
+                ).trim(),
+
+            provider:
+                String(
+                    provider ||
+                    ""
+                ).trim(),
+
+            openedAt:
+                Number(
+                    openedAt
+                ) ||
+                Date.now()
+        };
+    }
+
+
+    function isValidItem(
+        item
+    ) {
+        return Boolean(
+            item &&
+
+            Number.isInteger(
+                Number(
+                    item.id
+                )
+            ) &&
+
+            (
+                item.mediaType === "movie" ||
+                item.mediaType === "tv"
+            ) &&
+
+            String(
+                item.title ||
+                ""
+            ).trim()
+        );
+    }
+
+
+    async function getAll() {
+        const stored =
+            await chrome.storage.local.get(
+                STORAGE_KEY
+            );
+
+
+        const items =
+            Array.isArray(
+                stored[
+                    STORAGE_KEY
+                ]
+            )
+                ? stored[
+                    STORAGE_KEY
+                ]
+                : [];
+
+
+        return items
+            .filter(
+                isValidItem
+            )
+            .map(
+                item =>
+                    normalizeItem(
+                        item,
+                        item.provider,
+                        item.openedAt
+                    )
+            )
+            .sort(
+                (
+                    left,
+                    right
+                ) =>
+                    right.openedAt -
+                    left.openedAt
+            )
+            .slice(
+                0,
+                MAX_ITEMS
+            );
+    }
+
+
+    async function add(
+        media,
+        provider
+    ) {
+        const items =
+            await getAll();
+
+
+        const key =
+            getKey(
+                media
+            );
+
+
+        const next = [
+            normalizeItem(
+                media,
+                provider
+            ),
+
+            ...items.filter(
+                item =>
+                    getKey(
+                        item
+                    ) !==
+                    key
+            )
+        ]
+            .slice(
+                0,
+                MAX_ITEMS
+            );
+
+
+        await chrome.storage.local.set({
+            [STORAGE_KEY]:
+                next
+        });
+
+
+        return next;
+    }
+
+
+    async function clear() {
+        await chrome.storage.local.remove(
+            STORAGE_KEY
+        );
+    }
+
+
+    return Object.freeze({ getAll, add, clear });
+})();
+const libraryStores = new Map([
+    ["watchlist", watchlistStore],
+    ["external-library", externalLibraryStore],
+    ["history", historyStore]
+]);
+const libraryStorageQueues = new Map();
+
+async function removeLinkedLibraryItem(media, externalId) {
+    if (!media || media.id == null || typeof externalId !== "string" || !externalId) {
+        throw new Error("Invalid linked library item.");
+    }
+
+    const [watchlist, external] = await Promise.all([
+        watchlistStore.getAll(),
+        externalLibraryStore.getAll()
+    ]);
+    const key = watchlistStore.getKey(media);
+    await chrome.storage.local.set({
+        [watchlistStore.storageKey]: watchlist.filter(item => watchlistStore.getKey(item) !== key),
+        [externalLibraryStore.storageKey]: external.filter(item => item.id !== externalId)
+    });
+}
+
+async function mergeLibraryTitles(importedWatchlist, importedExternal) {
+    const [watchlist, external] = await Promise.all([
+        watchlistStore.getAll(),
+        externalLibraryStore.getAll()
+    ]);
+    const nextWatchlist = watchlistStore.mergeItems(watchlist, importedWatchlist);
+    const nextExternal = externalLibraryStore.mergeItems(external, importedExternal);
+    await chrome.storage.local.set({
+        [watchlistStore.storageKey]: nextWatchlist,
+        [externalLibraryStore.storageKey]: nextExternal
+    });
+    const existingExternalIds = new Set(external.map(item => item.id));
+    return {
+        watchlistAdded: nextWatchlist.length - watchlist.length,
+        externalAdded: nextExternal.filter(item => !existingExternalIds.has(item.id)).length
+    };
+}
+
+const savedTitleOperations = new Map([
+    ["removeLinked", removeLinkedLibraryItem],
+    ["mergeTitles", mergeLibraryTitles]
+]);
+
+function requestLibraryStorage(store, action, args) {
+    const operations = libraryStores.get(store);
+    const titleOperation = store === "watchlist" && savedTitleOperations.get(action);
+    if (!operations || typeof action !== "string" || !Array.isArray(args) ||
+        (!titleOperation && (!Object.hasOwn(operations, action) || ["storageKey", "getKey", "mergeItems"].includes(action)))) {
+        throw new Error("Invalid library storage request.");
+    }
+
+    // Watchlist and External Library share a queue for changes spanning both keys.
+    const queue = store === "history" ? "history" : "saved-titles";
+    const previous = libraryStorageQueues.get(queue) || Promise.resolve();
+    const operation = previous.then(() => (titleOperation || operations[action])(...args));
+    libraryStorageQueues.set(queue, operation.catch(() => {}));
+    return operation;
+}
 /*
  * ============================================================
  * STALE PROVIDER MEDIA LINK RESOLVER
@@ -14952,15 +15720,15 @@ function validateResolvedProviderMediaLink(
     requestedIdentity,
     rawUrl
 ) {
-    if (!result?.url || !isProviderOwnedMediaUrl(providerName, result.url)) {
+    if (!result?.url || !(0, ssBackgroundPorts.shared.isProviderOwnedMediaUrl)(providerName, result.url)) {
         return null;
     }
 
-    const url = normalizeProviderResumeUrl(providerName, result.url);
-    if (!isProviderOwnedMediaUrl(providerName, url)) return null;
+    const url = (0, ssBackgroundPorts.shared.normalizeProviderResumeUrl)(providerName, result.url);
+    if (!(0, ssBackgroundPorts.shared.isProviderOwnedMediaUrl)(providerName, url)) return null;
 
-    const resolvedIdentity = getProviderMediaIdentity(providerName, url);
-    const expected = getResolvableProviderIdentity(
+    const resolvedIdentity = (0, ssBackgroundPorts.shared.getProviderMediaIdentity)(providerName, url);
+    const expected = (0, ssBackgroundPorts.shared.getResolvableProviderIdentity)(
         providerName,
         requestedIdentity,
         rawUrl
@@ -15016,7 +15784,7 @@ async function resolveSavedProviderMediaLink(
         } catch {
         }
 
-        const fallbackResult = resolveProviderMediaLink(
+        const fallbackResult = (0, ssBackgroundPorts.shared.resolveProviderMediaLink)(
             providerName,
             identity,
             fallbackUrl,
@@ -15036,42 +15804,16 @@ async function resolveSavedProviderMediaLink(
         );
     }
 
-    if (!resolved) {
-        recordFlightEvent({
-            source: "background",
-            category: "stale-link",
-            action: "failed",
-            level: "warn",
-            provider: providerName,
-            detail: {
-                reason: "unresolvable-media-identity"
-            }
-        }).catch(() => {});
+    if (!resolved) return null;
 
-        throw new Error("Saved provider link could not be resolved.");
-    }
-
-    const normalizedOriginal = isProviderOwnedMediaUrl(
+    const normalizedOriginal = (0, ssBackgroundPorts.shared.isProviderOwnedMediaUrl)(
         providerName,
         fallbackUrl
     )
-        ? normalizeProviderResumeUrl(providerName, fallbackUrl)
+        ? (0, ssBackgroundPorts.shared.normalizeProviderResumeUrl)(providerName, fallbackUrl)
         : "";
 
-    recordFlightEvent({
-        source: "background",
-        category: "stale-link",
-        action: "applied",
-        provider: providerName,
-        detail: {
-            source: resolved.source,
-            strategy: resolved.strategy,
-            reconstructed: resolved.reconstructed,
-            changed: normalizedOriginal !== resolved.url
-        }
-    }).catch(() => {});
-
-    return resolved;
+    return { ...resolved, changed: normalizedOriginal !== resolved.url };
 }
 /*
  * ============================================================
@@ -15084,7 +15826,7 @@ async function resolveSavedProviderMediaLink(
 const STREAM_SHELL_SELF_TEST_KEY = "streamShellLaunchSelfTest";
 const STREAM_SHELL_PROVIDER_API_VERSION = 1;
 
-async function runStreamShellLaunchSelfTest() {
+async function runStreamShellLaunchSelfTest(readTitlebarConnected) {
     const manifest = chrome.runtime.getManifest() || {};
     const startedAt = Date.now();
     let storageReadable = false;
@@ -15110,7 +15852,7 @@ async function runStreamShellLaunchSelfTest() {
     );
 
     const providers = {};
-    for (const provider of STREAM_SHELL_PROVIDER_BUILTINS.filter(p => p.id !== "youtube-music").map(p => p.id)) {
+    for (const provider of ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_BUILTINS.filter(p => p.id !== "youtube-music").map(p => p.id)) {
         const windowId = Number.isInteger(providerWindows?.[provider])
             ? providerWindows[provider]
             : null;
@@ -15127,6 +15869,7 @@ async function runStreamShellLaunchSelfTest() {
         };
     }
 
+    const titlebarConnected = readTitlebarConnected();
     const checks = {
         storage: {
             ok: storageReadable,
@@ -15137,16 +15880,16 @@ async function runStreamShellLaunchSelfTest() {
             state: `MV${manifest.manifest_version || "?"}`
         },
         providerRegistry: {
-            ok: STREAM_SHELL_PROVIDER_BUILTINS.length === 6,
-            state: `${STREAM_SHELL_PROVIDER_BUILTINS.length} built-in providers`
+            ok: ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_BUILTINS.length === 6,
+            state: `${ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_BUILTINS.length} built-in providers`
         },
         providerApi: {
             ok: true,
             state: `contract v${STREAM_SHELL_PROVIDER_API_VERSION}`
         },
         titlebarHelper: {
-            ok: Boolean(titlebarPort),
-            state: titlebarPort ? "connected" : "unavailable"
+            ok: titlebarConnected,
+            state: titlebarConnected ? "connected" : "unavailable"
         }
     };
 
@@ -15169,7 +15912,7 @@ async function runStreamShellLaunchSelfTest() {
     } catch {
     }
 
-    recordFlightEvent({
+    (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "self-test",
         action: "launch",
@@ -15180,8 +15923,8 @@ async function runStreamShellLaunchSelfTest() {
     return snapshot;
 }
 
-async function updateProviderSelfTestReport(provider, report) {
-    if (!PROVIDERS[provider] || !report || typeof report !== "object") return false;
+async function updateProviderSelfTestReport(provider, report, readTitlebarConnected) {
+    if (!(0, ssBackgroundPorts.providerTargets.getProviderTarget)(provider) || !report || typeof report !== "object") return false;
 
     let snapshot = null;
     try {
@@ -15189,7 +15932,7 @@ async function updateProviderSelfTestReport(provider, report) {
     } catch {
     }
 
-    if (!snapshot) snapshot = await runStreamShellLaunchSelfTest();
+    if (!snapshot) snapshot = await runStreamShellLaunchSelfTest(readTitlebarConnected);
 
     snapshot.providers = snapshot.providers || {};
     const previousProviderState = snapshot.providers[provider]?.state || "unknown";
@@ -15232,7 +15975,7 @@ async function updateProviderSelfTestReport(provider, report) {
         previousProviderState !== nextProviderState ||
         previousProviderOk !== nextProviderOk
     ) {
-        recordFlightEvent({
+        (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
             source: "background",
             category: "self-test",
             action: "provider-transition",
@@ -15248,6 +15991,285 @@ async function updateProviderSelfTestReport(provider, report) {
 
     return true;
 }
+function getCachedDashboardDiagnostics() {
+    const cached = (0, ssBackgroundPorts.focusCache.readCachedFocusDiagnostics)();
+    const { workspace, launchSelfTest: selfTest } = cached;
+    const registeredProviderWindows = cached.providerWindows || {};
+    const providerDiagnostics = Object.fromEntries(
+        (0, ssBackgroundPorts.providerTargets.listProviderTargetIds)().map(provider => {
+            const windowId = registeredProviderWindows[provider];
+            const known = Number.isInteger(windowId);
+            const reportEntry = selfTest?.providers?.[provider];
+            // Window liveness must not be inferred from an ID: only a
+            // cached test is available, not a current live probe.
+            return [provider, {
+                known,
+                alive: known && reportEntry?.windowAlive === true ? true : null,
+                windowId: known ? windowId : null,
+                cached: true,
+                page: null
+            }];
+        })
+    );
+    const workspaceWindows = ssBackgroundPorts.twitch.TWITCH_WORKSPACE_V2_SLOT_IDS.map(id => {
+        const slot = workspace?.slots?.[id];
+        const windowId = slot?.windowId;
+        return {
+            slot: id,
+            id: Number.isInteger(windowId) ? windowId : null,
+            kind: slot?.kind || 'empty',
+            configuredUrl: slot?.url || null,
+            configuredMuted: slot?.audioMuted !== false,
+            state: Number.isInteger(windowId) ? 'registered' : null,
+            twitchRuntimeStatus: Number.isInteger(windowId) ? 'not-probed' : 'not-opened',
+            cached: true,
+            nativeClaim: (0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2ClaimSnapshot)(windowId)
+        };
+    });
+    const providerIds = Object.values(registeredProviderWindows).filter(Number.isInteger);
+    const knownShellWindows = [cached.landingWindowId, cached.dashboardWindowId, ...providerIds,
+        ...workspaceWindows.map(item => item.id)].filter(Number.isInteger);
+    const {runtimeCounters: titlebarCounters, ...titlebar} =
+        (0, ssBackgroundPorts.titlebar.getTitlebarDiagnosticsSnapshot)();
+
+    return {
+        ok: true,
+        diagnosticsMode: 'runtime-cached',
+        cacheReady: ssBackgroundPorts.focusCache.shellWideFocusCacheReady,
+        activeProvider: cached.activeProvider || null,
+        leftMode: cached.leftMode || 'landing',
+        rightMode: cached.rightMode || 'dashboard',
+        // This is managed-window count, not Opera's browser-wide total.
+        managedWindowsRegistered: new Set(knownShellWindows).size,
+        browserWindowsTotal: null,
+        providerWindowsKnown: providerIds.length,
+        providerWindowsAlive: null,
+        providerWindows: providerDiagnostics,
+        landingWindowRegistered: Number.isInteger(cached.landingWindowId),
+        dashboardWindowRegistered: Number.isInteger(cached.dashboardWindowId),
+        launchSelfTest: selfTest,
+        displayProfile: (0, ssBackgroundPorts.display.getCachedStreamShellDisplayProfile)(),
+        twitchWorkspaceV2: {
+            active: !!workspace,
+            version: workspace?.version || ssBackgroundPorts.twitch.TWITCH_WORKSPACE_V2_VERSION,
+            visible: cached.rightMode === 'twitch',
+            covered: cached.rightMode !== 'twitch',
+            selectedSlot: workspace?.selectedSlot || null,
+            activationCount: workspace?.activationCount || 0,
+            nativeClusterMembers: titlebar.titlebarNativeStatus?.twitchClusterMembers ?? null,
+            nativeClusterMap: titlebar.titlebarNativeStatus?.twitchClusterMap || null,
+            updatedAt: workspace?.updatedAt || null,
+            windows: workspaceWindows
+        },
+        ...titlebar,
+        titlebarVisibilityMode: ssBackgroundPorts.focusCache.shellWideFocusVisibility || 'unknown',
+        // Absence of an IPC probe does NOT mean Discord has failed.
+        discord: null,
+        offscreenDocumentAlive: null,
+        audio: null,
+        flightRecorder: (0, ssBackgroundPorts.telemetry.readCachedFlightRecorderSnapshot)(60),
+        runtimeCounters: {
+            focusEvents: ssBackgroundPorts.events.shellWideFocusEventCount,
+            lastFocusId: ssBackgroundPorts.events.shellWideFocusLastId,
+            focusCacheReady: ssBackgroundPorts.focusCache.shellWideFocusCacheReady,
+            eventQueuePending: ssBackgroundPorts.events.shellWindowEventPendingCount,
+            eventQueueRunning: ssBackgroundPorts.events.shellWindowEventRunning,
+            transitionActive: ssBackgroundPorts.admission.streamShellTransitionActive,
+            transitionWaiters: ssBackgroundPorts.admission.streamShellTransitionWaiters,
+            rendererLaunchKind: ssBackgroundPorts.admission.streamShellLastRendererLaunchKind,
+            rendererLastLaunchAt: ssBackgroundPorts.admission.streamShellLastRendererLaunchFinishedAt,
+            ...titlebarCounters
+        }
+    };
+}
+
+async function getDashboardDiagnostics(full) {
+    const [
+        state,
+        browserWindows,
+        discord,
+        volumeSession,
+        titlebarVisibilityMode,
+        flightRecorder,
+        displayProfile,
+    ] = await Promise.all([
+        chrome.storage.local.get([
+            "activeProvider",
+            "leftMode",
+            "rightMode",
+            "providerWindows",
+            "landingWindowId",
+            "dashboardWindowId",
+            ssBackgroundPorts.selfTest.STREAM_SHELL_SELF_TEST_KEY
+        ]),
+        chrome.windows.getAll({ populate: false }),
+        (0, ssBackgroundPorts.discord.getDiscordNativeStatus)(),
+        (0, ssBackgroundPorts.audio.getVolumeCaptureSession)(),
+        (0, ssBackgroundPorts.titlebar.getTitlebarVisibilityMode)(),
+        (0, ssBackgroundPorts.telemetry.getFlightRecorderSnapshot)(full ? null : 60),
+        (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)()
+    ]);
+
+    const aliveIds = new Set(browserWindows.map(window => window.id).filter(Number.isInteger));
+    const providerWindows = state.providerWindows || {};
+    const providerWindowIds = Object.values(providerWindows).filter(Number.isInteger);
+    const activeProvider = (0, ssBackgroundPorts.providerTargets.getProviderTarget)(state.activeProvider) ? state.activeProvider
+        : ((0, ssBackgroundPorts.providerTargets.getProviderTarget)(state.leftMode) ? state.leftMode : null);
+    const providerDiagnostics = await collectProviderDiagnosticsForDashboard(
+        providerWindows, browserWindows, { activeProvider, full }
+    );
+    const launchSelfTest = state[ssBackgroundPorts.selfTest.STREAM_SHELL_SELF_TEST_KEY] || null;
+    const twitchSplitLab = await (0, ssBackgroundPorts.twitch.getTwitchSplitLabDiagnostics)();
+    const twitchWorkspaceV2 = await (0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2Diagnostics)();
+
+    let offscreenDocumentAlive = false;
+    try {
+        const contexts = await chrome.runtime.getContexts({
+            contextTypes: ["OFFSCREEN_DOCUMENT"]
+        });
+        offscreenDocumentAlive = contexts.length > 0;
+    } catch {
+    }
+
+    const {runtimeCounters: titlebarCounters, ...titlebar} =
+        (0, ssBackgroundPorts.titlebar.getTitlebarDiagnosticsSnapshot)();
+
+    return {
+        ok: true,
+        diagnosticsMode: full ? "full" : "panel",
+        activeProvider: state.activeProvider || null,
+        leftMode: state.leftMode || "landing",
+        rightMode: state.rightMode || "dashboard",
+        browserWindowsTotal: browserWindows.length,
+        providerWindowsKnown: providerWindowIds.length,
+        providerWindowsAlive: providerWindowIds.filter(id => aliveIds.has(id)).length,
+        providerWindows: providerDiagnostics,
+        launchSelfTest,
+        landingWindowAlive:
+            Number.isInteger(state.landingWindowId) &&
+            aliveIds.has(state.landingWindowId),
+        dashboardWindowAlive:
+            Number.isInteger(state.dashboardWindowId) &&
+            aliveIds.has(state.dashboardWindowId),
+        ...titlebar,
+        titlebarVisibilityMode: titlebarVisibilityMode || "unknown",
+        discord,
+        offscreenDocumentAlive,
+        flightRecorder,
+        displayProfile,
+        twitchSplitLab,
+        twitchWorkspaceV2,
+        cacheReady: ssBackgroundPorts.focusCache.shellWideFocusCacheReady,
+        runtimeCounters: {
+            focusEvents: ssBackgroundPorts.events.shellWideFocusEventCount,
+            lastFocusId: ssBackgroundPorts.events.shellWideFocusLastId,
+            focusCacheReady: ssBackgroundPorts.focusCache.shellWideFocusCacheReady,
+            eventQueuePending: ssBackgroundPorts.events.shellWindowEventPendingCount,
+            eventQueueRunning: ssBackgroundPorts.events.shellWindowEventRunning,
+            transitionActive: ssBackgroundPorts.admission.streamShellTransitionActive,
+            transitionWaiters: ssBackgroundPorts.admission.streamShellTransitionWaiters,
+            rendererLaunchKind: ssBackgroundPorts.admission.streamShellLastRendererLaunchKind,
+            rendererLastLaunchAt: ssBackgroundPorts.admission.streamShellLastRendererLaunchFinishedAt,
+            ...titlebarCounters
+        },
+        audio:
+            volumeSession
+                ? {
+                    active: true,
+                    provider: volumeSession.provider || null,
+                    percent: volumeSession.percent ?? null,
+                    profile: volumeSession.profile || null,
+                    tabId: Number.isInteger(volumeSession.tabId) ? volumeSession.tabId : null
+                }
+                : {
+                    active: false,
+                    provider: null,
+                    percent: null,
+                    profile: null,
+                    tabId: null
+                }
+    };
+}
+
+
+async function collectProviderDiagnosticsForDashboard(
+    providerWindows,
+    browserWindows,
+    options = {}
+) {
+    const activeProvider = (0, ssBackgroundPorts.providerTargets.getProviderTarget)(options.activeProvider)
+        ? options.activeProvider
+        : null;
+    const full = options.full === true;
+    const byWindowId = new Map(
+        browserWindows
+            .filter(window => Number.isInteger(window.id))
+            .map(window => [window.id, window])
+    );
+    const result = {};
+
+    for (const provider of (0, ssBackgroundPorts.providerTargets.listProviderTargetIds)()) {
+        const windowId = Number.isInteger(providerWindows?.[provider])
+            ? providerWindows[provider]
+            : null;
+        const browserWindow = windowId !== null ? byWindowId.get(windowId) || null : null;
+        const entry = {
+            known: windowId !== null,
+            alive: Boolean(browserWindow),
+            windowState: browserWindow?.state || null,
+            focused: browserWindow?.focused === true,
+            bounds: browserWindow ? {
+                left: browserWindow.left ?? null,
+                top: browserWindow.top ?? null,
+                width: browserWindow.width ?? null,
+                height: browserWindow.height ?? null
+            } : null,
+            tab: null,
+            page: null,
+            liveProbe: false
+        };
+
+        if (browserWindow && windowId !== null) {
+            try {
+                const tabs = await chrome.tabs.query({ windowId, active: true });
+                const tab = tabs[0] || null;
+                if (tab) {
+                    entry.tab = {
+                        id: Number.isInteger(tab.id) ? tab.id : null,
+                        status: tab.status || null,
+                        audible: tab.audible === true,
+                        muted: tab.mutedInfo?.muted === true,
+                        discarded: tab.discarded === true
+                    };
+
+                    const shouldProbePage =
+                        Number.isInteger(tab.id) &&
+                        (full || provider === activeProvider);
+
+                    if (shouldProbePage) {
+                        entry.liveProbe = true;
+                        try {
+                            entry.page = await chrome.tabs.sendMessage(tab.id, {
+                                type: "stream-shell-provider-diagnostics"
+                            });
+                        } catch {
+                            entry.page = {
+                                ok: false,
+                                error: "Content diagnostics unavailable"
+                            };
+                        }
+                    }
+                }
+            } catch {
+            }
+        }
+
+        result[provider] = entry;
+    }
+
+    return result;
+}
+
 /*
  * ============================================================
  * DIAGNOSTICS SELF-HEAL / REPAIR ORCHESTRATION
@@ -15265,9 +16287,9 @@ const STREAM_SHELL_BACKGROUND_REPAIR_ACTIONS = new Set([
 ]);
 
 async function getProviderRepairTarget(provider) {
-    if (!PROVIDERS[provider]) return null;
+    if (!(0, ssBackgroundPorts.providerTargets.getProviderTarget)(provider)) return null;
 
-    const windows = await getProviderWindows();
+    const windows = await (0, ssBackgroundPorts.providers.getProviderWindows)();
     const windowId = Number.isInteger(windows?.[provider])
         ? windows[provider]
         : null;
@@ -15307,7 +16329,7 @@ async function runStreamShellProviderRepair(provider, action) {
     const normalizedAction = String(action || "");
 
     if (
-        !PROVIDERS[normalizedProvider] ||
+        !(0, ssBackgroundPorts.providerTargets.getProviderTarget)(normalizedProvider) ||
         !STREAM_SHELL_BACKGROUND_REPAIR_ACTIONS.has(normalizedAction)
     ) {
         return { ok: false, error: "Unsupported repair request." };
@@ -15318,7 +16340,7 @@ async function runStreamShellProviderRepair(provider, action) {
         return { ok: false, error: "Provider window is unavailable." };
     }
 
-    recordFlightEvent({
+    (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
         source: "background",
         category: "repair",
         action: "dispatch",
@@ -15329,7 +16351,7 @@ async function runStreamShellProviderRepair(provider, action) {
     if (normalizedAction === "reload-provider") {
         try {
             await chrome.tabs.reload(target.tabId);
-            recordFlightEvent({
+            (0, ssBackgroundPorts.telemetry.recordFlightEvent)({
                 source: "background",
                 category: "repair",
                 action: "provider-reloaded",
@@ -15421,3 +16443,146 @@ async function runStreamShellProviderRepair(provider, action) {
 
     return sendProviderRepairCommand(target.tabId, normalizedAction);
 }
+// Route only the native claim lifecycle to Twitch's record and claim owners.
+(0, ssBackgroundPorts.titlebar.bindTitlebarTwitchLifecycle)({
+    reset: ssBackgroundPorts.twitch.resetTwitchWorkspaceV2ClaimCache,
+    async reconnected() {
+        const record = await (0, ssBackgroundPorts.twitch.getTwitchWorkspaceV2Record)();
+        if (record) (0, ssBackgroundPorts.twitch.scheduleTwitchWorkspaceV2Claims)(record);
+    },
+    audit: ssBackgroundPorts.twitch.reconcileTwitchWorkspaceV2Claims,
+    accepted(message) {
+        (0, ssBackgroundPorts.twitch.rememberTwitchWorkspaceV2NativeCaption)(message);
+        (0, ssBackgroundPorts.twitch.acknowledgeTwitchWorkspaceV2Claim)(message);
+    },
+    expired: ssBackgroundPorts.twitch.invalidateTwitchWorkspaceV2Claim,
+});
+function dispatchNativeTitlebarAction(action) {
+    Promise.resolve()
+        .then(
+            async () => {
+                if (
+                    action ===
+                    "landing"
+                ) {
+                    if ((0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() === "compact") {
+                        await (0, ssBackgroundPorts.dashboard.showDashboard)();
+                    } else {
+                        await (0, ssBackgroundPorts.landing.showLanding)(true);
+                    }
+                    return;
+                }
+
+                if (action === "reload") {
+                    await (0, ssBackgroundPorts.landing.reloadLeft)();
+                    return;
+                }
+
+                if (typeof action === "string" && action.startsWith("custom-") && !(0, ssBackgroundPorts.providerTargets.getProviderTarget)(action)) {
+                    await (0, ssBackgroundPorts.providerTargets.refreshStreamShellProviderTargets)();
+                }
+                if (action === "mangayomi") {
+                    await (0, ssBackgroundPorts.providerSelection.switchProvider)("mangayomi");
+                    return;
+                }
+                if (
+                    (0, ssBackgroundPorts.providerTargets.getProviderTarget)(action)
+                ) {
+                    await (0, ssBackgroundPorts.providerSelection.switchProvider)(
+                        action
+                    );
+                    return;
+                }
+
+                if (
+                    action ===
+                    "dashboard"
+                ) {
+                    await (0, ssBackgroundPorts.dashboard.showDashboard)();
+                    (0, ssBackgroundPorts.titlebar.requestTitlebarFocus)(
+                        (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() === "compact" ? "left" : "right"
+                    );
+                    return;
+                }
+
+                if (
+                    action ===
+                    "settings"
+                ) {
+                    await (0, ssBackgroundPorts.dashboard.showDashboard)();
+                    (0, ssBackgroundPorts.titlebar.requestTitlebarFocus)(
+                        (0, ssBackgroundPorts.display.getCachedStreamShellDisplayMode)() === "compact" ? "left" : "right"
+                    );
+
+                    const state =
+                        await chrome.storage.local.get([
+                            "leftMode",
+                            "activeProvider"
+                        ]);
+
+                    const provider =
+                        (0, ssBackgroundPorts.providerTargets.getProviderTarget)(state.leftMode)
+                            ? state.leftMode
+                            : (
+                                (0, ssBackgroundPorts.providerTargets.getProviderTarget)(state.activeProvider)
+                                    ? state.activeProvider
+                                    : "youtube"
+                            );
+
+                    try {
+                        await chrome.runtime.sendMessage({
+                            type:
+                                "dashboard-toggle-settings",
+
+                            provider
+                        });
+                    } catch {
+                    }
+
+                    return;
+                }
+
+                if (
+                    action ===
+                    "discord"
+                ) {
+                    await (0, ssBackgroundPorts.discord.showDiscord)();
+                    return;
+                }
+
+                if (
+                    action ===
+                    "twitch"
+                ) {
+                    await (0, ssBackgroundPorts.twitch.showTwitch)("resume");
+                    return;
+                }
+
+                if (
+                    action ===
+                    "twitch-drops"
+                ) {
+                    await (0, ssBackgroundPorts.twitch.showTwitch)("drops");
+                    return;
+                }
+
+                if (
+                    action ===
+                    "kill"
+                ) {
+                    await (0, ssBackgroundPorts.shutdown.killStreamShell)();
+                }
+            }
+        )
+        .catch(
+            error => {
+                console.error(
+                    "Native titlebar action failed:",
+                    error
+                );
+            }
+        );
+}
+
+// Wire the request ingress after the application's command owners are loaded.
+(0, ssBackgroundPorts.titlebar.bindTitlebarActionHandler)(dispatchNativeTitlebarAction);

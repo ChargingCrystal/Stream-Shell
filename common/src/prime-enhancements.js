@@ -38,7 +38,7 @@
     let primeSubtitleAnarchyState = null;
 
     function getPrimeEnhancementAdapter() {
-        const adapter = getProviderAdapter("prime");
+        const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)("prime");
         return adapter?.adapterKind === "prime"
             ? adapter
             : null;
@@ -93,8 +93,8 @@
     }
 
     function primeSubtitleAnarchyEnabled() {
-        return !isProviderSafeModeEnabled("prime") &&
-            shouldProviderResourceRunVisualWork() &&
+        return !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("prime") &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceRunVisualWork)() &&
             primeSettings.streamShellSubtitleAnarchy === true;
     }
 
@@ -201,19 +201,48 @@
         adapter?.extensions?.autoSkip?.syncObserver?.(primeSettings);
     }
 
+    function clearPrimeSafeModeState() {
+        const root = document.documentElement;
+        if (!root) return;
+
+        for (const attribute of [
+            "data-stream-shell-prime-ui-fix",
+            "data-stream-shell-prime-hide-xray",
+            "data-stream-shell-prime-hide-overlay",
+            "data-stream-shell-prime-subtitles"
+        ]) {
+            root.removeAttribute(attribute);
+        }
+
+        root.style.removeProperty("--stream-shell-prime-subtitle-scale");
+        root.style.removeProperty("--stream-shell-prime-subtitle-color");
+        root.style.removeProperty("--stream-shell-prime-subtitle-font");
+    }
+
+    function suspendPrimeFeaturesForSafeMode() {
+        clearPrimeSafeModeState();
+        syncPrimeSafeModeFeatures();
+    }
+
+    function syncPrimeSafeModeFeatures() {
+        try { syncPrimeEnhancementMarkers(); } catch {}
+        try { syncPrimeAutoSkipObserver(); } catch {}
+    }
+
+    async function reloadPrimeSettings() {
+        const stored = await chrome.storage.local.get(Object.keys(PRIME_SETTINGS_DEFAULTS));
+        primeSettings = { ...PRIME_SETTINGS_DEFAULTS, ...stored };
+    }
+
     async function startPrimeEnhancements() {
-        if (getCurrentProvider() !== "prime") return;
-        return startProviderFeatureOnce(`prime-enhancements:${getCurrentProvider()}`, async () => {
-        if (getCurrentProvider() !== "prime") return;
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "prime") return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`prime-enhancements:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, async () => {
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "prime") return;
 
         const keys = Object.keys(PRIME_SETTINGS_DEFAULTS);
 
         try {
-            const stored = await chrome.storage.local.get(keys);
-            primeSettings = {
-                ...PRIME_SETTINGS_DEFAULTS,
-                ...stored
-            };
+            await reloadPrimeSettings();
         } catch {
             primeSettings = {
                 ...PRIME_SETTINGS_DEFAULTS
@@ -223,7 +252,7 @@
         syncPrimeEnhancementMarkers();
         syncPrimeAutoSkipObserver();
 
-        onProviderResourceGovernorChange((next, previous) => {
+        (0, ssPlayerPorts.providerApi.onProviderResourceGovernorChange)((next, previous) => {
             // Prime's presentation markers depend on settings / Safe Mode,
             // not window focus. Anarchy depends on visual eligibility and
             // the auto-skip observer depends on DOM eligibility. Only

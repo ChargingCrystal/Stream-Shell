@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.1: persistent callback failure must not cause a hot retry loop. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

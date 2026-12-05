@@ -1,0 +1,90 @@
+{
+  "files": [
+    "common/src/provider-safe-mode.js"
+  ],
+  "exports": {
+    "initializeProviderSafeMode": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "windowed": {
+      "syncWindowedPlayerMode": {
+        "write": false
+      },
+      "restoreWindowedPlayerSettings": {
+        "write": false
+      }
+    },
+    "playback": {
+      "clearPlaybackSubtitlePresentation": {
+        "write": false
+      },
+      "syncPlaybackUtilities": {
+        "write": false
+      }
+    },
+    "youtube": {
+      "suspendYouTubeFeaturesForSafeMode": {
+        "write": false
+      },
+      "restoreYouTubeFeaturesAfterSafeMode": {
+        "write": false
+      }
+    },
+    "netflix": {
+      "suspendNetflixFeaturesForSafeMode": {
+        "write": false
+      },
+      "restoreNetflixFeaturesAfterSafeMode": {
+        "write": false
+      }
+    },
+    "prime": {
+      "suspendPrimeFeaturesForSafeMode": {
+        "write": false
+      },
+      "syncPrimeSafeModeFeatures": {
+        "write": false
+      }
+    },
+    "crunchyroll": {
+      "suspendCrunchyrollFeaturesForSafeMode": {
+        "write": false
+      }
+    },
+    "safeModeState": {
+      "isProviderSafeModeRevisionCurrent": {
+        "write": false
+      },
+      "commitProviderSafeMode": {
+        "write": false
+      },
+      "getProviderSafeModeState": {
+        "write": false
+      },
+      "getProviderSafeModeStorageKey": {
+        "write": false
+      }
+    },
+    "providerApi": {
+      "getProviderAdapter": {
+        "write": false
+      },
+      "providerApiNotifyExtensionChange": {
+        "write": false
+      }
+    },
+    "bootstrap": {
+      "recordProviderFlightEvent": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "getCurrentProvider": {
+        "write": false
+      }
+    }
+  }
+}

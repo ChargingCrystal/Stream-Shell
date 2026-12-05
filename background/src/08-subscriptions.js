@@ -263,7 +263,7 @@ async function waitForPrimeVerification(
     tabId,
     initialResult,
     timeoutMs = 120000,
-    billingUrl = PRIME_CENTRAL_URL
+    billingUrl = ssBackgroundPorts.config.PRIME_CENTRAL_URL
 ) {
     await setSubscriptionSyncWindowInteractive(
         windowId
@@ -743,7 +743,7 @@ function mergeGooglePlaySubscriptionData(
 
 async function createSubscriptionSyncWindow() {
     const profile =
-        await getStreamShellDisplayProfile()
+        await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)()
             .catch(() => null);
 
     if (
@@ -763,7 +763,7 @@ async function createSubscriptionSyncWindow() {
                 420,
                 Math.min(
                     720,
-                    LEFT.width - 80
+                    ssBackgroundPorts.display.LEFT.width - 80
                 )
             );
 
@@ -772,7 +772,7 @@ async function createSubscriptionSyncWindow() {
                 360,
                 Math.min(
                     620,
-                    LEFT.height - 100
+                    ssBackgroundPorts.display.LEFT.height - 100
                 )
             );
 
@@ -787,20 +787,20 @@ async function createSubscriptionSyncWindow() {
                 false,
 
             left:
-                LEFT.left +
+                ssBackgroundPorts.display.LEFT.left +
                 Math.max(
                     20,
                     Math.floor(
-                        (LEFT.width - width) / 2
+                        (ssBackgroundPorts.display.LEFT.width - width) / 2
                     )
                 ),
 
             top:
-                LEFT.top +
+                ssBackgroundPorts.display.LEFT.top +
                 Math.max(
                     40,
                     Math.floor(
-                        (LEFT.height - height) / 2
+                        (ssBackgroundPorts.display.LEFT.height - height) / 2
                     )
                 ),
 
@@ -860,19 +860,19 @@ async function createSubscriptionSyncWindow() {
 
 
 async function _syncSubscriptions(providerId = null) {
-    const stored = await chrome.storage.local.get([STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY,
-        STREAM_SHELL_PROVIDER_REGISTRY_KEY, SUBSCRIPTION_STORAGE_KEY]);
-    const entries = streamShellSubscriptionEntries(
-        normalizeStreamShellProviderRegistry(stored[STREAM_SHELL_PROVIDER_REGISTRY_KEY]),
-        stored[STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY]);
+    const stored = await chrome.storage.local.get([ssBackgroundPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY,
+        ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY, ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY]);
+    const entries = (0, ssBackgroundPorts.shared.streamShellSubscriptionEntries)(
+        (0, ssBackgroundPorts.shared.normalizeStreamShellProviderRegistry)(stored[ssBackgroundPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]),
+        stored[ssBackgroundPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY]);
     const selected = entries.filter(p => p.visible && p.mode === "auto" && (!providerId || p.id === providerId));
-    if (!selected.length) return stored[SUBSCRIPTION_STORAGE_KEY] || {items:{}};
+    if (!selected.length) return stored[ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY] || {items:{}};
     const selectedIds = new Set(selected.map(p=>p.id));
     let syncWindowId =
         null;
 
 
-    const items = {...stored[SUBSCRIPTION_STORAGE_KEY]?.items};
+    const items = {...stored[ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY]?.items};
 
 
     try {
@@ -961,7 +961,7 @@ async function _syncSubscriptions(providerId = null) {
 
 
                 result.lastSuccessAt = ["active","ending","inactive"].includes(result.status)
-                    ? Date.now() : stored[SUBSCRIPTION_STORAGE_KEY]?.items?.[provider.id]?.lastSuccessAt || null;
+                    ? Date.now() : stored[ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY]?.items?.[provider.id]?.lastSuccessAt || null;
                 items[provider.id] =
                     result;
             } catch (error) {
@@ -994,7 +994,7 @@ async function _syncSubscriptions(providerId = null) {
         try {
             await navigateSubscriptionTab(
                 tabId,
-                GOOGLE_PLAY_SUBSCRIPTIONS_URL,
+                ssBackgroundPorts.config.GOOGLE_PLAY_SUBSCRIPTIONS_URL,
                 18000
             );
 
@@ -1048,7 +1048,7 @@ async function _syncSubscriptions(providerId = null) {
                 syncWindowId
             )
         ) {
-            await safelyRemoveWindow(
+            await (0, ssBackgroundPorts.windows.safelyRemoveWindow)(
                 syncWindowId
             );
         }
@@ -1058,8 +1058,8 @@ async function _syncSubscriptions(providerId = null) {
     // Google Play can report other services; retain only requested automatic entries.
     for (const id of Object.keys(items)) {
         if (!selectedIds.has(id)) {
-            if (stored[SUBSCRIPTION_STORAGE_KEY]?.items?.[id])
-                items[id] = stored[SUBSCRIPTION_STORAGE_KEY].items[id];
+            if (stored[ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY]?.items?.[id])
+                items[id] = stored[ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY].items[id];
             else delete items[id];
         }
     }
@@ -1072,7 +1072,7 @@ async function _syncSubscriptions(providerId = null) {
 
 
     await chrome.storage.local.set({
-        [SUBSCRIPTION_STORAGE_KEY]:
+        [ssBackgroundPorts.config.SUBSCRIPTION_STORAGE_KEY]:
             state
     });
 
@@ -1081,25 +1081,13 @@ async function _syncSubscriptions(providerId = null) {
 }
 
 
+let subscriptionSyncLock = null;
+
 async function syncSubscriptions(providerId = null) {
-    if (
-        subscriptionSyncLock
-    ) {
-        return subscriptionSyncLock;
-    }
+    if (subscriptionSyncLock) return subscriptionSyncLock;
 
-
-    subscriptionSyncLock =
-        _syncSubscriptions(providerId)
-            .finally(
-                () => {
-                    subscriptionSyncLock =
-                        null;
-                }
-            );
-
-
+    subscriptionSyncLock = _syncSubscriptions(providerId).finally(() => {
+        subscriptionSyncLock = null;
+    });
     return subscriptionSyncLock;
 }
-
-

@@ -15,11 +15,11 @@ function streamShellAutoLinkFormat(anilist) {
 
 function streamShellAutoLinkMatches(tmdb, anilist) {
     if (!tmdb || !anilist || tmdb.mediaType !== streamShellAutoLinkFormat(anilist)) return false;
-    const tmdbYear = streamShellLibraryYear(tmdb);
-    const anilistYear = streamShellLibraryYear(anilist);
+    const tmdbYear = (0, ssLandingPorts.mediaMatching.streamShellMediaYear)(tmdb);
+    const anilistYear = (0, ssLandingPorts.mediaMatching.streamShellMediaYear)(anilist);
     if (!tmdbYear || !anilistYear || tmdbYear !== anilistYear) return false;
     const names = item => new Set([item.title,item.originalTitle,item.nativeTitle]
-        .map(streamShellLibraryTitleKey).filter(Boolean));
+        .map(ssLandingPorts.mediaMatching.streamShellMediaTitleKey).filter(Boolean));
     const left = names(tmdb), right = names(anilist);
     return [...left].some(name => right.has(name));
 }
@@ -41,8 +41,8 @@ function streamShellAutoLinkQueries(media) {
     const out = [];
     for (const name of [media.title,media.originalTitle,media.nativeTitle]) {
         const value = String(name || "").trim().slice(0,120);
-        const key = streamShellLibraryTitleKey(value);
-        if (value.length >= 2 && key && !out.some(other => streamShellLibraryTitleKey(other) === key))
+        const key = (0, ssLandingPorts.mediaMatching.streamShellMediaTitleKey)(value);
+        if (value.length >= 2 && key && !out.some(other => (0, ssLandingPorts.mediaMatching.streamShellMediaTitleKey)(other) === key))
             out.push(value);
     }
     return out.slice(0,2); // Max two names; do not launch open-ended source scans.
@@ -69,7 +69,7 @@ async function streamShellAutoLinkFindAniList(tmdb) {
 
 async function streamShellAutoLinkRefresh() {
     await refreshWatchlistCache();
-    if (activePanel === "watchlist" && !mediaPanel.hidden) await showWatchlist();
+    if ((0, ssLandingPorts.view.readLandingPanelMode)() === "watchlist" && (0, ssLandingPorts.view.isLandingPanelVisible)()) await showWatchlist();
 }
 
 function streamShellAutoLinkRun(key, action) {

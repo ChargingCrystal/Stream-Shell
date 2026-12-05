@@ -20,19 +20,14 @@ internal static partial class StreamShellTitlebarHost
         if (type.Equals("shutdown", StringComparison.OrdinalIgnoreCase))
         {
             PerformanceLifecycle("shutdown-command");
-            shuttingDown = true;
-            if (controllerWindow != IntPtr.Zero)
-                PostMessage(controllerWindow, WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
+            RequestHostShutdown();
             return;
         }
 
         int protocolVersion = GetJsonInt(json, "protocolVersion", 0);
         if (protocolVersion != TITLEBAR_PROTOCOL_VERSION)
         {
-            lock (StateLock)
-            {
-                protocolCompatible = false;
-            }
+            SetNativeProtocolCompatibility(false);
             LogDiagnostic(
                 "protocol mismatch expected=" + TITLEBAR_PROTOCOL_VERSION +
                 " received=" + protocolVersion +
@@ -43,18 +38,14 @@ internal static partial class StreamShellTitlebarHost
                 "{\"event\":\"protocol-mismatch\",\"expected\":" + TITLEBAR_PROTOCOL_VERSION +
                 ",\"received\":" + protocolVersion + "}"
             );
-            if (controllerWindow != IntPtr.Zero)
+            if (ControllerHandle != IntPtr.Zero)
             {
-                PostMessage(controllerWindow, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
+                PostMessage(ControllerHandle, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
             }
             return;
         }
 
-        lock (StateLock)
-        {
-            protocolCompatible = true;
-        }
-        TouchHeartbeat();
+        SetNativeProtocolCompatibility(true);
 
         switch (type.ToLowerInvariant())
         {
@@ -85,46 +76,21 @@ internal static partial class StreamShellTitlebarHost
 
         case "init":
         {
-            lock (StateLock)
-            {
-                leftPane = new PaneBounds(
-                    GetJsonInt(json, "left", 0),
-                    GetJsonInt(json, "top", 0),
-                    GetJsonInt(json, "width", 1920),
-                    GetJsonInt(json, "height", 1080)
-                );
+            InitializeNativeDisplayState(json);
 
-                rightPane = new PaneBounds(
-                    GetJsonInt(json, "rightLeft", 1920),
-                    GetJsonInt(json, "rightTop", 0),
-                    GetJsonInt(json, "rightWidth", 1920),
-                    GetJsonInt(json, "rightHeight", 1080)
-                );
-
-                layoutProfile = GetJsonString(json, "layoutProfile") ?? "wide";
-                leftMode = GetJsonString(json, "leftMode") ?? "landing";
-                rightMode = GetJsonString(json, "rightMode") ?? "dashboard";
-                twitchTarget = GetJsonString(json, "twitchTarget") ?? "resume";
-                visibilityMode = GetJsonString(json, "visibilityMode") ?? "none";
-                settingsOpen = GetJsonBool(json, "settingsOpen", false);
-                volumeActive = GetJsonBool(json, "volumeActive", false);
-                fullscreenActive = GetJsonBool(json, "fullscreenActive", false);
-                volumeShortcut = GetJsonString(json, "volumeShortcut") ?? "";
-                initialized = true;
-            }
-
+            NativeDisplaySnapshot state = new NativeDisplaySnapshot();
             LogDiagnostic(
                 "init received protocol=" + TITLEBAR_PROTOCOL_VERSION +
-                " layout=" + layoutProfile +
-                ", leftMode=" + leftMode +
-                ", rightMode=" + rightMode +
-                ", twitchTarget=" + twitchTarget +
-                ", visibility=" + visibilityMode
+                " layout=" + state.Profile +
+                ", leftMode=" + state.LeftMode +
+                ", rightMode=" + state.RightMode +
+                ", twitchTarget=" + state.TwitchTarget +
+                ", visibility=" + state.Visibility
             );
 
-            if (controllerWindow != IntPtr.Zero)
+            if (ControllerHandle != IntPtr.Zero)
             {
-                PostMessage(controllerWindow, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
+                PostMessage(ControllerHandle, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
             }
 
             WriteJson(
@@ -143,11 +109,11 @@ internal static partial class StreamShellTitlebarHost
             WriteJson("{\"event\":\"provider-buttons-ack\",\"protocolVersion\":" + TITLEBAR_PROTOCOL_VERSION +
                 ",\"generation\":" + generation + ",\"accepted\":" + (accepted ? "true" : "false") +
                 ",\"count\":" + count + ",\"skippedIcons\":" + skippedIcons + "}");
-            if (accepted && controllerWindow != IntPtr.Zero)
-                PostMessage(controllerWindow, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
-            if (accepted && leftOverlay != IntPtr.Zero) InvalidateRect(leftOverlay, IntPtr.Zero, false);
-            if (accepted && leftChromeOverlay != IntPtr.Zero) InvalidateRect(leftChromeOverlay, IntPtr.Zero, false);
-            if (accepted && rightChromeOverlay != IntPtr.Zero) InvalidateRect(rightChromeOverlay, IntPtr.Zero, false);
+            if (accepted && ControllerHandle != IntPtr.Zero)
+                PostMessage(ControllerHandle, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
+            if (accepted && LeftToolbarHandle != IntPtr.Zero) InvalidateRect(LeftToolbarHandle, IntPtr.Zero, false);
+            if (accepted && LeftChromeHandle != IntPtr.Zero) InvalidateRect(LeftChromeHandle, IntPtr.Zero, false);
+            if (accepted && RightChromeHandle != IntPtr.Zero) InvalidateRect(RightChromeHandle, IntPtr.Zero, false);
             return;
         }
 
@@ -155,11 +121,12 @@ internal static partial class StreamShellTitlebarHost
         {
             string member = GetJsonString(json, "member") ?? String.Empty;
             bool enabled = GetJsonBool(json, "enabled", false);
+            PaneBounds currentPane = ReadRightPaneBounds();
             PaneBounds pane = new PaneBounds(
-                GetJsonInt(json, "left", rightPane.Left),
-                GetJsonInt(json, "top", rightPane.Top),
-                GetJsonInt(json, "width", rightPane.Width),
-                GetJsonInt(json, "height", rightPane.Height)
+                GetJsonInt(json, "left", currentPane.Left),
+                GetJsonInt(json, "top", currentPane.Top),
+                GetJsonInt(json, "width", currentPane.Width),
+                GetJsonInt(json, "height", currentPane.Height)
             );
             SetWideTwitchPaneFullscreen(member, enabled, pane);
             return;
@@ -176,9 +143,9 @@ internal static partial class StreamShellTitlebarHost
         {
             string selectedMember = GetJsonString(json, "selectedMember") ?? "a";
             RaiseWideTwitchClusterOnce(selectedMember);
-            if (controllerWindow != IntPtr.Zero)
+            if (ControllerHandle != IntPtr.Zero)
             {
-                PostMessage(controllerWindow, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
+                PostMessage(ControllerHandle, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
             }
             return;
         }
@@ -208,74 +175,31 @@ internal static partial class StreamShellTitlebarHost
                 claimProfile, claimSide, claimMode, claimMember, titleHint, hasPaneOverride, claimPane,
                 GetJsonBool(json, "forceRebind", false), GetJsonInt(json, "browserWindowId", 0)
             );
-            if (controllerWindow != IntPtr.Zero)
+            if (ControllerHandle != IntPtr.Zero)
             {
-                PostMessage(controllerWindow, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
+                PostMessage(ControllerHandle, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
             }
             return;
         }
 
         case "state":
         {
-            lock (StateLock)
-            {
-                string nextLayoutProfile = GetJsonString(json, "layoutProfile");
-                string nextLeft = GetJsonString(json, "leftMode");
-                string nextRight = GetJsonString(json, "rightMode");
-                string nextTwitchTarget = GetJsonString(json, "twitchTarget");
-                string nextVisibility = GetJsonString(json, "visibilityMode");
+            UpdateNativeDisplayState(json);
 
-                if (!String.IsNullOrWhiteSpace(nextLayoutProfile)) layoutProfile = nextLayoutProfile;
-                if (!String.IsNullOrWhiteSpace(nextLeft)) leftMode = nextLeft;
-                if (!String.IsNullOrWhiteSpace(nextRight)) rightMode = nextRight;
-                if (!String.IsNullOrWhiteSpace(nextTwitchTarget)) twitchTarget = nextTwitchTarget;
-                if (!String.IsNullOrWhiteSpace(nextVisibility)) visibilityMode = nextVisibility;
-                settingsOpen = GetJsonBool(json, "settingsOpen", settingsOpen);
-                volumeActive = GetJsonBool(json, "volumeActive", volumeActive);
-                fullscreenActive = GetJsonBool(json, "fullscreenActive", fullscreenActive);
-
-                // Display-profile geometry can change while the native host
-                // remains connected (for example after docking and reopening
-                // Stream Shell). Keep pane discovery synchronized with the
-                // extension instead of requiring a native-host restart.
-                leftPane = new PaneBounds(
-                    GetJsonInt(json, "left", leftPane.Left),
-                    GetJsonInt(json, "top", leftPane.Top),
-                    GetJsonInt(json, "width", leftPane.Width),
-                    GetJsonInt(json, "height", leftPane.Height)
-                );
-
-                rightPane = new PaneBounds(
-                    GetJsonInt(json, "rightLeft", rightPane.Left),
-                    GetJsonInt(json, "rightTop", rightPane.Top),
-                    GetJsonInt(json, "rightWidth", rightPane.Width),
-                    GetJsonInt(json, "rightHeight", rightPane.Height)
-                );
-            }
-
-            if (leftChromeOverlay != IntPtr.Zero) InvalidateRect(leftChromeOverlay, IntPtr.Zero, false);
-            if (rightChromeOverlay != IntPtr.Zero) InvalidateRect(rightChromeOverlay, IntPtr.Zero, false);
-            if (rightCaptionBlockerOverlay != IntPtr.Zero) InvalidateRect(rightCaptionBlockerOverlay, IntPtr.Zero, false);
-            if (rightSplitChromeOverlay != IntPtr.Zero) InvalidateRect(rightSplitChromeOverlay, IntPtr.Zero, false);
-            if (rightSplitCaptionBlockerOverlay != IntPtr.Zero) InvalidateRect(rightSplitCaptionBlockerOverlay, IntPtr.Zero, false);
-            if (leftOverlay != IntPtr.Zero) InvalidateRect(leftOverlay, IntPtr.Zero, false);
-            if (rightOverlay != IntPtr.Zero) InvalidateRect(rightOverlay, IntPtr.Zero, false);
-            if (controllerWindow != IntPtr.Zero) PostMessage(controllerWindow, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
+            if (LeftChromeHandle != IntPtr.Zero) InvalidateRect(LeftChromeHandle, IntPtr.Zero, false);
+            if (RightChromeHandle != IntPtr.Zero) InvalidateRect(RightChromeHandle, IntPtr.Zero, false);
+            if (RightCaptionBlockerHandle != IntPtr.Zero) InvalidateRect(RightCaptionBlockerHandle, IntPtr.Zero, false);
+            if (RightSplitChromeHandle != IntPtr.Zero) InvalidateRect(RightSplitChromeHandle, IntPtr.Zero, false);
+            if (RightSplitCaptionBlockerHandle != IntPtr.Zero) InvalidateRect(RightSplitCaptionBlockerHandle, IntPtr.Zero, false);
+            if (LeftToolbarHandle != IntPtr.Zero) InvalidateRect(LeftToolbarHandle, IntPtr.Zero, false);
+            if (RightToolbarHandle != IntPtr.Zero) InvalidateRect(RightToolbarHandle, IntPtr.Zero, false);
+            if (ControllerHandle != IntPtr.Zero) PostMessage(ControllerHandle, WM_APP_SYNC, IntPtr.Zero, IntPtr.Zero);
             return;
         }
 
         case "focus":
         {
-            string side = GetJsonString(json, "side") ?? String.Empty;
-            if (side.Equals("left", StringComparison.OrdinalIgnoreCase) || side.Equals("right", StringComparison.OrdinalIgnoreCase))
-            {
-                lock (StateLock)
-                {
-                    pendingFocusSide = side.ToLowerInvariant();
-                }
-
-                if (controllerWindow != IntPtr.Zero) PostMessage(controllerWindow, WM_APP_FOCUS, IntPtr.Zero, IntPtr.Zero);
-            }
+            RequestNativeFocus(GetJsonString(json, "side") ?? String.Empty);
             return;
         }
 

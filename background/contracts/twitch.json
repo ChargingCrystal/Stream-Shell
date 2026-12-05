@@ -1,0 +1,303 @@
+{
+  "files": [
+    "background/src/05a-twitch.js",
+    "background/src/05aa-twitch-workspace-v2.js"
+  ],
+  "exports": {
+    "isTwitchUrl": {
+      "kind": "function",
+      "writable": false
+    },
+    "markTwitchUserInteraction": {
+      "kind": "function",
+      "writable": false
+    },
+    "isStreamShellTwitchAutomationWindow": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTwitchSplitLabDiagnostics": {
+      "kind": "function",
+      "writable": false
+    },
+    "deactivateTwitchForRightSurface": {
+      "kind": "function",
+      "writable": false
+    },
+    "showTwitch": {
+      "kind": "function",
+      "writable": false
+    },
+    "armTwitchRaidGuard": {
+      "kind": "function",
+      "writable": false
+    },
+    "disarmTwitchRaidGuard": {
+      "kind": "function",
+      "writable": false
+    },
+    "TWITCH_WORKSPACE_V2_VERSION": {
+      "kind": "value",
+      "writable": false
+    },
+    "TWITCH_WORKSPACE_V2_SLOT_IDS": {
+      "kind": "value",
+      "writable": false
+    },
+    "rememberTwitchWorkspaceV2NativeCaption": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTwitchWorkspaceV2Record": {
+      "kind": "function",
+      "writable": false
+    },
+    "isTwitchWorkspaceV2WindowId": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTwitchWorkspaceV2SlotByWindowId": {
+      "kind": "function",
+      "writable": false
+    },
+    "resetTwitchWorkspaceV2ClaimCache": {
+      "kind": "function",
+      "writable": false
+    },
+    "acknowledgeTwitchWorkspaceV2Claim": {
+      "kind": "function",
+      "writable": false
+    },
+    "invalidateTwitchWorkspaceV2Claim": {
+      "kind": "function",
+      "writable": false
+    },
+    "claimTwitchWorkspaceV2WindowById": {
+      "kind": "function",
+      "writable": false
+    },
+    "scheduleTwitchWorkspaceV2Claims": {
+      "kind": "function",
+      "writable": false
+    },
+    "reconcileTwitchWorkspaceV2Claims": {
+      "kind": "function",
+      "writable": false
+    },
+    "rememberTwitchWorkspaceV2Focus": {
+      "kind": "function",
+      "writable": false
+    },
+    "raiseTwitchWorkspaceV2NativeCluster": {
+      "kind": "function",
+      "writable": false
+    },
+    "raiseExistingTwitchWorkspaceV2": {
+      "kind": "function",
+      "writable": false
+    },
+    "showTwitchWorkspaceV2": {
+      "kind": "function",
+      "writable": false
+    },
+    "assignTwitchWorkspaceV2Slot": {
+      "kind": "function",
+      "writable": false
+    },
+    "clearTwitchWorkspaceV2Slot": {
+      "kind": "function",
+      "writable": false
+    },
+    "setTwitchWorkspaceV2SlotMuted": {
+      "kind": "function",
+      "writable": false
+    },
+    "setTwitchWorkspaceV2SlotRaidProtection": {
+      "kind": "function",
+      "writable": false
+    },
+    "reloadTwitchWorkspaceV2Slot": {
+      "kind": "function",
+      "writable": false
+    },
+    "toggleTwitchWorkspaceV2PaneFullscreen": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTwitchWorkspaceV2Context": {
+      "kind": "function",
+      "writable": false
+    },
+    "closeTwitchWorkspaceV2Windows": {
+      "kind": "function",
+      "writable": false
+    },
+    "twitchWorkspaceV2SummaryFromRecord": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTwitchWorkspaceV2Summary": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTwitchWorkspaceV2Diagnostics": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTwitchWorkspaceV2ClaimSnapshot": {
+      "kind": "function",
+      "writable": false,
+      "description": "Returns a frozen detached diagnostic summary for a Chromium window ID; null when absent/invalid. No IPC, storage, focus or timer side effects."
+    },
+    "loadTwitchWorkspaceV2Content": {
+      "kind": "function",
+      "writable": false
+    },
+    "focusTwitchWorkspaceV2Slot": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTwitchSplitLabRecord": {
+      "kind": "function",
+      "writable": false
+    },
+    "reconcileClosedTwitchWorkspaceV2Window": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "twitchSettings": {
+      "getTwitchSetting": {
+        "write": false
+      }
+    },
+    "audio": {
+      "getVolumeCaptureSession": {
+        "write": false
+      },
+      "stopVolumeCapture": {
+        "write": false
+      }
+    },
+    "config": {
+      "TWITCH_WINDOW_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_DROPS_MAINTENANCE_ALARM": {
+        "write": false
+      },
+      "TWITCH_SPLIT_LAB_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_DROPS_URL": {
+        "write": false
+      },
+      "TWITCH_HOME_URL": {
+        "write": false
+      },
+      "TWITCH_RAID_GUARD_SESSION_KEY": {
+        "write": false
+      },
+      "TWITCH_WORKSPACE_SLOT_URL": {
+        "write": false
+      },
+      "TWITCH_WORKSPACE_V2_STORAGE_KEY": {
+        "write": false
+      }
+    },
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      },
+      "markStreamShellRendererCold": {
+        "write": false
+      },
+      "runStreamShellWindowTransition": {
+        "write": false
+      },
+      "measureShellWindowStep": {
+        "write": false
+      }
+    },
+    "display": {
+      "RIGHT": {
+        "write": false
+      },
+      "getStreamShellDisplayProfile": {
+        "write": false
+      }
+    },
+    "titlebar": {
+      "isTitlebarConnected": {
+        "write": false
+      },
+      "ensureTitlebarNative": {
+        "write": false
+      },
+      "isTitlebarTwitchCommandReady": {
+        "write": false
+      },
+      "postTitlebarTwitchWindowClaim": {
+        "write": false
+      },
+      "getTitlebarTwitchClusterDiagnostics": {
+        "write": false
+      },
+      "getFreshTitlebarTwitchMemberIds": {
+        "write": false
+      },
+      "postTitlebarTwitchClusterRaise": {
+        "write": false
+      },
+      "postTitlebarTwitchPaneFullscreen": {
+        "write": false
+      },
+      "syncConnectedTitlebarNative": {
+        "write": false
+      }
+    },
+    "windows": {
+      "safelyRemoveWindow": {
+        "write": false
+      },
+      "restoreWindow": {
+        "write": false
+      },
+      "safelyMinimizeWindow": {
+        "write": false
+      }
+    },
+    "dashboardSurface": {
+      "ensureDashboardWindow": {
+        "write": false
+      }
+    },
+    "discordNative": {
+      "hideDiscordForDashboard": {
+        "write": false
+      }
+    },
+    "telemetry": {
+      "recordFlightEvent": {
+        "write": false
+      }
+    },
+    "stateNotifications": {
+      "broadcastState": {
+        "write": false
+      },
+      "broadcastTwitchWorkspaceV2LaunchState": {
+        "write": false
+      }
+    },
+    "twitchGeometry": {
+      "getTwitchWorkspaceV2Rects": {
+        "write": false
+      }
+    }
+  }
+}

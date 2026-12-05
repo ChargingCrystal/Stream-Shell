@@ -1,0 +1,17 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../form-controls.js'),'utf8');
+const functions=source.slice(source.indexOf('    function highlight('),source.indexOf('    function open('));
+const events=[];
+const select={disabled:false,selectedIndex:0};
+const node={id:'next',offsetTop:250,offsetHeight:30,classList:{toggle(){}},scrollIntoView(){throw Error('must never scroll ancestors');}};
+const menu={scrollTop:0,clientHeight:100};
+const state={select,items:[{node,option:{index:1,disabled:false,parentElement:select}}],active:0,menu,button:{setAttribute(){}}};
+const context={opened:state,enhanced:new Map([[select,{sync(){events.push('sync');}}]]),close(){events.push('close');},emit(el){events.push(['change',el.selectedIndex]);}};
+vm.createContext(context);vm.runInContext(functions,context);
+context.highlight(0,false);assert.equal(menu.scrollTop,0,'hover does not scroll');
+context.highlight(0);assert.equal(menu.scrollTop,180,'keyboard reveals item inside menu only');
+context.choose();assert.equal(select.selectedIndex,1);assert.deepEqual(events,['close','sync',['change',1]]);
+events.length=0;context.choose();assert.deepEqual(events,['close','sync'],'same selection does not save again');
+select.disabled=true;events.length=0;context.choose();assert.deepEqual(events,[]);
+console.log('Dropdown hover, menu-only scrolling, selection/change and disabled guard: PASS');

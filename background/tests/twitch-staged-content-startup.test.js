@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Stream Shell v0.20.33: early-core and physically deferred Twitch automation contract. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -6,6 +7,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '../..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'),'utf8'));
 const earlyScript = 'providers/player/twitch-utility.js';
+const recoveryScript = 'providers/player/twitch-error-recovery.js';
 const lateScript = 'providers/player/twitch-automation.js';
 const contentScripts=manifest.content_scripts;
 const early=contentScripts.find(s=>s.js?.includes(earlyScript));
@@ -14,9 +16,9 @@ assert.deepEqual(early.js,[earlyScript]);
 assert.equal(early.run_at,'document_start');
 assert.equal(hud.run_at,'document_idle');
 assert.deepEqual(hud.js,['providers/player/twitch-hud-loader.js']);
-assert.ok(!contentScripts.some(s=>s.js?.includes(lateScript)), 'late automation must not be auto-parsed in any Twitch frame');
+assert.ok(!contentScripts.some(s=>s.js?.some(file => file === lateScript || file === recoveryScript)), 'late automation must not be auto-parsed in any Twitch frame');
 const source=fs.readFileSync(path.join(root, earlyScript),'utf8');
-const automation=fs.readFileSync(path.join(root, lateScript),'utf8');
+const automation=[recoveryScript, lateScript].map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
 const hudSource=fs.readFileSync(path.join(root,'providers/player/twitch-workspace-v2.js'),'utf8');
 assert.match(source,/stream-shell-twitch-workspace-wake/);
 assert.match(source,/function tryResumeCoveredWorkspacePlayback/);
@@ -64,6 +66,9 @@ async function scenario(slot,stopBeforeWake=false){
     assert.equal(injections,0);
     assert.equal(storageListeners.length,1, 'only early lightweight storage listener');
     const stage=timers.find(t=>t.ms===({a:650,b:1000,c:1350,d:1700})[slot]);
+    const bridge = context.window.__streamShellTwitchCoreV1;
+    assert.equal(Object.isFrozen(bridge), true);
+    assert.equal(bridge.registerAutomation({ start() {} }), false, "incomplete clients cannot take the slot");
     assert.ok(stage,`slot ${slot} stagger timer`);
     assert.equal(context.__report().automation.startup.phase,'scheduled');
     if(stopBeforeWake){
@@ -90,6 +95,7 @@ async function scenario(slot,stopBeforeWake=false){
     assert.equal(observers[0].disconnected,true);
     assert.ok(intervals.every(t=>t.cancelled));
     assert.equal(context.__report().automation.startup.phase,'stopped');
+    assert.equal(context.window.__streamShellTwitchCoreV1, undefined);
 }
 (async()=>{
     for(const slot of ['a','b','c','d'])await scenario(slot);

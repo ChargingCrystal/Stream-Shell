@@ -50,15 +50,15 @@ function validateResolvedProviderMediaLink(
     requestedIdentity,
     rawUrl
 ) {
-    if (!result?.url || !isProviderOwnedMediaUrl(providerName, result.url)) {
+    if (!result?.url || !(0, ssBackgroundPorts.shared.isProviderOwnedMediaUrl)(providerName, result.url)) {
         return null;
     }
 
-    const url = normalizeProviderResumeUrl(providerName, result.url);
-    if (!isProviderOwnedMediaUrl(providerName, url)) return null;
+    const url = (0, ssBackgroundPorts.shared.normalizeProviderResumeUrl)(providerName, result.url);
+    if (!(0, ssBackgroundPorts.shared.isProviderOwnedMediaUrl)(providerName, url)) return null;
 
-    const resolvedIdentity = getProviderMediaIdentity(providerName, url);
-    const expected = getResolvableProviderIdentity(
+    const resolvedIdentity = (0, ssBackgroundPorts.shared.getProviderMediaIdentity)(providerName, url);
+    const expected = (0, ssBackgroundPorts.shared.getResolvableProviderIdentity)(
         providerName,
         requestedIdentity,
         rawUrl
@@ -114,7 +114,7 @@ async function resolveSavedProviderMediaLink(
         } catch {
         }
 
-        const fallbackResult = resolveProviderMediaLink(
+        const fallbackResult = (0, ssBackgroundPorts.shared.resolveProviderMediaLink)(
             providerName,
             identity,
             fallbackUrl,
@@ -134,40 +134,14 @@ async function resolveSavedProviderMediaLink(
         );
     }
 
-    if (!resolved) {
-        recordFlightEvent({
-            source: "background",
-            category: "stale-link",
-            action: "failed",
-            level: "warn",
-            provider: providerName,
-            detail: {
-                reason: "unresolvable-media-identity"
-            }
-        }).catch(() => {});
+    if (!resolved) return null;
 
-        throw new Error("Saved provider link could not be resolved.");
-    }
-
-    const normalizedOriginal = isProviderOwnedMediaUrl(
+    const normalizedOriginal = (0, ssBackgroundPorts.shared.isProviderOwnedMediaUrl)(
         providerName,
         fallbackUrl
     )
-        ? normalizeProviderResumeUrl(providerName, fallbackUrl)
+        ? (0, ssBackgroundPorts.shared.normalizeProviderResumeUrl)(providerName, fallbackUrl)
         : "";
 
-    recordFlightEvent({
-        source: "background",
-        category: "stale-link",
-        action: "applied",
-        provider: providerName,
-        detail: {
-            source: resolved.source,
-            strategy: resolved.strategy,
-            reconstructed: resolved.reconstructed,
-            changed: normalizedOriginal !== resolved.url
-        }
-    }).catch(() => {});
-
-    return resolved;
+    return { ...resolved, changed: normalizedOriginal !== resolved.url };
 }

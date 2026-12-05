@@ -1,6 +1,6 @@
     function extractYouTubeUploadTimestamp() {
         const videoId =
-            getYouTubeVideoId();
+            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
 
 
         if (
@@ -526,7 +526,7 @@
 
 
     function applyYouTubeUploadDate() {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             restoreYouTubeUploadDate();
             return;
         }

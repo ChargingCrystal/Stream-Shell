@@ -1,3 +1,42 @@
+const WORDMARKS = Object.freeze({
+    "youtube-music": "assets/providers/wordmarks/youtube-music.svg",
+    youtube:
+        "assets/providers/wordmarks/youtube.svg",
+
+    netflix:
+        "assets/providers/wordmarks/netflix.svg",
+
+    prime:
+        "assets/providers/wordmarks/prime.svg",
+
+    disney:
+        "assets/providers/wordmarks/disney.svg",
+
+    crunchyroll:
+        "assets/providers/wordmarks/crunchyroll.svg",
+
+    mangayomi:
+        "assets/providers/wordmarks/mangayomi.svg"
+});
+const RIGHT_MODE_NAMES = Object.freeze({
+    dashboard:
+        "Dashboard",
+
+    discord:
+        "Discord",
+
+    twitch:
+        "Twitch Workspace"
+});
+const brandArea = document.getElementById("brand-area");
+const leftStatus = document.getElementById("left-status");
+const rightStatus = document.getElementById("right-status");
+const reloadLeftSlot = document.getElementById("reload-left-slot");
+const reloadLeftButton = document.getElementById("reload-left");
+const panorama = document.getElementById("panorama-background");
+const providerWordmark = document.getElementById("provider-wordmark");
+const providerCustomWordmark = document.getElementById("provider-custom-wordmark");
+
 
 let twitchWorkspaceBackdrop = null;
 
@@ -148,18 +187,6 @@ chrome.runtime.onMessage.addListener(
             );
             return;
         }
-
-
-        if (
-            message.type ===
-            "dashboard-toggle-settings"
-        ) {
-            toggleSettingsCenter(
-                message.provider
-            ).catch(
-                () => {}
-            );
-        }
     }
 );
 
@@ -174,8 +201,8 @@ function renderState(
     }
 
 
-    const provider = streamShellPersistentBackgroundProvider(
-        state, getStreamShellProviderRegistry()
+    const provider = (0, ssDashboardPorts.shared.streamShellPersistentBackgroundProvider)(
+        state, (0, ssDashboardPorts.providers.getStreamShellProviderRegistry)()
     );
 
     const reportedLayoutProfile =
@@ -224,17 +251,16 @@ function renderState(
     renderTwitchWorkspaceBackdrop(state, rightMode);
 
 
-    currentLeftMode =
-        leftMode;
+    (0, ssDashboardPorts.state.updateDashboardLeftMode)(leftMode);
 
 
     if (
         reloadLeftButton
     ) {
-        setContextualControlVisible(
+        (0, ssDashboardPorts.presentation.setContextualControlVisible)(
             reloadLeftSlot,
             reloadLeftButton,
-            PROVIDERS.has(
+            (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(
                 leftMode
             )
         );
@@ -262,18 +288,18 @@ function renderState(
             : "wide";
 
 
-    const customProvider = getStreamShellProviderRegistry().providers.find(
+    const customProvider = (0, ssDashboardPorts.providers.getStreamShellProviderRegistry)().providers.find(
         entry => entry.id === provider && (entry.kind === "custom" || entry.id === "youtube-music")
     );
     const neutralBackground = "radial-gradient(ellipse at 77% 20%, rgba(70, 79, 104, .21), transparent 62%), linear-gradient(135deg, #0b0e17, #03050a)";
-    const backgroundPaths = streamShellProviderBackgroundPaths(provider, backgroundVariant, getStreamShellProviderRegistry());
+    const backgroundPaths = (0, ssDashboardPorts.shared.streamShellProviderBackgroundPaths)(provider, backgroundVariant, (0, ssDashboardPorts.providers.getStreamShellProviderRegistry)());
     panorama.style.backgroundImage = [
         ...backgroundPaths.map(path => `url("${chrome.runtime.getURL(path)}")`),
         neutralBackground
     ].join(", ");
 
     const wordmark = WORDMARKS[provider] ||
-        (customProvider ? streamShellCustomArtworkPath(customProvider.artKey, "wordmark") : null);
+        (customProvider ? (0, ssDashboardPorts.shared.streamShellCustomArtworkPath)(customProvider.artKey, "wordmark") : null);
     providerWordmark.onload = () => {
         if (document.body.dataset.provider !== provider) return;
         providerWordmark.hidden = false;
@@ -307,9 +333,7 @@ function renderState(
             "landing"
             ? "Landing"
             : (
-                PROVIDER_NAMES[
-                    leftMode
-                ] ||
+                (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(leftMode) ||
                 leftMode
             );
 
@@ -323,8 +347,8 @@ function renderState(
 
     requestAnimationFrame(
         () => {
-            syncNowPlayingWidth();
-            renderNowPlaying();
+            (0, ssDashboardPorts.nowPlaying.syncNowPlayingWidth)();
+            (0, ssDashboardPorts.nowPlaying.renderNowPlaying)();
         }
     );
 

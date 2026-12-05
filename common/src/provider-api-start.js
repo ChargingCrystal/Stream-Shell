@@ -1,7 +1,7 @@
     /* Provider API runtime event wiring and lazy resume/self-test startup. */
     function startProviderApi() {
         if (providerApiStarted) return;
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         if (!provider) return;
 
         providerApiStarted = true;
@@ -11,10 +11,10 @@
         const syncFlightState = reason => {
             const adapter = getProviderAdapter(provider);
             const watchContext = adapter?.isWatchContext?.() === true;
-            const videoPresent = Boolean(getPrimaryVideo());
+            const videoPresent = Boolean((0, ssPlayerPorts.nowPlaying.getPrimaryVideo)());
 
             if (lastFlightWatchContext !== watchContext) {
-                recordProviderFlightEvent(
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)(
                     watchContext ? "entered" : "left",
                     {
                         category: "watch-context",
@@ -26,7 +26,7 @@
             }
 
             if (lastFlightVideoPresent !== videoPresent) {
-                recordProviderFlightEvent(
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)(
                     videoPresent ? "appeared" : "disappeared",
                     {
                         category: "video",
@@ -42,7 +42,7 @@
             providerApiEmit("statechange", { provider, reason });
 
             if (/(navigate|navigation|popstate|pageshow)/i.test(String(reason || ""))) {
-                recordProviderFlightEvent("navigation", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("navigation", {
                     category: "spa",
                     provider,
                     detail: { reason }
@@ -76,7 +76,7 @@
         window.addEventListener("pageshow", () => emitState("pageshow"));
 
         const adapter = getProviderAdapter(provider);
-        recordProviderFlightEvent("started", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("started", {
             category: "provider-api",
             provider,
             detail: { adapterKind: adapter?.adapterKind || "missing" }
@@ -109,7 +109,7 @@
                 .then(result => {
                     if (
                         !result?.url ||
-                        !isProviderOwnedMediaUrl(provider, result.url)
+                        !(0, ssPlayerPorts.shared.isProviderOwnedMediaUrl)(provider, result.url)
                     ) {
                         sendResponse({
                             ok: false,
@@ -118,7 +118,7 @@
                         return;
                     }
 
-                    recordProviderFlightEvent("resolved", {
+                    (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("resolved", {
                         category: "stale-link",
                         provider,
                         detail: {
@@ -131,8 +131,8 @@
                         ok: true,
                         result: {
                             provider,
-                            identity: result.identity || getProviderMediaIdentity(provider, result.url),
-                            url: normalizeProviderResumeUrl(provider, result.url),
+                            identity: result.identity || (0, ssPlayerPorts.shared.getProviderMediaIdentity)(provider, result.url),
+                            url: (0, ssPlayerPorts.shared.normalizeProviderResumeUrl)(provider, result.url),
                             strategy: result.strategy || adapter?.linkResolverStrategy || "adapter",
                             reconstructed: result.reconstructed === true
                         }

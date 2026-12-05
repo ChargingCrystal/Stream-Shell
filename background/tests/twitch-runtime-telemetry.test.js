@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Ensures the content-script telemetry endpoint is safe to query without
  * a live Twitch tab. Real timer-throttling behavior needs an Opera GX test. */
 const fs = require('node:fs');

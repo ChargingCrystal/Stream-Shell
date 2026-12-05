@@ -1,0 +1,198 @@
+{
+  "files": [
+    "background/src/06-titlebar.js"
+  ],
+  "exports": {
+    "syncConnectedTitlebarNative": {
+      "kind": "function",
+      "writable": false
+    },
+    "scheduleWideRightPaneReassert": {
+      "kind": "function",
+      "writable": false
+    },
+    "ensureTitlebarNative": {
+      "kind": "function",
+      "writable": false
+    },
+    "stopTitlebarNative": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTitlebarVisibilityMode": {
+      "kind": "function",
+      "writable": false
+    },
+    "claimFocusedTitlebarSurface": {
+      "kind": "function",
+      "writable": false
+    },
+    "cancelTitlebarClaimRetries": {
+      "kind": "function",
+      "writable": false
+    },
+    "scheduleTitlebarClaimRetries": {
+      "kind": "function",
+      "writable": false
+    },
+    "sendTitlebarState": {
+      "kind": "function",
+      "writable": false
+    },
+    "setTitlebarSettingsOpen": {
+      "kind": "function",
+      "writable": false
+    },
+    "clearTitlebarFullscreenState": {
+      "kind": "function",
+      "writable": false
+    },
+    "updateTitlebarFullscreenState": {
+      "kind": "function",
+      "writable": false
+    },
+    "reportStreamShellPerformanceIncident": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTitlebarDiagnosticsSnapshot": {
+      "kind": "function",
+      "writable": false
+    },
+    "isTitlebarConnected": {
+      "kind": "function",
+      "writable": false
+    },
+    "getTitlebarTwitchClusterDiagnostics": {
+      "kind": "function",
+      "writable": false
+    },
+    "getFreshTitlebarTwitchMemberIds": {
+      "kind": "function",
+      "writable": false
+    },
+    "isTitlebarTwitchCommandReady": {
+      "kind": "function",
+      "writable": false
+    },
+    "postTitlebarTwitchWindowClaim": {
+      "kind": "function",
+      "writable": false
+    },
+    "postTitlebarTwitchClusterRaise": {
+      "kind": "function",
+      "writable": false
+    },
+    "postTitlebarTwitchPaneFullscreen": {
+      "kind": "function",
+      "writable": false
+    },
+    "requestTitlebarFocus": {
+      "kind": "function",
+      "writable": false
+    },
+    "bindTitlebarActionHandler": {
+      "kind": "function",
+      "writable": false
+    },
+    "bindTitlebarTwitchLifecycle": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "normalizeStreamShellProviderRegistry": {
+        "write": false
+      },
+      "streamShellVisibleProviders": {
+        "write": false
+      },
+      "streamShellValidatedTitlebarColor": {
+        "write": false
+      },
+      "streamShellNativeCustomIconPath": {
+        "write": false
+      },
+      "streamShellCustomArtworkPath": {
+        "write": false
+      },
+      "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+        "write": false
+      }
+    },
+    "audio": {
+      "ensureVolumeOffscreenDocument": {
+        "write": false
+      },
+      "refreshTitlebarVolumeActive": {
+        "write": false
+      },
+      "isTitlebarVolumeActive": {
+        "write": false
+      },
+      "resetTitlebarVolumeActive": {
+        "write": false
+      }
+    },
+    "config": {
+      "TITLEBAR_PROTOCOL_VERSION": {
+        "write": false
+      },
+      "TITLEBAR_NATIVE_HOST": {
+        "write": false
+      },
+      "TWITCH_WINDOW_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_SPLIT_LAB_STORAGE_KEY": {
+        "write": false
+      },
+      "TWITCH_WORKSPACE_V2_STORAGE_KEY": {
+        "write": false
+      },
+      "TITLEBAR_RECONCILE_INTERVAL_MS": {
+        "write": false
+      }
+    },
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "display": {
+      "LEFT": {
+        "write": false
+      },
+      "RIGHT": {
+        "write": false
+      },
+      "getCachedStreamShellDisplayMode": {
+        "write": false
+      }
+    },
+    "providerTargets": {
+      "getProviderTarget": {
+        "write": false
+      }
+    },
+    "twitchGeometry": {
+      "getTwitchWorkspaceV2Rects": {
+        "write": false
+      }
+    },
+    "focusCache": {
+      "shellWideFocusCacheReady": {
+        "write": false
+      },
+      "shellWideFocusVisibility": {
+        "write": false
+      }
+    },
+    "telemetry": {
+      "queueStreamShellPerformanceIncident": {
+        "write": false
+      }
+    }
+  }
+}

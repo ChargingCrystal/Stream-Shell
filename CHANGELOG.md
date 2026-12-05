@@ -1,3 +1,629 @@
+# Stream Shell 0.23.67
+
+- Removed cycles from the five JavaScript bundle port graphs. The build and quality gate reject new cycles.
+- Separated window creation, admission, focus cache and publication from Background navigation. Native titlebar actions and Twitch claim acknowledgements have named startup bindings.
+- Separated dashboard provider settings from the registry, Library cards from search, and player metadata and Safe Mode state from their controllers.
+- Added exact native cross-file dependency checks and removed direct cross-file state field access. Runtime message contracts identify senders, transports and observed payload fields.
+- Windows validation for this modified native helper remains pending. Compile and reinstall it before testing the native changes.
+
+The full source ZIP omits assets/. See README for replacing the source tree while retaining local artwork.
+
+# Stream Shell 0.23.66
+
+- Removed unused Twitch v1 and Compact Mangayomi scripts, the duplicate Discord helper, and one-time migration files.
+- Centralized bundle order in the architecture contract. Compact inherits Landing's source order with explicit exceptions. The project check detects missing outputs and orphaned bundle sources.
+- Consolidated agent navigation in `AGENTS.md`. Moved historical notes out of the active developer docs and installed Unified Remote payload. Existing per-version Stream Shell release notes remain available.
+- Recorded the live Windows confirmation that TitlebarNativeHost exits when Opera GX closes.
+
+This full source ZIP omits `assets/`. Follow README's clean replacement steps to retain local artwork and remove obsolete files. Reload the extension after updating.
+
+# Stream Shell 0.23.65
+
+- Mangayomi source results return to the requesting Search panel in Wide and Compact. The protocol inventory records the worker reply and native lookup.
+- Removed the obsolete Dashboard broadcast listener from the build. Regression checks run the actual JavaScript route and shared renderer for both Home URLs with a mocked native host.
+
+Apply over 0.23.64 and reload the extension. The retired source file `dashboard/src/mangayomi-source-results.js` can be removed from an overlay checkout.
+
+# Stream Shell 0.23.64
+
+- The internal JavaScript ports use getter-only live bindings. Architecture checks reject writable permissions and direct mutations through a port.
+- Landing keeps its remaining page-level DOM controls private. Dashboard drops stale write permissions.
+- Cached Player adapters and their configuration are immutable after initialization. Player operations still update the provider's runtime state.
+
+Apply over 0.23.63 and reload the extension.
+
+# Stream Shell 0.23.63
+
+- Landing View owns the search field, clear button, Library tabs and panel dismissal for Wide and Compact. Search and Library use named operations for the query, focus and display state.
+- Navigation checks cover reopening the last Library tab, Escape, and the clear button's visibility and accessibility state.
+
+Apply over 0.23.62 and reload the extension.
+
+# Stream Shell 0.23.62
+
+- Landing View owns the media panel body and subtitle in Wide and Compact. Search, Library and Selection use named operations for content, clicks and highlighting.
+- Provider labels and hostname matching use narrow lookups. The metadata tables stay in their owning modules.
+- Regression checks cover panel content and selection, known provider subdomains and unknown hostnames.
+
+Apply over 0.23.61 and reload the extension.
+
+# Stream Shell 0.23.61
+
+- Landing View owns the active panel, last Library tab and sort preference. A late startup read cannot overwrite a sort selected in the meantime.
+- Landing Subscriptions owns the sync controls and storage notifications. Windowed Player and Playback expose queries for supported providers and individual subtitle font stacks.
+- The Netflix bridge lifecycle attachment is checked by the browser API inventory. The regression test covers listener replacement during reinjection.
+
+Apply over 0.23.60 and reload the extension.
+
+# Stream Shell 0.23.60
+
+- Native display commands, focus requests and the protocol lease use operations in their owning modules. Native status and Control Bridge read display snapshots.
+- Taskbar registration, Alt-Tab state and Windows chrome colors use named queries and operations. Source checks detect direct access across these boundaries.
+- The Windows harness checks that partial display updates retain omitted values and that snapshots stay independent.
+
+Apply over 0.23.59. Rebuild and reinstall the Windows helper with `native/install-titlebar-helper.cmd`, then reload the extension.
+
+# Stream Shell 0.23.59
+
+- The Windows titlebar host uses one shutdown path for the native command and a closed or faulted browser connection. Its UI thread handles cleanup, including initialization failures.
+- One native module owns writes to the pending and accepted HWND claim maps. The titlebar task points to the owners and checks.
+- Added a portable source check and a Windows process test for explicit shutdown and input EOF.
+
+Apply over 0.23.58. Rebuild and reinstall the Windows helper with `native/install-titlebar-helper.cmd`, then reload the extension.
+
+# Stream Shell 0.23.58
+
+- The runtime protocol index links the publishers, listeners and regression tests for Shell state, Twitch launch transitions and provider window activity.
+- The architecture gate reports unmatched Stream Shell DOM events declared by literal name or local string constant.
+- The fullscreen audio bridge test runs page and isolated scripts in separate JavaScript contexts and checks request correlation and invalid actions.
+
+Apply over 0.23.57 and reload the extension.
+
+# Stream Shell 0.23.57
+
+- Dashboard Shell, Settings, Diagnostics, Now Playing and Clock own their DOM references. The shared Dashboard state contract contains only the left mode query and update.
+- Now Playing owns pointer and keyboard activation and provides a rating summary to Diagnostics. Provider layout asks Settings whether its page is open.
+- Diagnostics ignores refresh responses after closing or replacing a request. Closing before the next animation frame also cancels the queued reveal.
+
+Apply over 0.23.56 and reload the extension.
+
+# Stream Shell 0.23.56
+
+- Dashboard State keeps the active left mode private. Shell publishes updates through one operation. Provider cards, Settings and Now Playing read it through a query.
+- Wordmark paths and right pane labels are immutable. The Dashboard regression checks that changing providers updates the active card.
+
+Apply over 0.23.55 and reload the extension.
+
+# Stream Shell 0.23.55
+
+- Landing Selection owns the selected media key and changes to the persisted selection. Discovery, Library and bootstrap use named queries and operations.
+- Tests verify search clearing and Watchlist removal with matching and unrelated selection.
+
+Apply over 0.23.54 and reload the extension.
+
+# Stream Shell 0.23.54
+
+- Landing Discovery owns the search timer, generation and results. Library fetches individual result snapshots and reads the generation through named operations.
+- Dashboard Now Playing owns its marquee signature. Player code queries the resource governor for DVD animation admission.
+
+Apply over 0.23.53 and reload the extension.
+
+# Stream Shell 0.23.53
+
+- Provider registry ID sets stay private. Background, Dashboard and Landing use named membership queries.
+- Built-in provider definitions, Dashboard grid patterns and Twitch slot IDs are immutable. Each default provider registry receives its own editable native provider entries.
+
+Apply over 0.23.52 and reload the extension.
+
+# Stream Shell 0.23.52
+
+- Workspace publishes immutable LEFT and RIGHT pane rectangles. Display applies geometry through a single Workspace operation.
+- Tests verify Wide pane splitting, the Compact work area, and fallback to the last pane geometry when display detection is unavailable.
+
+Apply over 0.23.51 and reload the extension.
+
+# Stream Shell 0.23.51
+
+- Display owns the cached display profile and publishes immutable snapshots, including display bounds and layout geometry.
+- Focus, navigation and native titlebar code read the cached layout mode synchronously. Diagnostics reads the cached snapshot.
+- Tests verify the empty cache, immutable nested values and publication of a new snapshot when changing layout.
+
+Apply over 0.23.50 and reload the extension.
+
+# Stream Shell 0.23.50
+
+- Workspace owns the renderer warm-up deadline and its duration. Twitch calls a workspace operation when it creates new popups.
+- The Background contracts expose zero writable bindings. The startup regression covers cold handoff after Twitch creation and warm handoff after the deadline expires.
+
+Apply over 0.23.49 and reload the extension.
+
+# Stream Shell 0.23.49
+
+- The Titlebar module privately owns its native connection, handshake state, settings flag, state deduplication and reconciliation timers.
+- Audio owns the volume indicator state. Titlebar reads it through a synchronous query and clears it through Audio on shutdown.
+- Regression checks cover native button updates, diagnostics, performance reporting and shutdown with the new ownership.
+
+Apply over 0.23.48 and reload the extension.
+
+# Stream Shell 0.23.48
+
+- Legacy Twitch workspace migration now commits through the same write queue as slot changes. Concurrent operations share migration, and a delayed upgrade keeps an already migrated workspace intact.
+- Version 6 retains its windows. Versions 1–5 preserve known mute settings and detach old window IDs before closing each retired window once.
+- Compact passive focus now uses the Twitch port for selection writes.
+- The storage ownership check flags direct writes to the Twitch Workspace record outside its owner, including writes using the workspace port key.
+
+Apply over 0.23.47 and reload the extension.
+
+# Stream Shell 0.23.47
+
+- Twitch slot assignment, clearing, fullscreen, browser navigation and workspace startup now write against the current workspace record.
+- Explicit slot changes share the window transition queue. Popup replacement keeps newer selection and slot preferences and discards a popup if its expected slot has changed.
+- Legacy workspace schema migration remains a separate write path.
+
+Apply over 0.23.46 and reload the extension.
+
+# Stream Shell 0.23.46
+
+- Twitch queues workspace record updates for passive and explicit focus, mute, raid protection, removed windows and workspace shutdown. Each operation reads current state before writing.
+- Regression coverage delays a focus write and verifies that queued preferences and shutdown preserve the latest selection without restoring detached window IDs.
+
+Apply over 0.23.45 and reload the extension.
+
+# Stream Shell 0.23.45
+
+- Wide focus sends slot and window IDs through the Twitch port. Twitch owns passive selection writes and validates the window against the current workspace record.
+- Rapid focus changes share one persistence loop. Tests cover stale window IDs, shutdown, storage read failure and the nonblocking Events path.
+
+Apply over 0.23.44 and reload the extension.
+
+# Stream Shell 0.23.44
+
+- Events owns the Wide focus cache. Renderer admission reads window IDs and cached Diagnostics reads a detached projection.
+- Regression checks cover renderer handoff, cache isolation and the nonblocking focus path.
+
+Apply over 0.23.43 and reload the extension.
+
+# Stream Shell 0.23.43
+
+- Now Playing owns its Dashboard cache and storage listener. Startup snapshots preserve newer playback updates and removals.
+- Diagnostics uses a detached playback projection. Discovery owns selection and availability.
+- Added the dashboard-now-playing task lookup and storage ordering regression.
+
+Apply over 0.23.42 and reload the extension.
+
+# Stream Shell 0.23.42
+
+- Dashboard provider membership and names are private to the registry.
+- Provider consumers use named queries. Diagnostics receives detached entries.
+- Custom provider edit state is private to the registry and changes through explicit operations.
+- Registry tests cover custom-provider removal and detached results.
+
+Apply over 0.23.41 and reload the extension.
+
+# Stream Shell 0.23.41
+
+- Library and Dashboard artwork now own their private view caches.
+- Browser contracts cover direct project-named globals and owner-only loader flags.
+- Consolidated architecture and CI guidance and retained versioned audits as historical references.
+
+Apply over 0.23.40 and reload the extension.
+
+# Stream Shell 0.23.40
+
+- Added browser contracts for Twitch Core and player error recovery.
+- Removed the unused shared subscription row map.
+- Added a direct lookup for browser API ownership and recorded open modularization work.
+
+Apply over 0.23.39 and reload the extension.
+
+# Stream Shell 0.23.39
+
+- Added checked browser API contracts for eight directly loaded Media modules.
+- The generated API map links owners, load points, callers and permitted members.
+
+Apply over 0.23.38 and reload the extension.
+
+# Stream Shell 0.23.38
+
+- Backup import reports added records from each storage operation, including External Library.
+- Empty sections skip storage writes and the import button is disabled until the current import settles.
+- Tests cover legacy and partial backups, duplicate retries and Continue entry validation.
+
+Apply over 0.23.37 and reload the extension.
+
+# Stream Shell 0.23.37
+
+- Fixed backup import stopping after saving titles. Counts use before and after snapshots again.
+- The Library identifies a failed Direct Links or Continue Watching import after refreshing the saved data.
+
+Apply over 0.23.36 and reload the extension.
+
+# Stream Shell 0.23.36
+
+- Backup imports merge both saved-title lists in one Background storage call.
+- Direct Links and Continue imports run after the saved-title write succeeds.
+
+Apply over 0.23.35 and reload the extension.
+
+# Stream Shell 0.23.35
+
+- Removing a linked TMDB and AniList card submits both changes in one worker storage call.
+- Watchlist and External Library share a queue so concurrent edits use the latest saved data.
+
+Apply over 0.23.34 and reload the extension.
+
+# Stream Shell 0.23.34
+
+- Watchlist, External Library and Recent serialize operations per store in the Background worker.
+- The Media owner map and targeted test plan link clients, worker owners and regression coverage.
+
+Apply over 0.23.33 and reload the extension.
+
+# Stream Shell 0.23.33
+
+- Popup checks whether the active URL is saved through the Direct Links worker. The reply contains only the membership flag.
+- Offline client tests exercise popup and both Home routes against the same worker.
+
+Apply over 0.23.32 and reload the extension.
+
+# Stream Shell 0.23.32
+
+- Documented eleven runtime receivers with no identified production browser sender. The architecture check now flags new unreviewed receivers and stale receiver notes.
+
+Apply over 0.23.31.
+
+# Stream Shell 0.23.31
+
+- Direct Links serializes popup saves, library deletions and imports in the worker.
+- The protocol inventory identifies popup and Twitch HUD senders and conditional diagnostics requests.
+
+Apply over 0.23.30 and reload the extension.
+
+# Stream Shell 0.23.30
+
+- Playback owns shared subtitle presentation cleanup for Safe Mode.
+- Re-enabling Safe Mode while an earlier exit waits on storage prevents that exit from restoring provider features or publishing an outdated disabled event.
+- Regression coverage checks subtitle cleanup and a delayed Windowed Player settings read during a Safe Mode toggle.
+
+Apply this patch over 0.23.29 and reload the extension.
+
+# Stream Shell 0.23.29
+
+- Playback keeps its live settings object private. The Disney+ adapter reads only the subtitle settings it needs for styling and diagnostics.
+- Safe Mode and runtime repair request a subtitle refresh through the adapter.
+- The Disney+ regression covers updated settings, Safe Mode suppression and the separation between configured and applied values.
+
+Apply this patch over 0.23.28 and reload the extension.
+
+# Stream Shell 0.23.28
+
+- Windowed Player owns the display-specific settings write for the double-click gesture. Rapid gestures on the same page use the preceding write before calculating the next toggle.
+- The YouTube adapter owns its extras settings. A display override wins over the base setting, and deleting the override immediately restores the latest base value.
+- Regression tests cover ordered toggles, storage failures and YouTube extras fallback without follow-up storage reads.
+
+Apply this patch over 0.23.27 and reload the extension.
+
+# Stream Shell 0.23.27
+
+- Safe Mode exit and runtime repair use the same Windowed Player settings operation.
+- Recovery honors the active display profile override and hydrates adapter settings in the same read.
+- Failed or superseded reads preserve the current state. Regression coverage checks display precedence, adapter hydration and delayed storage responses.
+
+Apply this patch over 0.23.26 and reload the extension.
+
+# Stream Shell 0.23.26
+
+- Safe Mode delegates provider-specific cleanup to YouTube, Netflix, Prime Video and Crunchyroll.
+- Provider operations own their restoration steps. Shared Windowed Player and Playback synchronization still runs before provider-specific work.
+- Regression tests cover the order of both transitions and recovery when an individual YouTube cleanup step throws.
+
+Apply this patch over 0.23.25 and reload the extension.
+
+# Stream Shell 0.23.25
+
+- Runtime repair reloads settings through the Playback and provider contracts before rebuilding the adapter.
+- Netflix, Prime Video, Crunchyroll and YouTube use the same provider-owned loaders for startup and repair.
+- Repair regression coverage checks saved values, defaults and recovery when storage reads fail.
+
+Apply this patch over 0.23.24 and reload the extension.
+
+# Stream Shell 0.23.24
+
+- The base HTML player and Netflix bridge share the rule for limiting seek targets, including the 250 ms margin before the end of a video.
+- The adapter regression exercises Prime Video’s HTML seek and Netflix’s bridge command, including invalid targets and unknown durations.
+
+Apply this patch over 0.23.23 and reload the extension.
+
+# Stream Shell 0.23.23
+
+- Search and Library now share a dependency-free contract for pairing TMDB and AniList records in Wide and Compact.
+- The same normalization helpers serve pairing, release-year sorting and optional cross-source enrichment. Enrichment retains its existing stricter format policy.
+- Regression checks cover ambiguous matches, merging and unmerging cached results, and removing linked saved records.
+
+Apply this patch over 0.23.22 and reload the extension.
+
+# Stream Shell 0.23.22
+
+- Settings owns navigation to Subscriptions and binds its form to the Subscriptions contract. Subscriptions now renders from explicit inputs and serializes configuration writes.
+- Settings and Wide Finance use the shared store for prices and billing intervals.
+- The Dashboard dependency cycle now contains five domains. Regression coverage exercises overlapping open requests and queued edits to different fields.
+
+Apply this patch over 0.23.21 and reload the extension.
+
+# Stream Shell 0.23.21
+
+- Compact skips stale focus reconciliation after a newer focus event arrives during a browser or storage read.
+- Wide sends a blur update to the last provider it notified when newer focus events are coalesced.
+- Regression tests cover delayed reads, coalesced notifications and current focus dispatch.
+
+Apply this patch over 0.23.20 and reload the extension.
+
+# Stream Shell 0.23.20
+
+- Shutdown blocks new and queued window transitions immediately, then waits for the active transition before removing windows.
+- Repeated Kill requests share one cleanup. A popup reopen requested during shutdown waits for cleanup to finish.
+- An audio cleanup failure is logged and window cleanup continues.
+
+Apply this patch over 0.23.19 and reload the extension.
+
+# Stream Shell 0.23.19
+
+- Startup checks and provider self-test reports now belong to the Self Test domain. Both dashboard diagnostics views belong to Health.
+- The Home transition still starts the self-test after window claims and continues while the self-test runs. Provider reports can still create an initial snapshot.
+- Health leaves the largest Background dependency cycle, which now contains 13 domains.
+
+Apply this patch over 0.23.18 and reload the extension.
+
+# Stream Shell 0.23.18
+
+- Titlebar owns the native Twitch window claim, cluster raise and panel fullscreen commands, including message formatting and handshake checks.
+- Twitch retains claim identity, acknowledgement handling and retry timing. Legacy Split Lab keeps its original claim payload.
+- Regression checks cover an unavailable or unready helper, missing acknowledgements, send failures and reconnect.
+
+Apply this patch over 0.23.17 and reload the extension.
+
+# Stream Shell 0.23.17
+
+- Titlebar owns the native status message. Twitch reads cluster diagnostics and fresh member IDs through dedicated operations.
+- A stale heartbeat leaves confirmed claims intact. A fresh empty cluster can invalidate a claim, while reported membership alone cannot confirm a browser window.
+- The maintenance checkpoint records the next steps for native commands, workspace lifecycle, Dashboard and Compact, and the player adapters.
+
+Apply this patch over 0.23.16 and reload the extension.
+
+# Stream Shell 0.23.16
+
+- The Titlebar module exposes a synchronous, detached diagnostics snapshot. Both Dashboard diagnostics routes use it for connection, artwork, provider synchronization and audit counters.
+- The launch self-test reads the connection flag without building a snapshot. Artwork, provider synchronization and native audit internals are private to the Titlebar module.
+- Cached diagnostics still uses the cached visibility hint. The live route retains its visibility probe.
+
+Apply this patch over 0.23.15 and reload the extension.
+
+# Stream Shell 0.23.15
+
+- Moved Discord Native Messaging to its own transport module. The window coordinator supplies pane geometry, and the Landing visibility module requests foreground bounds through the transport.
+- The Events module applies the shutdown guard before visibility probes. Browser overlap and native-helper fallback behavior are covered by regression tests.
+- Visibility leaves the largest Background dependency cycle, which now contains 14 domains.
+
+Apply this patch over 0.23.14 and reload the extension.
+
+# Stream Shell 0.23.14
+
+- The Flight Recorder validates and queues performance incidents for local storage. The Titlebar module owns the optional native forwarding.
+- The worker keeps up to 240 incidents locally, including when the native host is unavailable. The native payload and browser sender rules remain compatible.
+- Telemetry is out of the largest Background dependency cycle, which now contains 15 domains.
+
+Apply this patch over 0.23.13 and reload the extension.
+
+# Stream Shell 0.23.13
+
+- Moved the Background provider target catalog out of the workspace into its own domain.
+- Window switching, titlebar, audio and diagnostics now use named lookups and detached ID lists. Individual target records are read-only.
+- Preserved built-in target order, startup refresh, and custom HTTPS provider update behavior.
+
+Apply this patch over 0.23.12 and reload the extension.
+
+# Stream Shell 0.23.12
+
+- Moved managed provider selection for resource notifications into the window-event domain. The resource module now receives window IDs through its port, removing it from the Background dependency cycle.
+- Kept the Twitch window creation lock and subscription sync lock private to their respective domains.
+- Made the flight recorder buffer private. Cached diagnostics reads a synchronous snapshot with the existing 60-event limit.
+
+Apply this patch over 0.23.11 and reload the extension.
+
+# Stream Shell 0.23.11
+
+- Added a generated module map with actual dependency cycles, a task catalog, and a checked inventory of browser, page, offscreen and native protocols.
+- Made the Settings cache private to its domain. The background worker serializes Continue Watching list writes, and the provider module serializes provider-window registrations and cleanup.
+- Moved popup startup, state and diagnostics snapshots, Twitch slot focus and fullscreen state out of the runtime message router into their owners.
+- Kept stale-link resolution independent of the runtime cycle by publishing its diagnostics from the caller.
+- Added regression coverage for concurrent writes, runtime admission, diagnostics collection budgets, page bridges, offscreen audio and the Discord native message client.
+
+Apply this patch over 0.23.10 and reload the extension.
+
+# Stream Shell 0.23.10
+
+The workspace owns writes to the shutdown flag. Shutdown and popup reopen call dedicated lifecycle operations. Other modules can still read the live flag.
+
+Apply this patch over 0.23.9 and reload the extension.
+
+# Stream Shell 0.23.9
+
+Landing and Dashboard now own their in-flight window creation state. Shutdown clears tracking through the window module ports. A late completion cannot clear a newer request.
+
+Apply this patch over 0.23.8 and reload the extension.
+
+# Stream Shell 0.23.8
+
+The provider-window module owns its in-flight creation map. Shutdown clears it through a dedicated port. A pre-reset request that finishes late cannot clear tracking for a newer request.
+
+Apply this patch over 0.23.7 and reload the extension.
+
+# Stream Shell 0.23.7
+
+The provider API now keeps its adapter cache and completion threshold private. Diagnostics requests a rebuild through the provider API, and Now Playing asks whether progress counts as complete.
+
+Apply this patch over 0.23.6 and reload the extension.
+
+# Stream Shell 0.23.6
+
+Continue Watching uses the same normalization of progress bounds when admitting playback updates and when displaying the list in Wide or Compact.
+
+Apply this patch over 0.23.5 and reload the extension.
+
+# Stream Shell 0.23.5
+
+Twitch HUD and automation loads share the same sender and managed-slot validation in the Twitch workspace domain. The background gateway delegates through one declared port. Automation still requires a document ID, and HUD retains its top-frame fallback.
+
+Apply this patch over 0.23.4 and reload the extension.
+
+# Stream Shell 0.23.4
+
+- Wide and Compact render Continue Watching from a single store snapshot.
+- Provider switches update one provider at a time. Minimum and completion settings share the policy write queue.
+- Removing or importing an entry preserves other entries hidden by the minimum progress filter.
+
+Apply this patch over 0.23.3 and reload the extension.
+
+# Stream Shell 0.23.3
+
+Explicit Twitch player error recovery has its own source file and focused task plan. The managed-slot injection still owns admission, and the automation lifecycle still owns polling and disposal. Retry rules and timing are unchanged.
+
+This patch applies to 0.23.2. Copy the included files over the existing extension, preserving their relative paths, and reload it.
+
+# Stream Shell 0.23.2
+
+- Subscription Settings and Wide Finance now share one API for price and billing interval changes.
+- Finance reconciliation reads the saved prices without rewriting provider records.
+- The subscription task plan points to the shared store and the Finance integration test.
+
+Copy the update over the existing extension and reload it. Install the 0.22.42 native helper if that update has not yet been applied.
+
+# Stream Shell 0.23.1
+
+- Provider layout settings call named registry operations. Reordering, edits and registry imports share the same write queue.
+- Dashboard pin limits are checked against the current saved registry inside the write queue.
+- Dashboard, previews and native Titlebar payloads share the provider visibility projection.
+
+Copy the update over the existing extension and reload it. Install the 0.22.42 native helper if that update has not yet been applied.
+
+# Stream Shell 0.23.0
+
+- Consolidates the 0.22.43–0.22.46 maintenance work with explicit internal contracts, focused checks and symptom-based source lookup.
+- Adds focused task plans for Twitch, native titlebar, provider layout, subscriptions and Finance, and diagnostics.
+- Keeps the default task plan short. JSON lists individual test files and API symbols.
+- Uses the same task catalog for the existing Twitch check and task planning.
+
+Copy the update over the existing extension and reload it. Install the native helper from 0.22.42 if that update has not yet been applied.
+
+# Stream Shell 0.22.46
+
+Find maintenance entrypoints by symptom with `npm run task -- find <keyword>`. Results include source paths, the connection between components and an available task plan.
+
+# Stream Shell 0.22.45
+
+- Added task-local maintenance plans for YouTube filters and media Library/search.
+- Plans derive ownership, direct API consumers and generated outputs from existing contracts, with human-readable and JSON output.
+- Added check:filters and check:library commands for focused architecture, generated-output parity and regression checks. Library checks cover Wide and Compact.
+- Invalid task names and empty test selections fail explicitly; live-provider checks remain documented separately.
+- Updated agent guidance with short task entrypoints. No runtime behavior, UI, storage or native helper changes.
+
+Installation: overwrite the existing extension files and reload. No additional native helper installation is needed if the 0.22.42 helper update is already installed.
+
+# Stream Shell 0.22.44
+
+- Kept this architecture step scoped to Twitch claim diagnostics.
+- Removed the mutable claim Map and force-rebind Set from the public Twitch contract. Their state is now accessible externally only through getTwitchWorkspaceV2ClaimSnapshot(windowId), a frozen detached diagnostic projection.
+- The diagnostics router delegates to that API; reply fields and claim lifecycle behavior are preserved. No new polling, IPC or storage work.
+- Documented inputs, return values, timing semantics and side effects next to the implementation and in background/AGENTS.md.
+- Added npm run check:twitch for Background boundary/bundle checks and focused Twitch, diagnostics and router regressions.
+- Added regression coverage for invalid/unknown IDs, snapshot isolation, read-only output, updated state and clock skew.
+
+Installation: copy over existing files, reload the extension and reopen Stream Shell/provider windows. No additional native helper installation required if 0.22.42 is already installed.
+
+# Stream Shell 0.22.43
+
+- Added a root AGENTS.md, area-specific ownership guides and an internal module map to make feature owners, entrypoints and attachment paths discoverable.
+- Replaced cross-domain lexical accesses in Background, Dashboard, Landing and the shared player runtime with named internal ports. Compact Home gets its own Landing port instance.
+- Added 54 small domain contracts declaring exports, allowed imports and writable live bindings. Frozen generated facades preserve initialization order, function-call semantics and live state.
+- Added architecture checks for direct private accesses, undeclared ports/globals, dynamic registry access, read-only binding writes and stale bundles. PowerShell and CI now use the same Node builder.
+- Added `node tools/architecture.mjs locate <feature-or-symbol>` for targeted code discovery. Build dependencies are locked and development-only; the extension remains one unpacked MV3 application.
+- Restored the already-shipped Continue Watching admission policy to its canonical player source so rebuilding cannot lose progress-range/provider filtering.
+- Updated regression fixtures to supply declared ports, and separated browser integration tests from offline checks.
+
+Validation: offline quality gate 104/104 regression files; seven architecture tests; all five bundle parity checks. See docs/ARCHITECTURE-VALIDATION-v0.22.43.md for coverage and limits.
+
+This is build-enforced architecture, not process isolation. Existing object-valued state keeps its reference semantics, and the native C# host remains a single documented partial-class module. External runtime-message protocols and storage keys are unchanged.
+
+Install: replace extension files with the included tree, reload the extension and reopen Stream Shell/provider windows. No npm installation is needed to use the included built extension. For development, run `npm ci --ignore-scripts`, `npm run build`, `npm run check`. If you have not installed the 0.22.42 native fix, also rerun native/install-titlebar-helper.cmd.
+
+# Stream Shell 0.22.42
+
+- Guard delayed native Twitch cluster raises with the current Win32 foreground window. Foreign applications and unknown foreground states cancel the raise; the guard also checks between cluster members.
+- Preserve browser owner Z-order during titlebar placement and demotion. Passive right-side chrome updates no longer promote helper windows above unrelated applications.
+- Intended to prevent Stream Shell resurfacing over ordinary browser windows and screenshot tools after switching away.
+
+Installation: close Stream Shell, copy the cumulative update over the extension directory, run native/install-titlebar-helper.cmd again, then reload the extension and reopen Stream Shell. The native helper must be rebuilt/reinstalled for these changes to take effect.
+
+Validation: native source-contract and focus/Z-order guard tests, existing Mangayomi ownership/titlebar tests and native timing regressions passed. Windows compilation and live Alt-Tab/Snipping Tool validation remain pending.
+
+# Stream Shell 0.22.41
+
+- Added automatic recovery for explicit Twitch player/network/decoding errors in managed Stream Shell slots.
+- Escalates from the player's Retry/Reload button to a page reload, then a fresh navigation to the current channel URL.
+- Checks the player every 10 seconds, allows 30 seconds for startup and requires a persistent error for 20 seconds. Actions are spaced at least 60 seconds apart.
+- Recovery budget survives page reloads. After escalation, waits 15 minutes before another cycle; 60 seconds of advancing playback resets the budget.
+- Offline channels, access/login gates, normal pauses and ordinary buffering do not trigger recovery. Network-offline state pauses attempts.
+- Recovery status is included in Twitch automation diagnostics. Existing autojoin and viewer-count lifecycle remains in place.
+
+Validation: simulated error recovery, persisted retry budget, playback reset, channel navigation and disposal; existing Twitch lifecycle regressions. Live Opera/Twitch validation remains pending. Browser-level network error pages cannot run this content-script recovery.
+
+# Stream Shell 0.22.40
+
+- Members-only filtering now uses the existing channel-filter renderer: thumbnail blur with diagonal custom text, or removal. Removed the separate red card border and corner badge.
+- Reused the existing compact filter-list Settings row: switch, name, Blur/Remove selector and text field in matching columns.
+- Existing Mark settings migrate to Blur, preserving their custom text. Off and Remove remain unchanged.
+- Shared precedence: Remove wins; otherwise a matching channel list supplies its blur text before the members-only rule.
+- Nested video renderers no longer clear blur overlays owned by child cards.
+
+Validation: syntax, membership detection/migration/precedence/API and existing regressions passed. Live visual verification in Opera remains pending.
+
+# Stream Shell 0.22.39
+
+- Added YouTube → Content filters → Members-only content: Off, Mark or Remove.
+- Mark adds a red outline and configurable label; Remove hides the video card. Independent of imported channel lists.
+- Detects legacy and newer membership badges, with English/German badge-text fallback, including members-first videos while the badge remains present.
+- Does not infer membership from video titles or comment-author badges. No additional video requests or polling.
+- Restores affected cards when disabled and reevaluates cards as YouTube updates/reuses them.
+- Renamed the YouTube Blocklist category to Content filters; existing list settings are preserved. Default for the new filter is Off.
+
+Validation: badge detection, mode transitions, card reuse, API validation/persistence, syntax and existing regression tests passed. Live Opera/YouTube verification remains pending; cards without exposed membership badges cannot be classified.
+
+# Stream Shell 0.22.38
+
+- Hardened Settings dropdown selection: mouse selection commits on primary pointer press, before focus/scroll can dismiss the menu. Touch and keyboard selection remain supported.
+- Hover no longer scrolls the page. Keyboard navigation scrolls only the option list.
+- Excluded dropdown popovers from generic dashboard click routing.
+- Preserved accent styling and native input/change events for Settings persistence.
+
+Validation: syntax, regression tests and dropdown scroll/commit tests. Full Opera interaction verification remains pending.
+
+# Stream Shell 0.22.37
+
+- Replaced external minus/plus buttons with compact accent-colored up/down arrows inside the right edge of every numeric input. Typing, keyboard arrows, bounds and step sizes remain available.
+- Kept the dark custom dropdown menus and their accent styling.
+- Unified Library, Continue, Recent and Direct header alignment and spacing in Wide and Compact. Headers grow with wrapped content instead of clipping Continue controls.
+
+Validation: JavaScript syntax and existing bundle, search/watchlist and Continue policy regression tests. Visual verification in Opera remains pending.
+
+## 0.22.36 — Themed dropdowns and number controls
+- Add shared dark dropdown menus across extension-owned Dashboard, Landing, popup and Twitch workspace pages, including dynamically rendered controls.
+- Use the surrounding accent for dropdown arrows, selected/active options, focus indicators and number step buttons.
+- Replace native number spinners with compact minus/plus buttons that use the input's existing step and bounds. Direct number entry remains available.
+- Preserve native select values and existing input/change handlers. Include keyboard navigation, type-ahead, disabled options, option groups, Escape/outside-click dismissal and viewport-aware menu placement.
+- No extra polling timer. Existing provider websites are not restyled by this extension-page component.
+
+Validation: JavaScript syntax and existing bundle, merged-search and Continue regression tests passed. A new browser interaction test is included, but could not run here because Chromium socket creation is restricted. Live Opera visual and interaction verification remains outstanding.
+
 ## 0.22.35 — Provider accents and independent Anarchy colors
 - Active toggles in Continue, Providers and Subscriptions use the provider's chosen titlebar color, falling back to its default accent. Off states remain neutral.
 - Give every Visual Anarchy switch an independent shuffled neon color sequence, including the Director. Chaos intensity now cycles colors as well.

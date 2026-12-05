@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');

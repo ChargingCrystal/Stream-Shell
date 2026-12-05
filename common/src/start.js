@@ -5,11 +5,11 @@
      */
 
     async function start() {
-        await waitForDocumentElement();
+        await (0, ssPlayerPorts.bootstrap.waitForDocumentElement)();
 
 
         const managed =
-            await waitUntilManaged();
+            await (0, ssPlayerPorts.bootstrap.waitUntilManaged)();
 
 
         if (
@@ -25,43 +25,43 @@
          * marker here because the provider themes are intentionally scoped
          * to Stream Shell windows.
          */
-        await initializeManagedLayoutProfile();
+        await (0, ssPlayerPorts.bootstrap.initializeManagedLayoutProfile)();
 
 
-        startManagedMarkerGuard();
+        (0, ssPlayerPorts.bootstrap.startManagedMarkerGuard)();
 
 
-        await initializeProviderSafeMode();
+        await (0, ssPlayerPorts.safeMode.initializeProviderSafeMode)();
 
 
-        await initializeContinueWatchingCompletePercent();
+        await (0, ssPlayerPorts.providerApi.initializeContinueWatchingCompletePercent)();
 
 
-        startProviderApi();
+        (0, ssPlayerPorts.providerApi.startProviderApi)();
 
 
-        startProviderResourceGovernor();
+        (0, ssPlayerPorts.providerApi.startProviderResourceGovernor)();
 
 
-        startWindowedPlayer();
+        (0, ssPlayerPorts.windowed.startWindowedPlayer)();
 
 
-        startPlaybackUtilities();
+        (0, ssPlayerPorts.playback.startPlaybackUtilities)();
 
 
-        startNetflixEnhancements();
+        (0, ssPlayerPorts.netflix.startNetflixEnhancements)();
 
 
-        startCrunchyrollEnhancements();
+        (0, ssPlayerPorts.crunchyroll.startCrunchyrollEnhancements)();
 
 
-        startPrimeEnhancements();
+        (0, ssPlayerPorts.prime.startPrimeEnhancements)();
 
 
-        startYouTubeUtilities();
+        (0, ssPlayerPorts.youtube.startYouTubeUtilities)();
 
 
-        startNowPlayingTracking();
+        (0, ssPlayerPorts.tracking.startNowPlayingTracking)();
     }
 
 

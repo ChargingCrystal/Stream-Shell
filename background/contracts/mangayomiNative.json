@@ -1,0 +1,50 @@
+{
+  "files": [
+    "background/src/mangayomi-native.js"
+  ],
+  "exports": {
+    "mangayomiNativeCommand": {
+      "kind": "function",
+      "writable": false
+    },
+    "hideMangayomiIfActive": {
+      "kind": "function",
+      "writable": false
+    },
+    "scheduleMangayomiWideReassert": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "config": {
+      "MANGAYOMI_PATH_KEY": {
+        "write": false
+      },
+      "MANGAYOMI_NATIVE_HOST": {
+        "write": false
+      }
+    },
+    "display": {
+      "getStreamShellDisplayProfile": {
+        "write": false
+      },
+      "LEFT": {
+        "write": false
+      },
+      "getCachedStreamShellDisplayMode": {
+        "write": false
+      }
+    },
+    "telemetry": {
+      "recordFlightEvent": {
+        "write": false
+      }
+    },
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    }
+  }
+}

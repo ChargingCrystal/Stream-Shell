@@ -5,6 +5,12 @@ using System.Threading;
 
 internal static partial class StreamShellTitlebarHost
 {
+    private static void MarkNativeFullCoverIdle() { NativeHealth.MarkFullCoverIdle(); }
+    private static int NativeCallbackFailures { get { return NativeHealth.CallbackFailures; } }
+    private static int NativeCommandFailures { get { return NativeHealth.CommandFailures; } }
+    private static int NativeFullCoverIdlePasses { get { return NativeHealth.FullCoverIdlePasses; } }
+    private static int NativeSlowSyncs { get { return NativeHealth.SlowSyncs; } }
+
     // The Win32 host is singleton by design: WndProc and the native reader
     // share one window/state table. The mutable health tracker, however, is a
     // normal instance rather than another collection of global static counters.
@@ -57,8 +63,7 @@ internal static partial class StreamShellTitlebarHost
 
     private static void SafeSyncOverlays()
     {
-        Interlocked.Exchange(ref PerformanceUiTick, Environment.TickCount);
-        PerformanceUiPhase = "sync-start";
+        NotePerformanceUiBoundary("sync-start", true);
         Stopwatch watch = Stopwatch.StartNew();
         try
         {
@@ -68,20 +73,19 @@ internal static partial class StreamShellTitlebarHost
         {
             // Never propagate managed exceptions through an unmanaged WndProc.
             // Leave the host alive and retry at the next normal timer tick.
-            PerformanceVisibilityReason = "overlay-exception";
+            NotePerformanceVisibility("overlay-exception");
             LogNativeFailure("overlay-sync", ex);
             try
             {
                 HideChromeBackdrop();
                 HideRightChrome();
-                HideOverlay(leftOverlay, true);
+                HideOverlay(LeftToolbarHandle, true);
             }
             catch (Exception hide) { LogNativeFailure("overlay-fail-closed", hide); }
         }
         finally
         {
-            PerformanceUiPhase = "idle";
-            Interlocked.Exchange(ref PerformanceUiTick, Environment.TickCount);
+            NotePerformanceUiBoundary("idle", false);
             watch.Stop();
             if (watch.ElapsedMilliseconds >= 2000)
             {
@@ -121,7 +125,7 @@ internal static partial class StreamShellTitlebarHost
 
     private static bool IsForeignFullscreenCoveringShell()
     {
-        if (!initialized || shuttingDown) return false;
+        if (!IsNativeDisplayInitialized || IsHostShuttingDown) return false;
         IntPtr foreground = GetForegroundWindow();
         if (foreground == IntPtr.Zero || !IsWindow(foreground) || IsIconic(foreground)) return false;
         IntPtr root = GetAncestor(foreground, GA_ROOT);
@@ -133,7 +137,7 @@ internal static partial class StreamShellTitlebarHost
         PaneBounds left; PaneBounds right;
         lock (StateLock)
         {
-            left = leftPane; right = rightPane;
+            left = NativeLeftPane; right = NativeRightPane;
         }
         // Covers the combined logical target panes within an 8-pixel tolerance.
         int minX = Math.Min(left.Left, right.Left);

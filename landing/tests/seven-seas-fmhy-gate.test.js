@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* No FMHY HTTP request without explicit stored acknowledgement. */
 const assert=require('node:assert/strict');const fs=require('node:fs');
 const path=require('node:path');const vm=require('node:vm');

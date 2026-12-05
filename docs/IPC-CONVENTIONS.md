@@ -1,9 +1,17 @@
-# Background IPC conventions (adopted v0.20.20)
+# Background IPC conventions
 
 Stream Shell runs an MV3 extension service worker. `chrome.runtime.onMessage` owns its
 response channel and sender authorization. This is **not** a general RPC framework.
 The narrow shared helper in `background/src/09-message-helpers.js` reduces repeated
 error handling while preserving existing message shapes.
+
+## Locate an existing route
+
+Use the generated [runtime protocol inventory](RUNTIME-PROTOCOLS.md) to find
+literal browser message names, reviewed payloads, endpoints and boundary tests.
+Its DOM event section pairs `stream-shell-*` CustomEvent constructors with
+listeners using literal names or local string constants. Record dynamically
+named or externally produced events in the reviewed boundary notes.
 
 ## For new or migrated request/reply handlers
 
@@ -27,22 +35,6 @@ error handling while preserving existing message shapes.
    be wrapped just for stylistic consistency. A closed port is an expected condition.
 7. Keep quick Runtime Diagnostics and expensive full Diagnostics separate, including
    their existing caller permissions and data-collection budgets.
-
-## Migrated in v0.20.20
-
-- `dashboard-settings-visibility`
-- `dashboard-flight-event`
-- `dashboard-diagnostics-repair`
-- `get-state` (legacy flat success response retained)
-
-## Intentionally excluded from this migration
-
-- `dashboard-diagnostics-lite`: synchronous cache-only response.
-- `dashboard-diagnostics`: on-demand deep collection; existing timeout/partial-failure
-  behavior requires separate integration coverage.
-- Twitch A–D, Native claims, HWND mapping, and window/provider transition handlers:
-  timing-sensitive and already aggressively backpressured.
-- `kill-stream-shell`: fire-and-forget semantics.
 
 ## Regression contract
 

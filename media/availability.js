@@ -682,11 +682,7 @@
          */
 
         if (
-            !window
-                .StreamShellMediaApi ||
-            typeof window
-                .StreamShellMediaApi
-                .getWatchProviders !==
+            typeof window.StreamShellMediaApi?.getWatchProviders !==
                 "function"
         ) {
             throw new Error(

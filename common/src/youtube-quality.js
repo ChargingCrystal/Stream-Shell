@@ -5,7 +5,7 @@
     function applyYouTubePreferredQuality(
         force = false
     ) {
-        if (isProviderSafeModeEnabled("youtube")) {
+        if ((0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube")) {
             return;
         }
 
@@ -20,7 +20,7 @@
 
 
         const videoId =
-            getYouTubeVideoId();
+            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
 
 
         if (
@@ -53,7 +53,7 @@
                     if (
                         response?.ok &&
                         videoId ===
-                            getYouTubeVideoId()
+                            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)()
                     ) {
                         youtubeLastQualityVideoId =
                             videoId;
@@ -75,7 +75,7 @@
             ++youtubeQualityGeneration;
 
         const videoId =
-            getYouTubeVideoId();
+            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)();
 
 
         for (
@@ -88,8 +88,8 @@
                         generation !==
                             youtubeQualityGeneration ||
                         videoId !==
-                            getYouTubeVideoId() ||
-                        !shouldProviderResourceObserveDom()
+                            (0, ssPlayerPorts.nowPlaying.getYouTubeVideoId)() ||
+                        !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                     ) {
                         return;
                     }

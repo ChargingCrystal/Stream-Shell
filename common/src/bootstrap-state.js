@@ -54,6 +54,20 @@
     };
 
 
+    function readPlayerProviderLabel(provider) {
+        return Object.hasOwn(PROVIDERS, provider) ? PROVIDERS[provider].label : null;
+    }
+
+    function resolvePlayerProviderForHostname(hostname) {
+        const name = String(hostname || "").toLowerCase();
+        for (const [provider, config] of Object.entries(PROVIDERS)) {
+            if (config.hosts.some(host => name === host || name.endsWith(`.${host}`))) {
+                return provider;
+            }
+        }
+        return null;
+    }
+
     /*
      * ============================================================
      * BASIC HELPERS
@@ -124,7 +138,7 @@
             provider = null
         } = {}
     ) {
-        const resolvedProvider = provider || getCurrentProvider?.() || null;
+        const resolvedProvider = provider || resolvePlayerProviderForHostname(window.location.hostname) || null;
         if (!resolvedProvider) return;
 
         try {

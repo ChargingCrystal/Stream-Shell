@@ -5,6 +5,7 @@
     const images = 'ytm-shorts-lockup-view-model-v2 img,ytd-shorts-lockup-view-model img,.shortsLockupViewModelHost img,ytm-shorts-lockup-view-model img,yt-shorts-lockup-view-model img,ytd-reel-item-renderer img,ytd-thumbnail video,ytd-video-preview video,ytd-thumbnail img,yt-thumbnail-view-model img,.yt-lockup-view-model__content-image img,.shortsLockupViewModelHostThumbnailContainer img,yt-avatar-shape img,yt-decorated-avatar-view-model img,yt-img-shadow#avatar img,#avatar img,#channel-avatar img,img.ytCoreImageHost';
     let ids = new Set(), handles = new Set(), enabled = false, timer = null, currentState = null;
     const pending = new Set(), marked = new Set(), removed = new Set();
+    let membersMode = 'off', membersText = 'Members only', listsEnabled = false;
     let idRules = new Map(), handleRules = new Map(), matchedRule = null;
     function matchRule(key, handle = false) {
         const rule = (handle ? handleRules : idRules).get(key);
@@ -113,13 +114,16 @@
     }
     function process(card) {
         if (!card.isConnected) return;
-        if (card.matches(shorts)) visibility.observe(card);
+        if (listsEnabled && card.matches(shorts)) visibility.observe(card);
         matchedRule = null;
-        const blocked = enabled && channelMatch(card);
-        const rule = matchedRule;
+        const blocked = listsEnabled && channelMatch(card);
+        const owner = youtubeMemberCardOwner(card);
+        const memberRule = membersMode !== 'off' && owner && youtubeIsMembersOnlyCard(owner)
+            ? {mode:membersMode,text:membersText} : null;
+        const rule = youtubeResolveContentRule(blocked ? matchedRule : null, memberRule);
         card.classList.remove('ss-blocklist-removed'); removed.delete(card);
-        for (const surface of [...marked]) if (card.contains(surface)) unmark(surface);
-        if (!blocked) return;
+        for (const surface of [...marked]) if (geometry.get(surface)?.img.closest(cards) === card) unmark(surface);
+        if (!rule) return;
         if (rule?.mode === 'remove') {card.classList.add('ss-blocklist-removed'); removed.add(card); return;}
         for (const img of card.querySelectorAll(images)) {
             // Nested cards identify their own channel, never inherit their parent card.
@@ -149,17 +153,25 @@
     function queue(node) {
         if (!(node instanceof Element) || !enabled) return;
         const parent = node.closest(cards);
-        if (parent) pending.add(parent);
+        if (parent) {pending.add(parent);const owner=youtubeMemberCardOwner(parent);if(owner)pending.add(owner);}
         node.querySelectorAll(cards).forEach(card => pending.add(card));
         if (pending.size && timer === null) timer = setTimeout(flush, 100);
     }
     const observer = new MutationObserver(records => {
         for (const record of records) {
-            if (record.type === 'attributes') queue(record.target);
+            if (record.target.parentElement?.closest('.ss-members-label,.ss-blocklist-label')) continue;
+            if (record.type === 'attributes') {
+                if (record.attributeName === 'class') {
+                    const external=value=>(value || '').split(/\s+/).filter(name=>name && !name.startsWith('ss-')).sort().join(' ');
+                    if (external(record.oldValue) === external(record.target.getAttribute('class'))) continue;
+                    if (!record.target.matches('ytd-badge-supported-renderer,yt-badge-view-model,yt-badge-shape,.badge-style-type-members-only,.yt-badge-shape--membership,.ytBadgeShapeMembership') && !/members-only|membership|Membership/.test(record.oldValue || '')) continue;
+                }
+                queue(record.target);
+            } else if (record.type === 'characterData') queue(record.target.parentElement);
             else {
                 // Ignore our own labels; their insertion must not trigger a feedback loop.
                 const nodes = [...record.addedNodes, ...record.removedNodes];
-                if (nodes.length && nodes.every(node => node instanceof Element && node.classList.contains('ss-blocklist-label'))) continue;
+                if (nodes.length && nodes.every(node => node instanceof Element && (node.classList.contains('ss-blocklist-label') || node.classList.contains('ss-members-label')))) continue;
                 queue(record.target);
             }
         }
@@ -167,6 +179,7 @@
     function apply(state) {
         state = normalizeYoutubeFilterState(state);
         currentState = state; generation++;
+        membersMode=state.members.mode; membersText=state.members.text;
         for (const card of removed) card.classList.remove('ss-blocklist-removed');
         removed.clear(); idRules.clear(); handleRules.clear();
         for (const entry of state.lists) if (entry.enabled) for (const channel of entry.list.channels) {
@@ -181,9 +194,10 @@
         [...marked].forEach(unmark);
         ids = new Set((state?.list?.channels || []).map(channel => channel.channelId));
         handles = new Set((state?.list?.channels || []).map(channel => (channel.handle || '').toLowerCase()).filter(Boolean));
-        enabled = state?.enabled === true && ids.size > 0;
+        listsEnabled = state?.enabled === true && ids.size > 0;
+        enabled = listsEnabled || membersMode !== 'off';
         if (!enabled) return;
-        observer.observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ['href','src']});
+        observer.observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeOldValue:true, characterData:true, attributeFilter: ['href','src','class','aria-label','title']});
         queue(document.documentElement);
     }
     let storageRevision = 0;

@@ -1,0 +1,19 @@
+{
+  "files": [
+    "landing/src/finance.js"
+  ],
+  "exports": {},
+  "imports": {
+    "shared": {
+      "STREAM_SHELL_FINANCE_CONFIG_KEY": {
+        "write": false
+      },
+      "clampSubscriptionFinanceCents": {
+        "write": false
+      },
+      "updateSubscriptionFinanceItem": {
+        "write": false
+      }
+    }
+  }
+}

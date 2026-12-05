@@ -1,63 +1,21 @@
     /* Continue Watching persistence and provider resume orchestration. */
-    function normalizeContinueWatchingItem(item) {
-        const provider = String(item?.provider || "");
-        const url = String(item?.url || "");
-        const currentTime = Number(item?.currentTime);
-        const duration = Number(item?.duration);
-        const progressPercent = duration > 0 && Number.isFinite(currentTime)
-            ? Math.max(0, Math.min(100, currentTime / duration * 100))
-            : Number(item?.progressPercent);
-        return {
-            id: String(item?.id || getProviderMediaIdentity(provider, url)),
-            provider,
-            title: String(item?.title || "").trim(),
-            image: String(item?.image || "").trim(),
-            url,
-            currentTime: Number.isFinite(currentTime) ? Math.max(0, currentTime) : 0,
-            duration: Number.isFinite(duration) && duration > 0 ? duration : null,
-            progressPercent: Number.isFinite(progressPercent) ? Math.max(0, Math.min(100, progressPercent)) : null,
-            updatedAt: Number(item?.updatedAt) || Date.now()
-        };
-    }
-
     async function updateContinueWatching(media) {
         if (!media?.provider || !media?.title || !media?.url) return;
         const currentTime = Number(media.currentTime);
         const duration = Number(media.duration);
         if (!Number.isFinite(currentTime) || currentTime < 1 || !Number.isFinite(duration) || duration <= 0) return;
 
-        const id = media.identity || getProviderMediaIdentity(media.provider, media.url);
-        const progressPercent = Math.max(0, Math.min(100, currentTime / duration * 100));
-        const stored = await chrome.storage.local.get(CONTINUE_WATCHING_STORAGE_KEY);
-        const items = Array.isArray(stored[CONTINUE_WATCHING_STORAGE_KEY])
-            ? stored[CONTINUE_WATCHING_STORAGE_KEY].map(normalizeContinueWatchingItem)
-            : [];
-        const remaining = items.filter(item => {
-            if (item.id === id) return false;
-            return getProviderMediaIdentity(item.provider, item.url) !== id;
+        const response = await chrome.runtime.sendMessage({
+            type: "continue-watching-write",
+            action: "progress",
+            payload: { provider: media.provider, title: media.title, image: media.image, url: media.url,
+                currentTime, duration, id: media.identity }
         });
-
-        if (progressPercent < continueWatchingCompletePercent) {
-            remaining.unshift(normalizeContinueWatchingItem({
-                id,
-                provider: media.provider,
-                title: media.title,
-                image: media.image,
-                url: media.url,
-                currentTime,
-                duration,
-                progressPercent,
-                updatedAt: Date.now()
-            }));
-        }
-
-        await chrome.storage.local.set({
-            [CONTINUE_WATCHING_STORAGE_KEY]: remaining.slice(0, CONTINUE_WATCHING_MAX_ITEMS)
-        });
+        if (!response?.ok) throw new Error(response?.error || "Unable to save playback progress.");
     }
 
     async function cancelPendingProviderResume(
-        provider = getCurrentProvider(),
+        provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)(),
         reason = "manual-repair"
     ) {
         if (!provider) return false;
@@ -73,7 +31,7 @@
             return false;
         }
 
-        recordProviderFlightEvent("cleared", {
+        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("cleared", {
             category: "resume",
             provider,
             detail: { reason }
@@ -83,7 +41,7 @@
         return true;
     }
 
-    async function tryApplyPendingResume(provider = getCurrentProvider()) {
+    async function tryApplyPendingResume(provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)()) {
         if (!provider || providerApiResumeRunning) return false;
         providerApiResumeRunning = true;
         const key = `${PENDING_RESUME_KEY_PREFIX}${provider}`;
@@ -99,7 +57,7 @@
             const resumeFlightKey = `${provider}:${requestedAt}:${Number(pending.currentTime) || 0}`;
             if (resumeFlightKey !== providerApiLastResumeFlightKey) {
                 providerApiLastResumeFlightKey = resumeFlightKey;
-                recordProviderFlightEvent("bootstrap", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("bootstrap", {
                     category: "resume",
                     provider,
                     detail: {
@@ -110,7 +68,7 @@
             }
 
             if (requestedAt && Date.now() - requestedAt > 10 * 60 * 1000) {
-                recordProviderFlightEvent("failed", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("failed", {
                     category: "resume",
                     level: "warn",
                     provider,
@@ -122,12 +80,12 @@
 
             const adapter = getProviderAdapter(provider);
             const currentIdentity = adapter?.getIdentity?.() ||
-                getProviderMediaIdentity(provider, window.location.href);
+                (0, ssPlayerPorts.shared.getProviderMediaIdentity)(provider, window.location.href);
             if (pending.identity && pending.identity !== currentIdentity) return false;
 
             const target = Number(pending.currentTime);
             if (!Number.isFinite(target) || target < 1) {
-                recordProviderFlightEvent("failed", {
+                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("failed", {
                     category: "resume",
                     level: "warn",
                     provider,
@@ -156,7 +114,7 @@
 
             while (Date.now() < deadline) {
                 if (resumeGeneration !== providerApiResumeGeneration) {
-                    recordProviderFlightEvent("cancelled", {
+                    (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("cancelled", {
                         category: "resume",
                         provider,
                         detail: { reason: "repair-cancelled" }
@@ -176,7 +134,7 @@
                 } catch {
                 }
 
-                const video = getPrimaryVideo();
+                const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
                 const mediaReady = video && video.readyState >= 1 && (
                     typeof adapter?.isResumeMediaReady !== "function" ||
                     adapter.isResumeMediaReady(video) === true
@@ -191,7 +149,7 @@
                         : target;
 
                     try {
-                        recordProviderFlightEvent("seek-attempt", {
+                        (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("seek-attempt", {
                             category: "resume",
                             provider,
                             detail: {
@@ -209,12 +167,12 @@
                             let stable = true;
 
                             for (let check = 0; check < confirmationChecks; check += 1) {
-                                await delay(confirmationDelayMs);
+                                await (0, ssPlayerPorts.bootstrap.delay)(confirmationDelayMs);
                                 if (resumeGeneration !== providerApiResumeGeneration) {
                                     return false;
                                 }
 
-                                const playback = adapter?.getPlayback?.() || getPlaybackSnapshot();
+                                const playback = adapter?.getPlayback?.() || (0, ssPlayerPorts.nowPlaying.getPlaybackSnapshot)();
                                 const observed = Number(playback?.currentTime);
 
                                 if (
@@ -233,7 +191,7 @@
                                     currentTime: safeTarget,
                                     strategy: adapter?.resumeStrategy || "pending-seek"
                                 });
-                                recordProviderFlightEvent("confirmed", {
+                                (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("confirmed", {
                                     category: "resume",
                                     provider,
                                     detail: {
@@ -249,10 +207,10 @@
                     }
                 }
 
-                await delay(250);
+                await (0, ssPlayerPorts.bootstrap.delay)(250);
             }
 
-            recordProviderFlightEvent("failed", {
+            (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("failed", {
                 category: "resume",
                 level: "error",
                 provider,
@@ -260,7 +218,7 @@
             });
             return false;
         } catch (error) {
-            recordProviderFlightEvent("failed", {
+            (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("failed", {
                 category: "resume",
                 level: "error",
                 provider,

@@ -23,7 +23,7 @@
     let netflixEnhancementScheduleTimer = null;
 
     function runNetflixEnhancements() {
-        const automation = getProviderAdapter("netflix")
+        const automation = (0, ssPlayerPorts.providerApi.getProviderAdapter)("netflix")
             ?.extensions
             ?.automation;
 
@@ -67,8 +67,8 @@
 
         const shouldObserve =
             automationEnabled &&
-            !isProviderSafeModeEnabled("netflix") &&
-            shouldProviderResourceObserveDom();
+            !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("netflix") &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)();
 
         if (!netflixEnhancementObserver) {
             netflixEnhancementObserver = new MutationObserver(
@@ -96,22 +96,30 @@
         return netflixEnhancementObserverActive;
     }
 
+    function suspendNetflixFeaturesForSafeMode() {
+        document.documentElement?.removeAttribute("data-stream-shell-netflix-wallpaper");
+        try { syncNetflixEnhancementObserver(); } catch {}
+    }
+
+    function restoreNetflixFeaturesAfterSafeMode() {
+        try { syncNetflixEnhancementObserver(); } catch {}
+        try { runNetflixEnhancements(); } catch {}
+    }
+
+    async function reloadNetflixEnhancementSettings() {
+        const stored = await chrome.storage.local.get(Object.keys(NETFLIX_ENHANCEMENT_DEFAULTS));
+        netflixEnhancementSettings = { ...NETFLIX_ENHANCEMENT_DEFAULTS, ...stored };
+    }
+
     async function startNetflixEnhancements() {
-        if (getCurrentProvider() !== "netflix") return;
-        return startProviderFeatureOnce(`netflix-enhancements:${getCurrentProvider()}`, async () => {
-        if (getCurrentProvider() !== "netflix") {
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "netflix") return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`netflix-enhancements:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, async () => {
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "netflix") {
             return;
         }
 
         try {
-            const stored = await chrome.storage.local.get(
-                Object.keys(NETFLIX_ENHANCEMENT_DEFAULTS)
-            );
-
-            netflixEnhancementSettings = {
-                ...NETFLIX_ENHANCEMENT_DEFAULTS,
-                ...stored
-            };
+            await reloadNetflixEnhancementSettings();
         } catch {
         }
 
@@ -140,21 +148,21 @@
                 if (relevant) {
                     syncNetflixEnhancementObserver();
                     scheduleNetflixEnhancementRun();
-                    providerApiNotifyExtensionChange("netflixAutomationSettings");
+                    (0, ssPlayerPorts.providerApi.providerApiNotifyExtensionChange)("netflixAutomationSettings");
                 }
             }
         );
 
         syncNetflixEnhancementObserver();
 
-        netflixEnhancementTimer = createProviderResourceLoop(
+        netflixEnhancementTimer = (0, ssPlayerPorts.providerApi.createProviderResourceLoop)(
             "netflix-enhancements",
             runNetflixEnhancements,
             750,
             "dom"
         );
 
-        onProviderResourceGovernorChange((next, previous) => {
+        (0, ssPlayerPorts.providerApi.onProviderResourceGovernorChange)((next, previous) => {
             // A focus-only or playback-rate state update does not change
             // whether Netflix's DOM observer may run. Avoid rechecking the
             // same full-document DOM on every Opera/window focus event.

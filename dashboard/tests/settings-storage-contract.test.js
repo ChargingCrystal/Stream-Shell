@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Settings/storage behavior contract: no Opera/DOM runtime required. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -96,6 +97,7 @@ assert.throws(() => expr('streamShellPrepareSettingsImport({streamShellVolumeBoo
     const importStart = controls.indexOf('async function importStreamShellSettings(file) {');
     const importEnd = controls.indexOf('\n\n',controls.indexOf('    showSettingsIoStatus("Imported");',importStart));
     assert.ok(importStart>=0 && importEnd>importStart);
+    ctx.persistProviderRegistrySettings = next => ctx.chrome.storage.local.set(next);
     ctx.loadSettingsValues = async ()=>{};
     ctx.renderSettingsCenter = ()=>{};
     vm.runInContext(controls.slice(importStart,importEnd),ctx);

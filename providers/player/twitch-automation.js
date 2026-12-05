@@ -2,8 +2,7 @@
  * Drops, raid UI). Injected once by background after verified slot admission.
  * Chat-history freshness safeguards from v0.20.32 remain unchanged. */
 (() => {
-    const core = window.__streamShellTwitchCoreV1;
-    if (!core?.isAlive?.() || window.__streamShellTwitchAutomationLoaded === true) return;
+    if (!window.__streamShellTwitchCoreV1?.isAlive() || window.__streamShellTwitchAutomationLoaded === true) return;
     window.__streamShellTwitchAutomationLoaded = true;
     const DEFAULTS = {
         streamShellTwitchAutoClaimPoints: true,
@@ -43,19 +42,21 @@
         historyBatchThreshold: 4, maxFreshMessageAgeMs: 30000,
         fallbackScanMs: 30000
     });
+    const playerErrorRecovery = window.__streamShellTwitchErrorRecovery.create();
+    let playerErrorTimer = null;
     let settings = { ...DEFAULTS };
     let observer = null;
     let fallbackTimer = null;
     let raidGuardTimer = null;
     let scanTimer = null;
     let raidGuardCooldownUntil = 0;
-    let raidProtectionEnabled = core.getRaidProtectionEnabled();
+    let raidProtectionEnabled = window.__streamShellTwitchCoreV1.getRaidProtectionEnabled();
     const recentClicks = new WeakMap();
     const raidGuardMetrics = {
         bannersSeen: 0, optOutAttempts: 0, lastOptOutAt: null,
         lastOptOutLabel: null, lastScanAt: null, lastResult: "not-seen"
     };
-    const workspaceSlotId = core.getSlotId();
+    const workspaceSlotId = window.__streamShellTwitchCoreV1.getSlotId();
     let marblesLastAutoPlayAt = 0;
     let marblesPendingTimer = null;
     let marblesJoinInFlight = false;
@@ -693,7 +694,7 @@
                 if (!label) continue;
                 matched = true;
                 if (!clickOnce(button, 3000)) continue;
-                core.stopPlaybackRecovery?.("raid-opt-out");
+                window.__streamShellTwitchCoreV1.stopPlaybackRecovery?.("raid-opt-out");
                 raidGuardMetrics.optOutAttempts++;
                 raidGuardMetrics.lastOptOutAt = Date.now();
                 raidGuardMetrics.lastOptOutLabel = label.slice(0, 80);
@@ -757,6 +758,7 @@
 
     function getDiagnostics() {
         return {
+            playerErrorRecovery: playerErrorRecovery.getDiagnostics(),
             marblesAutoJoinEnabled: settings.streamShellTwitchMarblesAutoJoin === true,
             pendingJoin: marblesPendingTimer !== null,
             joinInFlight: marblesJoinInFlight,
@@ -790,11 +792,11 @@
     }
 
     async function start() {
-        if (!automationDocumentAlive || !core.isAlive() || automationStarted) return;
+        if (!automationDocumentAlive || !window.__streamShellTwitchCoreV1.isAlive() || automationStarted) return;
         const stored = await chrome.storage.local.get([
             ...Object.keys(DEFAULTS), marblesCooldownStorageKey()
         ]).catch(() => ({}));
-        if (!automationDocumentAlive || !core.isAlive()) return;
+        if (!automationDocumentAlive || !window.__streamShellTwitchCoreV1.isAlive()) return;
         settings = {...DEFAULTS, ...stored};
         beginViewerCountAcquisition();
         marblesLastAutoPlayAt = Number(stored[marblesCooldownStorageKey()] || 0);
@@ -803,8 +805,9 @@
         marblesChatEpochStartedAt = Date.now();
         marblesLastHistoryBurstAt = null;
         marblesHydrationGuardUntil = marblesChatEpochStartedAt + MARBLES_CONFIG.initialHydrationGuardMs;
-        raidProtectionEnabled = core.getRaidProtectionEnabled();
+        raidProtectionEnabled = window.__streamShellTwitchCoreV1.getRaidProtectionEnabled();
         automationStarted = true;
+        playerErrorTimer = setInterval(() => playerErrorRecovery.tick(), 10000);
         observer = new MutationObserver(records => {
             observeMarblesChat(records);
             if (mutationTouchesAutomation(records)) scheduleScan();
@@ -855,6 +858,8 @@
     }
     function dispose() {
         automationDocumentAlive = false;
+        if (playerErrorTimer !== null) clearInterval(playerErrorTimer);
+        playerErrorRecovery.dispose();
         automationStarted = false;
         if (viewerCountTimer !== null) clearTimeout(viewerCountTimer);
         if (fallbackTimer) clearInterval(fallbackTimer);
@@ -865,7 +870,7 @@
         chrome.storage.onChanged.removeListener?.(onSettingsChanged);
     }
 
-    if (!core.registerAutomation({start, dispose, getDiagnostics, onWorkspaceChanged, onRaidProtectionChanged})) {
+    if (!window.__streamShellTwitchCoreV1.registerAutomation({start, dispose, getDiagnostics, onWorkspaceChanged, onRaidProtectionChanged})) {
         delete window.__streamShellTwitchAutomationLoaded;
     }
 })();

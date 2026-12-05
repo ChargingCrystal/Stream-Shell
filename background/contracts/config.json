@@ -1,0 +1,88 @@
+{
+  "files": [
+    "background/src/config.js"
+  ],
+  "exports": {
+    "SUBSCRIPTION_STORAGE_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "GOOGLE_PLAY_SUBSCRIPTIONS_URL": {
+      "kind": "value",
+      "writable": false
+    },
+    "PRIME_CENTRAL_URL": {
+      "kind": "value",
+      "writable": false
+    },
+    "LANDING_URL": {
+      "kind": "value",
+      "writable": false
+    },
+    "DASHBOARD_URL": {
+      "kind": "value",
+      "writable": false
+    },
+    "TWITCH_HOME_URL": {
+      "kind": "value",
+      "writable": false
+    },
+    "TWITCH_DROPS_URL": {
+      "kind": "value",
+      "writable": false
+    },
+    "TWITCH_WINDOW_STORAGE_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "TWITCH_SPLIT_LAB_STORAGE_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "TWITCH_WORKSPACE_V2_STORAGE_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "TWITCH_WORKSPACE_SLOT_URL": {
+      "kind": "value",
+      "writable": false
+    },
+    "TWITCH_DROPS_WORKER_WINDOW_STORAGE_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "TWITCH_RAID_GUARD_SESSION_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "TWITCH_DROPS_MAINTENANCE_ALARM": {
+      "kind": "value",
+      "writable": false
+    },
+    "POPUP_URL": {
+      "kind": "value",
+      "writable": false
+    },
+    "MANGAYOMI_NATIVE_HOST": {
+      "kind": "value",
+      "writable": false
+    },
+    "MANGAYOMI_PATH_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "TITLEBAR_NATIVE_HOST": {
+      "kind": "value",
+      "writable": false
+    },
+    "TITLEBAR_PROTOCOL_VERSION": {
+      "kind": "value",
+      "writable": false
+    },
+    "TITLEBAR_RECONCILE_INTERVAL_MS": {
+      "kind": "value",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

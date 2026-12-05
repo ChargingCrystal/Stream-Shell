@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Node-only mock of the basic-provider lifecycle; native HWND still needs real Opera GX testing. */
 const vm = require('node:vm');
 const fs = require('node:fs');
@@ -11,7 +12,7 @@ let nextId=200;
 const browserWindows = new Map();
 const get = async keys => {
     const names = Array.isArray(keys) ? keys : [keys];
-    return Object.fromEntries(names.filter(k => k in saved).map(k => [k, saved[k]]));
+    return Object.fromEntries(names.filter(k => k in saved).map(k => [k, structuredClone(saved[k])]));
 };
 const chrome = {
     runtime: { getURL: name => `chrome-extension://test/${name}` },
@@ -43,11 +44,12 @@ const ctx=vm.createContext({
     stopVolumeCaptureForProviderChange: async () => {},
     claimFocusedTitlebarSurface: async id => events.push(['claim',id]),
     scheduleTitlebarClaimRetries: () => {},
+    clearTitlebarFullscreenState: () => {},
     scheduleWideRightPaneReassert: mode => events.push(['right-reassert',mode]),
     broadcastState: async () => {},
     hideMangayomiIfActive: async () => {}
 });
-for (const file of ['shared/provider-registry-core.js','background/src/00-config-home.js','background/src/02-providers.js']) {
+for (const file of ['shared/provider-registry-core.js','background/src/00-provider-targets.js','background/src/workspace-admission.js','background/src/00-config-home.js','background/src/00b-display-profile.js','background/src/02-providers.js','background/src/provider-selection.js']) {
     vm.runInContext(fs.readFileSync(path.join(root,file), 'utf8'),ctx);
 }
 const run=code=>vm.runInContext(code,ctx);
@@ -58,6 +60,13 @@ async function test() {
             {id:'custom-aaaaaaaa',kind:'custom',name:'Example',url:'https://example.com/',enabled:true,showOnDashboard:true,showInTitlebar:true}]
     };
     await run('switchProvider("custom-aaaaaaaa")');
+    assert.equal(run('Object.isFrozen(ssBackgroundPorts.providerTargets.getProviderTarget("custom-aaaaaaaa"))'), true);
+    assert.equal(run('ssBackgroundPorts.providerTargets.getProviderTarget("constructor")'), undefined);
+    assert.deepEqual([...run('listProviderTargetIds()')], [
+        'youtube-music', 'youtube', 'netflix', 'prime', 'disney', 'crunchyroll', 'custom-aaaaaaaa'
+    ]);
+    run('listProviderTargetIds().pop()');
+    assert.equal(run('getProviderTarget("custom-aaaaaaaa").url'), 'https://example.com/');
     assert.equal(newWindows.length,1);
     assert.equal(newWindows[0].url,'https://example.com/');
     assert.equal(saved.leftMode,'custom-aaaaaaaa');
@@ -75,6 +84,21 @@ async function test() {
     await assert.rejects(run('switchProvider("custom-aaaaaaaa")'),/Unknown or disabled provider/);
     assert.equal(navigations.filter(item => item.url).length,1,'unsafe URL never navigated');
     assert.equal(saved.rightMode,'dashboard');
+    saved.streamShellProviderRegistry.providers.at(-1).url='https://example.com/';
+    saved.streamShellProviderRegistry.providers.at(-1).enabled=false;
+    await run('refreshStreamShellProviderTargets()');
+    assert.equal(run('getProviderTarget("custom-aaaaaaaa")'),undefined);
+    assert.equal(run('getProviderTarget("youtube-music").url'),'https://music.youtube.com/');
+    await run('Promise.all([registerProviderWindow("youtube", 301), registerProviderWindow("netflix", 302)])');
+    assert.equal(saved.providerWindows.youtube, 301);
+    assert.equal(saved.providerWindows.netflix, 302);
+    await run('registerProviderWindow("youtube", 303)');
+    assert.equal(await run('forgetProviderWindow("youtube", 301)'), false);
+    await run('forgetClosedProviderWindow(302)');
+    const closing = await run('takeProviderWindowsForShutdown()');
+    assert.equal(closing.youtube, 303);
+    assert.equal(closing.netflix, undefined);
+    assert.equal(saved.providerWindows, undefined);
     console.log('Basic provider window + stable identity + left/right isolation: PASS');
 }
 test().catch(e=>{console.error(e); process.exitCode=1;});

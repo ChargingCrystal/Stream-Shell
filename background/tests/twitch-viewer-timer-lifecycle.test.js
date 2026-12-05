@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -18,6 +19,7 @@ const context = vm.createContext({
  chrome:{storage:{onChanged:{removeListener(){}}}},
 });
 vm.runInContext(`
+let playerErrorTimer = null; const playerErrorRecovery = {dispose(){}};
 let viewerCountTimer = null;
 let viewerCount = null, viewerCountChannel = null, viewerCountUpdatedAt = null, viewerCountStartupAttempts = 0;
 let ready = false;

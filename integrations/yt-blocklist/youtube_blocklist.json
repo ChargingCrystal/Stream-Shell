@@ -1,0 +1,4288 @@
+{
+  "schemaVersion": 1,
+  "title": "ÖRR-Blockliste für YouTube",
+  "author": "Sven Rieseler",
+  "lastModifiedBy": "Sven Rieseler",
+  "updatedAt": "2026-11-19",
+  "platform": "youtube",
+  "coverage": {
+    "complete": false,
+    "scope": "Deutscher öffentlich-rechtlicher Rundfunk einschließlich ARD, ZDF, Deutschlandradio, Landesrundfunk, funk, Gemeinschaftsprogrammen und Deutscher Welle.",
+    "notes": [
+      "channels ist die Blockliste. Verwende channelId als Schlüssel. handle ist optional.",
+      "archivedFunkChannels enthält historische funk-Zuordnungen. Dazu können heute unabhängige Kanäle gehören. Dieser Abschnitt ist für die optionale manuelle Prüfung.",
+      "unresolvedHandles enthält offiziell verlinkte Handles, deren Kanal-ID nicht bestätigt werden konnte. Dieser Abschnitt gehört nicht zur Blockliste.",
+      "Eine vollständige und tagesaktuelle Abdeckung aller Formate ist nicht garantiert."
+    ],
+    "discoverySources": [
+      "https://www.funk.net/formate",
+      "https://www.ndr.de/nachrichten/netzwelt/NDR-twitter-facebook-instagram-youtube,ndrsozialenetzwerke101.html",
+      "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html",
+      "https://gez-frei.online/",
+      "https://media.frag-den-staat.de/files/foi/929611/swr-social-media-portfolio-2024.pdf"
+    ]
+  },
+  "channels": [
+    {
+      "channelId": "UCwDkddcOJXnEyqzhXixQajA",
+      "name": "1LIVE",
+      "handle": "@1LIVE",
+      "url": "https://www.youtube.com/channel/UCwDkddcOJXnEyqzhXixQajA",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UC5jjaOwaYKbVzbJRQ9QjWTA",
+      "name": "37 Grad",
+      "handle": "@37Grad",
+      "url": "https://www.youtube.com/channel/UC5jjaOwaYKbVzbJRQ9QjWTA",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UC3gJSe50HI67uKN4mO9a91g",
+      "name": "3nach9",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UC3gJSe50HI67uKN4mO9a91g",
+      "affiliations": [
+        "Radio Bremen"
+      ],
+      "sources": [
+        "https://www.youtube.com/@radiobremen/channels"
+      ]
+    },
+    {
+      "channelId": "UCHnmeuSOn1Hscizw6otqWrA",
+      "name": "3sat NANO",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCHnmeuSOn1Hscizw6otqWrA",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UC7EAEkE8U2eNMdJlXhdXpjA",
+      "name": "70 Sekunden Wiki",
+      "handle": "@70sekundenwiki",
+      "url": "https://www.youtube.com/channel/UC7EAEkE8U2eNMdJlXhdXpjA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/70sekundenwiki-12346",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCYpzPVaXMWCp0C0bHyB_9GQ",
+      "name": "alpha Lernen",
+      "handle": "@alphalernen",
+      "url": "https://www.youtube.com/channel/UCYpzPVaXMWCp0C0bHyB_9GQ",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCYpzPVaXMWCp0C0bHyB_9GQ"
+      ]
+    },
+    {
+      "channelId": "UCOQTr8RddlKre2nNU6DQdpw",
+      "name": "alpha Uni",
+      "handle": "@alphaUni_ARD",
+      "url": "https://www.youtube.com/channel/UCOQTr8RddlKre2nNU6DQdpw",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCOQTr8RddlKre2nNU6DQdpw"
+      ]
+    },
+    {
+      "channelId": "UCRHDz3jjLXF0KtE3Wptgypg",
+      "name": "Ansage!",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCRHDz3jjLXF0KtE3Wptgypg",
+      "affiliations": [
+        "KiKA"
+      ],
+      "sources": [
+        "https://www.youtube.com/@kika/channels"
+      ]
+    },
+    {
+      "channelId": "UCqmQ1b96-PNH4coqgHTuTlA",
+      "name": "ARD",
+      "handle": "@ARD",
+      "url": "https://www.youtube.com/channel/UCqmQ1b96-PNH4coqgHTuTlA",
+      "affiliations": [
+        "ARD",
+        "Radio Bremen",
+        "phoenix",
+        "rbb"
+      ],
+      "sources": [
+        "https://www.youtube.com/@ARD",
+        "https://www.youtube.com/@phoenix/channels",
+        "https://www.youtube.com/@radiobremen/channels",
+        "https://www.youtube.com/@rbb/channels"
+      ]
+    },
+    {
+      "channelId": "UCr_WL3phCYOelv50cX7vvEQ",
+      "name": "ARD Comedy",
+      "handle": "@ARD.Comedy.official",
+      "url": "https://www.youtube.com/channel/UCr_WL3phCYOelv50cX7vvEQ",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SWR/channels"
+      ]
+    },
+    {
+      "channelId": "UCxI8LYakG709x4dlg0eybmA",
+      "name": "ARD CrimeTime",
+      "handle": "@ARDCrimeTime",
+      "url": "https://www.youtube.com/channel/UCxI8LYakG709x4dlg0eybmA",
+      "affiliations": [
+        "ARD"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCxI8LYakG709x4dlg0eybmA"
+      ]
+    },
+    {
+      "channelId": "UC0He67_3z47qsvEBCeKCZwQ",
+      "name": "ARD Gaming",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UC0He67_3z47qsvEBCeKCZwQ",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@wdr/channels"
+      ]
+    },
+    {
+      "channelId": "UCvL1KJ8jforIVCLPW7avUCw",
+      "name": "ARD Garten",
+      "handle": "@ARDGarten",
+      "url": "https://www.youtube.com/channel/UCvL1KJ8jforIVCLPW7avUCw",
+      "affiliations": [
+        "ARD"
+      ],
+      "sources": [
+        "https://www.youtube.com/@ardgarten",
+        "https://www.youtube.com/channel/UCvL1KJ8jforIVCLPW7avUCw"
+      ]
+    },
+    {
+      "channelId": "UCBaG5iazdtOldkSnaFPRu9w",
+      "name": "ARD GESUND",
+      "handle": "@ardgesund",
+      "url": "https://www.youtube.com/channel/UCBaG5iazdtOldkSnaFPRu9w",
+      "affiliations": [
+        "NDR",
+        "WDR"
+      ],
+      "sources": [
+        "https://www.ndr.de/nachrichten/netzwelt/NDR-twitter-facebook-instagram-youtube,ndrsozialenetzwerke101.html",
+        "https://www.youtube.com/@wdr/channels"
+      ]
+    },
+    {
+      "channelId": "UCulDi5lPqT4Wa49gZhNgKdg",
+      "name": "ARD Jazz",
+      "handle": "@ardjazz",
+      "url": "https://www.youtube.com/channel/UCulDi5lPqT4Wa49gZhNgKdg",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCq9LcynLXxw4khwAIT665rg",
+      "name": "ARD Kinder und Familie",
+      "handle": "@ARDKinderundFamilie",
+      "url": "https://www.youtube.com/channel/UCq9LcynLXxw4khwAIT665rg",
+      "affiliations": [
+        "ARD",
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@ARDKinderundFamilie",
+        "https://www.youtube.com/@SWR/channels",
+        "https://www.youtube.com/channel/UCq9LcynLXxw4khwAIT665rg"
+      ]
+    },
+    {
+      "channelId": "UCgSO-M9hotp-0h7LYNp2oOg",
+      "name": "ARD Klassik",
+      "handle": "@ARDKlassik",
+      "url": "https://www.youtube.com/channel/UCgSO-M9hotp-0h7LYNp2oOg",
+      "affiliations": [
+        "ARD",
+        "NDR",
+        "WDR"
+      ],
+      "sources": [
+        "https://www.ndr.de/nachrichten/netzwelt/NDR-twitter-facebook-instagram-youtube,ndrsozialenetzwerke101.html",
+        "https://www.youtube.com/channel/UCgSO-M9hotp-0h7LYNp2oOg",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCxec_VgCE-5DUZ8MocKbEdg",
+      "name": "ARD Marktcheck",
+      "handle": "@marktcheck",
+      "url": "https://www.youtube.com/channel/UCxec_VgCE-5DUZ8MocKbEdg",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SWR/channels"
+      ]
+    },
+    {
+      "channelId": "UC2kuG2O3pr60xmclc2c6b4g",
+      "name": "ARD Reisen",
+      "handle": "@ARDReisen",
+      "url": "https://www.youtube.com/channel/UC2kuG2O3pr60xmclc2c6b4g",
+      "affiliations": [
+        "ARD",
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@ARDReisen",
+        "https://www.youtube.com/@wdr/channels",
+        "https://www.youtube.com/channel/UC2kuG2O3pr60xmclc2c6b4g",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCU2aRaPUP1FaDEya9dZombA",
+      "name": "ARD Room Tour",
+      "handle": "@ARDRoomTour",
+      "url": "https://www.youtube.com/channel/UCU2aRaPUP1FaDEya9dZombA",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SWR/channels"
+      ]
+    },
+    {
+      "channelId": "UCueJOpg1SG9mahPjhALlvJw",
+      "name": "ARD Stand-Up",
+      "handle": "@ardstandup",
+      "url": "https://www.youtube.com/channel/UCueJOpg1SG9mahPjhALlvJw",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCBYhZdvuMIpQK9SSaargYwQ",
+      "name": "ARD team.recherche",
+      "handle": "@team.recherche",
+      "url": "https://www.youtube.com/channel/UCBYhZdvuMIpQK9SSaargYwQ",
+      "affiliations": [
+        "SWR",
+        "WDR"
+      ],
+      "sources": [
+        "https://www.swr.de/unternehmen/fuer-dich-100.html",
+        "https://www.youtube.com/@SWR/channels",
+        "https://www.youtube.com/@wdr/channels"
+      ]
+    },
+    {
+      "channelId": "UCwI-JbGNsojunnHbFAc0M4Q",
+      "name": "ARTE",
+      "handle": "@arte",
+      "url": "https://www.youtube.com/channel/UCwI-JbGNsojunnHbFAc0M4Q",
+      "affiliations": [
+        "ARTE",
+        "Gemeinschaftsprogramme"
+      ],
+      "sources": [
+        "https://www.youtube.com/@arte",
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UClo03hULFynpoX3w1Jv7fhw",
+      "name": "ARTE Cinema",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UClo03hULFynpoX3w1Jv7fhw",
+      "affiliations": [
+        "ARTE"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UC-smeLB9AnOTeypr1YyjJ3A",
+      "name": "ARTE Concert",
+      "handle": "@arteconcert",
+      "url": "https://www.youtube.com/channel/UC-smeLB9AnOTeypr1YyjJ3A",
+      "affiliations": [
+        "ARTE",
+        "Gemeinschaftsprogramme"
+      ],
+      "sources": [
+        "https://www.youtube.com/@arteconcert",
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UCT60JMcMi0evjm-j-I8gwVw",
+      "name": "ARTE Fernweh",
+      "handle": "@ARTEfernweh",
+      "url": "https://www.youtube.com/channel/UCT60JMcMi0evjm-j-I8gwVw",
+      "affiliations": [
+        "ARTE"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UCF4K73aOl0zLKtI_5kYRxwQ",
+      "name": "ARTE Film",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCF4K73aOl0zLKtI_5kYRxwQ",
+      "affiliations": [
+        "ARTE"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UCiGg4RVfIHMEjO0i40m-fQA",
+      "name": "ARTE Info",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCiGg4RVfIHMEjO0i40m-fQA",
+      "affiliations": [
+        "ARTE"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UCIoohPGZ1EjEh4QYiLVxcgQ",
+      "name": "ARTE Serien & Filme",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCIoohPGZ1EjEh4QYiLVxcgQ",
+      "affiliations": [
+        "ARTE"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UCB_WkcAGmlt5lOW1uHCvemQ",
+      "name": "Arte TRACKS",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCB_WkcAGmlt5lOW1uHCvemQ",
+      "affiliations": [
+        "ARTE"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UCVogAsASqbceBmQMi1WA39g",
+      "name": "ARTE.tv Documentary",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCVogAsASqbceBmQMi1WA39g",
+      "affiliations": [
+        "ARTE"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UCLLibJTCy3sXjHLVaDimnpQ",
+      "name": "ARTEde",
+      "handle": "@ARTEde",
+      "url": "https://www.youtube.com/channel/UCLLibJTCy3sXjHLVaDimnpQ",
+      "affiliations": [
+        "ARTE"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede"
+      ]
+    },
+    {
+      "channelId": "UCISrT8jjUyAbkoDbb5Zzx9Q",
+      "name": "ARTE․tv Culture",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCISrT8jjUyAbkoDbb5Zzx9Q",
+      "affiliations": [
+        "ARTE"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UClV0UnLCK39935KvVRAB3JA",
+      "name": "ATHLETES",
+      "handle": "@athletesfunk",
+      "url": "https://www.youtube.com/channel/UClV0UnLCK39935KvVRAB3JA",
+      "affiliations": [
+        "WDR",
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/athletes-12423",
+        "https://www.youtube.com/@funk/channels",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCLtOrGKZ1t_qhHNG14RFZ0Q",
+      "name": "ATLAS",
+      "handle": "@atlas_funk",
+      "url": "https://www.youtube.com/channel/UCLtOrGKZ1t_qhHNG14RFZ0Q",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/atlas-12275",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UC53bIpnef1pwAx69ERmmOLA",
+      "name": "Bares für Rares",
+      "handle": "@baresfuerrares",
+      "url": "https://www.youtube.com/channel/UC53bIpnef1pwAx69ERmmOLA",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCZuFrqyZWfw_Zf0OnXWUXyQ",
+      "name": "Bayerischer Rundfunk",
+      "handle": "@bayerischerrundfunk",
+      "url": "https://www.youtube.com/channel/UCZuFrqyZWfw_Zf0OnXWUXyQ",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.br.de/unternehmen/inhalt/organisation/medienforschung/publikumsakzeptanz-br-2025-digital-100.html",
+        "https://www.youtube.com/@bayerischerrundfunk"
+      ]
+    },
+    {
+      "channelId": "UCSyQf7ROrsndomg2Q8KFzbQ",
+      "name": "BAYERN 1",
+      "handle": "@bayern1",
+      "url": "https://www.youtube.com/channel/UCSyQf7ROrsndomg2Q8KFzbQ",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@bayern1"
+      ]
+    },
+    {
+      "channelId": "UCMOCjEXya1cE6VmFhlAz_1Q",
+      "name": "Beyond Gossip",
+      "handle": "@beyond.gossip",
+      "url": "https://www.youtube.com/channel/UCMOCjEXya1cE6VmFhlAz_1Q",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/beyond-gossip-12324",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UC7g7kvJmGit81_4R_4yxhGA",
+      "name": "BR Kabarett & Comedy",
+      "handle": "@BRKabarettComedy",
+      "url": "https://www.youtube.com/channel/UC7g7kvJmGit81_4R_4yxhGA",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@BRKabarettComedy",
+        "https://www.youtube.com/channel/UC7g7kvJmGit81_4R_4yxhGA"
+      ]
+    },
+    {
+      "channelId": "UC5H_0AXueZMgJ7DO1Wi2nRQ",
+      "name": "BR Next",
+      "handle": "@BRNext",
+      "url": "https://www.youtube.com/channel/UC5H_0AXueZMgJ7DO1Wi2nRQ",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@BRNext"
+      ]
+    },
+    {
+      "channelId": "UCnH4Ws1RXRQ-KyhR95T5KnA",
+      "name": "BR-KLASSIK",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCnH4Ws1RXRQ-KyhR95T5KnA",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCnH4Ws1RXRQ-KyhR95T5KnA"
+      ]
+    },
+    {
+      "channelId": "UC8kjyF3_knZKf6F7L4HJAjA",
+      "name": "BR24",
+      "handle": "@BayerischerRundfunk24",
+      "url": "https://www.youtube.com/channel/UC8kjyF3_knZKf6F7L4HJAjA",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@BayerischerRundfunk24",
+        "https://www.youtube.com/channel/UC8kjyF3_knZKf6F7L4HJAjA"
+      ]
+    },
+    {
+      "channelId": "UCqlh9-ynkk1ww9yq6zH-30w",
+      "name": "BR24Sport",
+      "handle": "@BR24Sport",
+      "url": "https://www.youtube.com/channel/UCqlh9-ynkk1ww9yq6zH-30w",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@BR24Sport",
+        "https://www.youtube.com/channel/UCqlh9-ynkk1ww9yq6zH-30w"
+      ]
+    },
+    {
+      "channelId": "UCqPUi_Qteu12Mysjwz4HWeQ",
+      "name": "Bremen Eins",
+      "handle": "@BremenEins",
+      "url": "https://www.youtube.com/channel/UCqPUi_Qteu12Mysjwz4HWeQ",
+      "affiliations": [
+        "Radio Bremen"
+      ],
+      "sources": [
+        "https://www.youtube.com/@bremeneins",
+        "https://www.youtube.com/@radiobremen/channels"
+      ]
+    },
+    {
+      "channelId": "UCsSfhd3V2kdrGpmGPAlaQdw",
+      "name": "Bremen Zwei",
+      "handle": "@bremenzwei9476",
+      "url": "https://www.youtube.com/channel/UCsSfhd3V2kdrGpmGPAlaQdw",
+      "affiliations": [
+        "Radio Bremen"
+      ],
+      "sources": [
+        "https://www.youtube.com/@radiobremen/channels"
+      ]
+    },
+    {
+      "channelId": "UCzNvsz3bJiyL83FRMud5Kaw",
+      "name": "bremennext",
+      "handle": "@bremennext01",
+      "url": "https://www.youtube.com/channel/UCzNvsz3bJiyL83FRMud5Kaw",
+      "affiliations": [
+        "Radio Bremen"
+      ],
+      "sources": [
+        "https://www.youtube.com/@bremennext01"
+      ]
+    },
+    {
+      "channelId": "UC_jUgJHI0vPxSTAoEMxt9Ng",
+      "name": "BRUST RAUS",
+      "handle": "@BRUSTRAUS",
+      "url": "https://www.youtube.com/channel/UC_jUgJHI0vPxSTAoEMxt9Ng",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SWR/channels"
+      ]
+    },
+    {
+      "channelId": "UCP3r8XOq_eVBhDZaxojW4tw",
+      "name": "buten un binnen",
+      "handle": "@butenunbinnen",
+      "url": "https://www.youtube.com/channel/UCP3r8XOq_eVBhDZaxojW4tw",
+      "affiliations": [
+        "Radio Bremen"
+      ],
+      "sources": [
+        "https://www.youtube.com/@butenunbinnen",
+        "https://www.youtube.com/@radiobremen/channels"
+      ]
+    },
+    {
+      "channelId": "UCY1N9VXjYYIyVP7nUQ0jf5A",
+      "name": "CARACHO",
+      "handle": "@caracho.offiziell",
+      "url": "https://www.youtube.com/channel/UCY1N9VXjYYIyVP7nUQ0jf5A",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/caracho-12342",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCQtsd17U8NOM1VRI8oxdwiQ",
+      "name": "CHECKER WELT",
+      "handle": "@CHECKERWELT",
+      "url": "https://www.youtube.com/channel/UCQtsd17U8NOM1VRI8oxdwiQ",
+      "affiliations": [
+        "KiKA"
+      ],
+      "sources": [
+        "https://www.youtube.com/@kika/channels"
+      ]
+    },
+    {
+      "channelId": "UChu9X4s36QaiEggI7pKceQw",
+      "name": "Checkpoint ZDF",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UChu9X4s36QaiEggI7pKceQw",
+      "affiliations": [
+        "KiKA"
+      ],
+      "sources": [
+        "https://www.youtube.com/@kika/channels"
+      ]
+    },
+    {
+      "channelId": "UCPiI104i7lyG--fkr3LZTtA",
+      "name": "Cinema Strikes Back",
+      "handle": "@CinemaStrikesBack",
+      "url": "https://www.youtube.com/channel/UCPiI104i7lyG--fkr3LZTtA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/cinema-strikes-back-11664",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCDIDXF4WM1qQzerrxeEfSdA",
+      "name": "coldmirror",
+      "handle": "@coldmirror",
+      "url": "https://www.youtube.com/channel/UCDIDXF4WM1qQzerrxeEfSdA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/coldmirror-1094",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCUZt4aGPkirYE-CBZm-Wk6w",
+      "name": "Comedy Kollektiv",
+      "handle": "@ComedyKollektiv",
+      "url": "https://www.youtube.com/channel/UCUZt4aGPkirYE-CBZm-Wk6w",
+      "affiliations": [
+        "rbb"
+      ],
+      "sources": [
+        "https://www.youtube.com/@ComedyKollektiv"
+      ]
+    },
+    {
+      "channelId": "UCZ4I3nH5y3PWFJjqayaIt8g",
+      "name": "Cooked",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCZ4I3nH5y3PWFJjqayaIt8g",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCC6v-EQiJLFGgziGdOMGs4w",
+      "name": "COSMO",
+      "handle": "@cosmo_ard",
+      "url": "https://www.youtube.com/channel/UCC6v-EQiJLFGgziGdOMGs4w",
+      "affiliations": [
+        "Radio Bremen",
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@radiobremen/channels",
+        "https://www.youtube.com/@wdr/channels",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCU-fP7f5NojLmjMV196g7KQ",
+      "name": "Das letzte Gespräch?",
+      "handle": "@DasletzteGespraech",
+      "url": "https://www.youtube.com/channel/UCU-fP7f5NojLmjMV196g7KQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/das-letzte-gespraech-12359",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCF_oOFgq8qwi7HRGTJSsZ-g",
+      "name": "datteltäter",
+      "handle": "@datteltäter",
+      "url": "https://www.youtube.com/channel/UCF_oOFgq8qwi7HRGTJSsZ-g",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/datteltaeter-814",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCT87TG9Rt5ThxMfAkjAJznw",
+      "name": "deep und deutlich",
+      "handle": "@deepunddeutlich",
+      "url": "https://www.youtube.com/channel/UCT87TG9Rt5ThxMfAkjAJznw",
+      "affiliations": [
+        "NDR",
+        "funk"
+      ],
+      "sources": [
+        "https://www.ndr.de/nachrichten/netzwelt/NDR-twitter-facebook-instagram-youtube,ndrsozialenetzwerke101.html",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCWPI4jtoXjETHdl46UlBpYg",
+      "name": "deep und deutlich shorts",
+      "handle": "@deepunddeutlichshorts",
+      "url": "https://www.youtube.com/channel/UCWPI4jtoXjETHdl46UlBpYg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/deep-und-deutlich-12229"
+      ]
+    },
+    {
+      "channelId": "UC8V3I7Xy4KjAkwdhHenNLfg",
+      "name": "Der Biograph",
+      "handle": "@DerBiograph",
+      "url": "https://www.youtube.com/channel/UC8V3I7Xy4KjAkwdhHenNLfg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/der-biograph-12076",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCY4XJ8dX4PwbThIKF1HZW9Q",
+      "name": "Der Elefant",
+      "handle": "@DerElefant",
+      "url": "https://www.youtube.com/channel/UCY4XJ8dX4PwbThIKF1HZW9Q",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCrskHS7NMZb_ntBJ3qevN-w",
+      "name": "Der Pierre M. Krause Kanal",
+      "handle": "@PMKShow",
+      "url": "https://www.youtube.com/channel/UCrskHS7NMZb_ntBJ3qevN-w",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCrskHS7NMZb_ntBJ3qevN-w"
+      ]
+    },
+    {
+      "channelId": "UCxUWIEL-USsiPak0Qy6_vVg",
+      "name": "Deutsch lernen mit der DW",
+      "handle": "@dwlearngerman",
+      "url": "https://www.youtube.com/channel/UCxUWIEL-USsiPak0Qy6_vVg",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwnews/channels"
+      ]
+    },
+    {
+      "channelId": "UCkCab7liRnZSZsN8YqzhuuA",
+      "name": "Deutschlandfunk",
+      "handle": "@deutschlandfunk",
+      "url": "https://www.youtube.com/channel/UCkCab7liRnZSZsN8YqzhuuA",
+      "affiliations": [
+        "Deutschlandradio"
+      ],
+      "sources": [
+        "https://www.deutschlandfunk.de/kommentarregeln-100.html",
+        "https://www.youtube.com/@deutschlandfunk"
+      ]
+    },
+    {
+      "channelId": "UCchyEzZDa4NBkSy-8VDUotw",
+      "name": "Deutschlandfunk Nova",
+      "handle": "@dradiowissen",
+      "url": "https://www.youtube.com/channel/UCchyEzZDa4NBkSy-8VDUotw",
+      "affiliations": [
+        "Deutschlandradio"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCchyEzZDa4NBkSy-8VDUotw"
+      ]
+    },
+    {
+      "channelId": "UC2oSL4bSk5jGVDeukfw5GSg",
+      "name": "Deutschrap ideal",
+      "handle": "@Deutschrapideal",
+      "url": "https://www.youtube.com/channel/UC2oSL4bSk5jGVDeukfw5GSg",
+      "affiliations": [
+        "hr"
+      ],
+      "sources": [
+        "https://www.hr.de/services/social-media/index.html"
+      ]
+    },
+    {
+      "channelId": "UCQcrEv1GJDV-gJaZWM-3J_g",
+      "name": "Die andere Frage",
+      "handle": "@Die_andere_Frage",
+      "url": "https://www.youtube.com/channel/UCQcrEv1GJDV-gJaZWM-3J_g",
+      "affiliations": [
+        "WDR",
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/die-andere-frage-12350",
+        "https://www.youtube.com/@funk/channels",
+        "https://www.youtube.com/@wdr/channels",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCw-SjGVT0HK7czJkLgdv3Fw",
+      "name": "Die Carolin Kebekus Show",
+      "handle": "@dckshow",
+      "url": "https://www.youtube.com/channel/UCw-SjGVT0HK7czJkLgdv3Fw",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCfb7LAYCeJJiT3gyquv7V5Q",
+      "name": "DIE DA OBEN!",
+      "handle": "@DieDaOben",
+      "url": "https://www.youtube.com/channel/UCfb7LAYCeJJiT3gyquv7V5Q",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/die-da-oben-12030",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UClLVLuWxEHm0Q18x9p7EonA",
+      "name": "Die Juristen",
+      "handle": "@die.juristen",
+      "url": "https://www.youtube.com/channel/UClLVLuWxEHm0Q18x9p7EonA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/die-juristen-12333",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCRWSxXBnz9IRS4SgRhG2wpQ",
+      "name": "Die Maus",
+      "handle": "@diemaus",
+      "url": "https://www.youtube.com/channel/UCRWSxXBnz9IRS4SgRhG2wpQ",
+      "affiliations": [
+        "KiKA",
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@kika/channels",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCU_GhQhJGzirrfxpaxmbMAQ",
+      "name": "Die mit den Dunks",
+      "handle": "@DiemitdenDunks",
+      "url": "https://www.youtube.com/channel/UCU_GhQhJGzirrfxpaxmbMAQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/die-mit-den-dunks-12195"
+      ]
+    },
+    {
+      "channelId": "UCbLg0N7R6yzlvj-opejaCxw",
+      "name": "Die Spur",
+      "handle": "@diespur",
+      "url": "https://www.youtube.com/channel/UCbLg0N7R6yzlvj-opejaCxw",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCa5Tb6hVZbNuD0iTnYpJdeg",
+      "name": "DIE WG",
+      "handle": "@diewg",
+      "url": "https://www.youtube.com/channel/UCa5Tb6hVZbNuD0iTnYpJdeg",
+      "affiliations": [
+        "KiKA"
+      ],
+      "sources": [
+        "https://www.youtube.com/@kika/channels"
+      ]
+    },
+    {
+      "channelId": "UCRtIFvovmIXu9vQ69Tmcbow",
+      "name": "DW Africa",
+      "handle": "@DWAfrica",
+      "url": "https://www.youtube.com/channel/UCRtIFvovmIXu9vQ69Tmcbow",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@DWAfrica",
+        "https://www.youtube.com/channel/UCRtIFvovmIXu9vQ69Tmcbow"
+      ]
+    },
+    {
+      "channelId": "UC3-RNH75BEZslJLEoIAxa2A",
+      "name": "DW Amharic",
+      "handle": "@dwamharic",
+      "url": "https://www.youtube.com/channel/UC3-RNH75BEZslJLEoIAxa2A",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwamharic",
+        "https://www.youtube.com/channel/UC3-RNH75BEZslJLEoIAxa2A"
+      ]
+    },
+    {
+      "channelId": "UCkJ8uPxz6UvoI6ihgQJZnww",
+      "name": "DW Brasil",
+      "handle": "@DWBrasil",
+      "url": "https://www.youtube.com/channel/UCkJ8uPxz6UvoI6ihgQJZnww",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwbrasil"
+      ]
+    },
+    {
+      "channelId": "UCOSZH86mUUCK0s8uRafsZPQ",
+      "name": "DW Business Tech",
+      "handle": "@DWBusinessTech",
+      "url": "https://www.youtube.com/channel/UCOSZH86mUUCK0s8uRafsZPQ",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCOSZH86mUUCK0s8uRafsZPQ"
+      ]
+    },
+    {
+      "channelId": "UCd-swDW3HCs4LTZhq8Cf7Fg",
+      "name": "DW Cultures",
+      "handle": "@dweuromaxx",
+      "url": "https://www.youtube.com/channel/UCd-swDW3HCs4LTZhq8Cf7Fg",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwnews/channels",
+        "https://www.youtube.com/channel/UCd-swDW3HCs4LTZhq8Cf7Fg"
+      ]
+    },
+    {
+      "channelId": "UCMIgOXM2JEQ2Pv2d0_PVfcg",
+      "name": "DW Deutsch",
+      "handle": "@dwdeutsch",
+      "url": "https://www.youtube.com/channel/UCMIgOXM2JEQ2Pv2d0_PVfcg",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwnews/channels"
+      ]
+    },
+    {
+      "channelId": "UCQ1GpKa15ulyoQuxz7H4rng",
+      "name": "DW Documental",
+      "handle": "@DWDocumental",
+      "url": "https://www.youtube.com/channel/UCQ1GpKa15ulyoQuxz7H4rng",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@DWDocumental"
+      ]
+    },
+    {
+      "channelId": "UCW39zufHfsuGgpLviKh297Q",
+      "name": "DW Documentary",
+      "handle": "@DWDocumentary",
+      "url": "https://www.youtube.com/channel/UCW39zufHfsuGgpLviKh297Q",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwnews/channels"
+      ]
+    },
+    {
+      "channelId": "UCH1kA4LQsyjKeW0mPLOAdGQ",
+      "name": "DW Doku",
+      "handle": "@dwdoku",
+      "url": "https://www.youtube.com/channel/UCH1kA4LQsyjKeW0mPLOAdGQ",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCH1kA4LQsyjKeW0mPLOAdGQ"
+      ]
+    },
+    {
+      "channelId": "UCT4Jg8h03dD0iN3Pb5L0PMA",
+      "name": "DW Español",
+      "handle": "@dwespanol",
+      "url": "https://www.youtube.com/channel/UCT4Jg8h03dD0iN3Pb5L0PMA",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwespanol",
+        "https://www.youtube.com/@dwnews/channels"
+      ]
+    },
+    {
+      "channelId": "UC93iVjVDI3-XvHmtpNslMrw",
+      "name": "DW Food",
+      "handle": "@DWFood",
+      "url": "https://www.youtube.com/channel/UC93iVjVDI3-XvHmtpNslMrw",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@DWFood",
+        "https://www.youtube.com/channel/UC93iVjVDI3-XvHmtpNslMrw"
+      ]
+    },
+    {
+      "channelId": "UCSxUJKK8EIYmB4VHSObt-hQ",
+      "name": "DW Hausa",
+      "handle": "@DWHausa",
+      "url": "https://www.youtube.com/channel/UCSxUJKK8EIYmB4VHSObt-hQ",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwhausa"
+      ]
+    },
+    {
+      "channelId": "UCXD5-f9urX1Foas68AL_HHQ",
+      "name": "DW History and Culture",
+      "handle": "@DWHistoryandCulture",
+      "url": "https://www.youtube.com/channel/UCXD5-f9urX1Foas68AL_HHQ",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCXD5-f9urX1Foas68AL_HHQ"
+      ]
+    },
+    {
+      "channelId": "UCjr8T3-OrM9-DF_sCTuk0iA",
+      "name": "DW Indonesia",
+      "handle": "@DWIndonesia",
+      "url": "https://www.youtube.com/channel/UCjr8T3-OrM9-DF_sCTuk0iA",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@DWindonesia"
+      ]
+    },
+    {
+      "channelId": "UCA_Fjr6R2D8BCPENte67Paw",
+      "name": "DW Kiswahili",
+      "handle": "@Kiswahili",
+      "url": "https://www.youtube.com/channel/UCA_Fjr6R2D8BCPENte67Paw",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCA_Fjr6R2D8BCPENte67Paw"
+      ]
+    },
+    {
+      "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
+      "name": "DW News",
+      "handle": "@dwnews",
+      "url": "https://www.youtube.com/channel/UCknLrEdhRCp1aegoMqRaCZg",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwnews"
+      ]
+    },
+    {
+      "channelId": "UCb72Gn5LXaLEcsOuPKGfQOg",
+      "name": "DW Planet A",
+      "handle": "@DWPlanetA",
+      "url": "https://www.youtube.com/channel/UCb72Gn5LXaLEcsOuPKGfQOg",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwnews/channels"
+      ]
+    },
+    {
+      "channelId": "UCbbS1GE942k3UVqpLklyhIA",
+      "name": "DW Podcasts",
+      "handle": "@dw_podcasts",
+      "url": "https://www.youtube.com/channel/UCbbS1GE942k3UVqpLklyhIA",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwnews/channels"
+      ]
+    },
+    {
+      "channelId": "UCgLYY5Ghbnw-e1ItZg8Y82g",
+      "name": "DW Polski",
+      "handle": "@dwpolski",
+      "url": "https://www.youtube.com/channel/UCgLYY5Ghbnw-e1ItZg8Y82g",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwpolski"
+      ]
+    },
+    {
+      "channelId": "UCbeioqdepMbZql_uir8kudQ",
+      "name": "DW REV - Mobility & Innovation",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCbeioqdepMbZql_uir8kudQ",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwnews/channels"
+      ]
+    },
+    {
+      "channelId": "UCB4x7sPXy30bRblHS9QNEQQ",
+      "name": "DW Shift",
+      "handle": "@DWShift",
+      "url": "https://www.youtube.com/channel/UCB4x7sPXy30bRblHS9QNEQQ",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@DWShift",
+        "https://www.youtube.com/channel/UCB4x7sPXy30bRblHS9QNEQQ"
+      ]
+    },
+    {
+      "channelId": "UCNtUXiCqH6nUTFeTW4qLpqw",
+      "name": "DW The 77 Percent",
+      "handle": "@DWThe77Percent",
+      "url": "https://www.youtube.com/channel/UCNtUXiCqH6nUTFeTW4qLpqw",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwnews/channels"
+      ]
+    },
+    {
+      "channelId": "UCAjA4SbeRNqig8NdNszDBsA",
+      "name": "DW Travel",
+      "handle": "@DWTravel",
+      "url": "https://www.youtube.com/channel/UCAjA4SbeRNqig8NdNszDBsA",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwnews/channels"
+      ]
+    },
+    {
+      "channelId": "UCpi_jv70749NkAmkdugyiPQ",
+      "name": "DW Türkçe",
+      "handle": "@dwturkce",
+      "url": "https://www.youtube.com/channel/UCpi_jv70749NkAmkdugyiPQ",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwturkce",
+        "https://www.youtube.com/channel/UCpi_jv70749NkAmkdugyiPQ"
+      ]
+    },
+    {
+      "channelId": "UCXoAjrdHFa2hEL3Ug8REC1w",
+      "name": "DW на русском",
+      "handle": "@dwrussian",
+      "url": "https://www.youtube.com/channel/UCXoAjrdHFa2hEL3Ug8REC1w",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwrussian",
+        "https://www.youtube.com/channel/UCXoAjrdHFa2hEL3Ug8REC1w"
+      ]
+    },
+    {
+      "channelId": "UCQwVj4PyS5leCgEJY4I2t1Q",
+      "name": "DW Українською",
+      "handle": "@DWUkrainian",
+      "url": "https://www.youtube.com/channel/UCQwVj4PyS5leCgEJY4I2t1Q",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@DWUkrainian",
+        "https://www.youtube.com/channel/UCQwVj4PyS5leCgEJY4I2t1Q"
+      ]
+    },
+    {
+      "channelId": "UC30ditU5JI16o5NbFsHde_Q",
+      "name": "DW عربية",
+      "handle": "@dwarabic",
+      "url": "https://www.youtube.com/channel/UC30ditU5JI16o5NbFsHde_Q",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwarabic"
+      ]
+    },
+    {
+      "channelId": "UC8fNUW0nHyGxjLetxvJxn9g",
+      "name": "DW فارسی",
+      "handle": "@dwpersian",
+      "url": "https://www.youtube.com/channel/UC8fNUW0nHyGxjLetxvJxn9g",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwpersian"
+      ]
+    },
+    {
+      "channelId": "UCc7pPNFBvIhI4iV7m8plJuA",
+      "name": "DW हिन्दी",
+      "handle": "@dwhindi",
+      "url": "https://www.youtube.com/channel/UCc7pPNFBvIhI4iV7m8plJuA",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwhindi",
+        "https://www.youtube.com/channel/UCc7pPNFBvIhI4iV7m8plJuA"
+      ]
+    },
+    {
+      "channelId": "UCIIkOzwZIdLfHa4Q13dQrkw",
+      "name": "DW বাংলা",
+      "handle": "@dwbengali",
+      "url": "https://www.youtube.com/channel/UCIIkOzwZIdLfHa4Q13dQrkw",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCIIkOzwZIdLfHa4Q13dQrkw"
+      ]
+    },
+    {
+      "channelId": "UCTMA5nX5KaskO4L_r0_QGew",
+      "name": "ECHT friends – die Serie",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCTMA5nX5KaskO4L_r0_QGew",
+      "affiliations": [
+        "KiKA"
+      ],
+      "sources": [
+        "https://www.youtube.com/@kika/channels"
+      ]
+    },
+    {
+      "channelId": "UCIckY7J5AHFsnUSulUq6E7g",
+      "name": "EDELTALK",
+      "handle": "@edeltalkpodcast",
+      "url": "https://www.youtube.com/channel/UCIckY7J5AHFsnUSulUq6E7g",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/edeltalk-12381",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCWD73pplKKupr14ghf-8-QA",
+      "name": "Einfach genial",
+      "handle": "@einfachgenial",
+      "url": "https://www.youtube.com/channel/UCWD73pplKKupr14ghf-8-QA",
+      "affiliations": [
+        "MDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCWD73pplKKupr14ghf-8-QA"
+      ]
+    },
+    {
+      "channelId": "UC0WJQSY4xYT84reUFxP3c6Q",
+      "name": "Emmazing",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UC0WJQSY4xYT84reUFxP3c6Q",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UC4ey0yGTzyL5RjnEabQlFVQ",
+      "name": "ENTR en",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UC4ey0yGTzyL5RjnEabQlFVQ",
+      "affiliations": [
+        "DW"
+      ],
+      "sources": [
+        "https://www.youtube.com/@dwnews/channels"
+      ]
+    },
+    {
+      "channelId": "UCdBa9-CFA-Woe-WXnV6I48A",
+      "name": "Erlebnis Erde",
+      "handle": "@ErlebnisErde",
+      "url": "https://www.youtube.com/channel/UCdBa9-CFA-Woe-WXnV6I48A",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCdBa9-CFA-Woe-WXnV6I48A"
+      ]
+    },
+    {
+      "channelId": "UCjhkuC_Pi85wGjnB0I1ydxw",
+      "name": "extra 3",
+      "handle": "@extra3",
+      "url": "https://www.youtube.com/channel/UCjhkuC_Pi85wGjnB0I1ydxw",
+      "affiliations": [
+        "NDR"
+      ],
+      "sources": [
+        "https://www.ndr.de/nachrichten/netzwelt/NDR-twitter-facebook-instagram-youtube,ndrsozialenetzwerke101.html"
+      ]
+    },
+    {
+      "channelId": "UCN8Mtw-DPVxTYkKIN9net9Q",
+      "name": "Fleischwolf",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCN8Mtw-DPVxTYkKIN9net9Q",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCZdFybPe8pX8zIAgyCp5gDA",
+      "name": "Fritz",
+      "handle": "@fritz_offiziell",
+      "url": "https://www.youtube.com/channel/UCZdFybPe8pX8zIAgyCp5gDA",
+      "affiliations": [
+        "rbb"
+      ],
+      "sources": [
+        "https://www.youtube.com/@fritz_offiziell"
+      ]
+    },
+    {
+      "channelId": "UCDw0K7K658-ztRuCn2mn0Kw",
+      "name": "frontal",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCDw0K7K658-ztRuCn2mn0Kw",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCOgPGtSnFR6GM-AkzCnxqMQ",
+      "name": "funk",
+      "handle": "@funk",
+      "url": "https://www.youtube.com/channel/UCOgPGtSnFR6GM-AkzCnxqMQ",
+      "affiliations": [
+        "Radio Bremen",
+        "WDR",
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/funkkanaele-12357",
+        "https://www.youtube.com/@funk",
+        "https://www.youtube.com/@radiobremen/channels",
+        "https://www.youtube.com/@wdr/channels"
+      ]
+    },
+    {
+      "channelId": "UCb-7rCWm12NFmRFer3QApig",
+      "name": "FUSSBALL 2000 - nur Eintracht Frankfurt!",
+      "handle": "@FUSSBALL2000",
+      "url": "https://www.youtube.com/channel/UCb-7rCWm12NFmRFer3QApig",
+      "affiliations": [
+        "hr"
+      ],
+      "sources": [
+        "https://www.hr.de/services/social-media/index.html"
+      ]
+    },
+    {
+      "channelId": "UCHn7jZU2o5VK1DQk7UicibQ",
+      "name": "GeoGoat",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCHn7jZU2o5VK1DQk7UicibQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UC5C23M4vYE3pwsXRzNWNNmQ",
+      "name": "handy_crush",
+      "handle": "@handycrush",
+      "url": "https://www.youtube.com/channel/UC5C23M4vYE3pwsXRzNWNNmQ",
+      "affiliations": [
+        "KiKA",
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/handycrush-12353",
+        "https://www.youtube.com/@kika/channels"
+      ]
+    },
+    {
+      "channelId": "UCBpiZt2IJpCg-9dMIfMmsTw",
+      "name": "Henke’s Corner",
+      "handle": "@henkescorner",
+      "url": "https://www.youtube.com/channel/UCBpiZt2IJpCg-9dMIfMmsTw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/henkes-corner-12331",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCPhsnKyNcH3huafz_wNG_5A",
+      "name": "hessenschau",
+      "handle": "@hessenschau",
+      "url": "https://www.youtube.com/channel/UCPhsnKyNcH3huafz_wNG_5A",
+      "affiliations": [
+        "hr"
+      ],
+      "sources": [
+        "https://www.hr.de/services/social-media/index.html",
+        "https://www.youtube.com/@hessenschau",
+        "https://www.youtube.com/channel/UCPhsnKyNcH3huafz_wNG_5A"
+      ]
+    },
+    {
+      "channelId": "UCCljzsYpepeNeY-nKPBKnhA",
+      "name": "Hessischer Rundfunk",
+      "handle": "@hessischerRundfunkARD",
+      "url": "https://www.youtube.com/channel/UCCljzsYpepeNeY-nKPBKnhA",
+      "affiliations": [
+        "hr"
+      ],
+      "sources": [
+        "https://www.hr.de/services/social-media/index.html",
+        "https://www.youtube.com/@hessischerRundfunkARD",
+        "https://www.youtube.com/channel/UCCljzsYpepeNeY-nKPBKnhA"
+      ]
+    },
+    {
+      "channelId": "UCvF5nJAi_AhQcEaP2mEZayA",
+      "name": "HIT101",
+      "handle": "@hit101_official",
+      "url": "https://www.youtube.com/channel/UCvF5nJAi_AhQcEaP2mEZayA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/hit101-12400",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UC4LDP8Ee097zy6WOMuxI6Ag",
+      "name": "hr-Bigband – Frankfurt Radio Big Band",
+      "handle": "@hrbigband",
+      "url": "https://www.youtube.com/channel/UC4LDP8Ee097zy6WOMuxI6Ag",
+      "affiliations": [
+        "hr"
+      ],
+      "sources": [
+        "https://www.hr.de/services/social-media/index.html"
+      ]
+    },
+    {
+      "channelId": "UCiyuYC0D4-AO0AonCfMifPQ",
+      "name": "hr-Sinfonieorchester – Frankfurt Radio Symphony",
+      "handle": "@hrSinfonieorchester",
+      "url": "https://www.youtube.com/channel/UCiyuYC0D4-AO0AonCfMifPQ",
+      "affiliations": [
+        "hr"
+      ],
+      "sources": [
+        "https://www.hr.de/services/social-media/index.html"
+      ]
+    },
+    {
+      "channelId": "UCBbaYioN6SBL-I9G-nqR-0w",
+      "name": "hr3",
+      "handle": "@hr3de",
+      "url": "https://www.youtube.com/channel/UCBbaYioN6SBL-I9G-nqR-0w",
+      "affiliations": [
+        "hr"
+      ],
+      "sources": [
+        "https://www.youtube.com/@hr3de",
+        "https://www.youtube.com/channel/UCBbaYioN6SBL-I9G-nqR-0w"
+      ]
+    },
+    {
+      "channelId": "UCcYh_ai-jfDEfBFgkxbZCDA",
+      "name": "HUNDERTZEHN",
+      "handle": "@hundertzehn_official",
+      "url": "https://www.youtube.com/channel/UCcYh_ai-jfDEfBFgkxbZCDA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/hundertzehn-12387",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCgX2BKyyzTbzoRqILzlMgKg",
+      "name": "HYPECULTURE",
+      "handle": "@HYPECULTURE_",
+      "url": "https://www.youtube.com/channel/UCgX2BKyyzTbzoRqILzlMgKg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/hypeculture-12281",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UC8yyfjXu9W6u55tZmMON5uA",
+      "name": "iam.justmyself",
+      "handle": "@iamjustmyself",
+      "url": "https://www.youtube.com/channel/UC8yyfjXu9W6u55tZmMON5uA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/iamjustmyself-898",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCL_cZf5sHKQHMRIEax5o3sg",
+      "name": "Invitation au voyage",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCL_cZf5sHKQHMRIEax5o3sg",
+      "affiliations": [
+        "ARTE"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UCsygZtQQSplGF6JA3XWvsdg",
+      "name": "Irgendwas mit ARTE und Kultur",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCsygZtQQSplGF6JA3XWvsdg",
+      "affiliations": [
+        "ARTE"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede/channels"
+      ]
+    },
+    {
+      "channelId": "UCJJLeZc9bpW_P5AfBJ1kTFA",
+      "name": "Julia vs Joey",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCJJLeZc9bpW_P5AfBJ1kTFA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCxFvLj7FDoMChztQTSRDAbw",
+      "name": "KiKA von ARD und ZDF",
+      "handle": "@kika",
+      "url": "https://www.youtube.com/channel/UCxFvLj7FDoMChztQTSRDAbw",
+      "affiliations": [
+        "KiKA"
+      ],
+      "sources": [
+        "https://www.youtube.com/@kika"
+      ]
+    },
+    {
+      "channelId": "UCv4Pvhg1LY8U9E-XF8hn6WA",
+      "name": "KiKAninchen",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCv4Pvhg1LY8U9E-XF8hn6WA",
+      "affiliations": [
+        "KiKA"
+      ],
+      "sources": [
+        "https://www.youtube.com/@kika/channels"
+      ]
+    },
+    {
+      "channelId": "UC1Px07oKQTiS2gYKinpFgKg",
+      "name": "know your space",
+      "handle": "@knowyourspace_funk",
+      "url": "https://www.youtube.com/channel/UC1Px07oKQTiS2gYKinpFgKg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/know-your-space-12615"
+      ]
+    },
+    {
+      "channelId": "UCvpJd7PAs9_x-az5Rt7rEYA",
+      "name": "Krimi Hörspiel",
+      "handle": "@Kriminalhörspiel",
+      "url": "https://www.youtube.com/channel/UCvpJd7PAs9_x-az5Rt7rEYA",
+      "affiliations": [
+        "Deutschlandradio"
+      ],
+      "sources": [
+        "https://www.deutschlandfunk.de/kommentarregeln-100.html"
+      ]
+    },
+    {
+      "channelId": "UCuziK4bUFRr3z62bE7FMDPQ",
+      "name": "logo!",
+      "handle": "@logo-nachrichten",
+      "url": "https://www.youtube.com/channel/UCuziK4bUFRr3z62bE7FMDPQ",
+      "affiliations": [
+        "KiKA",
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/@kika/channels",
+        "https://www.youtube.com/channel/UCuziK4bUFRr3z62bE7FMDPQ"
+      ]
+    },
+    {
+      "channelId": "UCmV-V-NvU62gYE__WfKx2ag",
+      "name": "Luxtroy",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCmV-V-NvU62gYE__WfKx2ag",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCyHDQ5C6z1NDmJ4g6SerW8g",
+      "name": "MAITHINK X",
+      "handle": "@maithinkx",
+      "url": "https://www.youtube.com/channel/UCyHDQ5C6z1NDmJ4g6SerW8g",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCPUrmh7LgfUVCVP7-6kw8dg",
+      "name": "majanischegedanken",
+      "handle": "@majanische_gedanken",
+      "url": "https://www.youtube.com/channel/UCPUrmh7LgfUVCVP7-6kw8dg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/majanische-gedanken-12284",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCjccuFbTD4hGM5V7EFg0dFg",
+      "name": "MDR Aktuell",
+      "handle": "@mdr-aktuell",
+      "url": "https://www.youtube.com/channel/UCjccuFbTD4hGM5V7EFg0dFg",
+      "affiliations": [
+        "MDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@mdr-aktuell",
+        "https://www.youtube.com/channel/UCjccuFbTD4hGM5V7EFg0dFg"
+      ]
+    },
+    {
+      "channelId": "UCFxgCHRLXmaW3YUyDsikoSw",
+      "name": "MDR DOK",
+      "handle": "@ARD.History",
+      "url": "https://www.youtube.com/channel/UCFxgCHRLXmaW3YUyDsikoSw",
+      "affiliations": [
+        "MDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@MDRDOK",
+        "https://www.youtube.com/channel/UCFxgCHRLXmaW3YUyDsikoSw"
+      ]
+    },
+    {
+      "channelId": "UCZOM0CqaJ5njZB_O-RyQSsw",
+      "name": "MDR Investigativ",
+      "handle": "@MDRInvestigativ",
+      "url": "https://www.youtube.com/channel/UCZOM0CqaJ5njZB_O-RyQSsw",
+      "affiliations": [
+        "MDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@MDRInvestigativ",
+        "https://www.youtube.com/channel/UCZOM0CqaJ5njZB_O-RyQSsw"
+      ]
+    },
+    {
+      "channelId": "UCMR-eT-uYzsUjrX3osGYU3A",
+      "name": "MDR Jump",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCMR-eT-uYzsUjrX3osGYU3A",
+      "affiliations": [
+        "MDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCMR-eT-uYzsUjrX3osGYU3A"
+      ]
+    },
+    {
+      "channelId": "UCvwE_EBBDWM552Vd9v8m9Gg",
+      "name": "MDR Mitteldeutscher Rundfunk",
+      "handle": "@mdr",
+      "url": "https://www.youtube.com/channel/UCvwE_EBBDWM552Vd9v8m9Gg",
+      "affiliations": [
+        "MDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@mdr",
+        "https://www.youtube.com/channel/UCvwE_EBBDWM552Vd9v8m9Gg"
+      ]
+    },
+    {
+      "channelId": "UCoBHyjPTvBxt87F6jfiEIEg",
+      "name": "MDR SPASSZONE",
+      "handle": "@MDRspasszone",
+      "url": "https://www.youtube.com/channel/UCoBHyjPTvBxt87F6jfiEIEg",
+      "affiliations": [
+        "MDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@mdrspasszone"
+      ]
+    },
+    {
+      "channelId": "UCHC2hvW34EQVj0V2iHzQ2sw",
+      "name": "Menschen und Muster",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCHC2hvW34EQVj0V2iHzQ2sw",
+      "affiliations": [
+        "rbb"
+      ],
+      "sources": [
+        "https://www.youtube.com/@rbb/channels"
+      ]
+    },
+    {
+      "channelId": "UC1cQzKmbx9x0KipvoCt4NJg",
+      "name": "Monitor",
+      "handle": "@monitor_ard",
+      "url": "https://www.youtube.com/channel/UC1cQzKmbx9x0KipvoCt4NJg",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@wdr/channels",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCZHpIFMfoJJ_1QxNGLJTzyA",
+      "name": "MrWissen2go",
+      "handle": "@MrWissen2go",
+      "url": "https://www.youtube.com/channel/UCZHpIFMfoJJ_1QxNGLJTzyA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/mrwissen2go-8423",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UClD93z8xWn1EhYYIlavgx9g",
+      "name": "NDR auf'm Land",
+      "handle": "@ndraufmland_official",
+      "url": "https://www.youtube.com/channel/UClD93z8xWn1EhYYIlavgx9g",
+      "affiliations": [
+        "NDR"
+      ],
+      "sources": [
+        "https://www.ndr.de/nachrichten/netzwelt/NDR-twitter-facebook-instagram-youtube,ndrsozialenetzwerke101.html"
+      ]
+    },
+    {
+      "channelId": "UCT6nywPHVc-59XfjDOKxAig",
+      "name": "NDR Bigband",
+      "handle": "@NDRBigband",
+      "url": "https://www.youtube.com/channel/UCT6nywPHVc-59XfjDOKxAig",
+      "affiliations": [
+        "NDR"
+      ],
+      "sources": [
+        "https://www.ndr.de/nachrichten/netzwelt/NDR-twitter-facebook-instagram-youtube,ndrsozialenetzwerke101.html",
+        "https://www.youtube.com/@NDRBigband"
+      ]
+    },
+    {
+      "channelId": "UCTPAHk1b-h-WGQn9cfGlw2Q",
+      "name": "NDR Doku",
+      "handle": "@NDRDoku",
+      "url": "https://www.youtube.com/channel/UCTPAHk1b-h-WGQn9cfGlw2Q",
+      "affiliations": [
+        "ARTE",
+        "NDR"
+      ],
+      "sources": [
+        "https://www.ndr.de/nachrichten/netzwelt/NDR-twitter-facebook-instagram-youtube,ndrsozialenetzwerke101.html",
+        "https://www.youtube.com/@NDRDoku",
+        "https://www.youtube.com/@artede/channels",
+        "https://www.youtube.com/channel/UCTPAHk1b-h-WGQn9cfGlw2Q"
+      ]
+    },
+    {
+      "channelId": "UCAKB9wGGRccBDrvbbbmgetw",
+      "name": "NDR Info",
+      "handle": "@NDRInfo",
+      "url": "https://www.youtube.com/channel/UCAKB9wGGRccBDrvbbbmgetw",
+      "affiliations": [
+        "NDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@NDRInfo",
+        "https://www.youtube.com/channel/UCAKB9wGGRccBDrvbbbmgetw"
+      ]
+    },
+    {
+      "channelId": "UCE5JoeMZGW7ehSuMO7IwEVQ",
+      "name": "Neues aus Büttenwarder",
+      "handle": "@buettenwarder",
+      "url": "https://www.youtube.com/channel/UCE5JoeMZGW7ehSuMO7IwEVQ",
+      "affiliations": [
+        "NDR"
+      ],
+      "sources": [
+        "https://www.ndr.de/nachrichten/netzwelt/NDR-twitter-facebook-instagram-youtube,ndrsozialenetzwerke101.html"
+      ]
+    },
+    {
+      "channelId": "UCPinl-s6DQyDCnoso8IbSHA",
+      "name": "nicetoknow",
+      "handle": "@nicetoknow.offiziell",
+      "url": "https://www.youtube.com/channel/UCPinl-s6DQyDCnoso8IbSHA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/nicetoknow-12587",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UC78qa96bVJpd6xrW-2FTRmw",
+      "name": "offen un' ehrlich",
+      "handle": "@offenunehrlich",
+      "url": "https://www.youtube.com/channel/UC78qa96bVJpd6xrW-2FTRmw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/offen-un-ehrlich-968",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCxCb1sA0lMNUhrT8z3FgxPQ",
+      "name": "On Campus 24-7",
+      "handle": "@oncampus.internat",
+      "url": "https://www.youtube.com/channel/UCxCb1sA0lMNUhrT8z3FgxPQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/on-campus-247-12596"
+      ]
+    },
+    {
+      "channelId": "UC1SiZtRQ4_9yZKu-fMb3Otg",
+      "name": "Parshad",
+      "handle": "@Parshad",
+      "url": "https://www.youtube.com/channel/UC1SiZtRQ4_9yZKu-fMb3Otg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/parshad-12228",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCwyiPnNlT8UABRmGmU0T9jg",
+      "name": "phoenix",
+      "handle": "@phoenix",
+      "url": "https://www.youtube.com/channel/UCwyiPnNlT8UABRmGmU0T9jg",
+      "affiliations": [
+        "phoenix"
+      ],
+      "sources": [
+        "https://www.youtube.com/@phoenix"
+      ]
+    },
+    {
+      "channelId": "UCcjCrbpgPBSVmiH1_s_WMUg",
+      "name": "Planet Politics",
+      "handle": "@planetpoliticsofficial",
+      "url": "https://www.youtube.com/channel/UCcjCrbpgPBSVmiH1_s_WMUg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/planet-politics-12607"
+      ]
+    },
+    {
+      "channelId": "UCCdwVGUFYREtkn1hp2PxHgw",
+      "name": "planet schule",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCCdwVGUFYREtkn1hp2PxHgw",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SWR/channels"
+      ]
+    },
+    {
+      "channelId": "UCdQnd74zmgpiu8uqUrxHfJQ",
+      "name": "Prinz Weekly",
+      "handle": "@prinzweekly",
+      "url": "https://www.youtube.com/channel/UCdQnd74zmgpiu8uqUrxHfJQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/prinz-weekly-12603",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCBzai1GXVKDdVCrwlKZg_6Q",
+      "name": "PULS Reportage",
+      "handle": "@pulsreportage",
+      "url": "https://www.youtube.com/channel/UCBzai1GXVKDdVCrwlKZg_6Q",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@PULSReportage",
+        "https://www.youtube.com/channel/UCBzai1GXVKDdVCrwlKZg_6Q"
+      ]
+    },
+    {
+      "channelId": "UCp3NGUmMHlYQdFuCNEM9W7A",
+      "name": "PUR+",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCp3NGUmMHlYQdFuCNEM9W7A",
+      "affiliations": [
+        "KiKA"
+      ],
+      "sources": [
+        "https://www.youtube.com/@kika/channels"
+      ]
+    },
+    {
+      "channelId": "UC1Y7onDsPyfP-lu--SXF-ew",
+      "name": "Quarks",
+      "handle": "@Quarks",
+      "url": "https://www.youtube.com/channel/UC1Y7onDsPyfP-lu--SXF-ew",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@wdr/channels",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCyRsespguFx242QsSpuKK6w",
+      "name": "Quarks Dimension Ralph",
+      "handle": "@DimensionRalph",
+      "url": "https://www.youtube.com/channel/UCyRsespguFx242QsSpuKK6w",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@DimensionRalph"
+      ]
+    },
+    {
+      "channelId": "UCJwGuEJVKLbEhF_dJWV-1ow",
+      "name": "Quarks Science Cops",
+      "handle": "@quarkssciencecops",
+      "url": "https://www.youtube.com/channel/UCJwGuEJVKLbEhF_dJWV-1ow",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCJwGuEJVKLbEhF_dJWV-1ow",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCAeXKE-3J-6u68tO5Oafyag",
+      "name": "quer",
+      "handle": "@quer",
+      "url": "https://www.youtube.com/channel/UCAeXKE-3J-6u68tO5Oafyag",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@quer"
+      ]
+    },
+    {
+      "channelId": "UCwcfviIyCqupzHf88spesvw",
+      "name": "Radio Bremen",
+      "handle": "@RadioBremen",
+      "url": "https://www.youtube.com/channel/UCwcfviIyCqupzHf88spesvw",
+      "affiliations": [
+        "Radio Bremen"
+      ],
+      "sources": [
+        "https://www.youtube.com/@radiobremen"
+      ]
+    },
+    {
+      "channelId": "UCBw0BcydIfSC-OyEXfcuJKQ",
+      "name": "RadioBAYERN3",
+      "handle": "@bayern3",
+      "url": "https://www.youtube.com/channel/UCBw0BcydIfSC-OyEXfcuJKQ",
+      "affiliations": [
+        "BR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@bayern3"
+      ]
+    },
+    {
+      "channelId": "UC-ZMxS-psFAo2NahWdE3I5g",
+      "name": "radioeins",
+      "handle": "@RBBradioeins",
+      "url": "https://www.youtube.com/channel/UC-ZMxS-psFAo2NahWdE3I5g",
+      "affiliations": [
+        "rbb"
+      ],
+      "sources": [
+        "https://www.youtube.com/@RBBradioeins",
+        "https://www.youtube.com/channel/UC-ZMxS-psFAo2NahWdE3I5g"
+      ]
+    },
+    {
+      "channelId": "UCNrj27W9QvS6WGbMrSciU_Q",
+      "name": "rays space",
+      "handle": "@rays_space",
+      "url": "https://www.youtube.com/channel/UCNrj27W9QvS6WGbMrSciU_Q",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/raysspace-12338",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCtyFVwXiQUaZNrE_4fE30_A",
+      "name": "rbb",
+      "handle": "@rbb",
+      "url": "https://www.youtube.com/channel/UCtyFVwXiQUaZNrE_4fE30_A",
+      "affiliations": [
+        "rbb"
+      ],
+      "sources": [
+        "https://www.youtube.com/@rbb"
+      ]
+    },
+    {
+      "channelId": "UCtikxfWPhyZS_9-kiS5dILA",
+      "name": "rbb Doku",
+      "handle": "@rbbdoku",
+      "url": "https://www.youtube.com/channel/UCtikxfWPhyZS_9-kiS5dILA",
+      "affiliations": [
+        "rbb"
+      ],
+      "sources": [
+        "https://www.youtube.com/@rbb/channels",
+        "https://www.youtube.com/@rbbdoku",
+        "https://www.youtube.com/channel/UCtikxfWPhyZS_9-kiS5dILA"
+      ]
+    },
+    {
+      "channelId": "UCucMlG7a_4kewYrXhTK_PKg",
+      "name": "rbb24",
+      "handle": "@RBB24",
+      "url": "https://www.youtube.com/channel/UCucMlG7a_4kewYrXhTK_PKg",
+      "affiliations": [
+        "rbb"
+      ],
+      "sources": [
+        "https://www.youtube.com/@rbb/channels",
+        "https://www.youtube.com/@rbb24"
+      ]
+    },
+    {
+      "channelId": "UC_ORIWSl1t9lMS9c90EVFgw",
+      "name": "Sag_Mal",
+      "handle": "@sag_mal",
+      "url": "https://www.youtube.com/channel/UC_ORIWSl1t9lMS9c90EVFgw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/sagmal-12309",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UC-P6L5Dn48pc6pjFqC73TZg",
+      "name": "scobel",
+      "handle": "@scobel",
+      "url": "https://www.youtube.com/channel/UC-P6L5Dn48pc6pjFqC73TZg",
+      "affiliations": [
+        "Gemeinschaftsprogramme"
+      ],
+      "sources": [
+        "https://www.youtube.com/@scobel",
+        "https://www.youtube.com/channel/UC-P6L5Dn48pc6pjFqC73TZg"
+      ]
+    },
+    {
+      "channelId": "UCkYs7CD2fGjsrHyBafws02w",
+      "name": "Sesamstraße",
+      "handle": "@sesamstrasse",
+      "url": "https://www.youtube.com/channel/UCkYs7CD2fGjsrHyBafws02w",
+      "affiliations": [
+        "NDR"
+      ],
+      "sources": [
+        "https://www.ndr.de/nachrichten/netzwelt/NDR-twitter-facebook-instagram-youtube,ndrsozialenetzwerke101.html"
+      ]
+    },
+    {
+      "channelId": "UCmsD-3YIOCwb9-YjjIlDvhg",
+      "name": "sidequest funk",
+      "handle": "@sidequest_funk",
+      "url": "https://www.youtube.com/channel/UCmsD-3YIOCwb9-YjjIlDvhg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/sidequest-12442"
+      ]
+    },
+    {
+      "channelId": "UCEegNbbNK__CnS-izOPWvmA",
+      "name": "Sleepover Sessions",
+      "handle": "@sleepoversessions_sos",
+      "url": "https://www.youtube.com/channel/UCEegNbbNK__CnS-izOPWvmA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/sleepover-sessions-12604",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCx80Q7lPqzfWBRIrQ-97f3g",
+      "name": "smypathisch",
+      "handle": "@smypathisch",
+      "url": "https://www.youtube.com/channel/UCx80Q7lPqzfWBRIrQ-97f3g",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/smypathisch-12273",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCWAsbbMMq1LzdyEJkb-JwmQ",
+      "name": "Sport im Osten",
+      "handle": "@SportimOstenoffiziell",
+      "url": "https://www.youtube.com/channel/UCWAsbbMMq1LzdyEJkb-JwmQ",
+      "affiliations": [
+        "MDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCWAsbbMMq1LzdyEJkb-JwmQ"
+      ]
+    },
+    {
+      "channelId": "UCRFsyeKu07-LnHDG44O6uCA",
+      "name": "Sportschau",
+      "handle": "@sportschau",
+      "url": "https://www.youtube.com/channel/UCRFsyeKu07-LnHDG44O6uCA",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@wdr/channels",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCE0RhriywrL8XhXbo87tMKQ",
+      "name": "sportstudio",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCE0RhriywrL8XhXbo87tMKQ",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UClCIWcZNvq15p0Y-E4ToGOw",
+      "name": "sportstudio fußball",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UClCIWcZNvq15p0Y-E4ToGOw",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCnFrQ2IXQlW6sFPe4ys09rQ",
+      "name": "SR deins",
+      "handle": "@srdeins",
+      "url": "https://www.youtube.com/channel/UCnFrQ2IXQlW6sFPe4ys09rQ",
+      "affiliations": [
+        "SR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SRdeins",
+        "https://www.youtube.com/channel/UCnFrQ2IXQlW6sFPe4ys09rQ"
+      ]
+    },
+    {
+      "channelId": "UCsWNFTC4-hwDK0Nku4Y07nQ",
+      "name": "SR dings",
+      "handle": "@SRdings",
+      "url": "https://www.youtube.com/channel/UCsWNFTC4-hwDK0Nku4Y07nQ",
+      "affiliations": [
+        "SR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SRdings"
+      ]
+    },
+    {
+      "channelId": "UCfa7jJFYnn3P5LdJXsFkrjw",
+      "name": "STRG_F",
+      "handle": "@STRG_F",
+      "url": "https://www.youtube.com/channel/UCfa7jJFYnn3P5LdJXsFkrjw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/strgf-11384",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCy4_zQ59zmS7zO4Dc6vbT_w",
+      "name": "SWR",
+      "handle": "@SWR",
+      "url": "https://www.youtube.com/channel/UCy4_zQ59zmS7zO4Dc6vbT_w",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SWR"
+      ]
+    },
+    {
+      "channelId": "UC8QedS73bpbCUx751nLGueQ",
+      "name": "SWR Aktuell",
+      "handle": "@swraktuell",
+      "url": "https://www.youtube.com/channel/UC8QedS73bpbCUx751nLGueQ",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.swr.de/unternehmen/fuer-dich-100.html",
+        "https://www.youtube.com/@SWR/channels"
+      ]
+    },
+    {
+      "channelId": "UCiqZVYisk1zpBC4bxQBofeQ",
+      "name": "SWR Big Band",
+      "handle": "@SWRBigBand",
+      "url": "https://www.youtube.com/channel/UCiqZVYisk1zpBC4bxQBofeQ",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCiqZVYisk1zpBC4bxQBofeQ"
+      ]
+    },
+    {
+      "channelId": "UCK6jlnWA8t-XgUxwZJJHkQA",
+      "name": "SWR Doku",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCK6jlnWA8t-XgUxwZJJHkQA",
+      "affiliations": [
+        "ARTE",
+        "SWR",
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SWR/channels",
+        "https://www.youtube.com/@artede/channels",
+        "https://www.youtube.com/@wdr/channels"
+      ]
+    },
+    {
+      "channelId": "UCMEG3STYWIfLPxleKTJtY6w",
+      "name": "SWR Eisenbahn-Romantik",
+      "handle": "@eisenbahnromantik",
+      "url": "https://www.youtube.com/channel/UCMEG3STYWIfLPxleKTJtY6w",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCMEG3STYWIfLPxleKTJtY6w"
+      ]
+    },
+    {
+      "channelId": "UC4-a6QWRyBlzTFGdS-T_wfw",
+      "name": "SWR Handwerkskunst",
+      "handle": "@Handwerkskunst",
+      "url": "https://www.youtube.com/channel/UC4-a6QWRyBlzTFGdS-T_wfw",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.swr.de/unternehmen/fuer-dich-100.html",
+        "https://www.youtube.com/@SWR/channels"
+      ]
+    },
+    {
+      "channelId": "UCXW0OUsIJAr7Ljy8uc0L_AA",
+      "name": "SWR Landesschau Rheinland-Pfalz",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCXW0OUsIJAr7Ljy8uc0L_AA",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCXW0OUsIJAr7Ljy8uc0L_AA"
+      ]
+    },
+    {
+      "channelId": "UCx3H1fFL8XsPVdyAGofmUqw",
+      "name": "SWR Sport",
+      "handle": "@SWR_Sport",
+      "url": "https://www.youtube.com/channel/UCx3H1fFL8XsPVdyAGofmUqw",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCx3H1fFL8XsPVdyAGofmUqw"
+      ]
+    },
+    {
+      "channelId": "UCmgNzAWhYdCs1qAUC2ucNsw",
+      "name": "SWR Sport Fußball",
+      "handle": "@SWRSport_Fussball",
+      "url": "https://www.youtube.com/channel/UCmgNzAWhYdCs1qAUC2ucNsw",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SWR/channels",
+        "https://www.youtube.com/channel/UCmgNzAWhYdCs1qAUC2ucNsw"
+      ]
+    },
+    {
+      "channelId": "UCoVxi4FUUcO5Jyx1EtpERZw",
+      "name": "SWR Wissen",
+      "handle": "@swrwissen",
+      "url": "https://www.youtube.com/channel/UCoVxi4FUUcO5Jyx1EtpERZw",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SWRWissen",
+        "https://www.youtube.com/channel/UCoVxi4FUUcO5Jyx1EtpERZw"
+      ]
+    },
+    {
+      "channelId": "UC5NOEUbkLheQcaaRldYW5GA",
+      "name": "tagesschau",
+      "handle": "@tagesschau",
+      "url": "https://www.youtube.com/channel/UC5NOEUbkLheQcaaRldYW5GA",
+      "affiliations": [
+        "ARD",
+        "Radio Bremen"
+      ],
+      "sources": [
+        "https://www.youtube.com/@radiobremen/channels",
+        "https://www.youtube.com/@tagesschau",
+        "https://www.youtube.com/channel/UC5NOEUbkLheQcaaRldYW5GA"
+      ]
+    },
+    {
+      "channelId": "UC8TJZO40wgEwi2T_FDVcdNw",
+      "name": "Tahsims Interview-Format",
+      "handle": "@tahsims_interviewformat",
+      "url": "https://www.youtube.com/channel/UC8TJZO40wgEwi2T_FDVcdNw",
+      "affiliations": [
+        "WDR",
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/tahsims-interviewformat-12347",
+        "https://www.youtube.com/@funk/channels",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCtCuwZXwDiagvT4wpQVWxvA",
+      "name": "Tanoshii",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCtCuwZXwDiagvT4wpQVWxvA",
+      "affiliations": [
+        "KiKA",
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/@kika/channels",
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCDSzHCkiPbMRdqqWpmW9tuw",
+      "name": "Tatort",
+      "handle": "@Tatort",
+      "url": "https://www.youtube.com/channel/UCDSzHCkiPbMRdqqWpmW9tuw",
+      "affiliations": [
+        "ARD",
+        "Radio Bremen"
+      ],
+      "sources": [
+        "https://www.youtube.com/@radiobremen/channels",
+        "https://www.youtube.com/@tatort"
+      ]
+    },
+    {
+      "channelId": "UCa7IcQjnxZTOLgdNU14Hydg",
+      "name": "tatsache",
+      "handle": "@tatsachen",
+      "url": "https://www.youtube.com/channel/UCa7IcQjnxZTOLgdNU14Hydg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/tatsache-12361",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCA3mpqm67CpJ13YfA8qAnow",
+      "name": "Terra X History",
+      "handle": "@TerraXHistory",
+      "url": "https://www.youtube.com/channel/UCA3mpqm67CpJ13YfA8qAnow",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/c/terra-x",
+        "https://www.youtube.com/channel/UCA3mpqm67CpJ13YfA8qAnow",
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UC5E9-r42JlymhLPnDv2wHuA",
+      "name": "Terra X Lesch & Co",
+      "handle": "@TerraXLeschundCo",
+      "url": "https://www.youtube.com/channel/UC5E9-r42JlymhLPnDv2wHuA",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/@TerraXLeschundCo",
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCP8e6wK18jJNdJpKkeQDlsA",
+      "name": "Terra X Nature",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCP8e6wK18jJNdJpKkeQDlsA",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCpHHy2MtCnrGaE7mirEhRvg",
+      "name": "Terra Xplore",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCpHHy2MtCnrGaE7mirEhRvg",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCabVyZ7sxmOemmg072WE2YQ",
+      "name": "Trasherchiert",
+      "handle": "@trasherchiert",
+      "url": "https://www.youtube.com/channel/UCabVyZ7sxmOemmg072WE2YQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/trasherchiert-12413",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCaDFHuodTr4T1EAg5IXK0NQ",
+      "name": "TRU DOKU",
+      "handle": "@TRUDOKU",
+      "url": "https://www.youtube.com/channel/UCaDFHuodTr4T1EAg5IXK0NQ",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/@trudoku",
+        "https://www.youtube.com/channel/UCaDFHuodTr4T1EAg5IXK0NQ"
+      ]
+    },
+    {
+      "channelId": "UCf8Yo_uJhfg5CpOIi1sJyRg",
+      "name": "Unser Sandmännchen",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCf8Yo_uJhfg5CpOIi1sJyRg",
+      "affiliations": [
+        "rbb"
+      ],
+      "sources": [
+        "https://www.youtube.com/@rbb/channels"
+      ]
+    },
+    {
+      "channelId": "UCCpJyQTVvVU_qw92UpOaNRw",
+      "name": "Verstehen Sie Spaß?",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCCpJyQTVvVU_qw92UpOaNRw",
+      "affiliations": [
+        "SWR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@SWR/channels"
+      ]
+    },
+    {
+      "channelId": "UCrbVIff9chUF1yjgxm_U1Qg",
+      "name": "vicas takes",
+      "handle": "@vicastakes",
+      "url": "https://www.youtube.com/channel/UCrbVIff9chUF1yjgxm_U1Qg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/vicastakes-12403",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UChuDUAo3Hfr_0dn54GpwdUQ",
+      "name": "vince",
+      "handle": "@vince_euro",
+      "url": "https://www.youtube.com/channel/UChuDUAo3Hfr_0dn54GpwdUQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/vince-12410",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCYTcxNY-yyTmxic1KvGR64Q",
+      "name": "wahr_so",
+      "handle": "@wahr_so_funk",
+      "url": "https://www.youtube.com/channel/UCYTcxNY-yyTmxic1KvGR64Q",
+      "affiliations": [
+        "WDR",
+        "funk"
+      ],
+      "sources": [
+        "https://www.youtube.com/@funk/channels",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UC9UcyZtXkhmsGJrGB2MQg2g",
+      "name": "Wahrscheinlich Peinlich",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UC9UcyZtXkhmsGJrGB2MQg2g",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UC0FpLad8UcNo0mrskDldn0A",
+      "name": "Was kostet die Welt?",
+      "handle": "@waskostetdiewelt",
+      "url": "https://www.youtube.com/channel/UC0FpLad8UcNo0mrskDldn0A",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/was-kostet-die-welt-12317",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCn7wWR5KnpX_N6ZaBNuyVYw",
+      "name": "WDR",
+      "handle": "@wdr",
+      "url": "https://www.youtube.com/channel/UCn7wWR5KnpX_N6ZaBNuyVYw",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@wdr",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCsFtUYhrGmOck_UeVPD-AJQ",
+      "name": "WDR aktuell",
+      "handle": "@WDRaktuell",
+      "url": "https://www.youtube.com/channel/UCsFtUYhrGmOck_UeVPD-AJQ",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UCsFtUYhrGmOck_UeVPD-AJQ"
+      ]
+    },
+    {
+      "channelId": "UCUuab1dctZzN5ZmRmQnTzkg",
+      "name": "WDR Doku",
+      "handle": "@WDRDoku",
+      "url": "https://www.youtube.com/channel/UCUuab1dctZzN5ZmRmQnTzkg",
+      "affiliations": [
+        "ARTE",
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@artede/channels",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCMZIQCpwGtP0Z1XCyhC01eg",
+      "name": "WDR Lokalzeit Land.Schafft.",
+      "handle": "@wdrlokalzeitlandschafft",
+      "url": "https://www.youtube.com/channel/UCMZIQCpwGtP0Z1XCyhC01eg",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@wdr/channels",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCqXk3Lmgjj_hbN9cb6ht4wA",
+      "name": "WDR Rockpalast",
+      "handle": "@WDRRockpalast",
+      "url": "https://www.youtube.com/channel/UCqXk3Lmgjj_hbN9cb6ht4wA",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@WDRRockpalast",
+        "https://www.youtube.com/channel/UCqXk3Lmgjj_hbN9cb6ht4wA"
+      ]
+    },
+    {
+      "channelId": "UCx7d4GbmiN5o8EPgSYW_mVw",
+      "name": "WDR Verbrechen",
+      "handle": "@wdrverbrechen",
+      "url": "https://www.youtube.com/channel/UCx7d4GbmiN5o8EPgSYW_mVw",
+      "affiliations": [
+        "WDR"
+      ],
+      "sources": [
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCFoKXoDoExwtBWdSTCIdEVQ",
+      "name": "Weltspiegel",
+      "handle": "@weltspiegel",
+      "url": "https://www.youtube.com/channel/UCFoKXoDoExwtBWdSTCIdEVQ",
+      "affiliations": [
+        "ARD",
+        "WDR"
+      ],
+      "sources": [
+        "https://www.youtube.com/@weltspiegel",
+        "https://www.youtube.com/channel/UCFoKXoDoExwtBWdSTCIdEVQ",
+        "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html"
+      ]
+    },
+    {
+      "channelId": "UCkBoq9BF-2fIdU4qWeZ5ogg",
+      "name": "WUMMS",
+      "handle": "@WUMMS",
+      "url": "https://www.youtube.com/channel/UCkBoq9BF-2fIdU4qWeZ5ogg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/wumms-1052",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCDpmqMQcNCr7dF2OX2yIFWA",
+      "name": "WynWyn",
+      "handle": "@wynwyn.youtube",
+      "url": "https://www.youtube.com/channel/UCDpmqMQcNCr7dF2OX2yIFWA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/wynwyn-12389",
+        "https://www.youtube.com/@funk/channels"
+      ]
+    },
+    {
+      "channelId": "UCg1-w2x7jwdQ8-3pM9aUQ6g",
+      "name": "ZAPP - Die Medienredaktion",
+      "handle": "@ZAPP",
+      "url": "https://www.youtube.com/channel/UCg1-w2x7jwdQ8-3pM9aUQ6g",
+      "affiliations": [
+        "NDR"
+      ],
+      "sources": [
+        "https://www.ndr.de/nachrichten/netzwelt/NDR-twitter-facebook-instagram-youtube,ndrsozialenetzwerke101.html",
+        "https://www.youtube.com/@ZAPP"
+      ]
+    },
+    {
+      "channelId": "UC_EnhS-vNDc6Eo9nyQHC2YQ",
+      "name": "ZDF",
+      "handle": "@ZDF",
+      "url": "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ",
+      "affiliations": [
+        "ZDF",
+        "phoenix"
+      ],
+      "sources": [
+        "https://www.youtube.com/@phoenix/channels",
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ",
+        "https://www.zdf.de/unternehmen/dein-zdf/auf-social-media-100.html"
+      ]
+    },
+    {
+      "channelId": "UCCdKkuyDe0rt950_fF3lAig",
+      "name": "ZDF Comedy",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCCdKkuyDe0rt950_fF3lAig",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UC5r45__P2B0cHUQy3kV9NwQ",
+      "name": "ZDF Filme und Serien",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UC5r45__P2B0cHUQy3kV9NwQ",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCFqcNI0NaAA21NS9W3ExCRg",
+      "name": "ZDF heute-show",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCFqcNI0NaAA21NS9W3ExCRg",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCNNEMxGKV1LsKZRt4vaIbvw",
+      "name": "ZDF MAGAZIN ROYALE",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCNNEMxGKV1LsKZRt4vaIbvw",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCT8fbPYycfhjYzLbsU1dl3Q",
+      "name": "ZDF Satire",
+      "handle": "@ZDFSatire",
+      "url": "https://www.youtube.com/channel/UCT8fbPYycfhjYzLbsU1dl3Q",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCynSg15i7kLO4egGAQD044w",
+      "name": "ZDF True Crime",
+      "handle": "@ZDFTrueCrime",
+      "url": "https://www.youtube.com/channel/UCynSg15i7kLO4egGAQD044w",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCjCbe-qZ4SW10SkXdPm7hPQ",
+      "name": "ZDF WISO",
+      "handle": "@ZDFwiso",
+      "url": "https://www.youtube.com/channel/UCjCbe-qZ4SW10SkXdPm7hPQ",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/@ZDFWISO",
+        "https://www.youtube.com/channel/UCjCbe-qZ4SW10SkXdPm7hPQ"
+      ]
+    },
+    {
+      "channelId": "UC-NZazksH-lR-Mif-3DZL3g",
+      "name": "ZDFbesseresser",
+      "handle": "@ZDFbesseresser",
+      "url": "https://www.youtube.com/channel/UC-NZazksH-lR-Mif-3DZL3g",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCeqKIgPQfNInOswGRWt48kQ",
+      "name": "ZDFheute Nachrichten",
+      "handle": "@ZDFheute",
+      "url": "https://www.youtube.com/channel/UCeqKIgPQfNInOswGRWt48kQ",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/@ZDFheute",
+        "https://www.youtube.com/channel/UCeqKIgPQfNInOswGRWt48kQ"
+      ]
+    },
+    {
+      "channelId": "UC7FeuS5wwfSR9IwOPkBV7SQ",
+      "name": "ZDFinfo Dokus & Reportagen",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UC7FeuS5wwfSR9IwOPkBV7SQ",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCrb6U1FuOP5EZ7n7LfOJMMQ",
+      "name": "ZDFtivi",
+      "handle": "@zdftivi",
+      "url": "https://www.youtube.com/channel/UCrb6U1FuOP5EZ7n7LfOJMMQ",
+      "affiliations": [
+        "KiKA",
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/@ZDFtivi",
+        "https://www.youtube.com/@kika/channels"
+      ]
+    },
+    {
+      "channelId": "UCWKEY-aEu7gcv5ayIpgrnvg",
+      "name": "ZDFunbubble",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCWKEY-aEu7gcv5ayIpgrnvg",
+      "affiliations": [
+        "ZDF"
+      ],
+      "sources": [
+        "https://www.youtube.com/channel/UC_EnhS-vNDc6Eo9nyQHC2YQ/channels"
+      ]
+    },
+    {
+      "channelId": "UCuYS1tfNzQLCoPljmsD5WQg",
+      "name": "ZWUMMS",
+      "handle": "@zwumms",
+      "url": "https://www.youtube.com/channel/UCuYS1tfNzQLCoPljmsD5WQg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/wumms-1052"
+      ]
+    }
+  ],
+  "archivedFunkChannels": [
+    {
+      "channelId": "UCZoFvJwucEgUxDS6Xoz1p2A",
+      "name": "$AFE",
+      "handle": "@safe_offiziell",
+      "url": "https://www.youtube.com/channel/UCZoFvJwucEgUxDS6Xoz1p2A",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/afe-12022"
+      ]
+    },
+    {
+      "channelId": "UCqaEnSlLYkutT6tVAmSyHCw",
+      "name": "100percentme",
+      "handle": "@100percentmeofficial",
+      "url": "https://www.youtube.com/channel/UCqaEnSlLYkutT6tVAmSyHCw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/100percentme-12004"
+      ]
+    },
+    {
+      "channelId": "UCTKVG28p-LoX5q2Vp0KOb8g",
+      "name": "ARD Food",
+      "handle": "@ardfood",
+      "url": "https://www.youtube.com/channel/UCTKVG28p-LoX5q2Vp0KOb8g",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/koch-ma-9613"
+      ]
+    },
+    {
+      "channelId": "UCUueEx_ceEQrjlR9ctPNKyg",
+      "name": "Auf Klo",
+      "handle": "@aufklo",
+      "url": "https://www.youtube.com/channel/UCUueEx_ceEQrjlR9ctPNKyg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/auf-klo-786"
+      ]
+    },
+    {
+      "channelId": "UCNarzJK09-KHm5vUxq-gIKA",
+      "name": "Aufbruch",
+      "handle": "@aufbruch.mit.pollux",
+      "url": "https://www.youtube.com/channel/UCNarzJK09-KHm5vUxq-gIKA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/aufbruch-12290"
+      ]
+    },
+    {
+      "channelId": "UCvF5TW8iqdtfY7NaKenaFig",
+      "name": "babapodcast",
+      "handle": "@waswuerdebabasagen",
+      "url": "https://www.youtube.com/channel/UCvF5TW8iqdtfY7NaKenaFig",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/was-wuerde-baba-sagen-12323"
+      ]
+    },
+    {
+      "channelId": "UCktBxACHsHRHySUP_TYX8uA",
+      "name": "babystories",
+      "handle": "@babystories3834",
+      "url": "https://www.youtube.com/channel/UCktBxACHsHRHySUP_TYX8uA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/babystories-12036"
+      ]
+    },
+    {
+      "channelId": "UCk0VKfi1EMwwpLafQ9c_E6A",
+      "name": "Blaulichtkanal",
+      "handle": "@Blaulichtkanal",
+      "url": "https://www.youtube.com/channel/UCk0VKfi1EMwwpLafQ9c_E6A",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/blaulichtkanal-12077"
+      ]
+    },
+    {
+      "channelId": "UCISU64nGvougXKjzaigDlag",
+      "name": "BongoBoulevard",
+      "handle": "@bongoboulevard",
+      "url": "https://www.youtube.com/channel/UCISU64nGvougXKjzaigDlag",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/bongo-boulevard-807"
+      ]
+    },
+    {
+      "channelId": "UCrHfruul8sKtqtG9lOVwQDA",
+      "name": "Borderline",
+      "handle": "@borderline3156",
+      "url": "https://www.youtube.com/channel/UCrHfruul8sKtqtG9lOVwQDA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/sos-sick-of-silence-11943"
+      ]
+    },
+    {
+      "channelId": "UCM61gvcj-rNF12V80-hssfQ",
+      "name": "BroadcastMyAss",
+      "handle": "@BroadcastMyAss",
+      "url": "https://www.youtube.com/channel/UCM61gvcj-rNF12V80-hssfQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/broadcast-my-ass-12079"
+      ]
+    },
+    {
+      "channelId": "UC6zXbTQEujMO-5CzyywlVDQ",
+      "name": "Browser Ballett",
+      "handle": "@BrowserBallett",
+      "url": "https://www.youtube.com/channel/UC6zXbTQEujMO-5CzyywlVDQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/browser-ballett-800"
+      ]
+    },
+    {
+      "channelId": "UCos2nHxFTT20p2QH-rnv5aw",
+      "name": "BRUDI",
+      "handle": "@Brudi_offiziell",
+      "url": "https://www.youtube.com/channel/UCos2nHxFTT20p2QH-rnv5aw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/brudi-12254"
+      ]
+    },
+    {
+      "channelId": "UCHN_SuOUrpgwnCBDpYsSxYA",
+      "name": "BUBBLES",
+      "handle": "@BUBBLESYT",
+      "url": "https://www.youtube.com/channel/UCHN_SuOUrpgwnCBDpYsSxYA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/bubbles-11545"
+      ]
+    },
+    {
+      "channelId": "UC28vN_rPD_FOS3Wf7qwHyLw",
+      "name": "carolalilo",
+      "handle": "@carolalilo",
+      "url": "https://www.youtube.com/channel/UC28vN_rPD_FOS3Wf7qwHyLw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/alwaysxcaro-11956"
+      ]
+    },
+    {
+      "channelId": "UCxTx5qfizauBQ-dofWliwhQ",
+      "name": "CRISIS – Hinter der Front",
+      "handle": "@crisis_front",
+      "url": "https://www.youtube.com/channel/UCxTx5qfizauBQ-dofWliwhQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/crisis-hinter-der-front-12280"
+      ]
+    },
+    {
+      "channelId": "UCxYPRBbCDb5VSVvY2LGSt7g",
+      "name": "danitopia",
+      "handle": "@danitopianow",
+      "url": "https://www.youtube.com/channel/UCxYPRBbCDb5VSVvY2LGSt7g",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/danitopia-12441"
+      ]
+    },
+    {
+      "channelId": "UC6Nh0xrtXJfNGucGtVrqjHw",
+      "name": "Das schaffst du nie!",
+      "handle": "@Dasschaffstdunie",
+      "url": "https://www.youtube.com/channel/UC6Nh0xrtXJfNGucGtVrqjHw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/das-schaffst-du-nie-1423"
+      ]
+    },
+    {
+      "channelId": "UCL5-tPmf_sttES7ZcYJRp5A",
+      "name": "Dennis und Benni Wolter",
+      "handle": "@wolterzwillinge",
+      "url": "https://www.youtube.com/channel/UCL5-tPmf_sttES7ZcYJRp5A",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/world-wide-wohnzimmer-1045"
+      ]
+    },
+    {
+      "channelId": "UCK4LDHLxBqiAtcwCm4z7DRg",
+      "name": "Der Dunkle Parabelritter",
+      "handle": "@Parabelritter",
+      "url": "https://www.youtube.com/channel/UCK4LDHLxBqiAtcwCm4z7DRg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/der-dunkle-parabelritter-12341"
+      ]
+    },
+    {
+      "channelId": "UCmiQ_T2HNcsP1k1ydNZ-JKA",
+      "name": "Deutschland3000",
+      "handle": "@Deutschland3000",
+      "url": "https://www.youtube.com/channel/UCmiQ_T2HNcsP1k1ydNZ-JKA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/deutschland3000-1570"
+      ]
+    },
+    {
+      "channelId": "UC5sgxwQGzW8BFTqLSMrklJw",
+      "name": "Die Frage",
+      "handle": "@DieFrage",
+      "url": "https://www.youtube.com/channel/UC5sgxwQGzW8BFTqLSMrklJw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/die-frage-828"
+      ]
+    },
+    {
+      "channelId": "UCwRH985XgMYXQ6NxXDo8npw",
+      "name": "Dinge Erklärt – Kurzgesagt",
+      "handle": "@KurzgesagtDE",
+      "url": "https://www.youtube.com/channel/UCwRH985XgMYXQ6NxXDo8npw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/kurzgesagt-11090"
+      ]
+    },
+    {
+      "channelId": "UCmL20nYmFNuarJYxQ1diNEA",
+      "name": "DR. FLOJO",
+      "handle": "@DRFLOJO",
+      "url": "https://www.youtube.com/channel/UCmL20nYmFNuarJYxQ1diNEA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/dr-flojo-12177"
+      ]
+    },
+    {
+      "channelId": "UCr5zglOqHZAEfCcAx_nw1dQ",
+      "name": "DRUCK - Die Serie",
+      "handle": "@DRUCKDieSerie",
+      "url": "https://www.youtube.com/channel/UCr5zglOqHZAEfCcAx_nw1dQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/druck-11790"
+      ]
+    },
+    {
+      "channelId": "UCAWasvnUzSnIfNkAHIifNFg",
+      "name": "EINFACH FUSSBALL.",
+      "handle": "@einfachfussball",
+      "url": "https://www.youtube.com/channel/UCAWasvnUzSnIfNkAHIifNFg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/einfach-fussball-12318"
+      ]
+    },
+    {
+      "channelId": "UCCDLfcWAWBFnnRJaMl5lDqA",
+      "name": "EY JAMAL",
+      "handle": "@eyjamal",
+      "url": "https://www.youtube.com/channel/UCCDLfcWAWBFnnRJaMl5lDqA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/ey-jamal-12257"
+      ]
+    },
+    {
+      "channelId": "UCHKOTxyG68bOiJi_SGgvPng",
+      "name": "Fakecheck",
+      "handle": "@fakecheck_offiziell",
+      "url": "https://www.youtube.com/channel/UCHKOTxyG68bOiJi_SGgvPng",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/fakecheck-12320"
+      ]
+    },
+    {
+      "channelId": "UCBGFHIuo5JNv5Hoi_I9pCWQ",
+      "name": "Fashion Future Berlin",
+      "handle": "@fashionfutureberlin2348",
+      "url": "https://www.youtube.com/channel/UCBGFHIuo5JNv5Hoi_I9pCWQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/fashion-future-berlin-11955"
+      ]
+    },
+    {
+      "channelId": "UCL92XGBVptS88F-0DbJdlQw",
+      "name": "FEELINGS",
+      "handle": "@feelings_serie",
+      "url": "https://www.youtube.com/channel/UCL92XGBVptS88F-0DbJdlQw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/feelings-12310"
+      ]
+    },
+    {
+      "channelId": "UC3ZkjIfabQzVypsQBd9-AIQ",
+      "name": "Fickt euch! - Ist doch nur Sex",
+      "handle": "@fickteuch",
+      "url": "https://www.youtube.com/channel/UC3ZkjIfabQzVypsQBd9-AIQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/fickt-euch-835"
+      ]
+    },
+    {
+      "channelId": "UCeWYsa2ynPc0VNwqL-vF2wQ",
+      "name": "follow me.reports",
+      "handle": "@followmereports",
+      "url": "https://www.youtube.com/channel/UCeWYsa2ynPc0VNwqL-vF2wQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/follow-mereports-1332"
+      ]
+    },
+    {
+      "channelId": "UCFBapHA35loZ3KZwT_z3BsQ",
+      "name": "Game Two",
+      "handle": "@GameTwo",
+      "url": "https://www.youtube.com/channel/UCFBapHA35loZ3KZwT_z3BsQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/game-two-856"
+      ]
+    },
+    {
+      "channelId": "UC2f-NhLhAStGWrOpm7Us-2A",
+      "name": "GERMANIA",
+      "handle": "@germania",
+      "url": "https://www.youtube.com/channel/UC2f-NhLhAStGWrOpm7Us-2A",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/germania-863"
+      ]
+    },
+    {
+      "channelId": "UCzdtr1q2eNmtc0z5lSPia_Q",
+      "name": "Gute Arbeit Originals",
+      "handle": "@GuteArbeitOriginals",
+      "url": "https://www.youtube.com/channel/UCzdtr1q2eNmtc0z5lSPia_Q",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/gute-arbeit-originals-870"
+      ]
+    },
+    {
+      "channelId": "UCTrAoujaWa_jGz88OtVRYjA",
+      "name": "HAND DRAUF",
+      "handle": "@handdrauf4697",
+      "url": "https://www.youtube.com/channel/UCTrAoujaWa_jGz88OtVRYjA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/hand-drauf-12071"
+      ]
+    },
+    {
+      "channelId": "UCqMJ4mBGALhW4Z9-BBxivRw",
+      "name": "highperformer.henning",
+      "handle": "@highperformer.henning",
+      "url": "https://www.youtube.com/channel/UCqMJ4mBGALhW4Z9-BBxivRw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/highperformerhenning-12276"
+      ]
+    },
+    {
+      "channelId": "UCb6zdzinvCFxpysUsVqhC9w",
+      "name": "Hundert Hektar Heimat",
+      "handle": "@HundertHektarHeimat",
+      "url": "https://www.youtube.com/channel/UCb6zdzinvCFxpysUsVqhC9w",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/hundert-hektar-heimat-12233"
+      ]
+    },
+    {
+      "channelId": "UCnGMsv1OZXDHTCE_qmvPyYw",
+      "name": "IST SOCIAL MEDIA PEINLICH",
+      "handle": "@istsocialmediapeinlich",
+      "url": "https://www.youtube.com/channel/UCnGMsv1OZXDHTCE_qmvPyYw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/ist-social-media-peinlich-12306"
+      ]
+    },
+    {
+      "channelId": "UCP_J4OmnW9z5zfEqbZRWRcQ",
+      "name": "janasdiary",
+      "handle": "@janasdiary",
+      "url": "https://www.youtube.com/channel/UCP_J4OmnW9z5zfEqbZRWRcQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/janasdiary-919"
+      ]
+    },
+    {
+      "channelId": "UCfN7JOiJhYpMHuRgLV1JicA",
+      "name": "KARAKAYA TALK",
+      "handle": "@karakayatalk4027",
+      "url": "https://www.youtube.com/channel/UCfN7JOiJhYpMHuRgLV1JicA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/karakaya-talk-12084"
+      ]
+    },
+    {
+      "channelId": "UCxKLU-nr-Tbj6z39TYX49HQ",
+      "name": "Kinderdisco",
+      "handle": "@kinderdisco9351",
+      "url": "https://www.youtube.com/channel/UCxKLU-nr-Tbj6z39TYX49HQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/kinderdisco-12270"
+      ]
+    },
+    {
+      "channelId": "UCLKPfqBGqL4gaEvegb_If0Q",
+      "name": "Kliemannsland",
+      "handle": "@Kliemannsland",
+      "url": "https://www.youtube.com/channel/UCLKPfqBGqL4gaEvegb_If0Q",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/kliemannsland-738"
+      ]
+    },
+    {
+      "channelId": "UCokrZS_gbLpAi6a0rGedmhw",
+      "name": "Kostas Kind",
+      "handle": "@KostasKind",
+      "url": "https://www.youtube.com/channel/UCokrZS_gbLpAi6a0rGedmhw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/kostas-kind-940"
+      ]
+    },
+    {
+      "channelId": "UCDW1yldFKWrfjrr78aP5Nkw",
+      "name": "Leeroy will's wissen!",
+      "handle": "@leeroywillswissen",
+      "url": "https://www.youtube.com/channel/UCDW1yldFKWrfjrr78aP5Nkw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/leeroy-wills-wissen-12187"
+      ]
+    },
+    {
+      "channelId": "UCYxzaJcs6oNRhv0hnrmOqwg",
+      "name": "LiDiRo",
+      "handle": "@LiDiRo",
+      "url": "https://www.youtube.com/channel/UCYxzaJcs6oNRhv0hnrmOqwg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/lidiro-947"
+      ]
+    },
+    {
+      "channelId": "UCUmsf67glCCSviJ7pAL9MZA",
+      "name": "littlerebelle",
+      "handle": "@littlerebelle",
+      "url": "https://www.youtube.com/channel/UCUmsf67glCCSviJ7pAL9MZA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/littlerebelle-11998"
+      ]
+    },
+    {
+      "channelId": "UCYssorm1GB5ycP57V34bv6w",
+      "name": "Mahlzeit!",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCYssorm1GB5ycP57V34bv6w",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/mahlzeit-12086"
+      ]
+    },
+    {
+      "channelId": "UCFQ0gYcbnWh5pFgg7VCjTlw",
+      "name": "Manu Thiele",
+      "handle": "@ManuThiele",
+      "url": "https://www.youtube.com/channel/UCFQ0gYcbnWh5pFgg7VCjTlw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/manu-thiele-11940"
+      ]
+    },
+    {
+      "channelId": "UCT8nuuAabPxKnQs6dX92ZgA",
+      "name": "Moritz Neumeier",
+      "handle": "@neumeiermoritz",
+      "url": "https://www.youtube.com/channel/UCT8nuuAabPxKnQs6dX92ZgA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/auf-einen-kaffee-mit-moritz-neumeier-779"
+      ]
+    },
+    {
+      "channelId": "UCsVWpmoRsNAWZb59b6Pt9Kg",
+      "name": "MrWissen2go Geschichte | Terra X",
+      "handle": "@MrWissen2goGeschichte",
+      "url": "https://www.youtube.com/channel/UCsVWpmoRsNAWZb59b6Pt9Kg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/mrwissen2go-geschichte-12024"
+      ]
+    },
+    {
+      "channelId": "UCPt9y2PvTdhxfNtmicvg0mA",
+      "name": "musstewissen",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCPt9y2PvTdhxfNtmicvg0mA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/musstewissen-1066"
+      ]
+    },
+    {
+      "channelId": "UC146qqkUMTrn4nfSSOTNwiA",
+      "name": "musstewissen Chemie",
+      "handle": "@musstewissenChemie",
+      "url": "https://www.youtube.com/channel/UC146qqkUMTrn4nfSSOTNwiA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/musstewissen-1066"
+      ]
+    },
+    {
+      "channelId": "UCzOHLoNwbebvEkn7y6x-EWA",
+      "name": "musstewissen Deutsch",
+      "handle": "@musstewissenDeutsch",
+      "url": "https://www.youtube.com/channel/UCzOHLoNwbebvEkn7y6x-EWA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/musstewissen-1066"
+      ]
+    },
+    {
+      "channelId": "UCaxX8488TqU6bZdcKpxPVvQ",
+      "name": "musstewissen Mathe",
+      "handle": "@musstewissenMathe",
+      "url": "https://www.youtube.com/channel/UCaxX8488TqU6bZdcKpxPVvQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/musstewissen-1066"
+      ]
+    },
+    {
+      "channelId": "UC9RSWjfMU3qMixhigyHjEgw",
+      "name": "musstewissen Physik",
+      "handle": "@musstewissenPhysik",
+      "url": "https://www.youtube.com/channel/UC9RSWjfMU3qMixhigyHjEgw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/musstewissen-1066"
+      ]
+    },
+    {
+      "channelId": "UCiaJKXkZpYEWJYk_wbZTVDg",
+      "name": "Patchwork Gangsta",
+      "handle": "@PatchworkGangsta",
+      "url": "https://www.youtube.com/channel/UCiaJKXkZpYEWJYk_wbZTVDg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/patchwork-gangsta-12011"
+      ]
+    },
+    {
+      "channelId": "UCwCpW0IbR0Z2WJryfENq7jw",
+      "name": "Phil Laude",
+      "handle": "@PhilLaude",
+      "url": "https://www.youtube.com/channel/UCwCpW0IbR0Z2WJryfENq7jw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/phil-laude-10040"
+      ]
+    },
+    {
+      "channelId": "UC494xOMNWa9zlCuGqLT5Rog",
+      "name": "plan&los",
+      "handle": "@planundlos",
+      "url": "https://www.youtube.com/channel/UC494xOMNWa9zlCuGqLT5Rog",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/planlos-7751"
+      ]
+    },
+    {
+      "channelId": "UCdUvYz1uPPLQJcLGdF8Q0ZQ",
+      "name": "Planet Supreme",
+      "handle": "@PlanetSupreme",
+      "url": "https://www.youtube.com/channel/UCdUvYz1uPPLQJcLGdF8Q0ZQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/king-of-westberg-1073"
+      ]
+    },
+    {
+      "channelId": "UCAvDmceYiDUnbjwCE1JmtVw",
+      "name": "PlusOver",
+      "handle": "@PlusOver",
+      "url": "https://www.youtube.com/channel/UCAvDmceYiDUnbjwCE1JmtVw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/plusplusplus-11961"
+      ]
+    },
+    {
+      "channelId": "UClimlKiB3xLJlpP1BbzfXSA",
+      "name": "psychologeek",
+      "handle": "@psychologeek_funk",
+      "url": "https://www.youtube.com/channel/UClimlKiB3xLJlpP1BbzfXSA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/psychologeek-12132"
+      ]
+    },
+    {
+      "channelId": "UCXdfGoYTQq5eQXP6OJwWSQw",
+      "name": "Rayk Anders",
+      "handle": "@RaykAnders",
+      "url": "https://www.youtube.com/channel/UCXdfGoYTQq5eQXP6OJwWSQw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/rayk-anders-884"
+      ]
+    },
+    {
+      "channelId": "UCngQwWQ0OpiAjvSFU7bk1xw",
+      "name": "Rebecca Gubitzer",
+      "handle": "@RebeccaGubitzer",
+      "url": "https://www.youtube.com/channel/UCngQwWQ0OpiAjvSFU7bk1xw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/rebecca-gubitzer-11992"
+      ]
+    },
+    {
+      "channelId": "UCV6W8_nrWxJLQakqBHEvT3Q",
+      "name": "reporter",
+      "handle": "@reporter-offiziell",
+      "url": "https://www.youtube.com/channel/UCV6W8_nrWxJLQakqBHEvT3Q",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/reporter-11853"
+      ]
+    },
+    {
+      "channelId": "UCklBq_iZfDVAdOXik5scPIw",
+      "name": "Say What – Trends erklärt",
+      "handle": "@saywhattrendserklart8125",
+      "url": "https://www.youtube.com/channel/UCklBq_iZfDVAdOXik5scPIw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/say-what-12246"
+      ]
+    },
+    {
+      "channelId": "UCXkIg18K-7fM9CV8De3YBDQ",
+      "name": "Schreib Mich Ab - Der interaktive Hörspiel-Podcast",
+      "handle": "@SchreibMichAbPodcast",
+      "url": "https://www.youtube.com/channel/UCXkIg18K-7fM9CV8De3YBDQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/schreib-mich-ab-12271"
+      ]
+    },
+    {
+      "channelId": "UCrekPmyhv3HXbL8U61vwC4w",
+      "name": "Schruppert",
+      "handle": "@Schruppert",
+      "url": "https://www.youtube.com/channel/UCrekPmyhv3HXbL8U61vwC4w",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/schruppert-11926"
+      ]
+    },
+    {
+      "channelId": "UCGHQ7SuUXXfDdojL-4kLijw",
+      "name": "Schuld & Sühne",
+      "handle": "@schuldundsuehne",
+      "url": "https://www.youtube.com/channel/UCGHQ7SuUXXfDdojL-4kLijw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/schuld-und-suehne-12201"
+      ]
+    },
+    {
+      "channelId": "UCHtPL6HO2Fz0hZ_DCeAySfg",
+      "name": "Shapira Shapira",
+      "handle": "@shapirashapira50",
+      "url": "https://www.youtube.com/channel/UCHtPL6HO2Fz0hZ_DCeAySfg",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/shapira-shapira-11984"
+      ]
+    },
+    {
+      "channelId": "UCVA7EZEDNF2i_jI6RpQ4kog",
+      "name": "Simon Will",
+      "handle": "@simonwill",
+      "url": "https://www.youtube.com/channel/UCVA7EZEDNF2i_jI6RpQ4kog",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/simon-will-926"
+      ]
+    },
+    {
+      "channelId": "UCKGMHVipEvuZudhHD05FOYA",
+      "name": "Simplicissimus",
+      "handle": "@Simplicissimus",
+      "url": "https://www.youtube.com/channel/UCKGMHVipEvuZudhHD05FOYA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/simplicissimus-12075"
+      ]
+    },
+    {
+      "channelId": "UCVHD23taURtIiYmbabqvglA",
+      "name": "So Many Tabs",
+      "handle": "@SoManyTabs",
+      "url": "https://www.youtube.com/channel/UCVHD23taURtIiYmbabqvglA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/somanytabs-12189"
+      ]
+    },
+    {
+      "channelId": "UCyssY2eUKA2z_6_P4YEnONA",
+      "name": "Sonne, Tod & Sterne",
+      "handle": "@SonneTodSterne",
+      "url": "https://www.youtube.com/channel/UCyssY2eUKA2z_6_P4YEnONA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/sonne-tod-sterne-12315"
+      ]
+    },
+    {
+      "channelId": "UCMHo2UO5RQJPcC_abHvt_XQ",
+      "name": "soundsof",
+      "handle": "@soundsof1683",
+      "url": "https://www.youtube.com/channel/UCMHo2UO5RQJPcC_abHvt_XQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/soundsof-12144"
+      ]
+    },
+    {
+      "channelId": "UCECLBKGkpkLxVc0RCXdq9QQ",
+      "name": "SUPERPOLYPSYCHOLUM",
+      "handle": "@superpolypsycholum",
+      "url": "https://www.youtube.com/channel/UCECLBKGkpkLxVc0RCXdq9QQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/superpolypsycholum-1101"
+      ]
+    },
+    {
+      "channelId": "UCNFxmcCUN8OAgAuwI9IsKHw",
+      "name": "Theo Translucent",
+      "handle": null,
+      "url": "https://www.youtube.com/channel/UCNFxmcCUN8OAgAuwI9IsKHw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/theo-translucent-12190"
+      ]
+    },
+    {
+      "channelId": "UCYrhD43fAJcNe2oNUqRGQrw",
+      "name": "ultra einfach.",
+      "handle": "@ultra.einfach",
+      "url": "https://www.youtube.com/channel/UCYrhD43fAJcNe2oNUqRGQrw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/ultra-einfach-12418"
+      ]
+    },
+    {
+      "channelId": "UCxHxry8Wg02WJRzoejUWc_g",
+      "name": "ultraviolett stories",
+      "handle": "@ultraviolettstories",
+      "url": "https://www.youtube.com/channel/UCxHxry8Wg02WJRzoejUWc_g",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/ultraviolett-stories-12250"
+      ]
+    },
+    {
+      "channelId": "UCXGnTJAXCU0UG7OpFo0gr1A",
+      "name": "UNLOCK",
+      "handle": "@unlock9448",
+      "url": "https://www.youtube.com/channel/UCXGnTJAXCU0UG7OpFo0gr1A",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/unlock-12237"
+      ]
+    },
+    {
+      "channelId": "UCfixuyDHqyt84NOMU4QMKYA",
+      "name": "Valentinas Closet",
+      "handle": "@valentinascloset",
+      "url": "https://www.youtube.com/channel/UCfixuyDHqyt84NOMU4QMKYA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/valentinas-closet-12429"
+      ]
+    },
+    {
+      "channelId": "UChkVOG0PqkXIHHmkBGG15Ig",
+      "name": "WALULIS",
+      "handle": "@_Walulis",
+      "url": "https://www.youtube.com/channel/UChkVOG0PqkXIHHmkBGG15Ig",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/walulis-1031"
+      ]
+    },
+    {
+      "channelId": "UCo4693Ony4slDY5hR0ny-bw",
+      "name": "WALULIS DAILY",
+      "handle": "@WALULISDAILY",
+      "url": "https://www.youtube.com/channel/UCo4693Ony4slDY5hR0ny-bw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/walulis-daily-12068"
+      ]
+    },
+    {
+      "channelId": "UCW2sK2d-GhVK671pnu0AyOw",
+      "name": "Würfelbande",
+      "handle": "@wuerfelbande",
+      "url": "https://www.youtube.com/channel/UCW2sK2d-GhVK671pnu0AyOw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/wuerfelbande-11881"
+      ]
+    },
+    {
+      "channelId": "UCnUhBxYUn5rTlDdvoIvbstw",
+      "name": "XstreamTALK",
+      "handle": "@XstreamTALK",
+      "url": "https://www.youtube.com/channel/UCnUhBxYUn5rTlDdvoIvbstw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/xstreamtalk-12194"
+      ]
+    },
+    {
+      "channelId": "UCLoWcRy-ZjA-Erh0p_VDLjQ",
+      "name": "Y-Kollektiv",
+      "handle": "@ykollektiv",
+      "url": "https://www.youtube.com/channel/UCLoWcRy-ZjA-Erh0p_VDLjQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/ykollektiv-1059"
+      ]
+    },
+    {
+      "channelId": "UCv3u5ZoLyqUyQw_rOSdAfRw",
+      "name": "Y-zwei",
+      "handle": "@y-zwei",
+      "url": "https://www.youtube.com/channel/UCv3u5ZoLyqUyQw_rOSdAfRw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/ykollektiv-1059"
+      ]
+    },
+    {
+      "channelId": "UCcQlidLr9xQ6AdNz_hUukRw",
+      "name": "YEBOAH",
+      "handle": "@yeboahsVlogs",
+      "url": "https://www.youtube.com/channel/UCcQlidLr9xQ6AdNz_hUukRw",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/yeboahsvlogs-12005"
+      ]
+    },
+    {
+      "channelId": "UC-2D0N8RCgWIHG6IbqCqmzQ",
+      "name": "Ypsilon",
+      "handle": "@ypsilon7341",
+      "url": "https://www.youtube.com/channel/UC-2D0N8RCgWIHG6IbqCqmzQ",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/ypsilon-12184"
+      ]
+    },
+    {
+      "channelId": "UCKe1rGn9strTJa46RUU6--w",
+      "name": "Zimmer in the making",
+      "handle": "@zimmerinthemaking8565",
+      "url": "https://www.youtube.com/channel/UCKe1rGn9strTJa46RUU6--w",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/glanznatur-11995"
+      ]
+    },
+    {
+      "channelId": "UCSXrBUHb7DkSX8LgAdvFMHA",
+      "name": "zweifelsfrei.",
+      "handle": "@zweifelsfrei",
+      "url": "https://www.youtube.com/channel/UCSXrBUHb7DkSX8LgAdvFMHA",
+      "affiliations": [
+        "funk"
+      ],
+      "sources": [
+        "https://www.funk.net/formate/zweifelsfrei-12263"
+      ]
+    }
+  ],
+  "unresolvedHandles": [
+    {
+      "handle": "@absolute_mehrheit",
+      "name": "ABSOLUTE MEHRHEIT - der DIE DA OBEN!-Podcast",
+      "url": "https://www.youtube.com/@absolute_mehrheit",
+      "source": "https://www.funk.net/formate/absolute-mehrheit-der-die-da-obenpodcast-12334",
+      "status": "archiv"
+    },
+    {
+      "handle": "@BraveMädchen",
+      "name": "Brave Mädchen",
+      "url": "https://www.youtube.com/@BraveM%C3%A4dchen",
+      "source": "https://www.funk.net/formate/brave-maedchen-12422",
+      "status": "archiv"
+    },
+    {
+      "handle": "@chrismuellerr",
+      "name": "Chris Müller",
+      "url": "https://www.youtube.com/@chrismuellerr",
+      "source": "https://www.funk.net/formate/chris-mueller-12311",
+      "status": "archiv"
+    },
+    {
+      "handle": "@CinemaStrikesShort",
+      "name": "Cinema Strikes Back",
+      "url": "https://www.youtube.com/@CinemaStrikesShort",
+      "source": "https://www.funk.net/formate/cinema-strikes-back-11664",
+      "status": "active"
+    },
+    {
+      "handle": "@Cooked_offiziell",
+      "name": "Cooked",
+      "url": "https://www.youtube.com/@Cooked_offiziell",
+      "source": "https://www.funk.net/formate/cooked-12388",
+      "status": "active"
+    },
+    {
+      "handle": "@Emmazing_funk",
+      "name": "emmazing",
+      "url": "https://www.youtube.com/@Emmazing_funk",
+      "source": "https://www.funk.net/formate/emmazing-12415",
+      "status": "active"
+    },
+    {
+      "handle": "@Fleischwolfofficial",
+      "name": "Fleischwolf",
+      "url": "https://www.youtube.com/@Fleischwolfofficial",
+      "source": "https://www.funk.net/formate/fleischwolf-12420",
+      "status": "active"
+    },
+    {
+      "handle": "@GeoGoatGG",
+      "name": "GeoGoat",
+      "url": "https://www.youtube.com/@GeoGoatGG",
+      "source": "https://www.funk.net/formate/geogoat-12419",
+      "status": "active"
+    },
+    {
+      "handle": "@Geschichtsgulasch",
+      "name": "Geschichtsgulasch",
+      "url": "https://www.youtube.com/@Geschichtsgulasch",
+      "source": "https://www.funk.net/formate/geschichtsgulasch-12358",
+      "status": "archiv"
+    },
+    {
+      "handle": "@JuliavsJoey",
+      "name": "Julia vs Joey",
+      "url": "https://www.youtube.com/@JuliavsJoey",
+      "source": "https://www.funk.net/formate/julia-vs-joey-12340",
+      "status": "active"
+    },
+    {
+      "handle": "@Luxtroy",
+      "name": "Luxtroy",
+      "url": "https://www.youtube.com/@Luxtroy",
+      "source": "https://www.funk.net/formate/luxtroy-12321",
+      "status": "active"
+    },
+    {
+      "handle": "@SportschauFussball",
+      "name": null,
+      "url": "https://www.youtube.com/@SportschauFussball",
+      "source": "https://www1.wdr.de/hilfe/wdr-soziale-netzwerke-104.html",
+      "status": "official"
+    },
+    {
+      "handle": "@Turkei100",
+      "name": "Türkei100",
+      "url": "https://www.youtube.com/@Turkei100",
+      "source": "https://www.funk.net/formate/tuerkei100-12325",
+      "status": "archiv"
+    },
+    {
+      "handle": "@wahr_so",
+      "name": "wahr_so",
+      "url": "https://www.youtube.com/@wahr_so",
+      "source": "https://www.funk.net/formate/wahrso-12384",
+      "status": "active"
+    },
+    {
+      "handle": "@WahrscheinlichPeinlich",
+      "name": "Wahrscheinlich Peinlich",
+      "url": "https://www.youtube.com/@WahrscheinlichPeinlich",
+      "source": "https://www.funk.net/formate/wahrscheinlich-peinlich-12247",
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "files": [
+    "background/src/00-provider-targets.js"
+  ],
+  "exports": {
+    "getProviderTarget": {
+      "kind": "function",
+      "writable": false
+    },
+    "listProviderTargetIds": {
+      "kind": "function",
+      "writable": false
+    },
+    "refreshStreamShellProviderTargets": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+        "write": false
+      },
+      "normalizeStreamShellProviderRegistry": {
+        "write": false
+      },
+      "isStreamShellBuiltinProvider": {
+        "write": false
+      }
+    }
+  }
+}

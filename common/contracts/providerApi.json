@@ -1,0 +1,152 @@
+{
+  "files": [
+    "common/src/provider-api-core.js",
+    "common/src/provider-resource-governor.js",
+    "common/src/provider-api-self-test.js",
+    "common/src/provider-api-resume.js",
+    "common/src/provider-api-start.js"
+  ],
+  "exports": {
+    "initializeContinueWatchingCompletePercent": {
+      "kind": "function",
+      "writable": false
+    },
+    "providerApiOn": {
+      "kind": "function",
+      "writable": false
+    },
+    "registerProviderAdapter": {
+      "kind": "function",
+      "writable": false
+    },
+    "providerApiNotifyExtensionChange": {
+      "kind": "function",
+      "writable": false
+    },
+    "makeCapability": {
+      "kind": "function",
+      "writable": false
+    },
+    "getProviderMediaSnapshot": {
+      "kind": "function",
+      "writable": false
+    },
+    "getProviderAdapter": {
+      "kind": "function",
+      "writable": false
+    },
+    "startProviderFeatureOnce": {
+      "kind": "function",
+      "writable": false
+    },
+    "getProviderResourceGovernorState": {
+      "kind": "function",
+      "writable": false
+    },
+    "onProviderResourceGovernorChange": {
+      "kind": "function",
+      "writable": false
+    },
+    "shouldProviderResourceObserveDom": {
+      "kind": "function",
+      "writable": false
+    },
+    "shouldProviderResourceRunVisualWork": {
+      "kind": "function",
+      "writable": false
+    },
+    "createProviderResourceLoop": {
+      "kind": "function",
+      "writable": false
+    },
+    "startProviderResourceGovernor": {
+      "kind": "function",
+      "writable": false
+    },
+    "getProviderApiSelfTest": {
+      "kind": "function",
+      "writable": false
+    },
+    "publishProviderApiSelfTest": {
+      "kind": "function",
+      "writable": false
+    },
+    "updateContinueWatching": {
+      "kind": "function",
+      "writable": false
+    },
+    "cancelPendingProviderResume": {
+      "kind": "function",
+      "writable": false
+    },
+    "startProviderApi": {
+      "kind": "function",
+      "writable": false
+    },
+    "isContinueWatchingComplete": {
+      "kind": "function",
+      "writable": false
+    },
+    "rebuildProviderAdapterForRepair": {
+      "kind": "function",
+      "writable": false
+    },
+    "shouldProviderResourceRunDvdAnarchy": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "normalizeContinueWatchingCompletePercent": {
+        "write": false
+      },
+      "normalizeProviderResumeUrl": {
+        "write": false
+      },
+      "getProviderMediaIdentity": {
+        "write": false
+      },
+      "clampProviderSeekTarget": {
+        "write": false
+      },
+      "resolveProviderMediaLink": {
+        "write": false
+      },
+      "isProviderOwnedMediaUrl": {
+        "write": false
+      }
+    },
+    "bootstrap": {
+      "readPlayerProviderLabel": {
+        "write": false
+      },
+      "recordProviderFlightEvent": {
+        "write": false
+      },
+      "delay": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "getCurrentProvider": {
+        "write": false
+      },
+      "getPrimaryVideo": {
+        "write": false
+      },
+      "getPlaybackSnapshot": {
+        "write": false
+      },
+      "isWatchContext": {
+        "write": false
+      },
+      "getProviderTitle": {
+        "write": false
+      },
+      "getProviderArtwork": {
+        "write": false
+      }
+    }
+  }
+}

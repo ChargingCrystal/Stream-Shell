@@ -1,0 +1,704 @@
+{
+  "twitch-automation": {
+    "keywords": [
+      "twitch",
+      "autojoin",
+      "viewer",
+      "marbles"
+    ],
+    "files": [
+      "providers/player/twitch-automation.js",
+      "providers/player/twitch-utility.js",
+      "background/src/05aa-twitch-workspace-v2.js"
+    ],
+    "connection": "Managed-slot admission and runtime messages; lazy automation registration through Twitch utility. See providers/AGENTS.md.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "background/tests/twitch-*.test.js",
+        "background/tests/native-twitch-map-cleanup.test.js",
+        "background/tests/diagnostics-panel-cache.test.js",
+        "background/tests/message-router-boundary.test.js"
+      ],
+      "manual": [
+        "In Wide on Opera, verify a stream switch, F5 and scheduled refresh across managed slots."
+      ]
+    }
+  },
+  "youtube-filters": {
+    "keywords": [
+      "youtube",
+      "blocklist",
+      "members",
+      "blur",
+      "shorts"
+    ],
+    "files": [
+      "providers/player/youtube-blocklist.js",
+      "shared/youtube-blocklist-core.js",
+      "background/src/09a-youtube-blocklist-api.js",
+      "dashboard/src/youtube-blocklist-settings.js"
+    ],
+    "connection": "youtube-blocklist-api messages; shared normalized rules; one content-script renderer.",
+    "checks": {
+      "bundles": [
+        "background",
+        "dashboard"
+      ],
+      "tests": [
+        "background/tests/youtube-blocklist-*.test.js",
+        "shared/tests/youtube-members.test.cjs",
+        "dashboard/tests/settings-storage-contract.test.js"
+      ],
+      "manual": [
+        "Run npm run test:browser with Playwright + Chromium.",
+        "In Opera, verify Blur/Remove on video, channel and Shorts cards, including members-only content."
+      ]
+    }
+  },
+  "media-library": {
+    "keywords": [
+      "watchlist",
+      "continue",
+      "library",
+      "anilist",
+      "tmdb",
+      "progress"
+    ],
+    "files": [
+      "media/watchlist.js",
+      "media/continue-watching.js",
+      "media/external-library.js",
+      "media/history.js",
+      "background/src/library-storage.js",
+      "landing/src/library.js",
+      "landing/src/media-matching.js",
+      "landing/src/cross-source.js",
+      "landing/src/search.js",
+      "landing/src/media-ui.js"
+    ],
+    "connection": "Search and Library use the dependency-free mediaMatching contract to pair TMDB and AniList records. Library owns saved actions. Landing and Compact share these sources and the existing media APIs.",
+    "checks": {
+      "bundles": [
+        "background",
+        "landing",
+        "compact"
+      ],
+      "tests": [
+        "background/tests/library-storage.test.js",
+        "landing/tests/*.test.js",
+        "media/tests/*.test.js"
+      ],
+      "manual": [
+        "In Wide and Compact, toggle merged search with existing results and delete a linked TMDB/AniList entry.",
+        "Verify Continue thresholds and provider toggles with saved progress."
+      ]
+    }
+  },
+  "native-titlebar": {
+    "keywords": [
+      "native",
+      "titlebar",
+      "focus",
+      "alttab",
+      "snipping",
+      "zorder",
+      "titelbar",
+      "host shutdown",
+      "hwnd claims",
+      "taskbar",
+      "window colors",
+      "native status"
+    ],
+    "files": [
+      "native/titlebar-src/01-HostLifecycle-And-WindowProc.cs",
+      "native/titlebar-src/03-Surface-Ownership-And-Twitch-ZOrder.cs",
+      "native/titlebar-src/04-Surface-Claims-And-Rebind.cs",
+      "native/titlebar-src/06-Overlay-State-Synchronization.cs",
+      "native/titlebar-src/07-Chrome-Theme.cs",
+      "native/titlebar-src/08-Taskbar-Setup-And-Sync.cs",
+      "native/titlebar-src/09-AltTab-Window-Ownership.cs",
+      "native/titlebar-src/10-Taskbar-Window-Identity.cs",
+      "native/titlebar-src/13-Overlay-Geometry.cs",
+      "native/titlebar-src/15-Native-ReadLoop-And-Status.cs",
+      "native/titlebar-src/16-Native-Command-Routing.cs",
+      "native/titlebar-src/17-Control-Bridge.cs",
+      "native/titlebar-src/18-Json-Diagnostics-And-Cleanup.cs",
+      "background/src/06-titlebar.js",
+      "native/titlebar-contract.json",
+      "background/src/titlebar-actions.js",
+      "background/src/titlebar-twitch-lifecycle.js"
+    ],
+    "connection": "Titlebar transport binds command and Twitch claim handlers at worker startup. Win32 state fields stay with lifecycle, geometry, display, taskbar, Alt-Tab or telemetry. The native dependency contract names the exact consumer and owner of each cross-file operation.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "native/tests/foreign-focus-z-order.test.js",
+        "native/tests/titlebar-lifecycle-ownership.test.js",
+        "background/tests/native-twitch-map-cleanup.test.js",
+        "background/tests/native-titlebar-nonblocking.test.js",
+        "background/tests/dynamic-titlebar.test.js",
+        "background/tests/application-boundaries.test.js"
+      ],
+      "manual": [
+        "On Windows run native/tests/compile-titlebar-host.ps1 and native/tests/test-hang-diagnostics.ps1.",
+        "With the helper installed, verify taskbar grouping, active provider colors and Alt-Tab in Wide and Compact. Check Snipping Tool stays in front and the host exits after closing Opera GX."
+      ]
+    }
+  },
+  "audio-offscreen": {
+    "keywords": [
+      "offscreen",
+      "audio",
+      "volume",
+      "capture"
+    ],
+    "files": [
+      "background/src/06a-volume-capture.js",
+      "offscreen/volume-audio.js",
+      "offscreen/titlebar-svg.js"
+    ],
+    "connection": "Existing runtime messages; offscreen DOM/audio lifecycle owned by worker.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "offscreen/tests/titlebar-svg.test.js"
+      ],
+      "manual": [
+        "Verify volume capture and audio cleanup in Opera GX."
+      ]
+    }
+  },
+  "dashboard-now-playing": {
+    "keywords": [
+      "now playing",
+      "artwork",
+      "playback status",
+      "dashboard media"
+    ],
+    "files": [
+      "dashboard/src/now-playing-ui.js",
+      "dashboard/src/now-playing-render.js",
+      "dashboard/src/now-playing-progress.js",
+      "dashboard/src/now-playing-artwork.js",
+      "dashboard/src/selected-media.js"
+    ],
+    "connection": "Now Playing owns its DOM, activation, and provider snapshots. Diagnostics reads playback and rating projections. Discovery owns selected-media and availability state.",
+    "checks": {
+      "bundles": [
+        "dashboard"
+      ],
+      "tests": [
+        "dashboard/tests/now-playing-storage.test.js",
+        "dashboard/tests/hidden-idle-budget.test.js",
+        "dashboard/tests/dashboard-ui-ownership.test.js"
+      ],
+      "manual": [
+        "Switch providers in Opera GX and verify artwork, progress and Diagnostics agree."
+      ]
+    }
+  },
+  "provider-layout": {
+    "keywords": [
+      "providers",
+      "custom provider",
+      "reorder",
+      "accent",
+      "farbe",
+      "dashboard"
+    ],
+    "files": [
+      "dashboard/src/provider-layout-settings.js",
+      "dashboard/src/provider-registry.js",
+      "shared/provider-registry-core.js",
+      "background/src/06-titlebar.js"
+    ],
+    "connection": "Dashboard provider registry owns queued writes, including imports. Shared visibility projection feeds Dashboard, previews and the native Titlebar payload.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "dashboard/tests/provider-layout-reorder.test.js",
+        "dashboard/tests/provider-settings-layout.test.js",
+        "dashboard/tests/provider-registry.test.js",
+        "background/tests/dynamic-titlebar.test.js",
+        "dashboard/tests/settings-storage-contract.test.js"
+      ],
+      "manual": [
+        "Check dashboard and titlebar order, including overflow and custom providers."
+      ]
+    }
+  },
+  "subscriptions-finance": {
+    "keywords": [
+      "abo",
+      "billing",
+      "price",
+      "preis",
+      "finanzen",
+      "subscription",
+      "cobol",
+      "finance"
+    ],
+    "files": [
+      "shared/subscription-finance-store.js",
+      "dashboard/src/settings-subscriptions.js",
+      "dashboard/src/subscription-settings.js",
+      "landing/src/subscriptions.js",
+      "landing/src/finance.js",
+      "background/src/08-subscriptions.js"
+    ],
+    "connection": "The Settings page owns navigation and form events. The Subscriptions contract renders from explicit inputs and serializes configuration writes. The shared Finance store owns price and cadence writes from Settings and Wide Finance. Reconcile reads saved prices. Background handles subscription status sync.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "background/tests/subscription-config.test.js",
+        "landing/tests/finance-entry.test.js"
+      ],
+      "manual": [
+        "Edit price and cadence from each surface and verify the other reflects the edit."
+      ]
+    }
+  },
+  "diagnostics": {
+    "keywords": [
+      "diagnose",
+      "freeze",
+      "flight recorder",
+      "self-test",
+      "hang"
+    ],
+    "files": [
+      "dashboard/src/settings-diagnostics.js",
+      "background/src/00a-flight-recorder.js",
+      "background/src/06-titlebar.js",
+      "background/src/13-self-test.js",
+      "background/src/13a-dashboard-diagnostics.js",
+      "native/titlebar-src/19-Native-Resilience-And-Health.cs"
+    ],
+    "connection": "Dashboard Settings owns the Diagnostics overlay and requests worker diagnostics. Native host reports health via the titlebar bridge.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "dashboard/tests/dashboard-ui-ownership.test.js",
+        "background/tests/diagnostics-panel-cache.test.js",
+        "background/tests/native-resilience-regression.test.js",
+        "background/tests/performance-blackbox.test.js",
+        "native/tests/hang-timing.test.js"
+      ],
+      "manual": [
+        "Export diagnostics in Opera and inspect the report near the incident timestamp."
+      ]
+    }
+  },
+  "twitch-player-recovery": {
+    "keywords": [
+      "errorRecovery",
+      "player error",
+      "reload",
+      "wiedergabefehler"
+    ],
+    "files": [
+      "providers/player/twitch-error-recovery.js",
+      "providers/player/twitch-automation.js",
+      "background/src/09-message-router.js",
+      "background/src/05aa-twitch-workspace-v2.js"
+    ],
+    "connection": "The gateway maps message types to the Twitch domain API loadTwitchWorkspaceV2Content. The Twitch domain verifies the slot and injects recovery before automation. Automation owns polling and disposal. Recovery owns retry decisions and per-tab state.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "background/tests/twitch-error-recovery.test.js",
+        "background/tests/twitch-staged-content-startup.test.js",
+        "background/tests/twitch-automation-code-split.test.js"
+      ],
+      "manual": [
+        "Check explicit player error recovery in a managed slot and confirm ordinary Twitch pages remain unaffected."
+      ]
+    }
+  },
+  "continue-watching": {
+    "keywords": [
+      "continue",
+      "weiterschauen",
+      "progress",
+      "wiedergabefortschritt"
+    ],
+    "files": [
+      "shared/continue-progress-rules.js",
+      "media/continue-watching.js",
+      "landing/src/library.js",
+      "common/src/provider-api-resume.js",
+      "background/src/08a-continue-watching.js"
+    ],
+    "connection": "Playback publishes progress through the provider API. The media store owns policy updates and the view snapshot consumed by Wide and Compact.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "media/tests/continue-policy.test.js"
+      ],
+      "manual": [
+        "Open Continue in Wide and Compact and verify the provider switches, range and retained items."
+      ]
+    }
+  },
+  "settings": {
+    "keywords": [
+      "settings",
+      "einstellungen",
+      "settings storage",
+      "import",
+      "export"
+    ],
+    "files": [
+      "dashboard/src/settings-storage.js",
+      "dashboard/src/settings-runtime.js",
+      "dashboard/src/settings-controls.js"
+    ],
+    "connection": "Settings owns hydration, validation and import/export.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "dashboard/tests/settings-storage-contract.test.js",
+        "dashboard/tests/settings-validation.test.js"
+      ],
+      "manual": []
+    }
+  },
+  "provider-seek": {
+    "keywords": [
+      "seek",
+      "spulen",
+      "playback position"
+    ],
+    "files": [
+      "common/src/provider-seek.js",
+      "common/src/provider-api-core.js",
+      "common/src/provider-adapter-netflix.js"
+    ],
+    "connection": "The shared player port clamps absolute seek targets for the base HTML player and Netflix. The caller owns validation, readiness and transport.",
+    "checks": {
+      "bundles": [
+        "common"
+      ],
+      "tests": [
+        "common/tests/provider-api-contract.test.js"
+      ],
+      "manual": [
+        "Switch between Prime Video and Netflix and check resume, seeking near the end and fullscreen playback."
+      ]
+    }
+  },
+  "windowed-player-recovery": {
+    "keywords": [
+      "windowed player",
+      "windowed restore",
+      "display scoped",
+      "windowed toggle",
+      "youtube extras"
+    ],
+    "files": [
+      "common/src/windowed-player-start.js",
+      "common/src/provider-adapter-youtube.js",
+      "common/src/playback-utilities.js",
+      "common/src/provider-safe-mode.js",
+      "common/src/provider-repair.js"
+    ],
+    "connection": "Windowed Player owns scoped mode writes and resolves settings for Safe Mode exit and repair. The YouTube adapter owns its extras settings and applies storage batches synchronously.",
+    "checks": {
+      "bundles": [
+        "common"
+      ],
+      "tests": [
+        "common/tests/windowed-player-storage-order.test.js",
+        "common/tests/provider-safe-mode.test.js",
+        "common/tests/provider-repair-settings.test.js",
+        "common/tests/provider-feature-start-lifecycle.test.js"
+      ],
+      "manual": [
+        "Apply a display-specific override and verify Safe Mode exit and runtime repair restore the configured mode in Opera GX. Exercise double-click toggles and clearing the YouTube extras override."
+      ]
+    }
+  },
+  "subtitle-preferences": {
+    "keywords": [
+      "disney subtitles",
+      "subtitle preferences",
+      "untertitel"
+    ],
+    "files": [
+      "common/src/playback-utilities-core.js",
+      "common/src/playback-utilities.js",
+      "common/src/provider-adapter-disney.js"
+    ],
+    "connection": "Playback keeps the live settings store private. The Disney adapter reads subtitle preferences on demand for presentation and diagnostics.",
+    "checks": {
+      "bundles": [
+        "common"
+      ],
+      "tests": [
+        "common/tests/disney-subtitle-preferences.test.js",
+        "common/tests/provider-safe-mode.test.js",
+        "common/tests/provider-repair-settings.test.js",
+        "common/tests/visual-anarchy-director.test.js"
+      ],
+      "manual": [
+        "Change Disney subtitle appearance and toggle Safe Mode in Opera GX."
+      ]
+    }
+  },
+  "provider-safe-mode": {
+    "keywords": [
+      "safe mode",
+      "safe-mode",
+      "provider cleanup"
+    ],
+    "files": [
+      "common/src/provider-safe-mode.js",
+      "common/src/youtube-utilities-start.js",
+      "common/src/netflix-enhancements.js",
+      "common/src/prime-enhancements.js",
+      "common/src/provider-adapter-crunchyroll.js"
+    ],
+    "connection": "The Provider API coordinates Safe Mode. Providers own feature cleanup and restoration.",
+    "checks": {
+      "bundles": [
+        "common"
+      ],
+      "tests": [
+        "common/tests/provider-safe-mode.test.js",
+        "common/tests/provider-dom-governor-wake-budget.test.js",
+        "common/tests/youtube-observer-wake-budget.test.js"
+      ],
+      "manual": [
+        "Toggle Safe Mode in Opera GX and verify provider presentation and automation recover."
+      ]
+    }
+  },
+  "provider-repair": {
+    "keywords": [
+      "provider repair",
+      "reparatur",
+      "adapter"
+    ],
+    "files": [
+      "common/src/provider-repair.js",
+      "common/src/provider-api-core.js",
+      "common/src/playback-utilities-core.js",
+      "background/src/14-repair.js"
+    ],
+    "connection": "Worker dispatches repair to the provider runtime. Health calls the settings reload operations owned by Playback and each provider before rebuilding the adapter.",
+    "checks": {
+      "bundles": [
+        "common"
+      ],
+      "tests": [
+        "common/tests/provider-api-contract.test.js",
+        "common/tests/provider-feature-start-lifecycle.test.js",
+        "common/tests/provider-repair-settings.test.js"
+      ],
+      "manual": [
+        "Run Reinitialize runtime in Opera GX diagnostics and verify saved provider settings take effect."
+      ]
+    }
+  },
+  "mangayomi": {
+    "keywords": [
+      "mangayomi",
+      "search bridge"
+    ],
+    "files": [
+      "background/src/05-mangayomi.js",
+      "background/src/09-message-router.js",
+      "landing/src/mangayomi-search-handoff.js",
+      "integrations/mangayomi/StreamShellMangayomiHost.cs"
+    ],
+    "connection": "Wide and Compact reuse the Landing caller; the worker returns the native lookup reply to that caller.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "background/tests/mangayomi-*.test.js",
+        "landing/tests/mangayomi-search-handoff.test.js",
+        "integrations/mangayomi/tests/*-contract.test.js"
+      ],
+      "manual": [
+        "With the patched fork installed on Windows, verify lookup renders in the originating Search panel in Wide and Compact, then open a hit."
+      ]
+    }
+  },
+  "discord": {
+    "keywords": [
+      "discord",
+      "voice",
+      "landing visibility",
+      "foreground bounds"
+    ],
+    "files": [
+      "background/src/05-discord.js",
+      "background/src/05-discord-native.js",
+      "background/src/10-window-visibility.js",
+      "integrations/discord/StreamShellDiscordHost.cs",
+      "integrations/discord/tests/compile-discord-host.ps1"
+    ],
+    "connection": "The Discord transport serves window actions and the Landing foreground probe. Events gates the visibility query on shutdown.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "background/tests/discord-native-contract.test.js",
+        "background/tests/message-router-boundary.test.js"
+      ],
+      "manual": [
+        "Compile and exercise installed Discord and Dashboard switching on Windows."
+      ]
+    }
+  },
+  "prime-skip": {
+    "keywords": [
+      "prime",
+      "skip",
+      "vorspann"
+    ],
+    "files": [
+      "common/src/prime-enhancements.js",
+      "common/src/provider-adapter-prime.js"
+    ],
+    "connection": "Prime adapter and provider-specific DOM work.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "common/tests/provider-api-contract.test.js"
+      ],
+      "manual": [
+        "Verify live skip behavior on Prime Video."
+      ]
+    }
+  },
+  "shutdown": {
+    "keywords": [
+      "shutdown",
+      "herunterfahren",
+      "fenster",
+      "\u00f6ffnen",
+      "window"
+    ],
+    "files": [
+      "background/src/07-shutdown.js",
+      "background/src/00-config-home.js",
+      "background/src/13-self-test.js",
+      "background/src/02-providers.js",
+      "background/src/03-landing-window.js",
+      "background/src/04-dashboard-window.js"
+    ],
+    "connection": "Workspace gates the transition queue and popup reopening. Shutdown closes resources.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "background/tests/message-router-boundary.test.js",
+        "background/tests/warm-provider-focus.test.js",
+        "background/tests/renderer-startup-admission.test.js",
+        "background/tests/shutdown-lifecycle.test.js"
+      ],
+      "manual": [
+        "Verify shutdown and reopening in Opera GX."
+      ]
+    }
+  },
+  "unified-remote": {
+    "keywords": [
+      "unified remote",
+      "remote"
+    ],
+    "files": [
+      "integrations/unified-remote/Remotes/Custom/Stream Shell/remote.lua",
+      "native/titlebar-src/17-Control-Bridge.cs"
+    ],
+    "connection": "Remote commands cross the native control bridge."
+  },
+  "runtime-protocols": {
+    "keywords": [
+      "runtime",
+      "ipc",
+      "protocol",
+      "page bridge",
+      "offscreen"
+    ],
+    "files": [
+      "docs/RUNTIME-PROTOCOLS.md",
+      "tools/architecture/protocol-contracts.json",
+      "background/src/09-message-router.js",
+      "tools/architecture/message-shapes.json",
+      "tools/architecture/dynamic-messages.json",
+      "background/src/state-notifications.js",
+      "background/src/state-publisher.js"
+    ],
+    "connection": "Start with the message or boundary in the runtime protocol inventory, then follow its sender and receiver links.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "background/tests/message-router-boundary.test.js",
+        "background/tests/dashboard-ipc-regression.test.js",
+        "providers/tests/page-bridge-contract.test.js",
+        "offscreen/tests/volume-audio-contract.test.js",
+        "offscreen/tests/titlebar-svg.test.js",
+        "background/tests/discord-native-contract.test.js",
+        "tools/tests/boundary-guards.test.mjs"
+      ],
+      "manual": [
+        "Check live Opera GX behavior and the relevant installed Windows native helpers."
+      ]
+    }
+  },
+  "provider-resources": {
+    "keywords": [
+      "resource governor",
+      "resources",
+      "window focus",
+      "focus storm",
+      "twitch slot focus",
+      "provider background work"
+    ],
+    "files": [
+      "background/src/10a-resource-governor.js",
+      "background/src/11-playback-state-events.js",
+      "background/src/05aa-twitch-workspace-v2.js"
+    ],
+    "connection": "Events resolves managed window IDs and gates broadcasts on lifecycle. Resources reports window facts to provider tabs. Wide Events passes the slot and window IDs to Twitch, which owns coalesced selection persistence.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "background/tests/window-event-backpressure.test.js",
+        "background/tests/twitch-passive-focus.test.js",
+        "background/tests/message-router-boundary.test.js"
+      ],
+      "manual": [
+        "Check foreground/background provider transitions in Wide and Compact."
+      ]
+    }
+  },
+  "provider-targets": {
+    "keywords": [
+      "provider targets",
+      "provider catalog",
+      "custom provider",
+      "provider url",
+      "provider switching"
+    ],
+    "files": [
+      "background/src/00-provider-targets.js",
+      "background/src/00-config-home.js",
+      "background/src/02-providers.js",
+      "shared/provider-registry-core.js"
+    ],
+    "connection": "Worker consumers use named catalog lookups. Workspace and Providers coordinate windows separately.",
+    "checks": {
+      "bundles": [],
+      "tests": [
+        "background/tests/custom-provider-window.test.js",
+        "background/tests/diagnostics-panel-cache.test.js",
+        "background/tests/dashboard-ipc-regression.test.js"
+      ],
+      "manual": [
+        "Open a custom provider and verify its next explicit activation uses the edited URL."
+      ]
+    }
+  }
+}

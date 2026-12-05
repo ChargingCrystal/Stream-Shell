@@ -31,6 +31,10 @@
         Roboto: "Roboto, Arial, sans-serif"
     };
 
+    function getSubtitleFontStack(font) {
+        return SUBTITLE_FONT_STACKS[font];
+    }
+
     const PLAYBACK_UTILITY_GLOBAL_KEYS = new Set([
         "streamShellPlaybackAnarchy",
         "streamShellSubtitleAnarchy",
@@ -75,6 +79,28 @@
         ...playbackUtilityDefaults
     };
 
+    function clearPlaybackSubtitlePresentation() {
+        const root = document.documentElement;
+        if (!root) return;
+
+        root.removeAttribute("data-stream-shell-subtitle-override");
+        root.removeAttribute("data-stream-shell-subtitle-font-override");
+        root.removeAttribute("data-stream-shell-subtitle-provider");
+        root.style.removeProperty("--stream-shell-subtitle-scale");
+        root.style.removeProperty("--stream-shell-subtitle-color");
+        root.style.removeProperty("--stream-shell-subtitle-font");
+    }
+
+    function getPlaybackSubtitlePreferences(provider) {
+        return {
+            overrideEnabled: playbackUtilitySettings[`streamShellSubtitleOverride_${provider}`] === true,
+            anarchyEnabled: playbackUtilitySettings.streamShellSubtitleAnarchy === true,
+            scale: playbackUtilitySettings[`streamShellSubtitleScale_${provider}`],
+            color: playbackUtilitySettings[`streamShellSubtitleColor_${provider}`],
+            font: playbackUtilitySettings[`streamShellSubtitleFont_${provider}`]
+        };
+    }
+
     function playbackUtilityKeysForProvider(provider) {
         const keys = Object.keys(playbackUtilityDefaults).filter(
             key => PLAYBACK_UTILITY_GLOBAL_KEYS.has(key) ||
@@ -83,7 +109,7 @@
 
         if (provider === "youtube" || provider === "crunchyroll") {
             keys.push(
-                displayScopedStorageKey(
+                (0, ssPlayerPorts.bootstrap.displayScopedStorageKey)(
                     `streamShellDoubleClickWindowed_${provider}`
                 )
             );
@@ -92,9 +118,24 @@
         return keys;
     }
 
+    async function reloadPlaybackUtilitySettings(provider) {
+        const keys = playbackUtilityKeysForProvider(provider);
+        if (!keys.length) return;
+
+        try {
+            const stored = await chrome.storage.local.get(keys);
+            for (const key of keys) {
+                playbackUtilitySettings[key] = stored[key] === undefined
+                    ? playbackUtilityDefaults[key]
+                    : stored[key];
+            }
+        } catch {
+        }
+    }
+
     function windowedDoubleClickEnabled(provider) {
         const baseKey = `streamShellDoubleClickWindowed_${provider}`;
-        const scopedKey = displayScopedStorageKey(baseKey);
+        const scopedKey = (0, ssPlayerPorts.bootstrap.displayScopedStorageKey)(baseKey);
 
         if (Object.prototype.hasOwnProperty.call(playbackUtilitySettings, scopedKey)) {
             return playbackUtilitySettings[scopedKey] === true;

@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.40: a viewer raid is only canceled via its positively identified
  * banner/Leave button or an explicitly tagged raid referral; never trap
  * legitimate user channel changes. */
@@ -32,7 +33,7 @@ let roots=[];
 const recoveryStops=[];
 const context=vm.createContext({
     Element,Date,Number,Array,Set,WeakMap,
-    core:{stopPlaybackRecovery:reason=>recoveryStops.push(reason)},
+    window:{__streamShellTwitchCoreV1:{stopPlaybackRecovery:reason=>recoveryStops.push(reason)}},
     document:{querySelectorAll(){return roots;}},
     getComputedStyle:()=>({display:'block',visibility:'visible',opacity:'1'}),
     raidProtectionEnabled:true,raidGuardCooldownUntil:0,raidGuardMetrics:labels,
@@ -77,7 +78,7 @@ const cx=vm.createContext({
     isTwitchDropsUrl:()=>false,
     twitchWorkspaceV2ChannelFromUrl:url=>new URL(url).pathname.slice(1).split('/')[0],
     inferTwitchWorkspaceV2Kind:()=> 'stream',
-    setTwitchWorkspaceV2Record:async next=>{persist++;record=next;return next;},
+    updateTwitchWorkspaceV2Record:async change=>{const next=change(record);if(next && next!==record){persist++;record=next;}return next;},
     syncTwitchWorkspaceV2StreamRefreshAlarms:async()=>{alarms++;},
     rememberTwitchContentUrl:async()=>{},
     recordFlightEvent:async()=>{},

@@ -63,11 +63,12 @@ function getLiveNowPlayingCurrentTime(
 
 
 function refreshNowPlayingProgress() {
+    const leftMode = (0, ssDashboardPorts.state.readDashboardLeftMode)();
     const provider =
-        PROVIDERS.has(
-            currentLeftMode
+        (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(
+            leftMode
         )
-            ? currentLeftMode
+            ? leftMode
             : null;
 
 

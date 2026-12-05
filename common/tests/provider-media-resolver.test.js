@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /** v0.20.23: MV3 provider message listener handles sync throws and async failures. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

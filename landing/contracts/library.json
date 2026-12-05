@@ -1,0 +1,181 @@
+{
+  "files": [
+    "landing/src/library.js",
+    "landing/src/watchlist-transfer.js",
+    "landing/src/cross-source.js"
+  ],
+  "exports": {
+    "refreshWatchlistCache": {
+      "kind": "function",
+      "writable": false
+    },
+    "showWatchlist": {
+      "kind": "function",
+      "writable": false
+    },
+    "isSaved": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellLinkedMediaRow": {
+      "kind": "function",
+      "writable": false
+    },
+    "showContinueWatching": {
+      "kind": "function",
+      "writable": false
+    },
+    "showRecent": {
+      "kind": "function",
+      "writable": false
+    },
+    "showDirectLinks": {
+      "kind": "function",
+      "writable": false
+    },
+    "importWatchlistFile": {
+      "kind": "function",
+      "writable": false
+    },
+    "exportWatchlist": {
+      "kind": "function",
+      "writable": false
+    },
+    "removeWatchlistItem": {
+      "kind": "function",
+      "writable": false
+    },
+    "resumeContinueWatching": {
+      "kind": "function",
+      "writable": false
+    },
+    "removeContinueWatching": {
+      "kind": "function",
+      "writable": false
+    },
+    "openDirectLink": {
+      "kind": "function",
+      "writable": false
+    },
+    "removeDirectLink": {
+      "kind": "function",
+      "writable": false
+    },
+    "refreshDirectLinkCache": {
+      "kind": "function",
+      "writable": false
+    },
+    "refreshContinueWatchingCache": {
+      "kind": "function",
+      "writable": false
+    },
+    "refreshRecentCache": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellEnrichAniListMedia": {
+      "kind": "function",
+      "writable": false
+    },
+    "findSavedLandingMedia": {
+      "kind": "function",
+      "writable": false
+    },
+    "toggleSavedSearchMedia": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "view": {
+      "updateLandingWatchlistCount": {
+        "write": false
+      },
+      "getMediaKey": {
+        "write": false
+      },
+      "createElement": {
+        "write": false
+      },
+      "readWatchlistSortMode": {
+        "write": false
+      },
+      "openPanel": {
+        "write": false
+      },
+      "replaceMediaPanelSubtitle": {
+        "write": false
+      },
+      "getSortedWatchlistItems": {
+        "write": false
+      },
+      "renderPanelMessage": {
+        "write": false
+      },
+      "prependMediaPanelBody": {
+        "write": false
+      },
+      "replaceMediaPanelBody": {
+        "write": false
+      },
+      "formatDateTime": {
+        "write": false
+      },
+      "readLandingPanelMode": {
+        "write": false
+      },
+      "isLandingPanelVisible": {
+        "write": false
+      }
+    },
+    "mediaMatching": {
+      "streamShellLinkMediaEntries": {
+        "write": false
+      },
+      "streamShellMediaYear": {
+        "write": false
+      },
+      "streamShellMediaTitleKey": {
+        "write": false
+      }
+    },
+    "cards": {
+      "streamShellAniListCover": {
+        "write": false
+      },
+      "streamShellAniListMeta": {
+        "write": false
+      },
+      "streamShellMangayomiSearchButton": {
+        "write": false
+      },
+      "streamShellAniListDetails": {
+        "write": false
+      },
+      "createMediaItem": {
+        "write": false
+      }
+    },
+    "state": {
+      "readLandingProviderName": {
+        "write": false
+      }
+    },
+    "shared": {
+      "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+        "write": false
+      },
+      "normalizeStreamShellProviderRegistry": {
+        "write": false
+      },
+      "streamShellProviderAccentRgb": {
+        "write": false
+      }
+    },
+    "selection": {
+      "clearLandingMediaSelection": {
+        "write": false
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -17,18 +18,20 @@ const timers = [];
 const native = { postMessage(message) { assert.equal(message.type,'heartbeat'); heartbeat++; } };
 const context = vm.createContext({
     Date, Promise, console, performance: {now: () => Date.now()},
-    recordStreamShellPerformanceIncident: () => Promise.resolve(true),
+    queueStreamShellPerformanceIncident: () => null,
     setInterval(cb, ms) { timers.push({ cb, ms }); return timers.length; },
     clearInterval() {},
     titlebarPort: native, titlebarProtocolReady: true, shuttingDown: false,
     titlebarReconcileTimer: null, TITLEBAR_RECONCILE_INTERVAL_MS: 2500, TITLEBAR_PROTOCOL_VERSION: 9,
     titlebarProviderGeneration: 2, titlebarProviderAckGeneration: 1,
-    streamShellDisplayProfileCache: { mode: 'wide' },
+    cachedDisplayMode: 'wide',
+    getCachedStreamShellDisplayMode: () => context.cachedDisplayMode,
     shellWideFocusCacheReady: true, shellWideFocusVisibility: 'none',
     claimFocusedTitlebarSurface: async () => { focusedClaims++; },
     reconcileTwitchWorkspaceV2Claims: async () => { claims++; },
     sendTitlebarProviderPayload: () => { providerRetries++; }
 });
+context.titlebarTwitchLifecycle = { audit: context.reconcileTwitchWorkspaceV2Claims };
 vm.runInContext(body, context);
 const execute = text => vm.runInContext(text, context);
 async function tick(count) {
@@ -55,7 +58,7 @@ async function tick(count) {
     execute("shellWideFocusVisibility = 'none'; shellWideFocusCacheReady = false;");
     await tick(4);
     assert.equal(focusedClaims,2,'unknown Wide cache must not suppress recovery');
-    execute("shellWideFocusCacheReady = true; streamShellDisplayProfileCache = {mode:'compact'};");
+    execute("shellWideFocusCacheReady = true; cachedDisplayMode = 'compact';");
     await tick(4);
     assert.equal(focusedClaims,3,'Compact recovery remains untouched');
     assert.equal(claims,3);

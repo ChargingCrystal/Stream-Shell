@@ -8,29 +8,25 @@ async function renderTokenSetup(
     afterSave = null
 ) {
 
-    mediaPanelSubtitle.textContent =
-        "Save your Read Access Token once";
-
-
-    mediaPanelBody.replaceChildren();
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)("Save your Read Access Token once");
 
 
     const wrapper =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-setup"
         );
 
 
     const card =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-setup-card"
         );
 
 
     const title =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-setup-title",
             "TMDB Read Access Token"
@@ -38,7 +34,7 @@ async function renderTokenSetup(
 
 
     const text =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-setup-text",
             "Stream Shell uses TMDB for titles, metadata and JustWatch streaming availability. The token is stored locally in chrome.storage."
@@ -46,14 +42,14 @@ async function renderTokenSetup(
 
 
     const row =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-input-row"
         );
 
 
     const input =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "input",
             "tmdb-token-input"
         );
@@ -72,7 +68,7 @@ async function renderTokenSetup(
 
 
     const saveButton =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "button",
             "tmdb-token-save",
             "Save"
@@ -84,7 +80,7 @@ async function renderTokenSetup(
 
 
     const status =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "token-setup-status"
         );
@@ -109,7 +105,7 @@ async function renderTokenSetup(
     );
 
 
-    mediaPanelBody.appendChild(
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(
         wrapper
     );
 

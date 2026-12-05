@@ -1,96 +1,41 @@
-async function sendDiscordNative(
-    action
-) {
-    const response =
-        await chrome.runtime.sendNativeMessage(
-            DISCORD_NATIVE_HOST,
-            {
-                action,
-
-                executablePath:
-                    DISCORD_EXECUTABLE_PATH,
-
-                left:
-                    RIGHT.left,
-
-                top:
-                    RIGHT.top,
-
-                width:
-                    RIGHT.width,
-
-                height:
-                    RIGHT.height
-            }
-        );
-
-    if (
-        !response?.ok
-    ) {
-        throw new Error(
-            response?.error ||
-            "Discord native helper did not respond successfully."
-        );
-    }
-
-    return response;
-}
-
-
-async function hideDiscordForDashboard() {
-    try {
-        await sendDiscordNative(
-            "hide"
-        );
-    } catch {
-        /*
-         * Dashboard/provider navigation must still work if Discord is closed,
-         * the native host is unavailable, or the helper has not been installed.
-         */
-    }
-}
-
-
 async function showDiscord() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
-    await deactivateTwitchForRightSurface();
+    await (0, ssBackgroundPorts.twitch.deactivateTwitchForRightSurface)();
 
     /*
      * Keep Dashboard alive behind the native Discord window so
      * switching back is instant.
      */
     const dashboardId =
-        await ensureDashboardWindow();
+        await (0, ssBackgroundPorts.dashboardSurface.ensureDashboardWindow)();
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
-    await restoreWindow(
+    await (0, ssBackgroundPorts.windows.restoreWindow)(
         dashboardId,
-        RIGHT,
+        ssBackgroundPorts.display.RIGHT,
         false
     );
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
-    await sendDiscordNative(
-        "show"
-    );
+    await (0, ssBackgroundPorts.discordNative.sendDiscordWindowAction)("show", ssBackgroundPorts.display.RIGHT);
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
@@ -100,16 +45,14 @@ async function showDiscord() {
             "discord"
     });
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
 }
 
 
 async function getDiscordNativeStatus() {
     try {
         const response =
-            await sendDiscordNative(
-                "status"
-            );
+            await (0, ssBackgroundPorts.discordNative.sendDiscordWindowAction)("status", ssBackgroundPorts.display.RIGHT);
 
 
         return {
@@ -170,7 +113,7 @@ async function syncDiscordVisibilityState() {
         });
 
 
-        await broadcastState();
+        await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
     }
 
 

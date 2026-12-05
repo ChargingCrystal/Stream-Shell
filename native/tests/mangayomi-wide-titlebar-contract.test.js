@@ -8,14 +8,14 @@ const sync=fs.readFileSync(path.join(dir,'06-Overlay-State-Synchronization.cs'),
 assert.match(sync,/FindWideSurfaceTarget\(left, "left", "landing"\)/,'Landing anchor still selected');
 assert.match(visibility,/private static IntPtr FindSelectedMangayomiOccluder\(/);
 const section=visibility.match(/private static IntPtr FindSelectedMangayomiOccluder\([\s\S]*?\n    }/)[0];
-assert.match(section,/leftMode, "mangayomi"/);
-assert.match(section,/layoutProfile, "wide"/);
+assert.match(section,/NativeLeftMode, "mangayomi"/);
+assert.match(section,/NativeLayoutProfile, "wide"/);
 assert.match(section,/IsHeartbeatFresh\(\)/);
 assert.match(section,/IsSelectedMangayomiLeftWindow/);
 assert.match(visibility,/GetProcessName\(hWnd\), "Mangayomi"/);
 assert.match(visibility,/containedInLeftPane/);
-assert.match(geometry,/!compactLayout\s*&&\s*NeedsMangayomiWideChromeZOrderRepair\(leftChromeOverlay/);
-assert.match(geometry,/isLeft && !compactLayout &&\s*NeedsMangayomiWideChromeZOrderRepair\(overlay, target, leftChromeOverlay\)/);
+assert.match(geometry,/!compactLayout\s*&&\s*NeedsMangayomiWideChromeZOrderRepair\(LeftChromeHandle/);
+assert.match(geometry,/isLeft && !compactLayout &&\s*NeedsMangayomiWideChromeZOrderRepair\(overlay, target, LeftChromeHandle\)/);
 assert.match(geometry,/compactZOrderRepair \|\| mangayomiZOrderRepair/g);
 const status=fs.readFileSync(path.join(dir,'15-Native-ReadLoop-And-Status.cs'),'utf8');
 for(const field of ['leftMode','leftChromeVisible','leftToolbarVisible','mangayomiWideChromeRepairs'])

@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /** v0.20.25: provider page-lifetime feature startup owns listeners exactly once. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -137,7 +138,7 @@ async function assertOneStartup({ file, functionName, provider, extras = {}, aft
         file: 'playback-utilities.js', functionName: 'startPlaybackUtilities', provider: 'youtube',
         extras: {
             PLAYBACK_UTILITY_PROVIDERS: ['youtube'],
-            WINDOWED_PLAYER_PROVIDERS: new Set(['youtube']),
+            supportsWindowedPlayer: provider => provider === 'youtube',
             playbackUtilityDefaults: {}, playbackUtilitySettings: {},
             playbackUtilityKeysForProvider: () => [],
             syncPlaybackUtilities: () => {},

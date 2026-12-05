@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.34: distinguish real Twitch reloads from late DOM/CSS reflow. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

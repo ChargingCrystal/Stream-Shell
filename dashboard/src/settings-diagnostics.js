@@ -1,3 +1,7 @@
+const settingsDiagnosticsOverlay = document.getElementById("settings-diagnostics-overlay");
+const settingsDiagnosticsContent = document.getElementById("settings-diagnostics-content");
+const settingsDiagnosticsStatus = document.getElementById("settings-diagnostics-status");
+
 function escapeSettingsHtml(value) {
     return String(value ?? "")
         .replaceAll("&", "&amp;")
@@ -67,7 +71,7 @@ function diagnosticsCapabilityCell(capability) {
 }
 
 function diagnosticsCapabilityMatrix(providerStates, selfTest = {}) {
-    const rows = Object.entries(PROVIDER_NAMES).map(([provider, label]) => {
+    const rows = (0, ssDashboardPorts.providerIdentity.listDashboardProviderNames)().map(([provider, label]) => {
         const state = providerStates[provider] || {};
         const page = state.page || {};
         const cachedReport = selfTest?.providers?.[provider]?.report || null;
@@ -157,16 +161,18 @@ async function collectSettingsDiagnostics(options = {}) {
             return JSON.stringify(current) !== JSON.stringify(baseline);
         });
 
-    const liveProvider = PROVIDERS.has(currentLeftMode)
-        ? currentLeftMode
+    const leftMode = (0, ssDashboardPorts.state.readDashboardLeftMode)();
+    const liveProvider = (0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(leftMode)
+        ? leftMode
         : null;
     const liveMedia = liveProvider
-        ? nowPlayingByProvider[liveProvider] || null
+        ? (0, ssDashboardPorts.nowPlaying.readDashboardNowPlaying)(liveProvider)
         : null;
     const liveCurrentTime = liveMedia
-        ? getLiveNowPlayingCurrentTime(liveMedia)
+        ? (0, ssDashboardPorts.nowPlaying.getLiveNowPlayingCurrentTime)(liveMedia)
         : null;
     const liveDuration = Number(liveMedia?.duration);
+    const { hasRating, ratingKind } = (0, ssDashboardPorts.nowPlaying.readDashboardNowPlayingRating)();
 
     const sleep = sleepTimerState
         ? {
@@ -220,7 +226,7 @@ async function collectSettingsDiagnostics(options = {}) {
             diagnosticsOpen: diagnosticsIsOpen()
         },
         shell: {
-            leftMode: runtime.leftMode || currentLeftMode || "unknown",
+            leftMode: runtime.leftMode || leftMode || "unknown",
             rightMode: runtime.rightMode || "unknown",
             activeProvider: runtime.activeProvider || null,
             browserWindowsTotal: Number.isInteger(runtime.browserWindowsTotal) ? runtime.browserWindowsTotal : null,
@@ -274,8 +280,8 @@ async function collectSettingsDiagnostics(options = {}) {
             progressPercent: Number.isFinite(Number(liveCurrentTime)) && Number.isFinite(liveDuration) && liveDuration > 0
                 ? Math.max(0, Math.min(100, Number(liveCurrentTime) / liveDuration * 100))
                 : null,
-            hasRating: nowPlayingRating?.hidden === false && Boolean(nowPlayingRating?.textContent?.trim()),
-            ratingKind: nowPlayingRating?.dataset?.ratingKind || null
+            hasRating,
+            ratingKind
         },
         sleepTimer: sleep,
         selfTest: runtime.launchSelfTest || null,
@@ -338,7 +344,7 @@ function diagnosticsTimelineCard(flightRecorder) {
                 })
                 : "—";
             const provider = event?.provider
-                ? (PROVIDER_NAMES[event.provider] || event.provider)
+                ? ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(event.provider) || event.provider)
                 : "Shell";
             const detail = diagnosticsTimelineDetail(event?.detail);
             const level = ["info", "warn", "error"].includes(event?.level)
@@ -393,7 +399,7 @@ function diagnosticsSafeModeCard(provider, page) {
         ? runtimeState.enabled === true
         : null;
     const runtimeMatches = runtimeEnabled === null || runtimeEnabled === storedEnabled;
-    const label = PROVIDER_NAMES[provider] || provider;
+    const label = (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider;
 
     return `
         <section class="settings-diagnostics-card settings-diagnostics-repair-card settings-diagnostics-action-card settings-diagnostics-safe-mode-card">
@@ -430,11 +436,11 @@ function diagnosticsSafeModeCard(provider, page) {
 }
 
 async function runSettingsDiagnosticsSafeMode(provider, enabled, button = null) {
-    if (!provider || !PROVIDERS.has(provider)) return;
+    if (!provider || !(0, ssDashboardPorts.providerIdentity.hasDashboardProvider)(provider)) return;
 
     if (button) button.disabled = true;
     const next = enabled === true;
-    setDiagnosticsStatus(`${next ? "Enabling" : "Disabling"} ${PROVIDER_NAMES[provider] || provider} Safe Mode…`);
+    setDiagnosticsStatus(`${next ? "Enabling" : "Disabling"} ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider} Safe Mode…`);
 
     try {
         const key = providerSafeModeSettingKey(provider);
@@ -598,7 +604,7 @@ async function runSettingsDiagnosticsRepair(provider, action, button = null) {
     if (!provider || !action) return;
 
     if (button) button.disabled = true;
-    setDiagnosticsStatus(`Repairing ${PROVIDER_NAMES[provider] || provider}…`);
+    setDiagnosticsStatus(`Repairing ${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider}…`);
 
     try {
         const result = await chrome.runtime.sendMessage({
@@ -677,9 +683,9 @@ function renderSettingsDiagnostics(snapshot) {
         diagnosticsRow("Display profile", displayModeLabel, displayProfile.supportedTarget ? "good" : "neutral") +
         diagnosticsRow("Target display", displayTargetLabel, displayProfile.supportedTarget ? "good" : "neutral") +
         diagnosticsRow("Applied layout", appliedLayoutLabel, displayProfile.mode === "compact" && displayProfile.compactHostReady !== true ? "neutral" : "good") +
-        diagnosticsRow("Settings provider", snapshot.settingsUi?.provider === "general" ? "General" : (PROVIDER_NAMES[snapshot.settingsUi?.provider] || snapshot.settingsUi?.provider), "neutral") +
+        diagnosticsRow("Settings provider", snapshot.settingsUi?.provider === "general" ? "General" : ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(snapshot.settingsUi?.provider) || snapshot.settingsUi?.provider), "neutral") +
         diagnosticsRow("Settings section", settingsSectionLabel(snapshot.settingsUi?.provider, snapshot.settingsUi?.section), "neutral") +
-        diagnosticsRow("Left pane", shell.leftMode === "dashboard" ? "Dashboard" : (PROVIDER_NAMES[shell.leftMode] || shell.leftMode), "neutral") +
+        diagnosticsRow("Left pane", shell.leftMode === "dashboard" ? "Dashboard" : ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(shell.leftMode) || shell.leftMode), "neutral") +
         diagnosticsRow("Right pane", shell.rightMode === "discord" ? "Discord" : "Dashboard", "neutral");
 
     const windowRows =
@@ -707,7 +713,7 @@ function renderSettingsDiagnostics(snapshot) {
             `${twitchWorkspace.nativeClusterMembers} HWNDs · helper cache` : 'Not reported',
         Number.isInteger(twitchWorkspace.nativeClusterMembers) ? 'good' : 'neutral');
 
-    const providerRows = Object.entries(PROVIDER_NAMES).map(([provider, label]) => {
+    const providerRows = (0, ssDashboardPorts.providerIdentity.listDashboardProviderNames)().map(([provider, label]) => {
         const state = providerStates[provider] || {};
         const page = state.page || {};
         const cachedEntry = selfTest?.providers?.[provider] || null;
@@ -758,7 +764,7 @@ function renderSettingsDiagnostics(snapshot) {
             ? resourceGovernor.workloads
             : [];
         activeRows =
-            diagnosticsRow("Provider", PROVIDER_NAMES[activeProviderName] || activeProviderName, "good") +
+            diagnosticsRow("Provider", (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(activeProviderName) || activeProviderName, "good") +
             diagnosticsRow("Document", `${activeProviderPage.readyState || "?"} · ${activeProviderPage.visibility || "?"}`, "neutral") +
             diagnosticsRow("Managed marker", activeProviderPage.managed ? "Present" : "Missing", diagnosticsStatusClass(activeProviderPage.managed)) +
             diagnosticsRow(
@@ -791,7 +797,7 @@ function renderSettingsDiagnostics(snapshot) {
             diagnosticsRow("Adapter self-test", activeProviderPage.api?.selfTest?.ok ? "Passed" : "Attention", activeProviderPage.api?.selfTest?.ok ? "good" : "bad");
 
         resumeRows =
-            diagnosticsRow("Provider", PROVIDER_NAMES[activeProviderName] || activeProviderName, "neutral") +
+            diagnosticsRow("Provider", (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(activeProviderName) || activeProviderName, "neutral") +
             diagnosticsRow("Resume strategy", activeProviderPage.api?.resume?.strategy || "pending-seek", "neutral") +
             diagnosticsRow(
                 "Stale-link resolver",
@@ -803,7 +809,7 @@ function renderSettingsDiagnostics(snapshot) {
             diagnosticsRow(
                 "Pending resume",
                 activeProviderPage.api?.resume?.pending
-                    ? `${formatPlaybackTime(activeProviderPage.api.resume.targetTime)} · ${activeProviderPage.api.resume.identityMatches === false ? "identity mismatch" : "waiting/applying"}`
+                    ? `${(0, ssDashboardPorts.nowPlaying.formatPlaybackTime)(activeProviderPage.api.resume.targetTime)} · ${activeProviderPage.api.resume.identityMatches === false ? "identity mismatch" : "waiting/applying"}`
                     : "None",
                 activeProviderPage.api?.resume?.identityMatches === false ? "bad" : (activeProviderPage.api?.resume?.pending ? "neutral" : "good")
             );
@@ -868,7 +874,7 @@ function renderSettingsDiagnostics(snapshot) {
         const providerWindowId = providerStates[activeProviderName]?.windowId;
         if (activeProviderName && cachedReport) {
             activeRows =
-                diagnosticsRow("Provider", PROVIDER_NAMES[activeProviderName] || activeProviderName, 'good') +
+                diagnosticsRow("Provider", (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(activeProviderName) || activeProviderName, 'good') +
                 diagnosticsRow("Window", Number.isInteger(providerWindowId) ? `Registered · ${providerWindowId}` : 'Not registered', 'neutral') +
                 diagnosticsRow("Provider API", `v${cachedReport.apiVersion || '?'} · cached self-test`, cachedReport.ok !== false ? 'good' : 'bad') +
                 diagnosticsRow("Managed marker", cachedReport.managed ? 'Confirmed at last test' : 'Absent at last test', cachedReport.managed ? 'good' : 'bad') +
@@ -888,7 +894,7 @@ function renderSettingsDiagnostics(snapshot) {
                 cap?.available ? 'good' : 'neutral'
             )).join('') || diagnosticsRow('Features', 'Not reported in last self-test', 'neutral');
         } else if (activeProviderName) {
-            activeRows = diagnosticsRow('Provider', PROVIDER_NAMES[activeProviderName] || activeProviderName, 'good') +
+            activeRows = diagnosticsRow('Provider', (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(activeProviderName) || activeProviderName, 'good') +
                 diagnosticsRow('Window', Number.isInteger(providerWindowId) ? `Registered · ${providerWindowId}` : 'Not registered', 'neutral') +
                 diagnosticsRow('Provider API', 'Waiting for cached self-test', 'neutral');
             resumeRows = diagnosticsRow('Resume', 'Not yet reported', 'neutral');
@@ -901,7 +907,7 @@ function renderSettingsDiagnostics(snapshot) {
     }
 
     const mediaRows =
-        diagnosticsRow("Now Playing provider", playback.provider ? (PROVIDER_NAMES[playback.provider] || playback.provider) : "None", playback.provider ? "good" : "neutral") +
+        diagnosticsRow("Now Playing provider", playback.provider ? ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(playback.provider) || playback.provider) : "None", playback.provider ? "good" : "neutral") +
         diagnosticsRow("Playback state", playback.state || "Idle", playback.state ? "good" : "neutral") +
         diagnosticsRow("Progress", Number.isFinite(playback.progressPercent) ? `${playback.progressPercent.toFixed(1)}%` : "—", "neutral") +
         diagnosticsRow(playback.provider === "youtube" ? "RYD ratio" : "TMDB rating", playback.hasRating ? "Available" : "Not available", playback.hasRating ? "good" : "neutral");
@@ -909,7 +915,7 @@ function renderSettingsDiagnostics(snapshot) {
     const audioRows =
         diagnosticsRow("Audio capture", audio.active ? "Active" : "Idle / not sampled", audio.active ? "good" : "neutral") +
         diagnosticsRow("Offscreen audio", audio.offscreenDocumentAlive === null ? 'Not polled (Deep only)' : (audio.offscreenDocumentAlive ? "Alive" : "Not present"), audio.offscreenDocumentAlive === true ? 'good' : 'neutral') +
-        diagnosticsRow("Capture provider", audio.provider ? (PROVIDER_NAMES[audio.provider] || audio.provider) : "—", "neutral") +
+        diagnosticsRow("Capture provider", audio.provider ? ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(audio.provider) || audio.provider) : "—", "neutral") +
         diagnosticsRow("Processing", audio.active ? `${audio.profile || "normal"} · ${audio.percent || 100}%` : "—", "neutral");
 
     const targetBounds = displayTarget.bounds;
@@ -954,7 +960,7 @@ function renderSettingsDiagnostics(snapshot) {
         diagnosticsRow("Settings loaded", settings.loaded ? "Yes" : "No", diagnosticsStatusClass(settings.loaded)) +
         diagnosticsRow("Settings keys", settings.keys ?? 0, "neutral") +
         diagnosticsRow("Changed from defaults", settings.modifiedFromDefaults ?? 0, "neutral") +
-        diagnosticsRow("Sleep timer", sleep.active ? `${PROVIDER_NAMES[sleep.provider] || sleep.provider} · ${sleep.mode}` : "Off", sleep.active ? "good" : "neutral");
+        diagnosticsRow("Sleep timer", sleep.active ? `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(sleep.provider) || sleep.provider} · ${sleep.mode}` : "Off", sleep.active ? "good" : "neutral");
 
     const manifestRows =
         diagnosticsRow("Manifest", manifest.manifestVersion ? `MV${manifest.manifestVersion}` : "Unknown", manifest.manifestVersion ? "good" : "neutral") +
@@ -998,7 +1004,7 @@ function renderSettingsDiagnostics(snapshot) {
         diagnosticsSection(
             "02",
             "Active provider",
-            activeProviderName ? `${PROVIDER_NAMES[activeProviderName] || activeProviderName} content/runtime state and targeted recovery.` : "No provider is currently active.",
+            activeProviderName ? `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(activeProviderName) || activeProviderName} content/runtime state and targeted recovery.` : "No provider is currently active.",
             diagnosticsCard("Provider state", activeRows, "", "settings-diagnostics-provider-state-card") +
             diagnosticsSafeModeCard(activeProviderName, activeProviderPage) +
             diagnosticsRepairCard(activeProviderName, activeProviderPage),
@@ -1056,6 +1062,8 @@ function setDiagnosticsStatus(text) {
 // first; only the selected provider gets one direct content-script request.
 // No window enumeration, script injection or native IPC. Never poll.
 let settingsDiagnosticsPanelEpoch = 0;
+let settingsDiagnosticsSnapshot = null;
+let settingsDiagnosticsCloseTimer = null;
 let settingsDiagnosticsPanelProbePending = false;
 function settingsDiagnosticsBounded(promise, ms) {
     return Promise.race([
@@ -1091,7 +1099,7 @@ async function hydrateActiveProviderDiagnostics(snapshot, epoch) {
         settingsDiagnosticsSnapshot = snapshot;
         renderSettingsDiagnostics(snapshot);
         setDiagnosticsStatus('Cached health + live ' +
-            (PROVIDER_NAMES[provider] || provider) + ' probe · ' +
+            ((0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider) + ' probe · ' +
             new Date().toLocaleTimeString());
     } catch {
         // A timeout or inaccessible content script is "not probed", not a
@@ -1112,7 +1120,9 @@ async function refreshSettingsDiagnostics() {
     const startedAt = performance.now();
 
     try {
-        settingsDiagnosticsSnapshot = await collectSettingsDiagnostics({ full: false });
+        const snapshot = await collectSettingsDiagnostics({ full: false });
+        if (epoch !== settingsDiagnosticsPanelEpoch) return;
+        settingsDiagnosticsSnapshot = snapshot;
         renderSettingsDiagnostics(settingsDiagnosticsSnapshot);
         const elapsedMs = Math.max(0, Math.round(performance.now() - startedAt));
         setDiagnosticsStatus(`Cached health · ${elapsedMs}ms · active provider probe pending`);
@@ -1120,6 +1130,7 @@ async function refreshSettingsDiagnostics() {
         // the panel is already usable. Do not block the open/refresh action.
         void hydrateActiveProviderDiagnostics(settingsDiagnosticsSnapshot, epoch);
     } catch {
+        if (epoch !== settingsDiagnosticsPanelEpoch) return;
         settingsDiagnosticsSnapshot = null;
         settingsDiagnosticsContent.innerHTML = `
             <div class="settings-diagnostics-loading settings-diagnostics-error">
@@ -1149,7 +1160,9 @@ function openSettingsDiagnostics() {
     settingsDiagnosticsOverlay.hidden = false;
     settingsCenter?.classList.add("diagnostics-open");
     requestAnimationFrame(() => {
-        settingsDiagnosticsOverlay.classList.add("visible");
+        if (!settingsDiagnosticsOverlay.hidden && settingsDiagnosticsCloseTimer === null) {
+            settingsDiagnosticsOverlay.classList.add("visible");
+        }
     });
 
     refreshSettingsDiagnostics();

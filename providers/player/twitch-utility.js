@@ -229,30 +229,6 @@
 
 
 
-    // One narrow shared interface: the later script sees slot/raid state but
-    // never takes over the early playback/wake/IPC ownership.
-    const coreBridge = Object.freeze({
-        isAlive: () => automationDocumentAlive,
-        getSlotId: () => workspaceSlotId,
-        getRaidProtectionEnabled: () => raidProtectionEnabled,
-        stopPlaybackRecovery: stopWorkspacePlaybackRecovery,
-        registerAutomation(client) {
-            if (!automationDocumentAlive || !client || automationClient) return false;
-            automationClient = client;
-            Promise.resolve().then(() => client.start()).then(() => {
-                if (!automationDocumentAlive) return;
-                twitchStartupMetrics.phase = "active";
-                twitchStartupMetrics.activatedAt = Date.now();
-                twitchStartupMetrics.activatedAfterMs = Date.now() - twitchRuntimeMetrics.startedAt;
-            }).catch(error => {
-                twitchStartupMetrics.phase = "failed";
-                twitchStartupMetrics.lastLoadError = String(error?.message || error);
-                if (automationDocumentAlive) client.dispose?.();
-            });
-            return true;
-        }
-    });
-
     function scheduleAutomationLoad(delayMs) {
         if (!automationDocumentAlive || automationClient || automationStartTimer !== null) return;
         twitchStartupMetrics.phase = "scheduled";
@@ -377,7 +353,33 @@
 
         // The expensive script is NOT injected during document_start. The
         // background validates tab, frame, managed slot and document identity.
-        window.__streamShellTwitchCoreV1 = coreBridge;
+        // One narrow shared interface: the later script sees slot/raid state but
+        // never takes over the early playback/wake/IPC ownership.
+        const coreBridge = window.__streamShellTwitchCoreV1 = Object.freeze({
+            isAlive: () => automationDocumentAlive,
+            getSlotId: () => workspaceSlotId,
+            getRaidProtectionEnabled: () => raidProtectionEnabled,
+            stopPlaybackRecovery: stopWorkspacePlaybackRecovery,
+            registerAutomation(callbacks) {
+                if (!automationDocumentAlive || !callbacks || automationClient) return false;
+                const { start, dispose, getDiagnostics, onWorkspaceChanged, onRaidProtectionChanged } = callbacks;
+                if ([start, dispose, getDiagnostics, onWorkspaceChanged, onRaidProtectionChanged]
+                    .some(callback => typeof callback !== "function")) return false;
+                const client = Object.freeze({ start, dispose, getDiagnostics, onWorkspaceChanged, onRaidProtectionChanged });
+                automationClient = client;
+                Promise.resolve().then(() => client.start()).then(() => {
+                    if (!automationDocumentAlive) return;
+                    twitchStartupMetrics.phase = "active";
+                    twitchStartupMetrics.activatedAt = Date.now();
+                    twitchStartupMetrics.activatedAfterMs = Date.now() - twitchRuntimeMetrics.startedAt;
+                }).catch(error => {
+                    twitchStartupMetrics.phase = "failed";
+                    twitchStartupMetrics.lastLoadError = String(error?.message || error);
+                    if (automationDocumentAlive) client.dispose?.();
+                });
+                return true;
+            }
+        });
         const staggerMs = TWITCH_AUTOMATION_WAKE_MS[workspaceSlotId] ?? 650;
         twitchStartupMetrics.phase = "scheduled";
         twitchStartupMetrics.scheduledDelayMs = staggerMs;

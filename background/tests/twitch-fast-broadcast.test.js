@@ -1,11 +1,10 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const source = fs.readFileSync(path.join(__dirname, '../src/11-playback-state-events.js'), 'utf8');
-const from = source.indexOf('async function broadcastTwitchWorkspaceV2LaunchState(');
-const to = source.indexOf('chrome.tabs.onUpdated.addListener(', from);
-assert.ok(from > 0 && to > from);
+const source = fs.readFileSync(path.join(__dirname, '../src/state-publisher.js'), 'utf8');
+const notifications = fs.readFileSync(path.join(__dirname, '../src/state-notifications.js'), 'utf8');
 const sent = [];
 const ctx = vm.createContext({
     shuttingDown: false, Date, Promise, console,
@@ -17,7 +16,7 @@ const ctx = vm.createContext({
     twitchWorkspaceV2SummaryFromRecord: rec => ({active:true,selectedSlot:rec.selectedSlot}),
     recordFlightEvent: async () => {}
 });
-vm.runInContext(source.slice(from,to),ctx);
+vm.runInContext(notifications + source,ctx);
 (async()=>{
     await Promise.race([
         vm.runInContext('broadcastTwitchWorkspaceV2LaunchState({selectedSlot:"b"})',ctx),

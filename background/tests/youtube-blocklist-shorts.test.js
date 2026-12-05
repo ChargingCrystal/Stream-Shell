@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
 const source=fs.readFileSync(path.resolve(__dirname,'../../providers/player/youtube-blocklist.js'),'utf8');
 const id='UC'+'a'.repeat(22), other='UC'+'b'.repeat(22);

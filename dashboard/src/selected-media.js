@@ -4,6 +4,22 @@
  * ============================================================
  */
 
+const SELECTED_MEDIA_KEY =
+    "streamShellSelectedMedia";
+
+
+const SELECTED_AVAILABILITY_KEY =
+    "streamShellSelectedAvailability";
+
+
+let selectedMedia =
+    null;
+
+
+let selectedAvailability =
+    null;
+
+
 async function loadSelectedMedia() {
     const stored =
         await chrome.storage.local.get([
@@ -49,40 +65,6 @@ chrome.storage.onChanged.addListener(
             "local"
         ) {
             return;
-        }
-
-
-        for (
-            const [provider, key]
-            of Object.entries(
-                NOW_PLAYING_KEYS
-            )
-        ) {
-            if (
-                !changes[key]
-            ) {
-                continue;
-            }
-
-
-            const value =
-                changes[key]
-                    .newValue;
-
-
-            if (
-                value?.title
-            ) {
-                nowPlayingByProvider[provider] =
-                    value;
-
-            } else {
-
-                delete nowPlayingByProvider[provider];
-            }
-
-
-            renderNowPlaying();
         }
 
 

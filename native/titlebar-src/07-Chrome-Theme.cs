@@ -13,6 +13,23 @@ using System.Threading;
 // Original v0.20.12 source: lines 3917-4161.
 internal static partial class StreamShellTitlebarHost
 {
+    // Provider-tinted native chrome. Windows 11 exposes caption/border colors
+    // through DWM. Opera may choose to client-draw parts of its frame, so the
+    // calls are deliberately best-effort and never required for Stream Shell.
+    private static readonly Dictionary<IntPtr, string> WindowChromeModes =
+        new Dictionary<IntPtr, string>();
+
+
+    private static void InvalidateWindowChromeTheme(IntPtr handle)
+    {
+        lock (WindowChromeModes) WindowChromeModes.Remove(handle);
+    }
+
+    private static void InvalidateAllWindowChromeThemes()
+    {
+        lock (WindowChromeModes) WindowChromeModes.Clear();
+    }
+
     private static byte ThemeChannel(int component, int floor, double intensity)
     {
         return (byte)Math.Max(0, Math.Min(255, floor + (int)Math.Round(component * intensity)));
@@ -43,15 +60,8 @@ internal static partial class StreamShellTitlebarHost
     {
         // User colors tint the actual Titlebar/DWM palette, not merely icons.
         // Existing five built-in palettes are preserved when no override exists.
-        lock (StateLock)
-        {
-            foreach (ButtonDef button in DynamicProviderButtons)
-            {
-                if (String.Equals(button.Action, mode, StringComparison.OrdinalIgnoreCase)
-                    && !String.IsNullOrEmpty(button.AccentColor))
-                    return CustomChromeTheme(button.AccentColor);
-            }
-        }
+        string overrideColor = ReadProviderAccentColor(mode);
+        if (!String.IsNullOrEmpty(overrideColor)) return CustomChromeTheme(overrideColor);
         if (String.Equals(mode, "youtube", StringComparison.OrdinalIgnoreCase) ||
             String.Equals(mode, "youtube-music", StringComparison.OrdinalIgnoreCase))
         {
@@ -140,13 +150,9 @@ internal static partial class StreamShellTitlebarHost
         }
 
         string mode;
-        lock (StateLock) { mode = leftMode; }
+        lock (StateLock) { mode = NativeLeftMode; }
 
-        List<IntPtr> windows;
-        lock (TaskbarShellWindows)
-        {
-            windows = new List<IntPtr>(TaskbarShellWindows);
-        }
+        List<IntPtr> windows = CopyRegisteredTaskbarShellWindows();
 
         foreach (IntPtr hWnd in windows)
         {
@@ -209,13 +215,8 @@ internal static partial class StreamShellTitlebarHost
         }
     }
 
-    private static void ResetSingleWindowChromeTheme(IntPtr hWnd)
+    private static void RestoreDefaultWindowChromeAttributes(IntPtr hWnd)
     {
-        if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
-        {
-            return;
-        }
-
         try
         {
             uint value = DWMWA_COLOR_DEFAULT;
@@ -226,11 +227,18 @@ internal static partial class StreamShellTitlebarHost
             DwmSetWindowAttribute(hWnd, DWMWA_TEXT_COLOR, ref value, sizeof(uint));
         }
         catch { }
+    }
 
-        lock (WindowChromeModes)
+    private static void ResetSingleWindowChromeTheme(IntPtr hWnd)
+    {
+        if (hWnd == IntPtr.Zero || !IsWindow(hWnd))
         {
-            WindowChromeModes.Remove(hWnd);
+            return;
         }
+
+        RestoreDefaultWindowChromeAttributes(hWnd);
+
+        InvalidateWindowChromeTheme(hWnd);
     }
 
     private static void ResetWindowChromeThemes()
@@ -249,18 +257,7 @@ internal static partial class StreamShellTitlebarHost
                 continue;
             }
 
-            try
-            {
-                uint value = DWMWA_COLOR_DEFAULT;
-                DwmSetWindowAttribute(hWnd, DWMWA_CAPTION_COLOR, ref value, sizeof(uint));
-                value = DWMWA_COLOR_DEFAULT;
-                DwmSetWindowAttribute(hWnd, DWMWA_BORDER_COLOR, ref value, sizeof(uint));
-                value = DWMWA_COLOR_DEFAULT;
-                DwmSetWindowAttribute(hWnd, DWMWA_TEXT_COLOR, ref value, sizeof(uint));
-            }
-            catch
-            {
-            }
+            RestoreDefaultWindowChromeAttributes(hWnd);
         }
     }
 

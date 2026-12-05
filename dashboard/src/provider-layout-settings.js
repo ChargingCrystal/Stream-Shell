@@ -7,22 +7,21 @@ function settingsProviderDragHandle(id, surface, label) {
 function settingsProviderPreviewContent(provider, surface) {
     const label = provider.id === "youtube-music" ? "Music" : provider.name;
     const path = surface === "titlebar"
-        ? (provider.kind === "custom" ? streamShellNativeCustomIconPath(provider.artKey) : `native/titlebar-icons/${provider.id}.png`)
+        ? (provider.kind === "custom" ? (0, ssDashboardPorts.shared.streamShellNativeCustomIconPath)(provider.artKey) : `native/titlebar-icons/${provider.id}.png`)
         : provider.kind === "custom"
-        ? streamShellCustomArtworkPath(provider.artKey,"icon")
+        ? (0, ssDashboardPorts.shared.streamShellCustomArtworkPath)(provider.artKey,"icon")
         : `assets/providers/icons/${provider.id}.svg`;
     const icon = path ? `<img src="${escapeSettingsHtml(chrome.runtime.getURL(path))}" alt="" draggable="false">` :
         `<span class="ss-preview-initials">${escapeSettingsHtml(provider.icon || provider.name.slice(0,2))}</span>`;
     return icon + `<span>${escapeSettingsHtml(label)}</span>`;
 }
 function renderSettingsProviderPreview(registry, surface) {
-    const lookup = new Map(registry.providers.map(p=>[p.id,p]));
-    const allowed = p => p && p.enabled && (p.id !== "mangayomi" || settingsValues.streamShellSevenSeasAcknowledged === true);
-    const groups = surface === "dashboard" ? streamShellDashboardGroups(streamShellPinnedProviders(registry)) :
-        registry.titlebarOrder.map(id=>lookup.get(id)).filter(p=>allowed(p) && p.showInTitlebar).map(p=>[p]);
+    const groups = surface === "dashboard" ? (0, ssDashboardPorts.shared.streamShellDashboardGroups)((0, ssDashboardPorts.providers.streamShellPinnedProviders)(registry)) :
+        (0, ssDashboardPorts.shared.streamShellVisibleProviders)(registry, "titlebar",
+            isSevenSeasAcknowledged()).map(p=>[p]);
     const tile = group => {
         const first=group[0], id=first.id;
-        const color=streamShellValidatedTitlebarColor(first.titlebarColor);
+        const color=(0, ssDashboardPorts.shared.streamShellValidatedTitlebarColor)(first.titlebarColor);
         return `<button type="button" draggable="true" class="ss-layout-tile ${group.length===2?"ss-layout-tile-split":""}"
             data-ss-drag="${id}" data-ss-order-item="${id}" data-ss-order-surface="${surface}"
             ${color && surface==="titlebar" ? `style="--preview-tint:${color}"` : ""}
@@ -33,7 +32,7 @@ function renderSettingsProviderPreview(registry, surface) {
     let content;
     if(surface==="dashboard") {
         let index=0;
-        content=(STREAM_SHELL_PROVIDER_GRID_PATTERNS[groups.length] || []).map(count=>
+        content=(ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_GRID_PATTERNS[groups.length] || []).map(count=>
             `<div class="ss-layout-preview-row" data-columns="${count}">${Array.from({length:count},()=>tile(groups[index++])).join("")}</div>`).join("");
     } else content=groups.map(tile).join("");
     return `<div class="ss-layout-preview ss-layout-preview-${surface}" aria-label="${surface} layout preview">
@@ -71,8 +70,11 @@ function clearSettingsProviderDrop() {
         el.classList.remove("ss-drop-before","ss-drop-after","ss-dragging");
     });
 }
+function reorderProviders(surface, source, target, after) {
+    return applyProviderRegistryUpdate((0, ssDashboardPorts.providers.updateStreamShellProviderRegistry)(registry => reorderSettingsProviders(registry, surface, source, target, after)));
+}
 function saveSettingsProviderDrop(surface,source,target,after) {
-    return updateStreamShellProviderRegistry(registry=>reorderSettingsProviders(registry,surface,source,target,after))
+    return reorderProviders(surface, source, target, after)
         .then(()=>{
             const status=document.querySelector(`.ss-layout-preview-${surface} .ss-reorder-status`);
             if(status)status.textContent="Order saved";
@@ -114,7 +116,7 @@ document.addEventListener("keydown",event=>{
     if(!handle || !event.altKey || !["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
     event.preventDefault();
     const surface=handle.dataset.ssOrderSurface,id=handle.dataset.ssDrag;
-    const registry=getStreamShellProviderRegistry();
+    const registry=(0, ssDashboardPorts.providers.getStreamShellProviderRegistry)();
     const order=registry[surface==="dashboard"?"dashboardOrder":"titlebarOrder"];
     const step=["ArrowDown","ArrowRight"].includes(event.key)?1:-1;
     let index=order.indexOf(id)+step;

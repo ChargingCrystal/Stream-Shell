@@ -31,8 +31,8 @@ async function streamShellCopyMangayomiTitle(title) {
 function streamShellRenderMangayomiSourceResults(data) {
     if (!data?.ok || !Array.isArray(data.sources)) return;
     // This is a normal Search-panel view, never a floating window.
-    openPanel("search");
-    mediaPanelSubtitle.textContent = `${data.scannedCount ?? data.sources.length}/${data.sourceCount ?? data.sources.length} Mangayomi sources · ${data.sources.reduce((n, s) => n + (s.hits?.length || 0), 0)} results`;
+    (0, ssLandingPorts.view.openPanel)("search");
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)(`${data.scannedCount ?? data.sources.length}/${data.sourceCount ?? data.sources.length} Mangayomi sources · ${data.sources.reduce((n, s) => n + (s.hits?.length || 0), 0)} results`);
     const root = document.createElement("div");
     root.className = "ss-mangayomi-results";
     const heading = document.createElement("div");
@@ -42,10 +42,7 @@ function streamShellRenderMangayomiSourceResults(data) {
     const back = document.createElement("button");
     back.type = "button";
     back.textContent = "← Back to search";
-    back.addEventListener("click", () => {
-        if (typeof scheduleSearch === "function") scheduleSearch(true);
-        else closePanel();
-    });
+    back.dataset.returnToMediaSearch = "true";
     heading.append(title, back);
     root.append(heading);
     const normalize = value => String(value || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -118,12 +115,12 @@ function streamShellRenderMangayomiSourceResults(data) {
                 const backButton = document.createElement("button");
                 backButton.type = "button";
                 backButton.textContent = "← Results";
-                backButton.addEventListener("click", () => mediaPanelBody.replaceChildren(root));
+                backButton.addEventListener("click", () => (0, ssLandingPorts.view.replaceMediaPanelBody)(root));
                 const actions = document.createElement("div");
                 actions.className = "ss-mangayomi-selected-actions";
                 actions.append(copy, open, backButton);
                 selected.append(chosen, sourceName, notice, actions);
-                mediaPanelBody.replaceChildren(selected);
+                (0, ssLandingPorts.view.replaceMediaPanelBody)(selected);
                 // A chosen source opens immediately. Keep this detail view only
                 // as a safe fallback if the old fork cannot handle /v1/open.
                 if (!open.disabled) open.click();
@@ -137,7 +134,7 @@ function streamShellRenderMangayomiSourceResults(data) {
         note.textContent = "Some sources were skipped by the bridge safety limit.";
         root.append(note);
     }
-    mediaPanelBody.replaceChildren(root);
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(root);
 }
 
 async function streamShellHandoffMangayomiSearch(title, mediaType, switchOnly = false) {
@@ -175,7 +172,7 @@ async function streamShellHandoffMangayomiSearch(title, mediaType, switchOnly = 
 function streamShellMangayomiSearchButton(title, mediaType) {
     const query = streamShellMangayomiSearchTitle(title, mediaType);
     if (!query) return null;
-    const button = createElement("button", "media-item-action ss-mangayomi-search", "⌕");
+    const button = (0, ssLandingPorts.view.createElement)("button", "media-item-action ss-mangayomi-search", "⌕");
     button.type = "button";
     button.title = `Search Mangayomi sources for “${query}” in Stream Shell. Shift+click: copy title and switch to Mangayomi.`;
     button.setAttribute("aria-label", `Search Mangayomi sources for ${query} in Stream Shell; Shift+click copies the title and switches to Mangayomi`);

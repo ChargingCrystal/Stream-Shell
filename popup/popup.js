@@ -1,5 +1,3 @@
-const DIRECT_LINK_STORAGE_KEY = "streamShellDirectLinks";
-
 const pageTitle = document.getElementById("page-title");
 const pageHost = document.getElementById("page-host");
 const saveButton = document.getElementById("save-page");
@@ -25,6 +23,7 @@ function normalizeHttpUrl(value) {
 }
 
 async function refreshCurrentPage() {
+  saveButton.disabled = true;
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   activeTab = tab || null;
   currentUrl = normalizeHttpUrl(activeTab?.url);
@@ -40,12 +39,8 @@ async function refreshCurrentPage() {
   }
 
   pageHost.textContent = new URL(currentUrl).hostname.replace(/^www\./i, "");
+  const { exists } = await send("popup-has-direct-link", { url: currentUrl });
   saveButton.disabled = false;
-
-  const stored = await chrome.storage.local.get(DIRECT_LINK_STORAGE_KEY);
-  const items = Array.isArray(stored[DIRECT_LINK_STORAGE_KEY]) ? stored[DIRECT_LINK_STORAGE_KEY] : [];
-  const exists = items.some(item => normalizeHttpUrl(item?.url) === currentUrl);
-
   saveLabel.textContent = exists ? "Update saved link" : "Save current page";
   saveDetail.textContent = exists ? "Refresh title and saved time" : "Add to Direct";
 }

@@ -17,10 +17,10 @@ internal static partial class StreamShellTitlebarHost
     {
         lock (StateLock)
         {
-            int left = Math.Min(leftPane.Left, rightPane.Left);
-            int top = Math.Min(leftPane.Top, rightPane.Top);
-            int right = Math.Max(leftPane.Left + leftPane.Width, rightPane.Left + rightPane.Width);
-            int bottom = Math.Max(leftPane.Top + leftPane.Height, rightPane.Top + rightPane.Height);
+            int left = Math.Min(NativeLeftPane.Left, NativeRightPane.Left);
+            int top = Math.Min(NativeLeftPane.Top, NativeRightPane.Top);
+            int right = Math.Max(NativeLeftPane.Left + NativeLeftPane.Width, NativeRightPane.Left + NativeRightPane.Width);
+            int bottom = Math.Max(NativeLeftPane.Top + NativeLeftPane.Height, NativeRightPane.Top + NativeRightPane.Height);
 
             return new PaneBounds(
                 left,
@@ -157,10 +157,10 @@ internal static partial class StreamShellTitlebarHost
 
     private static TargetInfo TryBuildTrustedOperaTarget(IntPtr hWnd)
     {
-        if (hWnd == IntPtr.Zero || hWnd == leftOverlay || hWnd == rightOverlay ||
-            hWnd == leftChromeOverlay || hWnd == rightChromeOverlay || hWnd == rightCaptionBlockerOverlay ||
-            hWnd == rightSplitChromeOverlay || hWnd == rightSplitCaptionBlockerOverlay ||
-            hWnd == controllerWindow || !IsWindow(hWnd) || !IsWindowVisible(hWnd) || IsIconic(hWnd))
+        if (hWnd == IntPtr.Zero || hWnd == LeftToolbarHandle || hWnd == RightToolbarHandle ||
+            hWnd == LeftChromeHandle || hWnd == RightChromeHandle || hWnd == RightCaptionBlockerHandle ||
+            hWnd == RightSplitChromeHandle || hWnd == RightSplitCaptionBlockerHandle ||
+            hWnd == ControllerHandle || !IsWindow(hWnd) || !IsWindowVisible(hWnd) || IsIconic(hWnd))
         {
             return null;
         }
@@ -198,10 +198,10 @@ internal static partial class StreamShellTitlebarHost
 
     private static TargetInfo TryBuildPaneTarget(IntPtr hWnd, PaneBounds pane, bool wantDiscord)
     {
-        if (hWnd == IntPtr.Zero || hWnd == leftOverlay || hWnd == rightOverlay ||
-            hWnd == leftChromeOverlay || hWnd == rightChromeOverlay || hWnd == rightCaptionBlockerOverlay ||
-            hWnd == rightSplitChromeOverlay || hWnd == rightSplitCaptionBlockerOverlay ||
-            hWnd == controllerWindow || !IsWindowVisible(hWnd) || IsIconic(hWnd))
+        if (hWnd == IntPtr.Zero || hWnd == LeftToolbarHandle || hWnd == RightToolbarHandle ||
+            hWnd == LeftChromeHandle || hWnd == RightChromeHandle || hWnd == RightCaptionBlockerHandle ||
+            hWnd == RightSplitChromeHandle || hWnd == RightSplitCaptionBlockerHandle ||
+            hWnd == ControllerHandle || !IsWindowVisible(hWnd) || IsIconic(hWnd))
         {
             return null;
         }
@@ -301,8 +301,8 @@ internal static partial class StreamShellTitlebarHost
         {
             normalizeCompactYouTubeTitlebar =
                 isOpera &&
-                String.Equals(layoutProfile, "compact", StringComparison.OrdinalIgnoreCase) &&
-                String.Equals(leftMode, "youtube", StringComparison.OrdinalIgnoreCase);
+                String.Equals(NativeLayoutProfile, "compact", StringComparison.OrdinalIgnoreCase) &&
+                String.Equals(NativeLeftMode, "youtube", StringComparison.OrdinalIgnoreCase);
         }
 
         /*
@@ -381,10 +381,7 @@ internal static partial class StreamShellTitlebarHost
             return false;
         }
 
-        lock (TaskbarShellWindows)
-        {
-            return TaskbarShellWindows.Contains(target.Handle);
-        }
+        return IsRegisteredTaskbarShellWindow(target.Handle);
     }
 
     private static RECT GetVisibleChromePlacementRect(TargetInfo target, bool compactLayout)

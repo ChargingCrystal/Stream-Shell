@@ -267,7 +267,7 @@
 
     function scheduleYouTubeShortsLikeIconSync() {
         if (
-            !shouldProviderResourceObserveDom()
+            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
         ) {
             return;
         }
@@ -276,7 +276,7 @@
         const run =
             () => {
                 if (
-                    shouldProviderResourceObserveDom()
+                    (0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                 ) {
                     syncYouTubeShortsLikeIcon();
                 }
@@ -432,10 +432,10 @@
         const allowed =
             enabled !==
                 false &&
-            !isProviderSafeModeEnabled(
+            !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(
                 "youtube"
             ) &&
-            shouldProviderResourceObserveDom() &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)() &&
             location.pathname.startsWith(
                 "/shorts/"
             );
@@ -443,7 +443,7 @@
 
         if (
             !allowed ||
-            getActiveYouTubeShortsRenderer()
+            (0, ssPlayerPorts.nowPlaying.getActiveYouTubeShortsRenderer)()
         ) {
             disconnectYouTubeShortsLikeDiscoveryObserver();
             return false;
@@ -485,7 +485,7 @@
                 new MutationObserver(
                     () => {
                         if (
-                            !shouldProviderResourceObserveDom() ||
+                            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)() ||
                             !location.pathname.startsWith(
                                 "/shorts/"
                             )
@@ -496,7 +496,7 @@
 
 
                         const activeScope =
-                            getActiveYouTubeShortsRenderer();
+                            (0, ssPlayerPorts.nowPlaying.getActiveYouTubeShortsRenderer)();
 
 
                         if (
@@ -560,10 +560,10 @@
         const allowed =
             enabled !==
                 false &&
-            !isProviderSafeModeEnabled(
+            !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(
                 "youtube"
             ) &&
-            shouldProviderResourceObserveDom() &&
+            (0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)() &&
             location.pathname.startsWith(
                 "/shorts/"
             );
@@ -590,7 +590,7 @@
 
 
         const scope =
-            getActiveYouTubeShortsRenderer();
+            (0, ssPlayerPorts.nowPlaying.getActiveYouTubeShortsRenderer)();
 
 
         if (
@@ -638,7 +638,7 @@
                 new MutationObserver(
                     mutations => {
                         if (
-                            !shouldProviderResourceObserveDom()
+                            !(0, ssPlayerPorts.providerApi.shouldProviderResourceObserveDom)()
                         ) {
                             return;
                         }
@@ -711,7 +711,7 @@
 
         if (
             !isShort ||
-            isProviderSafeModeEnabled(
+            (0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)(
                 "youtube"
             )
         ) {
@@ -721,7 +721,7 @@
 
 
         const scope =
-            getActiveYouTubeShortsRenderer();
+            (0, ssPlayerPorts.nowPlaying.getActiveYouTubeShortsRenderer)();
 
 
         syncYouTubeShortsLikeObserver();

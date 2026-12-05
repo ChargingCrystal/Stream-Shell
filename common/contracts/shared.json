@@ -1,0 +1,42 @@
+{
+  "files": [
+    "shared/resume-utils.js",
+    "shared/continue-progress-rules.js",
+    "common/src/provider-seek.js"
+  ],
+  "exports": {
+    "normalizeProviderResumeUrl": {
+      "kind": "function",
+      "writable": false
+    },
+    "getProviderMediaIdentity": {
+      "kind": "function",
+      "writable": false
+    },
+    "isProviderOwnedMediaUrl": {
+      "kind": "function",
+      "writable": false
+    },
+    "getResolvableProviderIdentity": {
+      "kind": "function",
+      "writable": false
+    },
+    "resolveProviderMediaLink": {
+      "kind": "function",
+      "writable": false
+    },
+    "normalizeContinueWatchingCompletePercent": {
+      "kind": "function",
+      "writable": false
+    },
+    "getContinueWatchingMinimumPercent": {
+      "kind": "function",
+      "writable": false
+    },
+    "clampProviderSeekTarget": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

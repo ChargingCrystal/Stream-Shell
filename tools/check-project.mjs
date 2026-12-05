@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Stream Shell offline quality gate. Node 22+, no npm packages required.
+/** Stream Shell offline quality gate. Node 22+, install locked build dependencies first.
  *  Run: node tools/check-project.mjs
  *  This is a source/asset/test contract, not a Windows C# compilation test.
  */
@@ -7,6 +7,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import {build, check as checkArchitecture, contracts} from './architecture/lib.mjs';
+
+import { moduleMapPath, renderModuleMap } from './architecture/module-map.mjs';
+import { entries, planTask } from './architecture/task-plan.mjs';
+
+import { browserApiPath, renderBrowserApis } from "./architecture/browser-apis.mjs";
+import { runtimeProtocolPath, renderRuntimeProtocols, checkProtocolAnchors } from "./architecture/runtime-protocols.mjs";
+
+import { checkStorageOwners } from "./architecture/storage-ownership.mjs";
+
+import { checkNativeHostEdges, checkNativeStateWriters, checkNativeFieldAccess } from "./architecture/native-host.mjs";
+import { checkDynamicMessages, messageSites, readDynamicMessages, checkLiteralMessageContracts, literalMessageContracts, literalMessagesPath } from "./architecture/message-senders.mjs";
+import { checkCyclicEdges, findCyclicEdges } from "./architecture/dependency-cycles.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const absolute = file => path.join(root, file);
@@ -24,49 +37,48 @@ function walk(folder = '.') {
     });
 }
 
-function psArray(script, declaration) {
-    const text = read(script).toString('utf8');
-    const start = text.indexOf(declaration);
-    check(start >= 0, `${script}: missing PowerShell array ${declaration}`);
-    if (start < 0) return [];
-    const body = text.slice(start + declaration.length).split(/\r?\n\s*\)/, 1)[0];
-    return [...body.matchAll(/"([^"\n]+\.js)"/g)].map(match => match[1]);
-}
-
-function bundle(label, result, inputs, byteExact = true) {
-    const missing = inputs.filter(file => !exists(file));
-    for (const file of missing) errors.push(`${label}: missing source ${file}`);
-    if (missing.length || !exists(result)) return;
-    const expected = Buffer.concat(inputs.map(read));
-    const actual = read(result);
-    check(expected.equals(actual), `${label}: generated bundle differs from its source modules (run the corresponding build-*.ps1)`);
-    if (byteExact) console.log(`  ${label}: ${inputs.length} modules, ${actual.length} bytes, parity OK`);
-}
-
-function jsSource(script, sourcePrefix, declaration) {
-    return psArray(script, declaration).map(file => file.startsWith('../shared/')
-        ? `shared/${file.substring('../shared/'.length)}`
-        : `${sourcePrefix}/${file}`);
-}
-
 console.log('Stream Shell project quality gate');
+check(exists(moduleMapPath) && read(moduleMapPath).toString('utf8').replace(/\r\n/g, '\n') === renderModuleMap(),
+    'Architecture map stale: run node tools/architecture.mjs docs');
+check(exists(runtimeProtocolPath) && read(runtimeProtocolPath).toString('utf8').replace(/\r\n/g, '\n') === renderRuntimeProtocols(),
+    'Runtime protocol index stale: run node tools/architecture.mjs docs');
+check(exists(browserApiPath) && read(browserApiPath).toString('utf8').replace(/\r\n/g, '\n') === renderBrowserApis(),
+    'Browser API map stale: run node tools/architecture.mjs docs');
+errors.push(...checkProtocolAnchors(), ...checkStorageOwners(), ...checkNativeHostEdges(), ...checkNativeStateWriters(), ...checkNativeFieldAccess());
+const sendSites = messageSites();
+errors.push(...checkDynamicMessages(sendSites, readDynamicMessages()));
+errors.push(...checkLiteralMessageContracts(literalMessageContracts(sendSites), JSON.parse(read(literalMessagesPath))));
+for (const id of Object.keys(contracts.bundles)) {
+    errors.push(...checkCyclicEdges(id, findCyclicEdges(id), []));
+}
+for (const [name, entry] of Object.entries(entries)) {
+    try {
+        for (const file of entry.files) check(exists(file), `Task ${name}: missing ${file}`);
+        if (entry.checks) planTask(name);
+    } catch (error) {
+        errors.push(`Task ${name}: ${error.message}`);
+    }
+}
 const manifest = JSON.parse(read('manifest.json').toString('utf8'));
 check(manifest.manifest_version === 3, 'Manifest V3 contract changed');
 check(typeof manifest.version === 'string', 'Manifest version missing');
 const readme = read('README.md').toString('utf8');
-check(readme.includes(`**Current version: ${manifest.version}**`), 'README current version does not match manifest');
+check(readme.includes(`**Version ${manifest.version}**`), 'README current version does not match manifest');
 check(exists(`release-notes/RELEASE_NOTES_v${manifest.version}.md`), 'release note missing for manifest version');
 
-const background = jsSource('background/build-background.ps1', 'background', '$Chunks = @(');
-bundle('background.js', 'background.js', background);
-const common = jsSource('common/build-shell.ps1', 'common/src', '$Files = @(');
-bundle('common/shell.js', 'common/shell.js', common);
-const dashboard = ['shared/provider-registry-core.js', ...jsSource('dashboard/build-dashboard.ps1', 'dashboard/src', '$Files = @(')];
-bundle('dashboard/dashboard.js', 'dashboard/dashboard.js', dashboard);
-const landingFiles = psArray('landing/build-landing.ps1', '$Order = @(');
-bundle('landing/landing.js', 'landing/landing.js', ['shared/provider-registry-core.js', ...landingFiles.map(file => `landing/src/${file}`)]);
-const compactParts = ['dashboard/src/compact-home-prefix.js', ...psArray('dashboard/build-dashboard.ps1', '$LandingFiles = @(').map(file => `landing/src/${file}`), 'dashboard/src/compact-home-suffix.js'];
-bundle('dashboard/compact-home.js', 'dashboard/compact-home.js', compactParts);
+for (const [id, { files, output }] of Object.entries(contracts.bundles)) {
+    const missing = files.filter(file => !exists(file));
+    for (const file of missing) errors.push(`${output}: missing source ${file}`);
+    check(exists(output), `${output}: generated bundle missing (run npm run build)`);
+    if (missing.length) continue;
+    const issues = checkArchitecture(id);
+    errors.push(...issues);
+    if (issues.length || !exists(output)) continue;
+    const actual = read(output);
+    const matches = Buffer.from(build(id)).equals(actual);
+    check(matches, `${output}: generated bundle differs from its source modules (run npm run build)`);
+    if (matches) console.log(`  ${output}: ${files.length} modules, ${actual.length} bytes, parity OK`);
+}
 
 const referenced = [
     ...Object.values(manifest.icons || {}),
@@ -95,12 +107,16 @@ const rootDirectories = new Set([
 const rootFiles = new Set([
     '.gitattributes', '.gitignore', 'CHANGELOG.md', 'CONTRIBUTING.md',
     'LICENSE.md', 'NOTICE', 'README.md', 'SECURITY.md',
-    'background.js', 'manifest.json'
+    'background.js', 'manifest.json', 'AGENTS.md', 'package.json', 'package-lock.json'
 ]);
 for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
     if (ignore.has(entry.name)) continue;
     const allowed = entry.isDirectory() ? rootDirectories.has(entry.name) : rootFiles.has(entry.name);
     check(allowed, `project layout: unexpected root ${entry.isDirectory() ? 'directory' : 'file'} ${entry.name} (see docs/PROJECT-STRUCTURE.md)`);
+}
+const bundledFiles = new Set(Object.values(contracts.bundles).flatMap(bundle => bundle.files));
+for (const file of all.filter(file => /^(background|common|dashboard|landing)\/src\/.*\.js$/.test(file))) {
+    check(bundledFiles.has(file), `project layout: unused bundle source ${file} (see tools/architecture/contracts.json)`);
 }
 const strandedTests = all.filter(file => file.endsWith('.test.js') && !file.includes('/tests/'));
 for (const file of strandedTests) check(false, `project layout: move test into its area's tests/ folder: ${file}`);
@@ -134,7 +150,9 @@ for (const file of jsFiles) {
 console.log(`  JavaScript syntax: ${syntaxOk}/${jsFiles.length}`);
 
 // Discover every *.test.js, including legacy tests beside their production files.
-const tests = all.filter(file => file.endsWith('.test.js')).sort();
+const browserTests = new Set(['providers/tests/youtube-blocklist.test.cjs']);
+console.log('  Browser integration: separate npm run test:browser (requires Playwright + Chromium)');
+const tests = all.filter(file => !browserTests.has(file) && (file.endsWith('.test.js') || file.endsWith('.test.cjs') || file.endsWith('.test.mjs'))).sort();
 const requiredBehaviorTests = [
     'landing/tests/finance-entry.test.js',
     'landing/tests/provider-background.test.js',

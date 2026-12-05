@@ -1,0 +1,56 @@
+{
+  "files": [
+    "dashboard/src/compact-home-loader.js",
+    "dashboard/src/shell-state.js"
+  ],
+  "exports": {
+    "renderState": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "streamShellPersistentBackgroundProvider": {
+        "write": false
+      },
+      "streamShellProviderBackgroundPaths": {
+        "write": false
+      },
+      "streamShellCustomArtworkPath": {
+        "write": false
+      }
+    },
+    "providers": {
+      "getStreamShellProviderRegistry": {
+        "write": false
+      }
+    },
+    "state": {
+      "updateDashboardLeftMode": {
+        "write": false
+      }
+    },
+    "presentation": {
+      "setContextualControlVisible": {
+        "write": false
+      }
+    },
+    "providerIdentity": {
+      "hasDashboardProvider": {
+        "write": false
+      },
+      "getDashboardProviderName": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "syncNowPlayingWidth": {
+        "write": false
+      },
+      "renderNowPlaying": {
+        "write": false
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Run: node dashboard/tests/provider-settings-layout.test.js */
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -13,7 +14,8 @@ const ctx = vm.createContext({
     document: { addEventListener(){}, querySelector: selector => ctx.dom[selector] || null },
     dom: {}
 });
-for (const name of ['shared/provider-registry-core.js', 'dashboard/src/provider-registry.js', 'dashboard/src/provider-layout-settings.js']) {
+vm.runInContext(fs.readFileSync(path.join(root, 'dashboard/src/settings-storage.js'), 'utf8'), ctx);
+for (const name of ['shared/provider-registry-core.js', 'dashboard/src/provider-registry.js', 'dashboard/src/provider-settings.js', 'dashboard/src/provider-layout-settings.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, name), 'utf8'), ctx);
 }
 const expr = code => vm.runInContext(code, ctx);
@@ -23,7 +25,7 @@ const custom = {
     showOnDashboard: true, titlebarColor: '#6E2FC1'
 };
 ctx.customProvider = custom;
-expr('settingsValues[STREAM_SHELL_PROVIDER_REGISTRY_KEY] = normalizeStreamShellProviderRegistry({providers:[customProvider]})');
+expr('cacheDashboardProviderConfiguration({providers:[customProvider]}, false)');
 const html = expr('renderProviderRegistrySettings()');
 assert.match(html, /settings-provider-registry-columns/);
 assert.match(html, /settings-custom-provider-fields/);
@@ -50,7 +52,7 @@ expr('updateStreamShellLocalArtworkHints("PARAMOUNT")');
 for (const [kind, node] of Object.entries(ctx.dom)) {
     assert.ok(node.textContent.includes('paramount'), `${kind} must be updated without rerendering`);
 }
-expr('editingStreamShellProviderId = "custom-abcdef12"');
+expr('beginCustomProviderEdit("custom-abcdef12")');
 const edit = expr('renderProviderRegistrySettings()');
 assert.match(edit, /custom_paramount\.png/);
 assert.match(edit, /id="settings-custom-provider-cancel"/);

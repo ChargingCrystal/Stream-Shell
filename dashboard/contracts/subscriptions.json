@@ -1,0 +1,28 @@
+{
+  "files": [
+    "dashboard/src/subscription-settings.js"
+  ],
+  "exports": {
+    "renderSubscriptionSettingsPage": {
+      "kind": "function",
+      "writable": false
+    },
+    "saveSubscriptionConfigField": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "streamShellSubscriptionEntries": {
+        "write": false
+      },
+      "streamShellProviderAccentRgb": {
+        "write": false
+      },
+      "STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY": {
+        "write": false
+      }
+    }
+  }
+}

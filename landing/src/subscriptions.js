@@ -1,9 +1,41 @@
+const SUBSCRIPTION_STORAGE_KEY =
+    "streamShellSubscriptions";
+
+const SUBSCRIPTION_STATUS_LABELS = {
+    active:
+        "ACTIVE",
+
+    ending:
+        "ENDING",
+
+    inactive:
+        "INACTIVE",
+
+    signin:
+        "SIGN IN",
+
+    verify:
+        "VERIFY",
+
+    unknown:
+        "UNKNOWN"
+};
+
+const subscriptionSyncButton =
+    document.getElementById(
+        "subscription-sync"
+    );
+
+const subscriptionSyncMeta =
+    document.getElementById(
+        "subscription-sync-meta"
+    );
+
 /*
  * Registry-driven subscriptions: configuration is separate from scraped data.
  */
 let landingSubscriptionConfig = {};
-let landingSubscriptionRegistry = defaultStreamShellProviderRegistry();
-let landingSubscriptionState = {};
+let landingSubscriptionRegistry = (0, ssLandingPorts.shared.defaultStreamShellProviderRegistry)();
 function getSubscriptionStatus(value) {
     return Object.prototype.hasOwnProperty.call(SUBSCRIPTION_STATUS_LABELS,value) ? value : "unknown";
 }
@@ -13,14 +45,13 @@ function formatSubscriptionSyncTime(timestamp) {
 }
 function renderSubscriptionState(state) {
     if (!subscriptionSyncMeta) return;
-    landingSubscriptionState = state || {};
     const grid = document.querySelector(".subscription-grid");
     if (!grid) return;
-    const entries = streamShellSubscriptionEntries(landingSubscriptionRegistry,landingSubscriptionConfig);
+    const entries = (0, ssLandingPorts.shared.streamShellSubscriptionEntries)(landingSubscriptionRegistry,landingSubscriptionConfig);
     const visible = entries.filter(p=>p.visible);
     const effective = visible.map(p=>({...p, status:p.mode==="auto" ?
         getSubscriptionStatus(state?.items?.[p.id]?.status) : p.status}));
-    grid.replaceChildren(); subscriptionItems.clear();
+    grid.replaceChildren();
     for (const p of effective) {
         const data = p.mode==="auto" ? (state?.items?.[p.id] || {}) : {
             status:p.status,renewal:p.date,dateKind:p.dateKind
@@ -42,7 +73,7 @@ function renderSubscriptionState(state) {
         date.textContent=data.billingSource && data.renewal ? data.billingSource+" · "+data.renewal :
             data.billingSource || data.renewal ||
             (p.status==="verify"?"Verify":p.status==="signin"?"Sign in":p.status==="unknown"?"No data":"—");
-        row.append(icon,name,status,date);grid.append(row);subscriptionItems.set(p.id,row);
+        row.append(icon,name,status,date);grid.append(row);
     }
     if(!visible.length)grid.textContent="Choose subscriptions in Settings → General → Subscriptions.";
     subscriptionSyncMeta.textContent=formatSubscriptionSyncTime(state?.updatedAt);
@@ -52,14 +83,22 @@ function renderSubscriptionState(state) {
 async function loadSubscriptionState() {
     if (!subscriptionSyncMeta) return;
     const stored=await chrome.storage.local.get([SUBSCRIPTION_STORAGE_KEY,
-        STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY,STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
-    landingSubscriptionConfig=stored[STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY] || {};
-    landingSubscriptionRegistry=normalizeStreamShellProviderRegistry(stored[STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
+        ssLandingPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY,ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
+    landingSubscriptionConfig=stored[ssLandingPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY] || {};
+    landingSubscriptionRegistry=(0, ssLandingPorts.shared.normalizeStreamShellProviderRegistry)(stored[ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
     renderSubscriptionState(stored[SUBSCRIPTION_STORAGE_KEY]);
 }
-chrome.storage.onChanged.addListener((changes,area)=>{
-    if(area==="local" && (changes[STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY] ||
-        changes[STREAM_SHELL_PROVIDER_REGISTRY_KEY])) loadSubscriptionState().catch(()=>{});
+subscriptionSyncButton?.addEventListener("click", () => syncSubscriptions().catch(() => {}));
+
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local") return;
+    if (changes[ssLandingPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY] ||
+        changes[ssLandingPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]) {
+        loadSubscriptionState().catch(() => {});
+    }
+    if (changes[SUBSCRIPTION_STORAGE_KEY]) {
+        renderSubscriptionState(changes[SUBSCRIPTION_STORAGE_KEY].newValue);
+    }
 });
 async function syncSubscriptions(providerId=null) {
     if(!subscriptionSyncButton || !subscriptionSyncMeta)return;

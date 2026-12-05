@@ -1,0 +1,100 @@
+{
+  "files": [
+    "common/src/playback-utilities-core.js",
+    "common/src/playback-anarchy.js",
+    "common/src/visual-anarchy.js",
+    "common/src/playback-utilities.js"
+  ],
+  "exports": {
+    "getSubtitleFontStack": {
+      "kind": "function",
+      "writable": false
+    },
+    "normalizeSubtitleScale": {
+      "kind": "function",
+      "writable": false
+    },
+    "normalizeSubtitleColor": {
+      "kind": "function",
+      "writable": false
+    },
+    "subtitleAnarchyEnabled": {
+      "kind": "function",
+      "writable": false
+    },
+    "syncPlaybackUtilities": {
+      "kind": "function",
+      "writable": false
+    },
+    "startPlaybackUtilities": {
+      "kind": "function",
+      "writable": false
+    },
+    "reloadPlaybackUtilitySettings": {
+      "kind": "function",
+      "writable": false
+    },
+    "getPlaybackSubtitlePreferences": {
+      "kind": "function",
+      "writable": false
+    },
+    "clearPlaybackSubtitlePresentation": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "bootstrap": {
+      "displayScopedStorageKey": {
+        "write": false
+      }
+    },
+    "safeModeState": {
+      "isProviderSafeModeEnabled": {
+        "write": false
+      }
+    },
+    "providerApi": {
+      "shouldProviderResourceRunVisualWork": {
+        "write": false
+      },
+      "getProviderAdapter": {
+        "write": false
+      },
+      "getProviderResourceGovernorState": {
+        "write": false
+      },
+      "shouldProviderResourceRunDvdAnarchy": {
+        "write": false
+      },
+      "startProviderFeatureOnce": {
+        "write": false
+      },
+      "createProviderResourceLoop": {
+        "write": false
+      },
+      "onProviderResourceGovernorChange": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "getPrimaryVideo": {
+        "write": false
+      },
+      "getCurrentProvider": {
+        "write": false
+      }
+    },
+    "windowed": {
+      "supportsWindowedPlayer": {
+        "write": false
+      },
+      "isWindowedPlayerWatchContext": {
+        "write": false
+      },
+      "toggleWindowedPlayerSetting": {
+        "write": false
+      }
+    }
+  }
+}

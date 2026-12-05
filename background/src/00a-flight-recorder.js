@@ -128,7 +128,7 @@ function normalizeFlightRecorderEvent(input = {}) {
     const level = ["info", "warn", "error"].includes(input.level)
         ? input.level
         : "info";
-    const provider = PROVIDERS[input.provider] ? input.provider : null;
+    const provider = (0, ssBackgroundPorts.providerTargets.getProviderTarget)(input.provider) ? input.provider : null;
     const at = Date.now();
 
     return {
@@ -157,8 +157,7 @@ async function recordFlightEvent(input = {}) {
     return event;
 }
 
-async function getFlightRecorderSnapshot(limit = null) {
-    await hydrateFlightRecorder();
+function readCachedFlightRecorderSnapshot(limit = null) {
     const numericLimit = Number(limit);
     const events = Number.isFinite(numericLimit) && numericLimit > 0
         ? flightRecorderEvents.slice(-Math.floor(numericLimit))
@@ -170,13 +169,20 @@ async function getFlightRecorderSnapshot(limit = null) {
         maxEvents: STREAM_SHELL_FLIGHT_RECORDER_MAX_EVENTS,
         count: flightRecorderEvents.length,
         updatedAt: flightRecorderEvents.at(-1)?.at || null,
+        events
+    };
+}
+
+async function getFlightRecorderSnapshot(limit = null) {
+    await hydrateFlightRecorder();
+    return {
+        ...readCachedFlightRecorderSnapshot(limit),
         persistence: {
             dirty: flightRecorderDirty,
             writePending: Boolean(flightRecorderFlushInFlight),
             lastFlushAt: flightRecorderLastFlushAt,
             storageFailures: flightRecorderStorageFailures
-        },
-        events
+        }
     };
 }
 
@@ -186,7 +192,7 @@ async function getFlightRecorderSnapshot(limit = null) {
 const STREAM_SHELL_PERFORMANCE_STORE_KEY = 'streamShellPerformanceIncidents';
 const STREAM_SHELL_PERFORMANCE_FALLBACK_LIMIT = 240;
 let streamShellPerformanceStoreQueue = Promise.resolve();
-let streamShellPerformanceLastNativeWarning = 0;
+let streamShellPerformanceLastStorageWarning = 0;
 
 function normalizeStreamShellPerformanceIncident(input = {}) {
     const allowedSources = new Set(['landing', 'dashboard', 'background']);
@@ -205,30 +211,12 @@ function normalizeStreamShellPerformanceIncident(input = {}) {
     };
 }
 
-function recordStreamShellPerformanceIncident(input = {}) {
+function queueStreamShellPerformanceIncident(input = {}) {
     const incident = normalizeStreamShellPerformanceIncident(input);
-    if (!incident) return Promise.resolve(false);
+    if (!incident) return null;
+    Object.freeze(incident);
 
-    // The native titlebar process append-writes the dated JSONL file; its
-    // reader thread must never depend on file writes from a browser renderer.
-    const ready = typeof titlebarPort !== 'undefined' &&
-        titlebarPort && typeof titlebarProtocolReady !== 'undefined' &&
-        titlebarProtocolReady && !shuttingDown;
-    if (ready) {
-        try {
-            titlebarPort.postMessage({
-                type: 'performance-event',
-                protocolVersion: TITLEBAR_PROTOCOL_VERSION,
-                source: incident.source,
-                kind: incident.kind,
-                durationMs: incident.durationMs,
-                visible: incident.visible
-            });
-        } catch (_) { /* Storage fallback below always runs. */ }
-    }
-
-    // Never block UI work or queue unlimited incidents; a small local fallback
-    // remains after extension restarts if the titlebar helper is unavailable.
+    // Keep a bounded on-disk history without waiting on storage in the caller.
     streamShellPerformanceStoreQueue = streamShellPerformanceStoreQueue
         .catch(() => {})
         .then(async () => {
@@ -241,10 +229,10 @@ function recordStreamShellPerformanceIncident(input = {}) {
         })
         .catch(error => {
             const now = Date.now();
-            if (now - streamShellPerformanceLastNativeWarning > 60000) {
-                streamShellPerformanceLastNativeWarning = now;
+            if (now - streamShellPerformanceLastStorageWarning > 60000) {
+                streamShellPerformanceLastStorageWarning = now;
                 console.warn('Stream Shell performance fallback storage failed:', error);
             }
         });
-    return Promise.resolve(true);
+    return incident;
 }

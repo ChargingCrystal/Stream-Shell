@@ -24,7 +24,7 @@ async function openProvider(
         if (
             !response?.ok ||
             !selectedMedia ||
-            !STREAM_SHELL_BUILTIN_IDS.has(provider)
+            !ssDashboardPorts.shared.isStreamShellBuiltinProvider(provider)
         ) {
             return;
         }

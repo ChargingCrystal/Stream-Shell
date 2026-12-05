@@ -39,6 +39,7 @@ internal static partial class StreamShellTitlebarHost
     private const uint SWP_NOMOVE = 0x0002;
     private const uint SWP_NOACTIVATE = 0x0010;
     private const uint SWP_NOZORDER = 0x0004;
+    private const uint SWP_NOOWNERZORDER = 0x0200;
     private const uint SWP_SHOWWINDOW = 0x0040;
     private const uint SWP_NOSENDCHANGING = 0x0400;
     private const int SM_XVIRTUALSCREEN = 76;
@@ -84,184 +85,16 @@ internal static partial class StreamShellTitlebarHost
     private const int TITLEBAR_PROTOCOL_VERSION = 9;
     private const uint HEARTBEAT_TIMEOUT_MS = 6500;
 
-    private static readonly HashSet<string> ControlBridgeActions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-    {
-        "landing",
-        "dashboard",
-        "settings",
-        "reload",
-        "volume",
-        "youtube",
-        "netflix",
-        "prime",
-        "disney",
-        "crunchyroll",
-        "discord",
-        "twitch",
-        "twitch-drops",
-        "kill"
-    };
 
     private static readonly IntPtr HWND_TOP = IntPtr.Zero;
-    private static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
-    private static readonly IntPtr HWND_NOTOPMOST = new IntPtr(-2);
-    private static readonly IntPtr HWND_MESSAGE = new IntPtr(-3);
-    private static readonly IntPtr DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 = new IntPtr(-4);
 
     private static readonly object StateLock = new object();
-    private static readonly object OutputLock = new object();
-    private static readonly WndProcDelegate WindowProcDelegate = WindowProc;
 
-    private static IntPtr controllerWindow = IntPtr.Zero;
-    private static IntPtr leftChromeOverlay = IntPtr.Zero;
-    private static IntPtr rightChromeOverlay = IntPtr.Zero;
-    private static IntPtr rightCaptionBlockerOverlay = IntPtr.Zero;
-    private static IntPtr rightSplitChromeOverlay = IntPtr.Zero;
-    private static IntPtr rightSplitCaptionBlockerOverlay = IntPtr.Zero;
-    private static IntPtr leftOverlay = IntPtr.Zero;
-    private static IntPtr rightOverlay = IntPtr.Zero;
-    private static IntPtr leftOwner = IntPtr.Zero;
-    private static IntPtr rightOwner = IntPtr.Zero;
-    private static uint mainThreadId;
-    private static bool initialized;
-    private static bool shuttingDown;
-    private static string layoutProfile = "wide";
-    private static string leftMode = "landing";
-    private static string rightMode = "dashboard";
-    private static string twitchTarget = "resume";
-    private static string twitchPaneFullscreenMember = String.Empty;
-    private static bool settingsOpen = false;
-    private static bool volumeActive = false;
-    private static bool fullscreenActive = false;
-    private static string volumeShortcut = "Ctrl+Shift+8";
-    private static string visibilityMode = "none";
-    private static string pendingFocusSide = String.Empty;
-    private static PaneBounds leftPane = new PaneBounds(0, 0, 1920, 1080);
-    private static PaneBounds rightPane = new PaneBounds(1920, 0, 1920, 1080);
-    private static int leftHover = -1;
-    private static int rightHover = -1;
-    private static bool leftTracking;
-    private static bool rightTracking;
-    private static bool firstSyncLogged;
-    private static string nativeVisibilityDiagnosticKey = null;
-    private static string lastEffectiveVisibility = "none";
-    private static int lastHeartbeatTick = Environment.TickCount;
-    private static bool protocolCompatible = false;
-
-    /*
-     * Browser HWND identity is explicit in both layouts. The extension owns the
-     * chrome.windows IDs and publishes a claim containing profile/side/mode and
-     * a real tab-title fingerprint. Geometry is validation only; it is never an
-     * authorization path by itself.
-     */
-    private static readonly Dictionary<string, IntPtr> CompactSurfaceWindows =
-        new Dictionary<string, IntPtr>(StringComparer.OrdinalIgnoreCase);
-    private static readonly Dictionary<string, IntPtr> WideSurfaceWindows =
-        new Dictionary<string, IntPtr>(StringComparer.OrdinalIgnoreCase);
-    // Correlate native HWND mappings with Chrome popup incarnation IDs.
-    // Retrying a completed forced claim must NOT exclude its own new HWND.
-    private static readonly Dictionary<string, int> WideTwitchClaimBrowserWindowIds =
-        new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-    private static readonly Dictionary<string, IntPtr> WideTwitchClusterWindows =
-        new Dictionary<string, IntPtr>(StringComparer.OrdinalIgnoreCase);
-    private static readonly Dictionary<string, SurfaceClaimState> PendingSurfaceClaims =
-        new Dictionary<string, SurfaceClaimState>(StringComparer.OrdinalIgnoreCase);
-
-    private static bool leftPositionLogged;
-    private static bool rightPositionLogged;
-    private static int leftLastX = Int32.MinValue;
-    private static int leftLastY = Int32.MinValue;
-    private static int leftLastWidth = Int32.MinValue;
-    private static int leftLastHeight = Int32.MinValue;
-    private static IntPtr leftLastTarget = IntPtr.Zero;
-    private static int rightLastX = Int32.MinValue;
-    private static int rightLastY = Int32.MinValue;
-    private static int rightLastWidth = Int32.MinValue;
-    private static int rightLastHeight = Int32.MinValue;
-    private static IntPtr rightLastTarget = IntPtr.Zero;
-    private static int chromeLastX = Int32.MinValue;
-    private static int chromeLastY = Int32.MinValue;
-    private static int chromeLastWidth = Int32.MinValue;
-    private static int chromeLastHeight = Int32.MinValue;
-    private static IntPtr chromeLastTarget = IntPtr.Zero;
-    private static bool chromePositionLogged;
-    private static int rightChromeLastX = Int32.MinValue;
-    private static int rightChromeLastY = Int32.MinValue;
-    private static int rightChromeLastWidth = Int32.MinValue;
-    private static int rightChromeLastHeight = Int32.MinValue;
-    private static IntPtr rightChromeLastTarget = IntPtr.Zero;
-    private static bool rightChromePositionLogged;
-    private static int rightBlockerLastX = Int32.MinValue;
-    private static int rightBlockerLastY = Int32.MinValue;
-    private static int rightBlockerLastWidth = Int32.MinValue;
-    private static int rightBlockerLastHeight = Int32.MinValue;
-    private static IntPtr rightBlockerLastTarget = IntPtr.Zero;
-    private static int rightSplitChromeLastX = Int32.MinValue;
-    private static int rightSplitChromeLastY = Int32.MinValue;
-    private static int rightSplitChromeLastWidth = Int32.MinValue;
-    private static int rightSplitChromeLastHeight = Int32.MinValue;
-    private static IntPtr rightSplitChromeLastTarget = IntPtr.Zero;
-    private static bool rightSplitChromePositionLogged;
-    private static int rightSplitBlockerLastX = Int32.MinValue;
-    private static int rightSplitBlockerLastY = Int32.MinValue;
-    private static int rightSplitBlockerLastWidth = Int32.MinValue;
-    private static int rightSplitBlockerLastHeight = Int32.MinValue;
-    private static IntPtr rightSplitBlockerLastTarget = IntPtr.Zero;
 
     // Windows taskbar identity. These are window-level properties applied only
     // to Opera HWNDs that the helper has already identified as Stream Shell
     // panes. Normal Opera windows keep Opera's own AppUserModelID.
-    private static ITaskbarList3 taskbarList = null;
-    private static readonly HashSet<IntPtr> TaskbarShellWindows = new HashSet<IntPtr>();
-    private static readonly Dictionary<IntPtr, int> PendingTaskbarShellIdentityRetries =
-        new Dictionary<IntPtr, int>();
-    private static readonly Dictionary<string, Icon> TaskbarOverlayIcons =
-        new Dictionary<string, Icon>(StringComparer.OrdinalIgnoreCase);
-    private static string taskbarLastOverlayMode = null;
-    private static string taskbarLastVisibilityMode = "none";
-    private static string operaDefaultAppId = null;
-    private static int normalOperaReassertPasses = 0;
-    private static int lastShellIdentityAuditTick = Environment.TickCount;
-    private static readonly HashSet<IntPtr> TaskbarNormalOperaWindows = new HashSet<IntPtr>();
-    private static readonly Dictionary<IntPtr, OriginalTaskbarIdentity> OriginalTaskbarIdentities =
-        new Dictionary<IntPtr, OriginalTaskbarIdentity>();
 
-    // Alt+Tab integration. Wide keeps Landing as its permanent representative.
-    // Compact dynamically promotes the explicitly claimed current surface
-    // (Dashboard or provider) and owns only the inactive/minimized shell HWNDs.
-    // Windows therefore treats Stream Shell as one task-switcher unit without
-    // touching unrelated Opera windows or the Windows player.
-    private static readonly Dictionary<IntPtr, IntPtr> OriginalAltTabOwners =
-        new Dictionary<IntPtr, IntPtr>();
-    private static readonly Dictionary<IntPtr, OriginalAltTabPresentation> OriginalAltTabPresentations =
-        new Dictionary<IntPtr, OriginalAltTabPresentation>();
-    private static readonly HashSet<IntPtr> AltTabManagedWindows = new HashSet<IntPtr>();
-    private static readonly Dictionary<string, Icon> AltTabIcons =
-        new Dictionary<string, Icon>(StringComparer.OrdinalIgnoreCase);
-    private static IntPtr altTabRepresentative = IntPtr.Zero;
-    private static string altTabLastMode = null;
-    private static string altTabLayoutProfile = null;
-    private static int altTabLastPresentationTick = Environment.TickCount;
-    private static IntPtr altTabLastPresentationHandle = IntPtr.Zero;
-
-    // Provider-tinted native chrome. Windows 11 exposes caption/border colors
-    // through DWM. Opera may choose to client-draw parts of its frame, so the
-    // calls are deliberately best-effort and never required for Stream Shell.
-    private static readonly Dictionary<IntPtr, string> WindowChromeModes =
-        new Dictionary<IntPtr, string>();
-
-    private static readonly string DiagnosticLogPath = Path.Combine(
-        AppDomain.CurrentDomain.BaseDirectory,
-        "titlebar.log"
-    );
-
-    private static readonly Dictionary<string, Bitmap> ButtonIcons =
-        new Dictionary<string, Bitmap>(StringComparer.OrdinalIgnoreCase);
-    // Old rasters remain alive until shutdown: native messages arrive on the
-    // reader thread, while the overlay can still be drawing the previous icon.
-    private static readonly List<Bitmap> RetiredDynamicIcons = new List<Bitmap>();
-    private static readonly HashSet<string> DynamicIconActions =
-        new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
     private sealed class SurfaceClaimState
     {
@@ -279,7 +112,7 @@ internal static partial class StreamShellTitlebarHost
         public int Attempts;
 
         public SurfaceClaimState(
-            string layoutProfile,
+            string profile,
             string side,
             string mode,
             string member,
@@ -292,7 +125,7 @@ internal static partial class StreamShellTitlebarHost
         {
             ForceRebind = forceRebind;
             BrowserWindowId = browserWindowId;
-            LayoutProfile = layoutProfile ?? String.Empty;
+            LayoutProfile = profile ?? String.Empty;
             Side = side ?? String.Empty;
             Mode = mode ?? String.Empty;
             Member = member ?? String.Empty;
@@ -377,10 +210,10 @@ internal static partial class StreamShellTitlebarHost
 
     private sealed class PaneBounds
     {
-        public int Left;
-        public int Top;
-        public int Width;
-        public int Height;
+        public readonly int Left;
+        public readonly int Top;
+        public readonly int Width;
+        public readonly int Height;
 
         public PaneBounds(int left, int top, int width, int height)
         {
@@ -401,71 +234,8 @@ internal static partial class StreamShellTitlebarHost
         public int CaptionLeft;
     }
 
-    private static readonly ButtonDef[] LeftButtons = new ButtonDef[]
-    {
-        // Same icon language as the retired floating navbar / Stream Shell UI.
-        new ButtonDef("H", "landing", "landing.png", 17, 17),
-        new ButtonDef("V", "volume", "volume.png", 18, 18),
-        new ButtonDef("YT", "youtube", "youtube.png", 19, 14),
-        new ButtonDef("N", "netflix", "netflix.png", 12, 20),
-        new ButtonDef("P", "prime", "prime.png", 18, 18),
-        new ButtonDef("D+", "disney", "disney.png", 20, 20),
-        new ButtonDef("CR", "crunchyroll", "crunchyroll.png", 19, 19),
-        new ButtonDef("DB", "dashboard", "dashboard.png", 17, 17),
-        new ButtonDef("S", "settings", "settings.png", 18, 18),
-        new ButtonDef("DC", "discord", "discord.png", 20, 17),
-        new ButtonDef("TW", "twitch", "twitch.png", 20, 20),
-        new ButtonDef("X", "kill", "kill.png", 18, 18)
-    };
-
-    private static readonly ButtonDef[] CompactButtons = new ButtonDef[]
-    {
-        // Compact is one surface. Global actions first, then providers, then
-        // the shell kill switch. Discord remains a Wide-only companion.
-        new ButtonDef("DB", "dashboard", "dashboard.png", 17, 17),
-        new ButtonDef("S", "settings", "settings.png", 18, 18),
-        // Use the exact circular-arrow glyph already used by Wide Dashboard.
-        new ButtonDef("\u21BB", "reload"),
-        new ButtonDef("V", "volume", "volume.png", 18, 18),
-        new ButtonDef("YT", "youtube", "youtube.png", 19, 14),
-        new ButtonDef("N", "netflix", "netflix.png", 12, 20),
-        new ButtonDef("P", "prime", "prime.png", 18, 18),
-        new ButtonDef("D+", "disney", "disney.png", 20, 20),
-        new ButtonDef("CR", "crunchyroll", "crunchyroll.png", 19, 19),
-        new ButtonDef("X", "kill", "kill.png", 18, 18)
-    };
-
     // The right-side buttons and Twitch/Discord HWND ownership are deliberately static.
     // The left provider section alone is replaced by validated messages from the extension.
-    private static ButtonDef[] DynamicProviderButtons = new ButtonDef[]
-    {
-        new ButtonDef("YT", "youtube", "youtube.png", 19, 14),
-        new ButtonDef("N", "netflix", "netflix.png", 12, 20),
-        new ButtonDef("P", "prime", "prime.png", 18, 18),
-        new ButtonDef("D+", "disney", "disney.png", 20, 20),
-        new ButtonDef("CR", "crunchyroll", "crunchyroll.png", 19, 19)
-    };
-    private static Dictionary<string, string> ProviderMenuNames =
-        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-    private static int ProviderConfigGeneration = 0;
-    private static readonly ButtonDef OverflowButton = new ButtonDef("...", "provider-overflow");
-
-    private static readonly ButtonDef[] RightButtons = new ButtonDef[]
-    {
-        new ButtonDef("DB", "dashboard"),
-        new ButtonDef("DC", "discord")
-    };
-
-    private static readonly ButtonDef[] RightDiscordButtons = new ButtonDef[]
-    {
-        new ButtonDef("DB", "dashboard")
-    };
-
-    private static readonly ButtonDef[] RightTwitchButtons = new ButtonDef[]
-    {
-        new ButtonDef("DB", "dashboard"),
-        new ButtonDef("V", "volume-right", "volume.png", 18, 18)
-    };
 
     [StructLayout(LayoutKind.Sequential)]
     private struct PROPERTYKEY
@@ -528,17 +298,8 @@ internal static partial class StreamShellTitlebarHost
     {
     }
 
-    private static readonly Guid IPropertyStoreGuid =
-        new Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99");
 
-    private static readonly Guid AppUserModelFormatId =
-        new Guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3");
 
-    private static readonly PROPERTYKEY PKEY_AppUserModel_RelaunchIconResource =
-        new PROPERTYKEY(AppUserModelFormatId, 3);
-
-    private static readonly PROPERTYKEY PKEY_AppUserModel_ID =
-        new PROPERTYKEY(AppUserModelFormatId, 5);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct POINT

@@ -1,0 +1,36 @@
+{
+  "files": [
+    "background/src/13-self-test.js"
+  ],
+  "exports": {
+    "STREAM_SHELL_SELF_TEST_KEY": {
+      "kind": "value",
+      "writable": false
+    },
+    "runStreamShellLaunchSelfTest": {
+      "kind": "function",
+      "writable": false
+    },
+    "updateProviderSelfTestReport": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "STREAM_SHELL_PROVIDER_BUILTINS": {
+        "write": false
+      }
+    },
+    "telemetry": {
+      "recordFlightEvent": {
+        "write": false
+      }
+    },
+    "providerTargets": {
+      "getProviderTarget": {
+        "write": false
+      }
+    }
+  }
+}

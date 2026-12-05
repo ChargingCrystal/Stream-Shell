@@ -15,7 +15,7 @@ function renderProviderState(
         !availability
     ) {
         container.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-loading",
                 "Checking streaming providers..."
@@ -31,7 +31,7 @@ function renderProviderState(
         "token"
     ) {
         container.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-error",
                 "TMDB access required"
@@ -46,7 +46,7 @@ function renderProviderState(
         availability.error
     ) {
         container.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-error",
                 "Availability could not be loaded"
@@ -63,7 +63,7 @@ function renderProviderState(
             0
     ) {
         container.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-none",
                 "No current provider found"
@@ -79,14 +79,14 @@ function renderProviderState(
         of availability.providers
     ) {
         const chip =
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-chip"
             );
 
 
         chip.appendChild(
-            createElement(
+            (0, ssLandingPorts.view.createElement)(
                 "span",
                 "provider-chip-name",
                 provider.name
@@ -99,7 +99,7 @@ function renderProviderState(
             0
         ) {
             chip.appendChild(
-                createElement(
+                (0, ssLandingPorts.view.createElement)(
                     "span",
                     "provider-chip-mode",
                     provider
@@ -120,7 +120,7 @@ function renderProviderState(
 async function loadAvailabilityIntoRow(
     row,
     media,
-    generation = null,
+    isCurrent = null,
     force = false
 ) {
     const providerContainer =
@@ -171,10 +171,7 @@ async function loadAvailabilityIntoRow(
 
 
         if (
-            generation !==
-                null &&
-            generation !==
-                searchGeneration
+            isCurrent && !isCurrent()
         ) {
             return null;
         }
@@ -197,21 +194,9 @@ async function loadAvailabilityIntoRow(
             availability;
 
 
-        if (
-            force &&
-            selectedMediaKey ===
-                getMediaKey(
-                    media
-                )
-        ) {
-            await window
-                .StreamShellAvailability
-                .selectMedia(
-                    media,
-                    availability
-                );
+        if (force) {
+            await (0, ssLandingPorts.selection.refreshLandingSelectedAvailability)(media, availability);
         }
-
 
         return availability;
 
@@ -224,10 +209,7 @@ async function loadAvailabilityIntoRow(
 
 
         if (
-            generation !==
-                null &&
-            generation !==
-                searchGeneration
+            isCurrent && !isCurrent()
         ) {
             return null;
         }

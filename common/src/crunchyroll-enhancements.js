@@ -18,26 +18,24 @@
         ...CRUNCHYROLL_ENHANCEMENT_DEFAULTS
     };
 
+    async function reloadCrunchyrollEnhancementSettings() {
+        const stored = await chrome.storage.local.get(Object.keys(CRUNCHYROLL_ENHANCEMENT_DEFAULTS));
+        crunchyrollEnhancementSettings = { ...CRUNCHYROLL_ENHANCEMENT_DEFAULTS, ...stored };
+    }
+
     async function startCrunchyrollEnhancements() {
-        if (getCurrentProvider() !== "crunchyroll") return;
-        return startProviderFeatureOnce(`crunchyroll-enhancements:${getCurrentProvider()}`, async () => {
-        if (getCurrentProvider() !== "crunchyroll") {
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "crunchyroll") return;
+        return (0, ssPlayerPorts.providerApi.startProviderFeatureOnce)(`crunchyroll-enhancements:${(0, ssPlayerPorts.nowPlaying.getCurrentProvider)()}`, async () => {
+        if ((0, ssPlayerPorts.nowPlaying.getCurrentProvider)() !== "crunchyroll") {
             return;
         }
 
         try {
-            const stored = await chrome.storage.local.get(
-                Object.keys(CRUNCHYROLL_ENHANCEMENT_DEFAULTS)
-            );
-
-            crunchyrollEnhancementSettings = {
-                ...CRUNCHYROLL_ENHANCEMENT_DEFAULTS,
-                ...stored
-            };
+            await reloadCrunchyrollEnhancementSettings();
         } catch {
         }
 
-        const adapter = getProviderAdapter("crunchyroll");
+        const adapter = (0, ssPlayerPorts.providerApi.getProviderAdapter)("crunchyroll");
         adapter?.extensions?.enhancements?.start?.();
 
         chrome.storage.onChanged.addListener(

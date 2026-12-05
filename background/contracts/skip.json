@@ -1,0 +1,12 @@
+{
+  "files": [
+    "background/src/06b-crunchyroll-skip-events.js"
+  ],
+  "exports": {
+    "fetchCrunchyrollSkipEvents": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

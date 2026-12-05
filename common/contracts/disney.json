@@ -1,0 +1,61 @@
+{
+  "files": [
+    "common/src/provider-adapter-disney.js"
+  ],
+  "exports": {},
+  "imports": {
+    "nowPlaying": {
+      "getPrimaryVideo": {
+        "write": false
+      },
+      "cleanProviderTitle": {
+        "write": false
+      },
+      "getTextFromSelectors": {
+        "write": false
+      },
+      "getMetaContent": {
+        "write": false
+      }
+    },
+    "safeModeState": {
+      "isProviderSafeModeEnabled": {
+        "write": false
+      }
+    },
+    "playback": {
+      "clearPlaybackSubtitlePresentation": {
+        "write": false
+      },
+      "subtitleAnarchyEnabled": {
+        "write": false
+      },
+      "getPlaybackSubtitlePreferences": {
+        "write": false
+      },
+      "normalizeSubtitleScale": {
+        "write": false
+      },
+      "normalizeSubtitleColor": {
+        "write": false
+      },
+      "getSubtitleFontStack": {
+        "write": false
+      }
+    },
+    "providerApi": {
+      "providerApiNotifyExtensionChange": {
+        "write": false
+      },
+      "makeCapability": {
+        "write": false
+      },
+      "createProviderResourceLoop": {
+        "write": false
+      },
+      "registerProviderAdapter": {
+        "write": false
+      }
+    }
+  }
+}

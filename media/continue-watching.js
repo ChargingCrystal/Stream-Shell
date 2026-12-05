@@ -4,32 +4,63 @@
     const STORAGE_KEY = "streamShellContinueWatching";
     const COMPLETE_PERCENT_STORAGE_KEY = "streamShellContinueWatchingCompletePercent";
     const DEFAULT_COMPLETE_PERCENT = 95;
-    const MAX_ITEMS = 50;
+    const MAX_ITEMS = CONTINUE_WATCHING_LIST_LIMIT;
     let completePercent = DEFAULT_COMPLETE_PERCENT;
     let completePercentLoaded = false;
     let completePercentLoadPromise = null;
-    const PROVIDERS = new Set(["youtube", "netflix", "prime", "disney", "crunchyroll"]);
+    const PROVIDERS = CONTINUE_WATCHING_PROVIDERS;
 
 
     const POLICY_KEY = "streamShellContinueWatchingPolicy";
-    async function getPolicy() {
-        const stored = await chrome.storage.local.get(POLICY_KEY);
-        const policy = stored[POLICY_KEY] || {};
-        return {minPercent: Number.isFinite(policy.minPercent) ? Math.max(0, Math.min(99, policy.minPercent)) : 5,
-            disabledProviders: Array.isArray(policy.disabledProviders) ? policy.disabledProviders.filter(p => PROVIDERS.has(p)) : []};
-    }
-    async function setPolicy(value) {
-        const policy = {...await getPolicy(), ...value};
-        policy.minPercent = Math.max(0, Math.min((await getCompletePercent()) - 1, Number(policy.minPercent) || 0));
-        policy.disabledProviders = policy.disabledProviders.filter(p => PROVIDERS.has(p));
-        await chrome.storage.local.set({[POLICY_KEY]:policy});
-        return policy;
+    let policyWriteQueue = Promise.resolve();
+
+    function normalizePolicy(policy = {}) {
+        return {
+            minPercent: getContinueWatchingMinimumPercent(policy?.minPercent, 100),
+            disabledProviders: Array.isArray(policy?.disabledProviders)
+                ? policy.disabledProviders.filter(provider => PROVIDERS.has(provider))
+                : []
+        };
     }
 
-    function normalizeCompletePercent(value, fallback = DEFAULT_COMPLETE_PERCENT) {
-        const numeric = Number(value);
-        if (!Number.isFinite(numeric)) return fallback;
-        return Math.max(1, Math.min(100, Math.round(numeric)));
+    async function getPolicy() {
+        const stored = await chrome.storage.local.get(POLICY_KEY);
+        return normalizePolicy(stored[POLICY_KEY]);
+    }
+
+    function queuePolicyWrite(write) {
+        const pending = policyWriteQueue.catch(() => {}).then(() =>
+            globalThis.navigator?.locks
+                ? globalThis.navigator.locks.request("stream-shell-continue-policy", write)
+                : write());
+        policyWriteQueue = pending;
+        return pending;
+    }
+
+    function updatePolicy(edit) {
+        return queuePolicyWrite(async () => {
+            const stored = await chrome.storage.local.get([POLICY_KEY, COMPLETE_PERCENT_STORAGE_KEY]);
+            const policy = edit(normalizePolicy(stored[POLICY_KEY]));
+            const upperBound = normalizeContinueWatchingCompletePercent(stored[COMPLETE_PERCENT_STORAGE_KEY]);
+            policy.minPercent = getContinueWatchingMinimumPercent(Number(policy.minPercent) || 0, upperBound);
+            policy.disabledProviders = policy.disabledProviders.filter(provider => PROVIDERS.has(provider));
+            await chrome.storage.local.set({ [POLICY_KEY]: policy });
+            return policy;
+        });
+    }
+
+    function setPolicy(value) {
+        return updatePolicy(policy => ({ ...policy, ...value }));
+    }
+
+    function setProviderEnabled(provider, enabled) {
+        if (!PROVIDERS.has(provider)) return Promise.reject(new Error("Unsupported Continue provider."));
+        return updatePolicy(policy => {
+            const disabled = new Set(policy.disabledProviders);
+            if (enabled) disabled.delete(provider);
+            else disabled.add(provider);
+            return { ...policy, disabledProviders: [...disabled] };
+        });
     }
 
     async function loadCompletePercent() {
@@ -39,7 +70,7 @@
         completePercentLoadPromise = chrome.storage.local
             .get(COMPLETE_PERCENT_STORAGE_KEY)
             .then(stored => {
-                completePercent = normalizeCompletePercent(
+                completePercent = normalizeContinueWatchingCompletePercent(
                     stored[COMPLETE_PERCENT_STORAGE_KEY],
                     DEFAULT_COMPLETE_PERCENT
                 );
@@ -62,114 +93,53 @@
         return loadCompletePercent();
     }
 
-    async function setCompletePercent(value) {
-        await loadCompletePercent();
-        completePercent = normalizeCompletePercent(value, completePercent);
-        completePercentLoaded = true;
-        const policy = await getPolicy();
-        if (policy.minPercent >= completePercent) await setPolicy({minPercent:completePercent - 1});
-
-        await chrome.storage.local.set({
-            [COMPLETE_PERCENT_STORAGE_KEY]: completePercent
+    function setCompletePercent(value) {
+        return queuePolicyWrite(async () => {
+            const stored = await chrome.storage.local.get([POLICY_KEY, COMPLETE_PERCENT_STORAGE_KEY]);
+            const threshold = normalizeContinueWatchingCompletePercent(value, normalizeContinueWatchingCompletePercent(stored[COMPLETE_PERCENT_STORAGE_KEY]));
+            const policy = normalizePolicy(stored[POLICY_KEY]);
+            const changes = { [COMPLETE_PERCENT_STORAGE_KEY]: threshold };
+            if (policy.minPercent >= threshold) {
+                changes[POLICY_KEY] = { ...policy, minPercent: threshold - 1 };
+            }
+            await chrome.storage.local.set(changes);
+            completePercent = threshold;
+            completePercentLoaded = true;
+            await requestContinueListWrite("prune");
+            return threshold;
         });
-
-        const stored = await chrome.storage.local.get(STORAGE_KEY);
-        await saveAll(stored[STORAGE_KEY]);
-        return completePercent;
     }
 
-    function normalizeItem(item) {
-        const provider = String(item?.provider || "").trim();
-        const title = String(item?.title || "").trim();
-        const url = String(item?.url || "").trim();
-        const currentTime = Number(item?.currentTime);
-        const duration = Number(item?.duration);
-        const storedProgress = Number(item?.progressPercent);
-        const progressPercent = Number.isFinite(duration) && duration > 0 && Number.isFinite(currentTime)
-            ? Math.max(0, Math.min(100, currentTime / duration * 100))
-            : (Number.isFinite(storedProgress) ? Math.max(0, Math.min(100, storedProgress)) : null);
-
-        return {
-            id: String(item?.id || `${provider}:${url}`).trim(),
-            provider,
-            title,
-            image: String(item?.image || "").trim(),
-            url,
-            currentTime: Number.isFinite(currentTime) ? Math.max(0, currentTime) : 0,
-            duration: Number.isFinite(duration) && duration > 0 ? duration : null,
-            progressPercent,
-            updatedAt: Number(item?.updatedAt) || Date.now()
-        };
-    }
-
-    function isValidItem(item) {
-        return Boolean(
-            item &&
-            PROVIDERS.has(String(item.provider || "")) &&
-            String(item.id || "").trim() &&
-            String(item.title || "").trim() &&
-            /^https?:\/\//i.test(String(item.url || "")) &&
-            Number(item.currentTime) >= 1 &&
-            Number(item.duration) > 0
-        );
-    }
-
-    function sanitizeItems(rawItems) {
-        const result = [];
-        const seen = new Set();
-
-        for (const raw of Array.isArray(rawItems) ? rawItems : []) {
-            const item = normalizeItem(raw);
-            if (!isValidItem(item) || Number(item.progressPercent) >= completePercent || seen.has(item.id)) continue;
-            seen.add(item.id);
-            result.push(item);
-        }
-
-        return result
-            .sort((left, right) => right.updatedAt - left.updatedAt)
-            .slice(0, MAX_ITEMS);
+    async function getSnapshot() {
+        const stored = await chrome.storage.local.get([STORAGE_KEY, POLICY_KEY, COMPLETE_PERCENT_STORAGE_KEY]);
+        const threshold = normalizeContinueWatchingCompletePercent(stored[COMPLETE_PERCENT_STORAGE_KEY]);
+        const policy = normalizePolicy(stored[POLICY_KEY]);
+        const minimum = getContinueWatchingMinimumPercent(policy.minPercent, threshold);
+        const items = sanitizeContinueWatchingEntries(stored[STORAGE_KEY], threshold)
+            .filter(item => item.progressPercent >= minimum);
+        return { completePercent: threshold, policy: { ...policy, minPercent: minimum }, items };
     }
 
     async function getAll() {
-        await loadCompletePercent();
-        const stored = await chrome.storage.local.get(STORAGE_KEY);
-        const policy = await getPolicy();
-        return sanitizeItems(stored[STORAGE_KEY]).filter(item => item.progressPercent >= Math.min(policy.minPercent, completePercent - 1));
+        return (await getSnapshot()).items;
     }
 
-    async function saveAll(items) {
-        await loadCompletePercent();
-        const sanitized = sanitizeItems(items);
-        await chrome.storage.local.set({ [STORAGE_KEY]: sanitized });
-        return sanitized;
+    async function requestContinueListWrite(action, payload) {
+        const response = await chrome.runtime.sendMessage({ type: "continue-watching-write", action, payload });
+        if (!response?.ok) throw new Error(response?.error || "Unable to update Continue Watching.");
+        return response.result;
     }
 
-    async function removeById(id) {
-        const items = await getAll();
-        return saveAll(items.filter(item => item.id !== id));
-    }
-
-    async function merge(importedItems) {
-        const current = await getAll();
-        const byId = new Map(current.map(item => [item.id, item]));
-
-        for (const item of sanitizeItems(importedItems)) {
-            const existing = byId.get(item.id);
-            if (!existing || item.updatedAt > existing.updatedAt) byId.set(item.id, item);
-        }
-
-        return saveAll([...byId.values()]);
-    }
-
-    async function clear() {
-        await chrome.storage.local.remove(STORAGE_KEY);
-    }
+    const saveAll = items => requestContinueListWrite("replace", items);
+    const removeById = id => requestContinueListWrite("remove", id);
+    const merge = items => requestContinueListWrite("merge", items);
+    const clear = () => requestContinueListWrite("clear");
 
     chrome.storage.onChanged.addListener((changes, areaName) => {
         if (areaName !== "local") return;
         if (!Object.prototype.hasOwnProperty.call(changes, COMPLETE_PERCENT_STORAGE_KEY)) return;
 
-        completePercent = normalizeCompletePercent(
+        completePercent = normalizeContinueWatchingCompletePercent(
             changes[COMPLETE_PERCENT_STORAGE_KEY]?.newValue,
             DEFAULT_COMPLETE_PERCENT
         );
@@ -185,6 +155,8 @@
         },
         getPolicy,
         setPolicy,
+        setProviderEnabled,
+        getSnapshot,
         getCompletePercent,
         setCompletePercent,
         MAX_ITEMS,
@@ -192,6 +164,7 @@
         saveAll,
         removeById,
         merge,
+        importEntries: items => requestContinueListWrite("import", items),
         clear
     };
 })();

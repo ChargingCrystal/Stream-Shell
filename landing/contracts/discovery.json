@@ -1,0 +1,119 @@
+{
+  "files": [
+    "landing/src/token.js",
+    "landing/src/fmhy.js",
+    "landing/src/anilist.js",
+    "landing/src/search.js"
+  ],
+  "exports": {
+    "setMediaSearchSource": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellRenderUnifiedResults": {
+      "kind": "function",
+      "writable": false
+    },
+    "scheduleSearch": {
+      "kind": "function",
+      "writable": false
+    },
+    "clearSearch": {
+      "kind": "function",
+      "writable": false
+    },
+    "renderTokenSetup": {
+      "kind": "function",
+      "writable": false
+    },
+    "findSearchMedia": {
+      "kind": "function",
+      "writable": false
+    },
+    "getSearchGeneration": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "view": {
+      "replaceMediaPanelSubtitle": {
+        "write": false
+      },
+      "createElement": {
+        "write": false
+      },
+      "replaceMediaPanelBody": {
+        "write": false
+      },
+      "readLandingSearchQuery": {
+        "write": false
+      },
+      "writeLandingSearchQuery": {
+        "write": false
+      },
+      "renderPanelMessage": {
+        "write": false
+      },
+      "getMediaKey": {
+        "write": false
+      },
+      "readLandingPanelMode": {
+        "write": false
+      },
+      "setLandingSearchPrompt": {
+        "write": false
+      },
+      "openPanel": {
+        "write": false
+      },
+      "syncLandingSearchClear": {
+        "write": false
+      },
+      "focusLandingSearchInput": {
+        "write": false
+      }
+    },
+    "cards": {
+      "streamShellAniListCover": {
+        "write": false
+      },
+      "streamShellAniListMeta": {
+        "write": false
+      },
+      "streamShellAniListDetails": {
+        "write": false
+      },
+      "streamShellMangayomiSearchButton": {
+        "write": false
+      },
+      "createMediaItem": {
+        "write": false
+      }
+    },
+    "library": {
+      "streamShellEnrichAniListMedia": {
+        "write": false
+      },
+      "refreshWatchlistCache": {
+        "write": false
+      },
+      "isSaved": {
+        "write": false
+      },
+      "streamShellLinkedMediaRow": {
+        "write": false
+      }
+    },
+    "mediaMatching": {
+      "streamShellLinkMediaEntries": {
+        "write": false
+      }
+    },
+    "selection": {
+      "clearLandingMediaSelection": {
+        "write": false
+      }
+    }
+  }
+}

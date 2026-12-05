@@ -1,0 +1,37 @@
+{
+  "files": [
+    "background/src/landing-surface.js"
+  ],
+  "exports": {
+    "ensureLandingWindow": {
+      "kind": "function",
+      "writable": false
+    },
+    "clearLandingCreationLock": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "display": {
+      "LEFT": {
+        "write": false
+      }
+    },
+    "config": {
+      "LANDING_URL": {
+        "write": false
+      }
+    },
+    "windows": {
+      "safelyRemoveWindow": {
+        "write": false
+      }
+    }
+  }
+}

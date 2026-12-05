@@ -1,0 +1,104 @@
+{
+  "files": [
+    "common/src/prime-enhancements.js",
+    "common/src/provider-adapter-prime.js"
+  ],
+  "exports": {
+    "syncPrimeEnhancementMarkers": {
+      "kind": "function",
+      "writable": false
+    },
+    "syncPrimeAutoSkipObserver": {
+      "kind": "function",
+      "writable": false
+    },
+    "startPrimeEnhancements": {
+      "kind": "function",
+      "writable": false
+    },
+    "reloadPrimeSettings": {
+      "kind": "function",
+      "writable": false
+    },
+    "suspendPrimeFeaturesForSafeMode": {
+      "kind": "function",
+      "writable": false
+    },
+    "syncPrimeSafeModeFeatures": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "providerApi": {
+      "getProviderAdapter": {
+        "write": false
+      },
+      "shouldProviderResourceRunVisualWork": {
+        "write": false
+      },
+      "startProviderFeatureOnce": {
+        "write": false
+      },
+      "onProviderResourceGovernorChange": {
+        "write": false
+      },
+      "providerApiNotifyExtensionChange": {
+        "write": false
+      },
+      "shouldProviderResourceObserveDom": {
+        "write": false
+      },
+      "makeCapability": {
+        "write": false
+      },
+      "registerProviderAdapter": {
+        "write": false
+      }
+    },
+    "safeModeState": {
+      "isProviderSafeModeEnabled": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "getCurrentProvider": {
+        "write": false
+      },
+      "getPrimaryVideo": {
+        "write": false
+      },
+      "isWatchContext": {
+        "write": false
+      },
+      "cleanProviderTitle": {
+        "write": false
+      },
+      "getPrimeProviderTitle": {
+        "write": false
+      }
+    },
+    "bootstrap": {
+      "recordProviderFlightEvent": {
+        "write": false
+      }
+    },
+    "shared": {
+      "getResolvableProviderIdentity": {
+        "write": false
+      },
+      "normalizeProviderResumeUrl": {
+        "write": false
+      },
+      "isProviderOwnedMediaUrl": {
+        "write": false
+      },
+      "getProviderMediaIdentity": {
+        "write": false
+      },
+      "resolveProviderMediaLink": {
+        "write": false
+      }
+    }
+  }
+}

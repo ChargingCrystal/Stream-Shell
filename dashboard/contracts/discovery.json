@@ -1,0 +1,35 @@
+{
+  "files": [
+    "dashboard/src/availability.js",
+    "dashboard/src/provider-search.js",
+    "dashboard/src/provider-open.js",
+    "dashboard/src/selected-media.js"
+  ],
+  "exports": {
+    "renderAvailabilityIndicators": {
+      "kind": "function",
+      "writable": false
+    },
+    "openProvider": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "presentation": {
+      "createAvailabilityIcon": {
+        "write": false
+      }
+    },
+    "providerIdentity": {
+      "getDashboardProviderName": {
+        "write": false
+      }
+    },
+    "shared": {
+      "isStreamShellBuiltinProvider": {
+        "write": false
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "files": [
+    "common/src/crunchyroll-enhancements.js",
+    "common/src/provider-adapter-crunchyroll.js"
+  ],
+  "exports": {
+    "startCrunchyrollEnhancements": {
+      "kind": "function",
+      "writable": false
+    },
+    "reloadCrunchyrollEnhancementSettings": {
+      "kind": "function",
+      "writable": false
+    },
+    "suspendCrunchyrollFeaturesForSafeMode": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "nowPlaying": {
+      "getCurrentProvider": {
+        "write": false
+      },
+      "getPrimaryVideo": {
+        "write": false
+      },
+      "cleanProviderTitle": {
+        "write": false
+      },
+      "getCrunchyrollProviderTitle": {
+        "write": false
+      }
+    },
+    "providerApi": {
+      "startProviderFeatureOnce": {
+        "write": false
+      },
+      "getProviderAdapter": {
+        "write": false
+      },
+      "createProviderResourceLoop": {
+        "write": false
+      },
+      "providerApiNotifyExtensionChange": {
+        "write": false
+      },
+      "makeCapability": {
+        "write": false
+      },
+      "registerProviderAdapter": {
+        "write": false
+      }
+    },
+    "safeModeState": {
+      "isProviderSafeModeEnabled": {
+        "write": false
+      }
+    },
+    "bootstrap": {
+      "recordProviderFlightEvent": {
+        "write": false
+      }
+    },
+    "windowed": {
+      "setWindowedPlayerRootMarker": {
+        "write": false
+      }
+    }
+  }
+}

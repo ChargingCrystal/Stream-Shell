@@ -1,0 +1,474 @@
+[
+  {
+    "name": "Saved library storage",
+    "request": "Landing and Dashboard send library-storage through the Watchlist, External Library and History clients. The envelope carries a store name, action and argument array.",
+    "reply": "The worker resolves the store and operation, executes it in the associated queue, and returns ok and result or ok false and error. Watchlist and External Library share a queue. The removeLinked action receives the TMDB identity and external record ID and updates both keys in one storage call. The mergeTitles action imports both title lists in one storage call and reports added records by source. Direct Links and Continue Watching expose import actions returning an added count from their respective queues. The three stores keep their original local storage keys and data formats.",
+    "sources": {
+      "media/watchlist.js": [
+        "StreamShellWatchlist",
+        "library-storage"
+      ],
+      "media/external-library.js": [
+        "StreamShellExternalLibrary",
+        "library-storage"
+      ],
+      "media/history.js": [
+        "StreamShellHistory",
+        "library-storage"
+      ],
+      "background/src/09-message-router.js": [
+        "requestLibraryStorage"
+      ],
+      "background/src/library-storage.js": [
+        "libraryStorageQueues"
+      ]
+    },
+    "tests": [
+      "background/tests/library-storage.test.js"
+    ]
+  },
+  {
+    "name": "Direct Links",
+    "request": "Popup queries membership through popup-has-direct-link and saves the active URL through popup-save-direct-link. Landing and Compact use direct-links with get, remove or merge.",
+    "reply": "The membership reply includes only ok and exists. Home clients receive ok and result (the list), or ok false and error. The Background links domain serializes reads and mutations for streamShellDirectLinks.",
+    "sources": {
+      "media/direct-links.js": [
+        "direct-links",
+        "StreamShellDirectLinks"
+      ],
+      "popup/popup.js": [
+        "popup-save-direct-link",
+        "popup-has-direct-link"
+      ],
+      "background/src/09-message-router.js": [
+        "requestDirectLinks",
+        "saveDirectLinkFromBrowser",
+        "isShellHomeUiSender"
+      ],
+      "background/src/12-direct-links.js": [
+        "directLinkQueue"
+      ]
+    },
+    "tests": [
+      "background/tests/direct-links-writer.test.js",
+      "background/tests/direct-links-clients.test.js"
+    ]
+  },
+  {
+    "name": "Browser UI snapshot",
+    "request": "Settings and Compact send get-state. Dashboard sends dashboard-diagnostics-lite or explicitly requests dashboard-diagnostics.",
+    "reply": "get-state returns modes, active provider, display profile, Twitch summary and Landing exposure. Lite diagnostics is a synchronous, cached snapshot; the separate live route probes only the active provider unless full is true.",
+    "sources": {
+      "dashboard/src/settings-runtime.js": [
+        "get-state"
+      ],
+      "dashboard/src/settings-diagnostics.js": [
+        "dashboard-diagnostics-lite"
+      ],
+      "background/src/09-message-router.js": [
+        "get-state",
+        "readShellUiState",
+        "dashboard-diagnostics-lite",
+        "getCachedDashboardDiagnostics",
+        "getDashboardDiagnostics"
+      ],
+      "background/src/11-playback-state-events.js": [
+        "async function readShellUiState",
+        "landingExposed"
+      ],
+      "background/src/13a-dashboard-diagnostics.js": [
+        "function getCachedDashboardDiagnostics",
+        "runtime-cached",
+        "async function getDashboardDiagnostics",
+        "stream-shell-provider-diagnostics"
+      ]
+    },
+    "tests": [
+      "background/tests/dashboard-ipc-regression.test.js",
+      "background/tests/diagnostics-panel-cache.test.js"
+    ]
+  },
+  {
+    "name": "Browser UI state and transition events",
+    "request": "Feature owners request a named snapshot publication through state-notifications.js. The bound state publisher emits state-changed. Workspace Admission emits stream-shell-transition-visual during Twitch launches.",
+    "reply": "Dashboard and Landing render state-changed. Dashboard uses the transition ID to associate waiting, creating, done and failed with the same launch. These broadcasts do not require replies.",
+    "sources": {
+      "background/src/11-playback-state-events.js": [
+        "state-changed",
+        "queued.message"
+      ],
+      "dashboard/src/shell-state.js": [
+        "state-changed",
+        "stream-shell-transition-visual",
+        "renderStreamShellTwitchSkeleton"
+      ],
+      "landing/src/orchestrator.js": [
+        "state-changed",
+        "renderState"
+      ],
+      "background/src/workspace-admission.js": [
+        "stream-shell-transition-visual",
+        "stage:'waiting'",
+        "stage:'creating'",
+        "stage:'done'",
+        "stage:'failed'"
+      ],
+      "background/src/state-publisher.js": [
+        "publishShellState",
+        "publishTwitchWorkspaceLaunchState",
+        "bindShellStatePublisher"
+      ],
+      "background/src/state-notifications.js": [
+        "broadcastState",
+        "broadcastTwitchWorkspaceV2LaunchState",
+        "bindShellStatePublisher"
+      ]
+    },
+    "tests": [
+      "background/tests/window-event-backpressure.test.js",
+      "background/tests/twitch-launch-latency.test.js",
+      "dashboard/tests/twitch-skeleton.test.js"
+    ]
+  },
+  {
+    "name": "Provider window activity",
+    "request": "Player queries provider-resource-state. The router uses the sender tab's window ID to retrieve its managed window state. Background also pushes stream-shell-resource-window-state to provider tabs.",
+    "reply": "The snapshot reports managed status and, for managed windows, provider and window activity. Pushes carry state. Player ignores updates for another provider and discards a pending snapshot after a newer query or push.",
+    "sources": {
+      "background/src/09-message-router.js": [
+        "provider-resource-state",
+        "sender.tab.windowId",
+        "getProviderResourceWindowState"
+      ],
+      "background/src/10a-resource-governor.js": [
+        "getProviderResourceWindowState",
+        "stream-shell-resource-window-state"
+      ],
+      "background/src/11-playback-state-events.js": [
+        "stream-shell-resource-window-state"
+      ],
+      "common/src/provider-resource-governor.js": [
+        "provider-resource-state",
+        "stream-shell-resource-window-state",
+        "providerResourceWindowPushRevision"
+      ]
+    },
+    "tests": [
+      "common/tests/provider-window-state-ordering.test.js",
+      "background/tests/window-event-backpressure.test.js"
+    ]
+  },
+  {
+    "name": "Browser Continue Watching",
+    "request": "continue-watching-write carries action and payload. Progress is restricted to the top frame of the matching provider; list maintenance is restricted to Stream Shell home clients.",
+    "reply": "ok and optional result or error. Progress does not return the list.",
+    "sources": {
+      "common/src/provider-api-resume.js": [
+        "continue-watching-write"
+      ],
+      "media/continue-watching.js": [
+        "continue-watching-write"
+      ],
+      "background/src/09-message-router.js": [
+        "continue-watching-write",
+        "writeContinueWatchingList"
+      ],
+      "background/src/08a-continue-watching.js": [
+        "function writeContinueWatchingList",
+        "continueListWriteQueue"
+      ]
+    },
+    "tests": [
+      "background/tests/message-router-boundary.test.js",
+      "media/tests/continue-policy.test.js"
+    ]
+  },
+  {
+    "name": "Offscreen audio",
+    "request": "Target stream-shell-volume-offscreen. Start carries streamId, tabId, provider, percent and profile. Stop takes no payload. Gain takes percent; profile takes profile.",
+    "reply": "ok; start/stop failures can include error. The worker handles a missing response. An ended capture emits volume-capture-ended with its source and tabId.",
+    "sources": {
+      "background/src/06a-volume-capture.js": [
+        "stream-shell-volume-offscreen",
+        "volume-capture-start",
+        "volume-capture-stop",
+        "volume-capture-set-gain",
+        "volume-capture-set-profile"
+      ],
+      "offscreen/volume-audio.js": [
+        "stream-shell-volume-offscreen",
+        "volume-capture-start",
+        "volume-capture-stop",
+        "volume-capture-set-gain",
+        "volume-capture-set-profile",
+        "message.streamId",
+        "volume-capture-ended"
+      ]
+    },
+    "tests": [
+      "offscreen/tests/volume-audio-contract.test.js"
+    ]
+  },
+  {
+    "name": "Offscreen titlebar artwork",
+    "request": "Target stream-shell-titlebar-svg-offscreen and type titlebar-render-icon. The path must identify a supported extension-local custom artwork asset.",
+    "reply": "ok with pngBase64, or ok false with reason. Artwork conversion does not touch audio capture.",
+    "sources": {
+      "background/src/06-titlebar.js": [
+        "stream-shell-titlebar-svg-offscreen",
+        "titlebar-render-icon",
+        "pngBase64"
+      ],
+      "offscreen/titlebar-svg.js": [
+        "stream-shell-titlebar-svg-offscreen",
+        "titlebar-render-icon",
+        "message.path",
+        "pngBase64"
+      ]
+    },
+    "tests": [
+      "offscreen/tests/titlebar-svg.test.js",
+      "background/tests/native-titlebar-artwork.test.js"
+    ]
+  },
+  {
+    "name": "Netflix player page bridge",
+    "request": "Same-window postMessage on stream-shell-netflix-player-bridge-v1. The command carries id, action and payload.",
+    "reply": "ready announces the bridge. ack carries the matching id, ok, result and error. Manifest startup and repair use the same named lifecycle attachment to replace the previous listener.",
+    "sources": {
+      "common/src/provider-adapter-netflix.js": [
+        "stream-shell-netflix-player-bridge-v1",
+        "type: \"command\"",
+        "data.type !== \"ack\""
+      ],
+      "providers/player/netflix-bridge.js": [
+        "stream-shell-netflix-player-bridge-v1",
+        "data.type !== \"command\"",
+        "type: \"ack\"",
+        "type: \"ready\""
+      ]
+    },
+    "tests": [
+      "providers/tests/page-bridge-contract.test.js"
+    ]
+  },
+  {
+    "name": "Fullscreen volume page bridge",
+    "request": "The page emits stream-shell-volume-fullscreen-request with requestId and suspend or resume. The isolated script forwards provider-volume-fullscreen-bridge to the background.",
+    "reply": "stream-shell-volume-fullscreen-response carries the same requestId with the worker response or null.",
+    "sources": {
+      "providers/player/fullscreen-volume-main.js": [
+        "stream-shell-volume-fullscreen-request",
+        "stream-shell-volume-fullscreen-response",
+        "requestId"
+      ],
+      "providers/player/fullscreen-volume-client.js": [
+        "stream-shell-volume-fullscreen-request",
+        "stream-shell-volume-fullscreen-response",
+        "provider-volume-fullscreen-bridge"
+      ],
+      "background/src/09-message-router.js": [
+        "provider-volume-fullscreen-bridge"
+      ]
+    },
+    "tests": [
+      "providers/tests/page-bridge-contract.test.js"
+    ]
+  },
+  {
+    "name": "YouTube renderer identity page bridge",
+    "request": "Isolated code dispatches stream-shell-blocklist-identify on a specific renderer node.",
+    "reply": "Main-world code synchronously sets data-ss-blocklist-channel on that node to a channel ID or the empty string. No blocklists are sent across the bridge.",
+    "sources": {
+      "providers/player/youtube-blocklist.js": [
+        "stream-shell-blocklist-identify",
+        "data-ss-blocklist-channel"
+      ],
+      "providers/player/youtube-blocklist-main.js": [
+        "stream-shell-blocklist-identify",
+        "data-ss-blocklist-channel"
+      ]
+    },
+    "tests": [
+      "background/tests/youtube-blocklist-identity.test.js",
+      "providers/tests/youtube-blocklist.test.cjs"
+    ]
+  },
+  {
+    "name": "Native Titlebar",
+    "request": "Persistent Native Messaging port with type and protocolVersion, except shutdown. provider-buttons carries generation and payloadB64. performance-event carries source, kind, durationMs and visible. Titlebar owns Twitch claim, raise-twitch-cluster and set-twitch-pane-fullscreen requests.",
+    "reply": "hello-ack or protocol-mismatch during negotiation. provider-buttons-ack carries generation, accepted, count and skippedIcons. The host can emit action events independently. The shutdown command and end of the browser pipe both request exit of the current host and its UI message loop.",
+    "sources": {
+      "background/src/06-titlebar.js": [
+        "type: \"provider-buttons\"",
+        "hello-ack",
+        "provider-buttons-ack",
+        "protocolVersion",
+        "performance-event",
+        "raise-twitch-cluster",
+        "set-twitch-pane-fullscreen",
+        "\"claim-accepted\"",
+        "\"claim-expired\""
+      ],
+      "native/titlebar-src/01-HostLifecycle-And-WindowProc.cs": [
+        "RequestHostShutdown",
+        "CleanupWindows"
+      ],
+      "native/titlebar-src/15-Native-ReadLoop-And-Status.cs": [
+        "reader-eof",
+        "RequestHostShutdown",
+        "SendNativeStatus",
+        "SurfaceClaimStatus"
+      ],
+      "native/titlebar-src/16-Native-Command-Routing.cs": [
+        "RequestHostShutdown",
+        "hello-ack",
+        "protocol-mismatch",
+        "provider-buttons-ack",
+        "payloadB64",
+        "performance-event",
+        "raise-twitch-cluster",
+        "set-twitch-pane-fullscreen",
+        "InitializeNativeDisplayState",
+        "UpdateNativeDisplayState"
+      ],
+      "background/src/titlebar-actions.js": [
+        "dispatchNativeTitlebarAction",
+        "bindTitlebarActionHandler"
+      ],
+      "background/src/titlebar-twitch-lifecycle.js": [
+        "bindTitlebarTwitchLifecycle",
+        "acknowledgeTwitchWorkspaceV2Claim",
+        "invalidateTwitchWorkspaceV2Claim"
+      ]
+    },
+    "tests": [
+      "native/tests/titlebar-source-parity.py",
+      "native/tests/titlebar-lifecycle-ownership.test.js",
+      "native/tests/test-hang-diagnostics.ps1",
+      "background/tests/dynamic-titlebar.test.js",
+      "background/tests/performance-blackbox.test.js",
+      "background/tests/twitch-claim-rebind.test.js",
+      "background/tests/application-boundaries.test.js"
+    ]
+  },
+  {
+    "name": "Mangayomi",
+    "request": "Wide Landing and Compact Home send landing-mangayomi-direct-search with query and itemType. The router checks the Home sender and calls the worker's per-action Native Messaging lookup. Shared native fields are executablePath and pane geometry. User-selected hits send landing-mangayomi-open-result with a short-lived resultId. Shift-click uses landing-show-mangayomi.",
+    "reply": "The native lookup returns searchResultsJson. The worker parses it and replies to the originating browser request with ok, dispatched, fallback, reason and searchResults. The shared Search panel renders the reply. A failed operation returns ok false and error. Seven Seas gates native calls except cleanup actions hide and kill.",
+    "sources": {
+      "landing/src/mangayomi-search-handoff.js": [
+        "landing-mangayomi-direct-search",
+        "landing-mangayomi-open-result",
+        "landing-show-mangayomi",
+        "streamShellRenderMangayomiSourceResults(result.searchResults)"
+      ],
+      "background/src/09-message-router.js": [
+        "landing-mangayomi-direct-search",
+        "isShellHomeUiSender(sender)",
+        "searchResults:result.searchResults"
+      ],
+      "background/src/05-mangayomi.js": [
+        "resultId",
+        "streamShellSevenSeasAcknowledged",
+        "searchResultsJson"
+      ],
+      "integrations/mangayomi/StreamShellMangayomiHost.cs": [
+        "executablePath",
+        "resultId",
+        "open-result",
+        "QueryInstalledSources"
+      ],
+      "background/src/mangayomi-native.js": [
+        "sendNativeMessage",
+        "executablePath"
+      ]
+    },
+    "tests": [
+      "background/tests/mangayomi-native-app.test.js",
+      "background/tests/mangayomi-direct-search-contract.test.js",
+      "background/tests/mangayomi-direct-search-unregistered-fallback.test.js",
+      "landing/tests/mangayomi-search-handoff.test.js"
+    ]
+  },
+  {
+    "name": "Discord",
+    "request": "Per-action Native Messaging. Worker sends show, hide or status with executablePath and right-pane geometry. A separate foreground query carries only the action.",
+    "reply": "Window actions use ok, running and visible; failure includes error. Foreground replies use ok, hasWindow and bounds. An unavailable helper leaves native foreground exposure unproven.",
+    "sources": {
+      "background/src/05-discord.js": [
+        "sendDiscordWindowAction",
+        "response.running",
+        "response.visible"
+      ],
+      "background/src/05-discord-native.js": [
+        "sendNativeMessage",
+        "executablePath",
+        "foreground",
+        "hasWindow"
+      ],
+      "background/src/10-window-visibility.js": [
+        "readNativeForegroundWindow",
+        "isLandingExposed"
+      ],
+      "integrations/discord/StreamShellDiscordHost.cs": [
+        "executablePath",
+        "WriteResponse",
+        "IsStableDiscordRunning",
+        "WriteForegroundResponse"
+      ]
+    },
+    "tests": [
+      "background/tests/discord-native-contract.test.js"
+    ]
+  },
+  {
+    "name": "COBOL Finance",
+    "request": "Wide Finance sends action reconcile and UTF-8 ledger recordsBase64 to the native host; the host runs the COBOL reconciler.",
+    "reply": "ok and reportBase64. The client decodes the report or presents the returned error.",
+    "sources": {
+      "landing/src/finance.js": [
+        "reconcile",
+        "recordsBase64",
+        "reportBase64"
+      ],
+      "integrations/cobol-finance/StreamShellFinanceHost.cs": [
+        "reconcile",
+        "recordsBase64",
+        "reportBase64"
+      ],
+      "integrations/cobol-finance/subscription-reconcile.cob": [
+        "PROGRAM-ID"
+      ]
+    },
+    "tests": [
+      "landing/tests/finance-entry.test.js"
+    ]
+  },
+  {
+    "name": "Unified Remote",
+    "request": "The Lua remote invokes the titlebar executable with --status or --action. Its client passes the command to the local control pipe.",
+    "reply": "OK status with keyed state, OK plus the action name, or ERR plus a reason. Forwarded actions use the host's native action event; volume triggers the local shortcut.",
+    "sources": {
+      "integrations/unified-remote/Remotes/Custom/Stream Shell/remote.lua": [
+        "--status",
+        "--action ",
+        "OK status ",
+        "OK "
+      ],
+      "native/titlebar-src/17-Control-Bridge.cs": [
+        "OK status layout=",
+        "writer.WriteLine(\"OK \" + action)",
+        "SendAction(action)",
+        "TriggerVolumeShortcut"
+      ],
+      "background/src/06-titlebar.js": [
+        "handleTitlebarNativeMessage",
+        "message.action"
+      ]
+    },
+    "tests": [
+      "native/tests/titlebar-source-parity.py"
+    ]
+  }
+]

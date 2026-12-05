@@ -1,0 +1,81 @@
+{
+  "files": [
+    "landing/src/availability.js",
+    "landing/src/media-items.js",
+    "landing/src/mangayomi-search-handoff.js",
+    "landing/src/anilist-card-parts.js"
+  ],
+  "exports": {
+    "streamShellAniListCover": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellAniListMeta": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellAniListDetails": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellMangayomiSearchButton": {
+      "kind": "function",
+      "writable": false
+    },
+    "createMediaItem": {
+      "kind": "function",
+      "writable": false
+    },
+    "loadAvailabilityIntoRow": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "view": {
+      "createElement": {
+        "write": false
+      },
+      "getMediaKey": {
+        "write": false
+      },
+      "createRefreshIcon": {
+        "write": false
+      },
+      "formatDateTime": {
+        "write": false
+      },
+      "formatReleaseDate": {
+        "write": false
+      },
+      "createBookmarkIcon": {
+        "write": false
+      },
+      "openPanel": {
+        "write": false
+      },
+      "replaceMediaPanelSubtitle": {
+        "write": false
+      },
+      "replaceMediaPanelBody": {
+        "write": false
+      }
+    },
+    "selection": {
+      "refreshLandingSelectedAvailability": {
+        "write": false
+      },
+      "isLandingMediaSelected": {
+        "write": false
+      }
+    },
+    "state": {
+      "readLandingMediaTypeName": {
+        "write": false
+      },
+      "readLandingProviderName": {
+        "write": false
+      }
+    }
+  }
+}

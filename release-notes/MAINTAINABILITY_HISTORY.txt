@@ -1,0 +1,245 @@
+Stream Shell — Previous maintainability checkpoints through 0.23.65
+
+Current checkpoint — 0.23.65
+
+- Reconciled the Compact Mangayomi entry with its production route. The
+  worker replies to the shared Landing client in both layouts. The old
+  Dashboard broadcast listener had no in-tree sender and was retired.
+- The router-to-render regression exercises both Home sender URLs with a
+  mocked native lookup and checks that foreign pages cannot invoke it.
+- Next: Windows compilation, subprocess tests and the live Opera GX checks.
+  The native audit stays open until those checks can run on a Windows machine.
+
+Previous checkpoint — 0.23.64
+
+- Audited value exports and write permissions across Background, Dashboard,
+  Landing (including Compact) and Player. Landing's remaining page DOM
+  references are private to Bootstrap. Removed stale Dashboard permissions.
+- Bundle ports are getter-only. The architecture check rejects writable
+  contract entries and direct writes to port values or their properties.
+- Cached Player adapter definitions and their configuration are immutable.
+  Provider-owned operations still handle live state. Future indirect aliases
+  are outside the direct port-write check.
+- Next: review open runtime attachments and reconcile the Compact Mangayomi
+  results entry with its production paths.
+
+Previous checkpoint — 0.23.63
+
+- Landing View owns the search field, Clear button, Library tabs, counter,
+  close control and Escape handling. Bootstrap binds feature callbacks and
+  keeps its import and export controls private.
+- Regression checks cover input and focus routing, Clear accessibility
+  state, tab selection, panel dismissal and reopening the last Library tab.
+- Next: audit the remaining mutable JavaScript exports for external writes.
+
+Previous checkpoint — 0.23.62
+
+- Landing View owns panel content, delegated clicks and selection styling.
+  Discovery and Library submit rendered content to named view operations.
+- Landing and the player keep provider metadata tables private. The player
+  resolves provider hostnames and exposes individual labels to adapters.
+- Next: review the remaining shared search and navigation controls in Landing.
+  The asynchronous Compact Mangayomi results producer remains unconfirmed.
+
+Previous checkpoint — 0.23.61
+
+- Landing View owns panel and sorting state. A late preference read cannot
+  override a more recent sort change. Landing Subscriptions owns the sync
+  controls and storage notifications in Wide and handles absent Compact controls.
+- Windowed Player and Playback expose queries for membership and individual
+  subtitle font stacks. Their collections are private.
+- The Netflix main-world bridge's existing lifecycle attachment is now
+  covered by the browser API inventory. The reinjection test checks that
+  one seek command reaches the player once.
+- Next: review the remaining Landing DOM exports and provider metadata.
+  The asynchronous Compact Mangayomi results producer remains unconfirmed.
+
+Previous checkpoint — 0.23.60
+
+- The native router dispatches display, focus and lease changes to their
+  owners. Status and Control Bridge take display snapshots. Status receives
+  claim summaries without direct map access.
+- Taskbar registration and identity expose membership and pruning operations.
+  Alt-Tab owns presentation state and icons. Theme owns DWM color writes.
+  Source checks guard those entry points and the Windows harness checks
+  partial display updates and snapshot isolation.
+- Next: use the JavaScript module map to locate remaining mutable exports
+  with external consumers, and review the dynamic runtime attachments.
+  Native Windows compilation and live verification remain open.
+
+Previous checkpoint — 0.23.59
+
+- Native lifecycle owns shutdown. A shutdown command, stdin EOF or a reader
+  fault signals the local UI thread. Cleanup runs on that thread, including
+  after early initialization failures.
+- Claims owns mutations of the native HWND maps. Visibility requests pruning;
+  teardown calls the owner to reset claims. The native-titlebar task lists
+  the entry points and regressions.
+- Next: trace native state publication and taskbar/Alt-Tab/theme mutations.
+  Windows validation includes explicit shutdown, EOF and live Opera GX exit.
+
+Previous checkpoint — 0.23.58
+
+- The runtime index links both sides of named Stream Shell DOM events and
+  documents the Shell UI broadcasts and provider activity query/push.
+- The fullscreen audio bridge exercises page and isolated scripts separately.
+  It checks matching replies, an unrelated reply and an invalid action.
+- Next: trace native window ownership, command dispatch and shutdown from
+  their C# entry points and add focused checks for the ownership boundaries.
+
+Previous checkpoint — 0.23.57
+
+- Dashboard DOM ownership is with Shell, Settings, Diagnostics, Now
+  Playing and Clock. The shared state port only reads and updates left mode.
+- Tests cover pointer and keyboard activation, and closing Diagnostics
+  before its scheduled reveal or pending refresh finishes.
+- Next: audit cross-context messages and events, then native window
+  ownership, dispatch and shutdown.
+
+Previous checkpoint — 0.23.56
+
+- Dashboard State keeps the active left mode private. Shell is the only
+  caller allowed to publish mode updates. Provider cards, Settings and
+  Now Playing read it through a query.
+- Dashboard wordmark and right-mode label maps are immutable.
+- Next: review the remaining Dashboard DOM references and the
+  cross-context and native ownership boundaries.
+
+Previous checkpoint — 0.23.55
+
+- Landing Selection owns the selected title and the persisted selection
+  changes. Search clearing, Watchlist removal, availability refresh and
+  storage notifications call named operations.
+- Next: continue with the remaining shared Dashboard UI state and
+  cross-context and native ownership.
+
+Previous checkpoint — 0.23.54
+
+- Landing Discovery owns search results, generation and debounce timer.
+  Library reads one detached media result and the current generation.
+- Dashboard Now Playing owns the marquee signature. Player DVD animation
+  uses a boolean governor query. The live resource state stays private.
+- Next: continue with the remaining shared UI state and cross-context and
+  native ownership.
+
+Previous checkpoint — 0.23.53
+
+- The shared registry keeps provider ID sets private and exports membership
+  queries. Provider definitions and grid patterns are immutable. Default
+  registries get independent native provider records.
+- Twitch slot IDs are immutable. Next: review the remaining Dashboard,
+  Landing and Player state references, then continue with cross-context
+  and native ownership.
+
+Previous checkpoint — 0.23.52
+
+- Workspace publishes immutable LEFT and RIGHT pane rectangles. Display
+  submits both through one operation. Tests cover Wide, Compact and fallback
+  geometry and verify that old rectangles remain unchanged.
+- Next: review the remaining Background collection exports, then
+  continue with cross-context and native ownership.
+
+Previous checkpoint — 0.23.51
+
+- Display keeps the cache binding private. Its cached mode query is
+  synchronous. Full profile reads get immutable snapshots, including
+  nested layout geometry and display bounds.
+- Next: audit the live Workspace LEFT and RIGHT geometry objects, then
+  continue with remaining mutable references and cross-context and
+  native ownership.
+
+Previous checkpoint — 0.23.50
+
+- Workspace owns the renderer warm-up deadline. Twitch reports new
+  popups through a Workspace operation. Background now has zero writable
+  bindings in its port contracts.
+- Tests verify the cold delay after Twitch opens new popups and the warm
+  delay at expiry when the existing grid is reused.
+- Next: audit values that still expose mutable references through
+  read-only bindings, then check cross-context and native ownership.
+
+Previous checkpoint — 0.23.49
+
+- Workspace exports no writable Titlebar state. Titlebar owns the
+  connection, handshake, state signature, settings flag and claim timers.
+  Audio owns the volume indicator and exposes query/reset operations.
+- Native message fixtures exercise the new owners. Diagnostics coverage
+  checks that shutdown disconnects the host port and resets the indicator.
+- Next: remove the writable renderer warm-up deadline export, then audit
+  mutable object references and cross-context and native ownership.
+
+Previous checkpoint — 0.23.48
+
+- Legacy Twitch records join the same write queue as current records.
+  Migration shares one in-flight operation and rechecks the schema before
+  committing. Legacy window inspection and retirement run outside the queue.
+- The storage ownership check now covers the Twitch record key and its
+  workspace port alias. The Compact fallback now delegates passive focus to
+  Twitch, like Wide. Regression coverage covers v6, older layouts,
+  concurrent readers and writes, and stale migration snapshots.
+- Next: resume the Background live-reference audit using the module map,
+  then continue the cross-context and native ownership checks.
+
+Previous checkpoint — 0.23.47
+
+- Current-schema assignment, clearing, fullscreen, navigation, startup and
+  popup attachment now join the Twitch record write queue. Explicit slot
+  operations also use the window transition queue for browser effects.
+- Popup attachment checks the slot identity and preserves newer settings
+  and focus. Rejected popups are closed. Native rebind coverage checks both
+  a successful replacement and a stale attachment.
+- Next: migrate the two legacy schema writes in getTwitchWorkspaceV2Record
+  without reentering the write queue, and verify legacy window retirement.
+
+Previous checkpoint — 0.23.46
+
+- Twitch queues read/write operations for passive and explicit focus, slot
+  preferences, window removal and workspace close. Tab/window effects and
+  UI broadcasts stay outside the queue in these paths.
+- Regression coverage delays a passive write while preferences and workspace
+  close are pending.
+- Next: migrate slot assignment, clear, fullscreen, browser navigation
+  reconciliation, and startup/rebuild writes. These paths can still replace
+  fields from an older record. Keep the queue scoped to storage operations.
+
+Previous checkpoint — 0.23.45
+
+- Events forwards passive Wide Twitch focus as slot and window IDs. Twitch
+  coalesces events and validates them against current storage before writing
+  selection. The Events focus cache is a reader of the workspace record.
+- The provider-resources task locates the port and its two focus tests.
+- Next: audit Twitch's remaining record writers for overlapping mutations,
+  then continue the remaining live-reference and dynamic-bridge audit.
+
+Previous checkpoint — 0.23.44
+
+- Events keeps the Wide focus cache private. Workspace reads renderer window
+  IDs for admission; Health reads a detached cached diagnostics projection.
+  Focus reconciliation still reads the private cache directly.
+
+Previous checkpoint — 0.23.43
+
+- Dashboard Now Playing owns its provider cache and storage subscription.
+  Startup reads preserve changes already received from the storage listener.
+  Diagnostics reads four playback fields through a named projection.
+- Discovery privately owns selection and availability. Its listener no
+  longer writes to Now Playing or calls its renderer.
+- The dashboard-now-playing task resolves to the owner and focused tests.
+
+Previous checkpoints
+
+- Dashboard provider registry privately owns provider IDs and display names.
+  Shell, Settings, Diagnostics, Discovery and Now Playing use named queries.
+  The static Now Playing storage-key index is frozen. Provider edit state
+  changes through begin/cancel operations and successful registry removal.
+
+- Library owns its Watchlist, Direct, Continue and Recent view caches.
+  Sorting receives the titles explicitly. Dashboard artwork owns its lookup,
+  fallback and failed-source caches.
+- New direct StreamShell-named browser globals require a contract. Twitch
+  automation/HUD and the performance watchdog flags have one checked owner.
+  Dynamic global access remains outside this specific static rule.
+- The root guide is a lookup index. Area AGENTS.md files carry local invariants.
+  CI Quality owns validation, Project Structure owns product invariants,
+  and generated maps own dependency and IPC inventories.
+

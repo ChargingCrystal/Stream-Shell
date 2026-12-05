@@ -64,7 +64,7 @@
         enabled
     ) {
         const active =
-            !isProviderSafeModeEnabled("youtube") &&
+            !(0, ssPlayerPorts.safeModeState.isProviderSafeModeEnabled)("youtube") &&
             Boolean(
                 enabled
             ) &&

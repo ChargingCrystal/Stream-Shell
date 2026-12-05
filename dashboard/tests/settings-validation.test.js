@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Import/UI settings validation. Pure VM: never starts Windows/Opera. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

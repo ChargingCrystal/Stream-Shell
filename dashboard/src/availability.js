@@ -56,7 +56,7 @@ function setAvailabilityIndicator(
 
 
     indicator.appendChild(
-        createAvailabilityIcon(
+        (0, ssDashboardPorts.presentation.createAvailabilityIcon)(
             state
         )
     );
@@ -87,9 +87,7 @@ function clearAvailabilityIndicators() {
 
 
                 button.title =
-                    PROVIDER_NAMES[
-                        button.dataset.provider
-                    ] ||
+                    (0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(button.dataset.provider) ||
                     "";
             }
         );
@@ -131,10 +129,10 @@ function renderAvailabilityIndicators() {
 
 
                 // No media-catalog availability exists for basic custom URLs.
-                if (!STREAM_SHELL_BUILTIN_IDS.has(provider)) {
+                if (!ssDashboardPorts.shared.isStreamShellBuiltinProvider(provider)) {
                     indicator.replaceChildren();
                     indicator.className = "provider-availability";
-                    button.title = `${PROVIDER_NAMES[provider] || provider} · Basic website`;
+                    button.title = `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider) || provider} · Basic website`;
                     return;
                 }
 
@@ -154,9 +152,7 @@ function renderAvailabilityIndicators() {
 
 
                     button.title =
-                        `${PROVIDER_NAMES[
-                            provider
-                        ]} · Availability unknown`;
+                        `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider)} · Availability unknown`;
 
 
                     return;
@@ -174,9 +170,7 @@ function renderAvailabilityIndicators() {
 
 
                     button.title =
-                        `${PROVIDER_NAMES[
-                            provider
-                        ]} · ${selectedMedia.title} available`;
+                        `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider)} · ${selectedMedia.title} available`;
 
 
                     return;
@@ -194,9 +188,7 @@ function renderAvailabilityIndicators() {
 
 
                     button.title =
-                        `${PROVIDER_NAMES[
-                            provider
-                        ]} · ${selectedMedia.title} requires purchase, rental or add-on`;
+                        `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider)} · ${selectedMedia.title} requires purchase, rental or add-on`;
 
 
                     return;
@@ -210,9 +202,7 @@ function renderAvailabilityIndicators() {
 
 
                 button.title =
-                    `${PROVIDER_NAMES[
-                        provider
-                    ]} · ${selectedMedia.title} not listed`;
+                    `${(0, ssDashboardPorts.providerIdentity.getDashboardProviderName)(provider)} · ${selectedMedia.title} not listed`;
             }
         );
 }

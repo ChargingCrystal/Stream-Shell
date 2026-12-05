@@ -9,7 +9,7 @@
         return flattened;
     }
 
-    function getProviderApiSelfTest(provider = getCurrentProvider()) {
+    function getProviderApiSelfTest(provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)()) {
         const adapter = getProviderAdapter(provider);
         const capabilities = adapter?.getCapabilities?.() || { common: {}, extensions: {} };
         const common = capabilities.common || {};
@@ -64,7 +64,7 @@
             adapterKind: adapter?.adapterKind || null,
             managed,
             watchContext: adapter?.isWatchContext?.() === true,
-            videoPresent: Boolean(getPrimaryVideo()),
+            videoPresent: Boolean((0, ssPlayerPorts.nowPlaying.getPrimaryVideo)()),
             failures,
             capabilities: flattenCapabilities(capabilities),
             extensionState: adapter?.getExtensionState?.() || null,
@@ -73,7 +73,7 @@
     }
 
     async function publishProviderApiSelfTest(reason = "runtime") {
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         if (!provider) return;
         try {
             await chrome.runtime.sendMessage({

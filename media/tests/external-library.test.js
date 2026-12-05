@@ -1,11 +1,12 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const fs=require('node:fs');const vm=require('node:vm');const path=require('node:path');const assert=require('node:assert/strict');
 const saved={};const ctx=vm.createContext({
     Date, console,crypto:{randomUUID:()=> '22222222-2222-4222-8222-222222222222'},
     window:{},chrome:{storage:{local:{get:async k=>({[k]:saved[k]}),set:async o=>Object.assign(saved,o)}}}
 });
-vm.runInContext(fs.readFileSync(path.join(__dirname,'../external-library.js'),'utf8'),ctx);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../../background/src/library-external-library.js'),'utf8'),ctx);
 (async()=>{
-    const store=ctx.window.StreamShellExternalLibrary;
+    const store=vm.runInContext('externalLibraryStore', ctx);
     assert.equal((await store.getAll()).length,0);
     await store.add('Test Manga','manga');
     assert.equal((await store.getAll()).length,1);

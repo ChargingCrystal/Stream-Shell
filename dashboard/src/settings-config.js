@@ -37,7 +37,7 @@ const SETTINGS_DEFAULTS = {
     streamShellSubscriptionConfig: {},
     streamShellDisplayMode: "auto",
     streamShellSevenSeasAcknowledged: false,
-    streamShellProviderRegistry: defaultStreamShellProviderRegistry(),
+    streamShellProviderRegistry: (0, ssDashboardPorts.shared.defaultStreamShellProviderRegistry)(),
 
     streamShellTwitchKeepActive: true,
     streamShellTwitchAutoClaimPoints: true,
@@ -205,7 +205,7 @@ const SETTINGS_SECTIONS = {
     ],
     youtube: [
         ["search", "Search"],
-        ["blocklist", "Blocklist"],
+        ["blocklist", "Content filters"],
         ["appearance", "Appearance"],
         ["player", "Player"],
         ["playback", "Playback"],
@@ -375,6 +375,13 @@ function defaultSettingsSection(provider) {
         "search";
 }
 
+const settingsCenter = document.getElementById("settings-center");
+const settingsProviderTabs = document.getElementById("settings-provider-tabs");
+const settingsSidebar = document.getElementById("settings-sidebar");
+const settingsContent = document.getElementById("settings-content");
+const settingsImportFile = document.getElementById("settings-import-file");
+const settingsIoStatus = document.getElementById("settings-io-status");
+
 let settingsProvider = "youtube";
 let settingsSection = "appearance";
 let settingsDisplayTarget = "32:9";
@@ -386,8 +393,6 @@ let settingsCloseTimer = null;
 let sleepTimerState = null;
 let settingsIoStatusTimer = null;
 let settingsSearchQuery = "";
-let settingsDiagnosticsSnapshot = null;
-let settingsDiagnosticsCloseTimer = null;
 
 const ANARCHY_NEON_COLORS = [
     "#ff1744", "#ff2d55", "#ff006e", "#ff1493",

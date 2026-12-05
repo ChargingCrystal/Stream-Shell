@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -6,6 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..', '..');
 const finance = fs.readFileSync(path.join(root, 'landing/src/finance.js'), 'utf8');
+const financeStore = fs.readFileSync(path.join(root, 'shared/subscription-finance-store.js'), 'utf8');
 const landing = fs.readFileSync(path.join(root, 'landing/landing.js'), 'utf8');
 const compact = fs.readFileSync(path.join(root, 'dashboard/compact-home.js'), 'utf8');
 
@@ -50,7 +52,8 @@ test('Wide bundle contains the original COBOL Finance module, Compact intentiona
   assert.ok(landing.includes(finance), 'shipped Landing bundle must include full Finance source');
   assert.ok(landing.includes('com.streamshell.finance'));
   assert.ok(!compact.includes('com.streamshell.finance'), 'Compact must remain finance-free');
-  assert.ok(/"finance\.js"/.test(fs.readFileSync(path.join(root, 'landing/build-landing.ps1'), 'utf8')));
+  const { bundles } = require('../../tools/architecture/contracts.json');
+  assert.ok(bundles.landing.files.includes('landing/src/finance.js'));
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8')).permissions.includes('nativeMessaging'), true);
 });
 
@@ -72,6 +75,14 @@ test('five Subscriptions heading clicks open the Wide finance overlay and RECONC
   const changeHandlers = [];
   const storageHandlers = [];
   const stored = {streamShellSubscriptions:{items:{}}};
+  let writes = 0;
+  let lockQueue = Promise.resolve();
+  const navigator = {locks:{request(name, write) {
+    assert.equal(name, 'stream-shell-subscription-finance');
+    const pending = lockQueue.then(write);
+    lockQueue = pending.catch(() => {});
+    return pending;
+  }}};
   const document = {
     body, head: { append(node) { stylesheet = node; head.append(node); } },
     querySelector(selector) { return selector === '.subscription-panel-title' ? title : null; },
@@ -90,15 +101,16 @@ test('five Subscriptions heading clicks open the Wide finance overlay and RECONC
     },
     storage: { local: {
       async get() { return structuredClone(stored); },
-      async set(values) { Object.assign(stored, values); for(const fn of storageHandlers) fn(Object.fromEntries(Object.entries(values).map(([key,value])=>[key,{newValue:value}])), "local"); }
+      async set(values) { writes++; Object.assign(stored, values); for(const fn of storageHandlers) fn(Object.fromEntries(Object.entries(values).map(([key,value])=>[key,{newValue:value}])), "local"); }
     }, onChanged: {addListener(fn) {storageHandlers.push(fn);}}}
   };
   const context = vm.createContext({
-    document, chrome, TextEncoder, TextDecoder, Intl, atob,
+    document, chrome, navigator, TextEncoder, TextDecoder, Intl, atob,
     btoa, setTimeout: () => 1, clearTimeout() {},
     console: { error(...args) { consoleMessages.push(args); } },
     window: { print() {} }
   });
+  vm.runInContext(financeStore, context);
   vm.runInContext(finance, context, { filename: 'finance.js' });
   assert.ok(stylesheet?.href.endsWith('/landing/finance.css'));
   assert.equal(typeof title.handlers.get('click'), 'function');
@@ -115,6 +127,7 @@ test('five Subscriptions heading clicks open the Wide finance overlay and RECONC
   reconcile.handlers.get('click')();
   await settle();
   assert.equal(calls, 1, 'reconcile must invoke native bridge exactly once');
+  assert.equal(writes, 0, 'reconciliation only reads committed prices');
   assert.equal(lastHost, 'com.streamshell.finance');
   assert.equal(lastPayload.action, 'reconcile');
   assert.ok(typeof lastPayload.recordsBase64 === 'string' && lastPayload.recordsBase64.length > 0);
@@ -125,11 +138,14 @@ test('five Subscriptions heading clicks open the Wide finance overlay and RECONC
   // Settings and Finance share storage, while custom-provider records survive reconciliation.
   const settingsListeners = [];
   const settingsInputs = [];
-  const settingsContext = vm.createContext({chrome, settingsValues:{},
+  const settingsContext = vm.createContext({chrome, navigator, settingsValues:{},
     document:{addEventListener(type,fn){if(type === 'change') settingsListeners.push(fn);},
       querySelectorAll(){return settingsInputs;},querySelector(){return null;}},
     settingsCenterIsOpen:()=>true,settingsProvider:'general',settingsSection:'subscriptions'});
+vm.runInContext(fs.readFileSync(path.join(root, 'dashboard/src/settings-storage.js'), 'utf8'), settingsContext);
+  vm.runInContext(financeStore, settingsContext);
   vm.runInContext(fs.readFileSync(path.join(root,'dashboard/src/subscription-settings.js'),'utf8'),settingsContext);
+  vm.runInContext(fs.readFileSync(path.join(root,'dashboard/src/settings-subscriptions.js'),'utf8'),settingsContext);
   const settingsInput = {dataset:{subscriptionId:'netflix',subscriptionFinance:'amountCents'},value:'12.99',
     closest(selector){return selector === '[data-subscription-finance]' ? this : null;},checkValidity:()=>true};
   settingsInputs.push(settingsInput);
@@ -141,10 +157,20 @@ test('five Subscriptions heading clicks open the Wide finance overlay and RECONC
   for(const fn of changeHandlers) fn({target:amount});
   await settle();
   assert.equal(settingsInput.value,'15.49','Finance edits update open Settings');
+  // Simultaneous edits to different fields must merge across extension pages.
+  settingsInput.value = '17.25';
+  const cadence = body.children[0].querySelector('[data-finance-cadence="netflix"]');
+  cadence.value = 'yearly';
+  for (const fn of settingsListeners) fn({target:settingsInput});
+  for (const fn of changeHandlers) fn({target:cadence});
+  await settle();
+  assert.deepEqual(JSON.parse(JSON.stringify(stored.streamShellSubscriptionFinance.items.netflix)),
+    {amountCents:1725,cadence:'yearly'});
   stored.streamShellSubscriptionFinance.items.custom_demo={amountCents:987,cadence:'yearly'};
   reconcile.handlers.get('click')();
   await settle();
   assert.equal(stored.streamShellSubscriptionFinance.items.custom_demo.amountCents,987);
+  assert.equal(writes, 4, 'only field edits write to storage');
 
   const originalHost = chrome.runtime.sendNativeMessage;
   chrome.runtime.sendNativeMessage = async () => { throw new Error('Native host disconnected'); };
@@ -161,4 +187,39 @@ test('five Subscriptions heading clicks open the Wide finance overlay and RECONC
   await settle();
   assert.equal(print.disabled, false, 'after Native host recovery, printing is enabled again');
   assert.equal(reconcile.disabled, false, 'recovery leaves the form interactive');
+});
+
+test('subscription settings consumes an open request once and merges queued config edits', async () => {
+  const calls = [];
+  const opening = Promise.withResolvers();
+  let config = {netflix:{visible:true}};
+  const context = vm.createContext({
+    STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY:'streamShellSubscriptionConfig',
+    chrome:{storage:{
+      onChanged:{addListener(){}},
+      local:{
+        get:async () => ({streamShellOpenSubscriptionSettings:true,streamShellSubscriptionConfig:config}),
+        remove:async key => {calls.push(key);},
+        set:async value => {config = value.streamShellSubscriptionConfig;}
+      }
+    }},
+    document:{addEventListener(){}},
+    openSettingsCenter:async section => {calls.push(section); await opening.promise;},
+    selectSettingsSection:section => {calls.push(section);}
+  });
+  for (const file of ['subscription-settings.js','settings-subscriptions.js']) {
+    vm.runInContext(fs.readFileSync(path.join(root,'dashboard/src',file),'utf8'),context);
+  }
+
+  const requests = Promise.all([context.openRequestedSubscriptionSettings(),context.openRequestedSubscriptionSettings()]);
+  await Promise.resolve();
+  opening.resolve();
+  await requests;
+  assert.deepEqual(calls,['general','subscriptions','streamShellOpenSubscriptionSettings']);
+
+  await Promise.all([
+    context.saveSubscriptionConfigField('netflix','plan','Basic'),
+    context.saveSubscriptionConfigField('netflix','status','active')
+  ]);
+  assert.deepEqual(JSON.parse(JSON.stringify(config)),{netflix:{visible:true,plan:'Basic',status:'active'}});
 });

@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /** v0.20.28: focus-only governor churn must not repeatedly reconcile Netflix/Prime DOM. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

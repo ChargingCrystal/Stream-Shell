@@ -8,39 +8,11 @@
      * from the already-open provider page itself.
      */
 
-    const NOW_PLAYING_KEY_PREFIX =
-        "streamShellNowPlaying_";
+
 
 
     function getCurrentProvider() {
-        const hostname =
-            String(
-                window.location.hostname ||
-                ""
-            ).toLowerCase();
-
-
-        for (
-            const [provider, config]
-            of Object.entries(
-                PROVIDERS
-            )
-        ) {
-            if (
-                config.hosts.some(
-                    host =>
-                        hostname === host ||
-                        hostname.endsWith(
-                            `.${host}`
-                        )
-                )
-            ) {
-                return provider;
-            }
-        }
-
-
-        return null;
+        return (0, ssPlayerPorts.bootstrap.resolvePlayerProviderForHostname)(window.location.hostname);
     }
 
 
@@ -264,6 +236,47 @@
 
 
         return title;
+    }
+
+
+
+    function getYouTubeVideoId() {
+        try {
+            const url =
+                new URL(
+                    location.href
+                );
+
+
+            if (
+                url.pathname ===
+                    "/watch"
+            ) {
+                return String(
+                    url.searchParams.get(
+                        "v"
+                    ) ||
+                    ""
+                );
+            }
+
+
+            if (
+                url.pathname.startsWith(
+                    "/shorts/"
+                )
+            ) {
+                return url.pathname
+                    .split("/")
+                    .filter(Boolean)[1] ||
+                    "";
+            }
+
+        } catch {
+        }
+
+
+        return "";
     }
 
 

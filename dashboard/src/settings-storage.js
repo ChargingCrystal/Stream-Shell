@@ -82,14 +82,14 @@ function streamShellNormalizeSettingValue(key, value) {
     if (!SETTINGS_STORAGE_KEY_SET.has(key)) {
         throw new Error(`Unknown Stream Shell setting: ${key}`);
     }
-    if (key === STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY) {
+    if (key === ssDashboardPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY) {
         if (!value || typeof value !== "object" || Array.isArray(value))
             throw new Error("Invalid subscription configuration");
         const result = {};
         for (const [id,raw] of Object.entries(value).slice(0,200)) {
             if (!/^(youtube|netflix|prime|disney|crunchyroll|discord|mangayomi|custom-[a-z0-9]{8,40})$/.test(id) ||
                 !raw || typeof raw !== "object" || Array.isArray(raw)) continue;
-            const entry = streamShellSubscriptionEntries({providers:[
+            const entry = (0, ssDashboardPorts.shared.streamShellSubscriptionEntries)({providers:[
                 {id, name:id, kind:id.startsWith("custom-")?"custom":"builtin"}
             ]}, {[id]:raw}).find(p=>p.id===id);
             if (!entry) continue;
@@ -99,8 +99,8 @@ function streamShellNormalizeSettingValue(key, value) {
         }
         return result;
     }
-    if (key === STREAM_SHELL_PROVIDER_REGISTRY_KEY) {
-        return normalizeStreamShellProviderRegistry(value);
+    if (key === ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY) {
+        return (0, ssDashboardPorts.shared.normalizeStreamShellProviderRegistry)(value);
     }
     const base = baseSettingKeyForStorageKey(key);
     const fallback = SETTINGS_DEFAULTS[base];
@@ -175,4 +175,48 @@ function streamShellWriteSetting(key, value) {
         () => { if (streamShellSettingWriteQueues.get(key) === pending) streamShellSettingWriteQueues.delete(key); }
     );
     return pending;
+}
+
+// Cache ports return detached JSON-compatible values. Persistence stays with
+// the existing settings, provider registry and subscription write operations.
+function cloneSettingsCacheValue(value) {
+    return value == null || typeof value !== "object"
+        ? value
+        : JSON.parse(JSON.stringify(value));
+}
+
+function getCachedProviderRegistry() {
+    return cloneSettingsCacheValue(settingsValues[ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY]);
+}
+
+function cacheProviderRegistry(value) {
+    settingsValues[ssDashboardPorts.shared.STREAM_SHELL_PROVIDER_REGISTRY_KEY] = cloneSettingsCacheValue(value);
+}
+
+function isSevenSeasAcknowledged() {
+    return settingsValues.streamShellSevenSeasAcknowledged === true;
+}
+
+function getCachedMangayomiExecutable() {
+    return settingsValues.streamShellMangayomiExecutable || "";
+}
+
+function cacheMangayomiExecutable(value) {
+    settingsValues.streamShellMangayomiExecutable = value || "";
+}
+
+function getCachedSubscriptionConfig() {
+    return cloneSettingsCacheValue(settingsValues[ssDashboardPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY]);
+}
+
+function cacheSubscriptionConfig(value) {
+    settingsValues[ssDashboardPorts.shared.STREAM_SHELL_SUBSCRIPTION_CONFIG_KEY] = cloneSettingsCacheValue(value);
+}
+
+function getCachedSubscriptionFinanceItem(id) {
+    return cloneSettingsCacheValue(settingsValues.streamShellSubscriptionFinance?.items?.[id]);
+}
+
+function cacheSubscriptionFinance(value) {
+    settingsValues.streamShellSubscriptionFinance = cloneSettingsCacheValue(value);
 }

@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'../..');
 class E {
@@ -24,6 +25,8 @@ const ctx=vm.createContext({Date,console,searchGeneration:1,mediaSearchSource:{v
     renderPanelMessage:()=>{throw Error('unexpected empty results')}
 });
 vm.runInContext(fs.readFileSync(path.join(root,'landing/src/mangayomi-search-handoff.js'),'utf8'),ctx);
+ctx.replaceMediaPanelBody = (...content) => ctx.mediaPanelBody.replaceChildren(...content);
+vm.runInContext(fs.readFileSync(path.join(root,'landing/src/anilist-card-parts.js'),'utf8'),ctx);
 vm.runInContext(fs.readFileSync(path.join(root,'landing/src/anilist.js'),'utf8'),ctx);
 (async()=>{
 await vm.runInContext('renderAniListResults([{title:"The Title",anilistId:77,mediaType:"anime",coverUrl:"https://s4.anilist.co/file/title.jpg",score:79}],1)',ctx);

@@ -1,0 +1,36 @@
+{
+  "files": [
+    "background/src/titlebar-twitch-lifecycle.js"
+  ],
+  "exports": {},
+  "imports": {
+    "titlebar": {
+      "bindTitlebarTwitchLifecycle": {
+        "write": false
+      }
+    },
+    "twitch": {
+      "resetTwitchWorkspaceV2ClaimCache": {
+        "write": false
+      },
+      "getTwitchWorkspaceV2Record": {
+        "write": false
+      },
+      "scheduleTwitchWorkspaceV2Claims": {
+        "write": false
+      },
+      "reconcileTwitchWorkspaceV2Claims": {
+        "write": false
+      },
+      "rememberTwitchWorkspaceV2NativeCaption": {
+        "write": false
+      },
+      "acknowledgeTwitchWorkspaceV2Claim": {
+        "write": false
+      },
+      "invalidateTwitchWorkspaceV2Claim": {
+        "write": false
+      }
+    }
+  }
+}

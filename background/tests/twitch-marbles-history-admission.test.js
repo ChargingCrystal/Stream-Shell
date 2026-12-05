@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* Stream Shell 0.20.32: replayed Twitch chat must never satisfy a live !play quorum. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -5,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '../..');
 const source = fs.readFileSync(path.join(root, 'providers/player/twitch-automation.js'), 'utf8');
-const tail = '    if (!core.registerAutomation({start, dispose, getDiagnostics, onWorkspaceChanged, onRaidProtectionChanged})) {';
+const tail = '    if (!window.__streamShellTwitchCoreV1.registerAutomation({start, dispose, getDiagnostics, onWorkspaceChanged, onRaidProtectionChanged})) {';
 assert.equal(source.split(tail).length, 2);
 assert.match(source, /historyBatchThreshold: 4/);
 assert.match(source, /initialHydrationGuardMs: 12000/);
@@ -55,6 +56,7 @@ const context = vm.createContext({
     clearTimeout: timer => { timer.cancelled = true; },
     console, WeakSet, WeakMap, Set, Promise, URL, URLSearchParams
 });
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../../providers/player/twitch-error-recovery.js'), 'utf8'), context);
 vm.runInContext(testing,context);
 const probe = context.__marblesProbe;
 probe.refreshViewerCount();

@@ -127,11 +127,11 @@
     function computeProviderResourceGovernorState(
         reason = "state"
     ) {
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         const adapter = provider
             ? getProviderAdapter(provider)
             : null;
-        const video = getPrimaryVideo();
+        const video = (0, ssPlayerPorts.nowPlaying.getPrimaryVideo)();
         const watchContext = adapter?.isWatchContext?.() === true;
         const playing = Boolean(
             video &&
@@ -236,7 +236,7 @@
             flightSignature !== providerResourceGovernorLastFlightSignature
         ) {
             providerResourceGovernorLastFlightSignature = flightSignature;
-            recordProviderFlightEvent("state-changed", {
+            (0, ssPlayerPorts.bootstrap.recordProviderFlightEvent)("state-changed", {
                 category: "resource-governor",
                 provider: next.provider,
                 detail: {
@@ -295,6 +295,12 @@
          * drop broad DOM observers entirely until state changes again.
          */
         return state.domObserversAllowed === true;
+    }
+
+    function shouldProviderResourceRunDvdAnarchy(provider) {
+        const state = providerResourceGovernorState ||
+            computeProviderResourceGovernorState("dvd-anarchy");
+        return state.visible === true && state.leftMode === provider && state.minimized !== true;
     }
 
     function shouldProviderResourceRunVisualWork() {
@@ -466,7 +472,7 @@
 
     function startProviderResourceGovernor() {
         if (providerResourceGovernorStarted) return;
-        const provider = getCurrentProvider();
+        const provider = (0, ssPlayerPorts.nowPlaying.getCurrentProvider)();
         if (!provider) return;
 
         providerResourceGovernorStarted = true;

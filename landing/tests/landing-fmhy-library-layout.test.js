@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -27,6 +28,9 @@ const ui={
   document:{createElement:tag=>new E(tag)}
 };
 const c=vm.createContext(ui);
+c.readLandingSearchQuery = () => c.mediaSearchInput.value.trim();
+c.replaceMediaPanelBody = (...content) => c.mediaPanelBody.replaceChildren(...content);
+c.replaceMediaPanelSubtitle = (...content) => c.mediaPanelSubtitle.replaceChildren(...content);
 vm.runInContext(fmhy,c);
 vm.runInContext('renderFmhyResults([{title:"Manga Site",url:"https://example.org/",category:"reading",section:"Manga",description:"Read manga titles"}],1)',c);
 const [list]=ui.mediaPanelBody.children;

@@ -1,166 +1,34 @@
-async function ensureLandingWindow() {
-    if (
-        shuttingDown
-    ) {
-        throw new Error(
-            "Landing creation cancelled."
-        );
-    }
-
-    if (
-        landingCreationLock
-    ) {
-        return landingCreationLock;
-    }
-
-    landingCreationLock =
-        _ensureLandingWindow()
-            .finally(
-                () => {
-                    landingCreationLock =
-                        null;
-                }
-            );
-
-    return landingCreationLock;
-}
-
-
-async function _ensureLandingWindow() {
-    if (
-        shuttingDown
-    ) {
-        throw new Error(
-            "Landing creation cancelled."
-        );
-    }
-
-    const stored =
-        await chrome.storage.local.get(
-            "landingWindowId"
-        );
-
-    let windowId =
-        stored.landingWindowId;
-
-    if (
-        windowId
-    ) {
-        try {
-            await chrome.windows.get(
-                windowId
-            );
-
-            return windowId;
-        } catch {
-            await chrome.storage.local.remove(
-                "landingWindowId"
-            );
-        }
-    }
-
-    if (
-        shuttingDown
-    ) {
-        throw new Error(
-            "Landing creation cancelled."
-        );
-    }
-
-    const win =
-        await chrome.windows.create({
-            type:
-                "popup",
-
-            state:
-                "normal",
-
-            focused:
-                false,
-
-            left:
-                LEFT.left,
-
-            top:
-                LEFT.top,
-
-            width:
-                LEFT.width,
-
-            height:
-                LEFT.height,
-
-            url:
-                LANDING_URL
-        });
-
-    if (
-        shuttingDown
-    ) {
-        if (
-            win?.id
-        ) {
-            await safelyRemoveWindow(
-                win.id
-            );
-        }
-
-        throw new Error(
-            "Landing creation cancelled during shutdown."
-        );
-    }
-
-    if (
-        !win?.id
-    ) {
-        throw new Error(
-            "Landing window could not be created."
-        );
-    }
-
-    windowId =
-        win.id;
-
-    await chrome.storage.local.set({
-        landingWindowId:
-            windowId
-    });
-
-    return windowId;
-}
-
-
 async function showLanding(
     focused = true
 ) {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
-    const displayProfile = await getStreamShellDisplayProfile().catch(() => null);
+    const displayProfile = await (0, ssBackgroundPorts.display.getStreamShellDisplayProfile)().catch(() => null);
     if (displayProfile?.mode === "compact") {
-        await showDashboard();
+        await (0, ssBackgroundPorts.dashboard.showDashboard)();
         return;
     }
 
-    await hideMangayomiIfActive();
-    await stopVolumeCaptureForProviderChange(
+    await (0, ssBackgroundPorts.mangayomiNative.hideMangayomiIfActive)();
+    await (0, ssBackgroundPorts.audio.stopVolumeCaptureForProviderChange)(
         "landing"
     );
 
     const landingId =
-        await ensureLandingWindow();
+        await (0, ssBackgroundPorts.landingSurface.ensureLandingWindow)();
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
     const providerWindows =
-        await getProviderWindows();
+        await (0, ssBackgroundPorts.providers.getProviderWindows)();
 
     const providerEntries =
         Object.entries(
@@ -170,7 +38,7 @@ async function showLanding(
     await Promise.all(
         providerEntries.map(
             ([providerName, windowId]) =>
-                pauseProviderWindowPlayback(
+                (0, ssBackgroundPorts.providers.pauseProviderWindowPlayback)(
                     windowId,
                     providerName,
                     "landing"
@@ -182,12 +50,12 @@ async function showLanding(
         const [, windowId]
         of providerEntries
     ) {
-        await setWindowMuted(
+        await (0, ssBackgroundPorts.providers.setWindowMuted)(
             windowId,
             true
         );
 
-        await safelyMinimizeWindow(
+        await (0, ssBackgroundPorts.windows.safelyMinimizeWindow)(
             windowId
         );
     }
@@ -197,30 +65,30 @@ async function showLanding(
             "landing"
     });
 
-    await restoreWindow(
+    await (0, ssBackgroundPorts.windows.restoreWindow)(
         landingId,
-        LEFT,
+        ssBackgroundPorts.display.LEFT,
         focused
     );
 
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }
 
     if (focused) {
-        await claimFocusedTitlebarSurface(landingId);
-        scheduleTitlebarClaimRetries(landingId);
+        await (0, ssBackgroundPorts.titlebar.claimFocusedTitlebarSurface)(landingId);
+        (0, ssBackgroundPorts.titlebar.scheduleTitlebarClaimRetries)(landingId);
     }
 
-    await broadcastState();
+    await (0, ssBackgroundPorts.stateNotifications.broadcastState)();
 }
 
 
 async function reloadLeft() {
     if (
-        shuttingDown
+        ssBackgroundPorts.admission.shuttingDown
     ) {
         return;
     }

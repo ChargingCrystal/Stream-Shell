@@ -13,6 +13,26 @@ using System.Threading;
 // Original v0.20.12 source: lines 7427-7761.
 internal static partial class StreamShellTitlebarHost
 {
+    private static readonly HashSet<string> ControlBridgeActions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        "landing",
+        "dashboard",
+        "settings",
+        "reload",
+        "volume",
+        "youtube",
+        "netflix",
+        "prime",
+        "disney",
+        "crunchyroll",
+        "discord",
+        "twitch",
+        "twitch-drops",
+        "kill"
+    };
+
+    private static readonly object OutputLock = new object();
+
     private static bool TryNormalizeControlAction(string action, out string normalized)
     {
         normalized = String.IsNullOrWhiteSpace(action)
@@ -153,7 +173,7 @@ internal static partial class StreamShellTitlebarHost
 
     private static void ControlBridgeLoop()
     {
-        while (!shuttingDown)
+        while (!IsHostShuttingDown)
         {
             try
             {
@@ -185,27 +205,9 @@ internal static partial class StreamShellTitlebarHost
 
                         string requested = reader.ReadLine();
 
-                        bool ready;
-                        string currentProfile;
-                        string currentLeftMode;
-                        string currentRightMode;
-                        string currentTwitchTarget;
-                        bool currentSettingsOpen;
-                        bool currentVolumeActive;
-                        bool currentFullscreenActive;
-                        lock (StateLock)
-                        {
-                            ready = protocolCompatible && initialized;
-                            currentProfile = layoutProfile ?? "unknown";
-                            currentLeftMode = leftMode ?? "unknown";
-                            currentRightMode = rightMode ?? "unknown";
-                            currentTwitchTarget = twitchTarget ?? "resume";
-                            currentSettingsOpen = settingsOpen;
-                            currentVolumeActive = volumeActive;
-                            currentFullscreenActive = fullscreenActive;
-                        }
+                        NativeDisplaySnapshot state = new NativeDisplaySnapshot();
 
-                        if (!ready || shuttingDown)
+                        if (!state.Ready || IsHostShuttingDown)
                         {
                             writer.WriteLine("ERR not-ready");
                             continue;
@@ -214,13 +216,13 @@ internal static partial class StreamShellTitlebarHost
                         if (String.Equals(requested, "__status__", StringComparison.OrdinalIgnoreCase))
                         {
                             writer.WriteLine(
-                                "OK status layout=" + currentProfile +
-                                " left=" + currentLeftMode +
-                                " right=" + currentRightMode +
-                                " twitchTarget=" + currentTwitchTarget +
-                                " settings=" + (currentSettingsOpen ? "1" : "0") +
-                                " volume=" + (currentVolumeActive ? "1" : "0") +
-                                " fullscreen=" + (currentFullscreenActive ? "1" : "0")
+                                "OK status layout=" + state.Profile +
+                                " left=" + state.LeftMode +
+                                " right=" + state.RightMode +
+                                " twitchTarget=" + state.TwitchTarget +
+                                " settings=" + (state.SettingsOpen ? "1" : "0") +
+                                " volume=" + (state.VolumeActive ? "1" : "0") +
+                                " fullscreen=" + (state.FullscreenActive ? "1" : "0")
                             );
                             continue;
                         }
@@ -233,7 +235,7 @@ internal static partial class StreamShellTitlebarHost
                         }
 
                         bool compact = String.Equals(
-                            currentProfile,
+                            state.Profile,
                             "compact",
                             StringComparison.OrdinalIgnoreCase
                         );
@@ -267,7 +269,7 @@ internal static partial class StreamShellTitlebarHost
             }
             catch (Exception ex)
             {
-                if (!shuttingDown)
+                if (!IsHostShuttingDown)
                 {
                     LogDiagnostic("control bridge error: " + ex.GetType().Name + ": " + ex.Message);
                     Thread.Sleep(150);
@@ -278,7 +280,7 @@ internal static partial class StreamShellTitlebarHost
 
     private static void SendAction(string action)
     {
-        if (String.IsNullOrWhiteSpace(action) || shuttingDown)
+        if (String.IsNullOrWhiteSpace(action) || IsHostShuttingDown)
         {
             return;
         }
@@ -335,13 +337,12 @@ internal static partial class StreamShellTitlebarHost
             byte[] payload = Encoding.UTF8.GetBytes(json);
             byte[] length = BitConverter.GetBytes(payload.Length);
 
-            Interlocked.Increment(ref PerformanceOutputWaiters);
+            BeginPerformanceOutputWait();
             try
             {
                 lock (OutputLock)
                 {
-                    Interlocked.Exchange(ref PerformanceOutputTick, Environment.TickCount);
-                    Interlocked.Exchange(ref PerformanceOutputActive, 1);
+                    BeginPerformanceOutput();
                     try
                     {
                         Stream output = Console.OpenStandardOutput();
@@ -349,14 +350,14 @@ internal static partial class StreamShellTitlebarHost
                         output.Write(payload, 0, payload.Length);
                         output.Flush();
                     }
-                    finally { Interlocked.Exchange(ref PerformanceOutputActive, 0); }
+                    finally { EndPerformanceOutput(); }
                 }
             }
-            finally { Interlocked.Decrement(ref PerformanceOutputWaiters); }
+            finally { EndPerformanceOutputWait(); }
         }
         catch
         {
-            Interlocked.Increment(ref PerformanceOutputFailures);
+            NotePerformanceOutputFailure();
         }
     }
 

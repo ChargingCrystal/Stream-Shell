@@ -1,3 +1,4 @@
+require('../../tools/architecture/test-ports.cjs').install(require('node:vm'));
 /* v0.20.27: MV3 worker restart must not erase the provider -> Twitch startup
  * cooldown. The same session lease covers Twitch -> provider and startup-warm. */
 const assert = require('node:assert/strict');
@@ -5,8 +6,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const config = fs.readFileSync(path.join(__dirname, '..', 'src', '00-config-home.js'), 'utf8');
-const start = config.indexOf('const STREAM_SHELL_TRANSITION_MAX_WAITERS');
-const end = config.indexOf('function openShellHome()', start);
+const admission = fs.readFileSync(path.join(__dirname, '..', 'src', 'workspace-admission.js'), 'utf8');
+const start = admission.indexOf('const STREAM_SHELL_TRANSITION_MAX_WAITERS');
+const end = admission.indexOf('function reopenWorkspaceAdmission()');
 assert.ok(start >= 0 && end > start);
 
 (async () => {
@@ -40,7 +42,10 @@ assert.ok(start >= 0 && end > start);
             setTimeout: (fn, ms) => { waits.push(ms); now += ms; fn(); },
             recordFlightEvent: async evt => events.push(evt)
         });
-        vm.runInContext(config.slice(start, end), ctx);
+        const focusSource = fs.readFileSync(path.join(__dirname, '../src/focus-cache.js'), 'utf8');
+        vm.runInContext(focusSource.slice(focusSource.indexOf('function readCachedRendererWindowIds('),
+            focusSource.indexOf('chrome.storage.onChanged.addListener((changes, area)', focusSource.indexOf('function readCachedFocusDiagnostics('))), ctx);
+        vm.runInContext(admission.slice(start, end), ctx);
         return ctx;
     };
     const launch = (ctx, kind) => vm.runInContext(

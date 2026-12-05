@@ -1,0 +1,84 @@
+{
+  "files": [
+    "dashboard/src/provider-registry.js"
+  ],
+  "exports": {
+    "getStreamShellProviderRegistry": {
+      "kind": "function",
+      "writable": false
+    },
+    "renderProviderSelector": {
+      "kind": "function",
+      "writable": false
+    },
+    "setProviderEnabled": {
+      "kind": "function",
+      "writable": false
+    },
+    "setProviderVisibility": {
+      "kind": "function",
+      "writable": false
+    },
+    "setProviderTitlebarColor": {
+      "kind": "function",
+      "writable": false
+    },
+    "persistProviderRegistrySettings": {
+      "kind": "function",
+      "writable": false
+    },
+    "cacheDashboardProviderConfiguration": {
+      "kind": "function",
+      "writable": false
+    },
+    "streamShellPinnedProviders": {
+      "kind": "function",
+      "writable": false
+    },
+    "updateStreamShellProviderRegistry": {
+      "kind": "function",
+      "writable": false
+    },
+    "deleteCustomProviderRegistration": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {
+    "shared": {
+      "normalizeStreamShellProviderRegistry": {
+        "write": false
+      },
+      "streamShellVisibleProviders": {
+        "write": false
+      },
+      "streamShellDashboardGroups": {
+        "write": false
+      },
+      "STREAM_SHELL_PROVIDER_GRID_PATTERNS": {
+        "write": false
+      },
+      "streamShellCustomArtworkPath": {
+        "write": false
+      },
+      "STREAM_SHELL_PROVIDER_REGISTRY_KEY": {
+        "write": false
+      }
+    },
+    "state": {
+      "readDashboardLeftMode": {
+        "write": false
+      }
+    },
+    "nowPlaying": {
+      "renderProviderPlaybackIndicators": {
+        "write": false
+      }
+    },
+    "discovery": {
+      "renderAvailabilityIndicators": {
+        "write": false
+      }
+    }
+  }
+}

@@ -4,6 +4,19 @@
  * ============================================================
  */
 
+let searchResults = [];
+let searchTimer = null;
+let searchGeneration = 0;
+
+function getSearchGeneration() {
+    return searchGeneration;
+}
+
+function findSearchMedia(key) {
+    const item = searchResults.find(media => (0, ssLandingPorts.view.getMediaKey)(media) === key);
+    return item ? structuredClone(item) : null;
+}
+
 const mediaSearchSource = document.getElementById("media-search-source");
 const mediaSourceTabs = {
     tmdb: document.getElementById("media-search-tmdb-tab"),
@@ -20,9 +33,9 @@ let streamShellSevenSeasAcknowledged = false;
 let streamShellMergedSearch = false;
 chrome.storage.local.get("streamShellMergedSearch").then(stored => {
     streamShellMergedSearch = stored.streamShellMergedSearch === true;
-    if (activePanel === "search" && mediaSearchSource?.value === "tmdb") {
+    if ((0, ssLandingPorts.view.readLandingPanelMode)() === "search" && mediaSearchSource?.value === "tmdb") {
         if (streamShellSearchResultCache.tmdb || streamShellSearchResultCache.anilist)
-            void streamShellRenderUnifiedResults(mediaSearchInput.value.trim(), searchGeneration);
+            void streamShellRenderUnifiedResults((0, ssLandingPorts.view.readLandingSearchQuery)(), searchGeneration);
         else showSearchHint();
     }
 }).catch(() => {});
@@ -32,30 +45,30 @@ function streamShellSearchMatchesType(item, source) {
 }
 function streamShellSearchTypeSubtitle(source, summary) {
     if (mediaSearchSource?.value !== "tmdb") return;
-    const host = createElement("div", "ss-search-filter-bar");
-    const top = createElement("div", "ss-search-header-options");
-    const mergeLabel = createElement("label", "ss-search-merge-toggle");
+    const host = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-bar");
+    const top = (0, ssLandingPorts.view.createElement)("div", "ss-search-header-options");
+    const mergeLabel = (0, ssLandingPorts.view.createElement)("label", "ss-search-merge-toggle");
     const merge = document.createElement("input"); merge.type = "checkbox"; merge.checked = streamShellMergedSearch;
     merge.addEventListener("change", () => {
         streamShellMergedSearch = merge.checked;
         void chrome.storage.local.set({streamShellMergedSearch});
-        const query = mediaSearchInput.value.trim();
+        const query = (0, ssLandingPorts.view.readLandingSearchQuery)();
         if (streamShellSearchResultCache.tmdb?.query === query || streamShellSearchResultCache.anilist?.query === query)
             void streamShellRenderUnifiedResults(query, searchGeneration);
         else showSearchHint();
     });
-    const switchWrap = createElement("span", "settings-switch");
+    const switchWrap = (0, ssLandingPorts.view.createElement)("span", "settings-switch");
     merge.setAttribute("role", "switch");
     const track = document.createElement("span"); track.setAttribute("aria-hidden", "true");
     switchWrap.append(merge, track);
     mergeLabel.append(switchWrap, document.createTextNode("Merged search"));
-    top.append(mergeLabel, createElement("div", "ss-search-filter-summary", summary));
+    top.append(mergeLabel, (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-summary", summary));
     host.appendChild(top);
-    const filters = createElement("div", "ss-search-filter-chips");
+    const filters = (0, ssLandingPorts.view.createElement)("div", "ss-search-filter-chips");
     filters.setAttribute("role", "group");
     filters.setAttribute("aria-label", "Search media types (multiple allowed)");
     for (const [type, label] of streamShellSearchFilterTypes.tmdb) {
-        const chip = createElement("button", "ss-library-filter", label);
+        const chip = (0, ssLandingPorts.view.createElement)("button", "ss-library-filter", label);
         chip.type = "button";
         const active = streamShellSearchSelectedTypes.tmdb.has(type);
         chip.classList.toggle("selected", active);
@@ -64,7 +77,7 @@ function streamShellSearchTypeSubtitle(source, summary) {
             const selected = streamShellSearchSelectedTypes.tmdb;
             if (selected.has(type)) selected.delete(type); else selected.add(type);
             if (mediaSearchSource?.value !== "tmdb") return;
-            const query = mediaSearchInput.value.trim();
+            const query = (0, ssLandingPorts.view.readLandingSearchQuery)();
             if (streamShellSearchResultCache.tmdb?.query === query ||
                 streamShellSearchResultCache.anilist?.query === query) {
                 void streamShellRenderUnifiedResults(query, searchGeneration).catch(console.error);
@@ -73,7 +86,7 @@ function streamShellSearchTypeSubtitle(source, summary) {
         filters.appendChild(chip);
     }
     host.appendChild(filters);
-    mediaPanelSubtitle.replaceChildren(host);
+    (0, ssLandingPorts.view.replaceMediaPanelSubtitle)(host);
 }
 function streamShellSetSevenSeasSearchAccess(enabled) {
     streamShellSevenSeasAcknowledged = enabled === true;
@@ -101,9 +114,8 @@ function setMediaSearchSource(source) {
     if (!mediaSearchSource || !mediaSourceTabs[source]) return;
     if (source === "fmhy" && !streamShellSevenSeasAcknowledged) return;
     mediaSearchSource.value = source;
-    mediaSearchInput.placeholder = source === "fmhy" ? "Search resources..." :
-        "Search movies, series, anime, manga and novels...";
-    mediaSearchInput.setAttribute("aria-label", mediaSearchInput.placeholder);
+    (0, ssLandingPorts.view.setLandingSearchPrompt)(source === "fmhy" ? "Search resources..." :
+        "Search movies, series, anime, manga and novels...");
     for (const [kind, tab] of Object.entries(mediaSourceTabs)) {
         if (!tab) continue;
         const selected = kind === source;
@@ -118,11 +130,11 @@ for (const [kind, tab] of Object.entries(mediaSourceTabs)) {
 function showSearchHint() {
     if (mediaSearchSource?.value === "fmhy") {
         streamShellFmhySubtitle("Select an Area to discover resources, or enter a keyword.");
-        renderPanelMessage("Discover FMHY resources",
+        (0, ssLandingPorts.view.renderPanelMessage)("Discover FMHY resources",
             "Choose a category like Gaming or enter a search term. Community picks are listed first.", {icon:"⌕"});
     } else {
         streamShellSearchTypeSubtitle("tmdb", "TMDB · movies and series · AniList · anime, manga and novels");
-        renderPanelMessage("What do you want to watch?",
+        (0, ssLandingPorts.view.renderPanelMessage)("What do you want to watch?",
             "Search all five media types together, or select the types you want above.", {icon:"⌕"});
     }
 }
@@ -140,7 +152,7 @@ function renderSearchResults(
         visible.length ===
         0
     ) {
-        renderPanelMessage(
+        (0, ssLandingPorts.view.renderPanelMessage)(
             "No results",
             "No matching movies or series for the selected types.",
             {
@@ -155,7 +167,7 @@ function renderSearchResults(
 
 
     const list =
-        createElement(
+        (0, ssLandingPorts.view.createElement)(
             "div",
             "media-list"
         );
@@ -166,25 +178,25 @@ function renderSearchResults(
         of visible
     ) {
         list.appendChild(
-            createMediaItem(
+            (0, ssLandingPorts.cards.createMediaItem)(
                 media,
                 {
                     mode:
                         "search",
 
                     saved:
-                        isSaved(
+                        (0, ssLandingPorts.library.isSaved)(
                             media
                         ),
 
-                    generation
+                    isCurrent: () => generation === searchGeneration
                 }
             )
         );
     }
 
 
-    mediaPanelBody.replaceChildren(
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(
         list
     );
 }
@@ -202,26 +214,26 @@ async function streamShellRenderUnifiedResults(query, generation, warning = "") 
     const anime = anilist.filter(item => streamShellSearchMatchesType(item, "anilist"));
     streamShellSearchTypeSubtitle("tmdb", `${movies.length} TMDB · ${anime.length} AniList${warning ? " · " + warning : ""}`);
     if (!movies.length && !anime.length) {
-        renderPanelMessage("No results", warning || "Try other media types or another title.", {icon:"⌕"});
+        (0, ssLandingPorts.view.renderPanelMessage)("No results", warning || "Try other media types or another title.", {icon:"⌕"});
         return;
     }
-    const list = createElement("div", "media-list ss-unified-results");
+    const list = (0, ssLandingPorts.view.createElement)("div", "media-list ss-unified-results");
     if (streamShellMergedSearch) {
         const current = await window.StreamShellExternalLibrary.getAll();
         if (generation !== searchGeneration || renderEpoch !== streamShellUnifiedRenderEpoch || mediaSearchSource?.value !== "tmdb") return;
         const savedIds = new Set(current.filter(item => item.source === "anilist").map(item => `${item.mediaType}:${item.anilistId}`));
-        for (const row of streamShellLinkLibraryEntries(movies, anime.map(item => ({...item, source:"anilist"})))) {
-            if (row.kind === "linked") list.appendChild(streamShellLinkedMediaRow(row.media,row.anilist,{mode:"search",saved:isSaved(row.media),generation}));
-            else if (row.kind === "tmdb") list.appendChild(createMediaItem(row.media,{mode:"search",saved:isSaved(row.media),generation}));
+        for (const row of (0, ssLandingPorts.mediaMatching.streamShellLinkMediaEntries)(movies, anime.map(item => ({...item, source:"anilist"})))) {
+            if (row.kind === "linked") list.appendChild((0, ssLandingPorts.library.streamShellLinkedMediaRow)(row.media,row.anilist,{mode:"search",saved:(0, ssLandingPorts.library.isSaved)(row.media),isCurrent: () => generation === searchGeneration}));
+            else if (row.kind === "tmdb") list.appendChild((0, ssLandingPorts.cards.createMediaItem)(row.media,{mode:"search",saved:(0, ssLandingPorts.library.isSaved)(row.media),isCurrent: () => generation === searchGeneration}));
             else list.appendChild(streamShellAniListResultCard(row.media,savedIds.has(`${row.media.mediaType}:${row.media.anilistId}`),generation));
         }
-        mediaPanelBody.replaceChildren(list);
+        (0, ssLandingPorts.view.replaceMediaPanelBody)(list);
         return;
     }
     if (movies.length) {
-        list.appendChild(createElement("div", "ss-search-result-section", `TMDB · Movies & Series (${movies.length})`));
-        for (const item of movies) list.appendChild(createMediaItem(item, {
-            mode:"search", saved:isSaved(item), generation
+        list.appendChild((0, ssLandingPorts.view.createElement)("div", "ss-search-result-section", `TMDB · Movies & Series (${movies.length})`));
+        for (const item of movies) list.appendChild((0, ssLandingPorts.cards.createMediaItem)(item, {
+            mode:"search", saved:(0, ssLandingPorts.library.isSaved)(item), isCurrent: () => generation === searchGeneration
         }));
     }
     if (anime.length) {
@@ -231,12 +243,12 @@ async function streamShellRenderUnifiedResults(query, generation, warning = "") 
             renderEpoch !== streamShellUnifiedRenderEpoch) return;
         const ids = new Set(current.filter(item => item.source === "anilist")
             .map(item => `${item.mediaType}:${item.anilistId}`));
-        list.appendChild(createElement("div", "ss-search-result-section", `AniList · Anime, Manga & Novels (${anime.length})`));
+        list.appendChild((0, ssLandingPorts.view.createElement)("div", "ss-search-result-section", `AniList · Anime, Manga & Novels (${anime.length})`));
         for (const item of anime) list.appendChild(streamShellAniListResultCard(item,
             ids.has(`${item.mediaType}:${item.anilistId}`), generation));
     }
     if (renderEpoch !== streamShellUnifiedRenderEpoch) return;
-    mediaPanelBody.replaceChildren(list);
+    (0, ssLandingPorts.view.replaceMediaPanelBody)(list);
 }
 async function runSearch(query, generation) {
     if (mediaSearchSource?.value === "fmhy") {
@@ -250,7 +262,7 @@ async function runSearch(query, generation) {
                 }
             }
             streamShellFmhySubtitle("Loading FMHY areas…");
-            renderPanelMessage("Loading FMHY…", "Fetching directory resources for discovery.", {icon:"⌕"});
+            (0, ssLandingPorts.view.renderPanelMessage)("Loading FMHY…", "Fetching directory resources for discovery.", {icon:"⌕"});
             const entries = await streamShellFetchFmhyResources();
             if (generation !== searchGeneration || mediaSearchSource?.value !== "fmhy") return;
             fmhyDisplayedLimit = STREAM_SHELL_FMHY_PAGE_SIZE;
@@ -258,13 +270,13 @@ async function runSearch(query, generation) {
         } catch (error) {
             if (generation === searchGeneration && mediaSearchSource?.value === "fmhy") {
                 console.error("FMHY search failed", error);
-                renderPanelMessage("FMHY unavailable", String(error?.message || error).slice(0,180), {icon:"×",error:true});
+                (0, ssLandingPorts.view.renderPanelMessage)("FMHY unavailable", String(error?.message || error).slice(0,180), {icon:"×",error:true});
             }
         }
         return;
     }
     streamShellSearchTypeSubtitle("tmdb", "Searching TMDB + AniList…");
-    renderPanelMessage("Searching…", `Finding “${query}” across both media catalogues.`, {icon:"⌕"});
+    (0, ssLandingPorts.view.renderPanelMessage)("Searching…", `Finding “${query}” across both media catalogues.`, {icon:"⌕"});
     // Each index is independent. A missing TMDB token must not block AniList.
     const tasks = [
         (async () => {
@@ -281,7 +293,7 @@ async function runSearch(query, generation) {
     streamShellSearchResultCache.tmdb = {query, items:tmdb};
     streamShellSearchResultCache.anilist = {query, items:anilist};
     searchResults = tmdb;
-    try { await refreshWatchlistCache(); } catch (error) { console.warn("Watchlist refresh failed", error); }
+    try { await (0, ssLandingPorts.library.refreshWatchlistCache)(); } catch (error) { console.warn("Watchlist refresh failed", error); }
     if (generation !== searchGeneration || mediaSearchSource?.value !== "tmdb") return;
     const failed = settled.map((r,i) => r.status === "rejected" ? (i ? "AniList unavailable" :
         /token/i.test(String(r.reason?.message || r.reason)) ? "TMDB token needed" : "TMDB unavailable") : null).filter(Boolean);
@@ -292,22 +304,16 @@ function scheduleSearch(
     immediate =
         false
 ) {
-    openPanel(
+    (0, ssLandingPorts.view.openPanel)(
         "search"
     );
 
 
     const query =
-        mediaSearchInput
-            .value
-            .trim();
+        (0, ssLandingPorts.view.readLandingSearchQuery)();
 
 
-    mediaSearchClear.hidden =
-        query.length ===
-        0;
-    mediaSearchClear.setAttribute("aria-hidden", String(query.length === 0));
-
+    (0, ssLandingPorts.view.syncLandingSearchClear)();
 
     clearTimeout(
         searchTimer
@@ -366,25 +372,12 @@ async function clearSearch() {
         [];
 
 
-    selectedMediaKey =
-        null;
+    (0, ssLandingPorts.view.writeLandingSearchQuery)("");
+
+    await (0, ssLandingPorts.selection.clearLandingMediaSelection)();
 
 
-    mediaSearchInput.value =
-        "";
-
-
-    mediaSearchClear.hidden =
-        true;
-    mediaSearchClear.setAttribute("aria-hidden", "true");
-
-
-    await window
-        .StreamShellAvailability
-        .clearSelectedMedia();
-
-
-    openPanel(
+    (0, ssLandingPorts.view.openPanel)(
         "search"
     );
 
@@ -392,7 +385,7 @@ async function clearSearch() {
     showSearchHint();
 
 
-    mediaSearchInput.focus();
+    (0, ssLandingPorts.view.focusLandingSearchInput)();
 }
 
 

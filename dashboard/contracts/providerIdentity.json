@@ -1,0 +1,28 @@
+{
+  "files": [
+    "dashboard/src/provider-identity.js"
+  ],
+  "exports": {
+    "hasDashboardProvider": {
+      "kind": "function",
+      "writable": false
+    },
+    "getDashboardProviderName": {
+      "kind": "function",
+      "writable": false
+    },
+    "listDashboardProviderNames": {
+      "kind": "function",
+      "writable": false
+    },
+    "NOW_PLAYING_KEYS": {
+      "kind": "value",
+      "writable": false
+    },
+    "syncDashboardProviderIdentities": {
+      "kind": "function",
+      "writable": false
+    }
+  },
+  "imports": {}
+}

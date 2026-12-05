@@ -1,0 +1,28 @@
+{
+  "files": [
+    "background/src/06c-sleep-timer.js"
+  ],
+  "exports": {},
+  "imports": {
+    "providerTargets": {
+      "getProviderTarget": {
+        "write": false
+      }
+    },
+    "providers": {
+      "getProviderWindows": {
+        "write": false
+      }
+    },
+    "admission": {
+      "shuttingDown": {
+        "write": false
+      }
+    },
+    "dashboard": {
+      "showDashboard": {
+        "write": false
+      }
+    }
+  }
+}
